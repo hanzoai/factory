@@ -17,21 +17,29 @@ type user struct {
 }
 
 func SearchUsers(ctx *middleware.Context) {
-	q := ctx.Query("q")
-	limit, err := com.StrTo(ctx.Query("limit")).Int()
-	if err != nil {
-		limit = 10
+	opt := models.SearchOption{
+		Keyword: ctx.Query("q"),
+		Limit:   com.StrTo(ctx.Query("limit")).MustInt(),
+	}
+	if opt.Limit == 0 {
+		opt.Limit = 10
 	}
 
-	us, err := models.SearchUserByName(q, limit)
+	us, err := models.SearchUserByName(opt)
 	if err != nil {
-		ctx.JSON(500, nil)
+		ctx.JSON(500, map[string]interface{}{
+			"ok":    false,
+			"error": err.Error(),
+		})
 		return
 	}
 
 	results := make([]*user, len(us))
 	for i := range us {
-		results[i] = &user{us[i].Name, us[i].AvatarLink()}
+		results[i] = &user{
+			UserName:   us[i].Name,
+			AvatarLink: us[i].AvatarLink(),
+		}
 	}
 
 	ctx.Render.JSON(200, map[string]interface{}{
