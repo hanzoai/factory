@@ -56,7 +56,7 @@ func TestAPIUserVariables(t *testing.T) {
 				ExpectedStatus: http.StatusBadRequest,
 			},
 			{
-				Name:           "gitea_var",
+				Name:           "test_var",
 				ExpectedStatus: http.StatusBadRequest,
 			},
 		}

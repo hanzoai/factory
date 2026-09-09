@@ -334,9 +334,9 @@ func packageTestPayload() *api.PackagePayload {
 				AvatarURL: "http://localhost:3000/user1/avatar",
 			},
 			Type:    "container",
-			Name:    "GiteaContainer",
+			Name:    "TestContainer",
 			Version: "latest",
-			HTMLURL: "http://localhost:3000/user1/-/packages/container/GiteaContainer/latest",
+			HTMLURL: "http://localhost:3000/user1/-/packages/container/TestContainer/latest",
 		},
 	}
 }

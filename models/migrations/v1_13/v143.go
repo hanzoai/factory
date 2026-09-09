@@ -9,8 +9,8 @@ import (
 )
 
 func RecalculateStars(x db.EngineMigration) (err error) {
-	// because of issue https://github.com/go-gitea/gitea/issues/11949,
-	// recalculate Stars number for all users to fully fix it.
+	// An earlier bug left user star counts out of step with the star rows,
+	// so recalculate Stars for all users to fully fix it.
 
 	type User struct {
 		ID int64 `xorm:"pk autoincr"`

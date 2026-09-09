@@ -415,7 +415,7 @@ func TestAPILFSUpload(t *testing.T) {
 
 		p := lfs.Pointer{Oid: "6ccce4863b70f258d691f59609d31b4502e1ba5199942d3bc5d35d17a4ce771d", Size: 5}
 
-		req := newRequest(t, p, "gitea")
+		req := newRequest(t, p, "forge")
 
 		session.MakeRequest(t, req, http.StatusOK)
 

@@ -6,8 +6,8 @@ Hanzo 自托管的 Git 平台 — Git 托管、代码审查、问题跟踪、包
 GitHub Actions 的 CI/CD，并通过 hanzo.id OIDC 原生集成 IAM。服务位于
 [git.hanzo.ai](https://git.hanzo.ai)。
 
-本项目是 [Gitea](https://gitea.com)（MIT）的白牌分支。上游版权与许可完整保留于
-[LICENSE](LICENSE)；身份验证改接 Hanzo IAM 而非本地账号，产品品牌为 Forge。
+本项目是白牌分支（MIT）。上游版权与许可完整保留于 [LICENSE](LICENSE) 与
+[NOTICE](NOTICE)；身份验证改接 Hanzo IAM 而非本地账号，产品品牌为 Forge。
 
 ## 构建与部署
 

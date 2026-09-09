@@ -291,11 +291,11 @@ DB_PASS:    ${{ secrets.PROD_DB_PASS }}
 	})
 
 	t.Run("alias and source names are upper-cased", func(t *testing.T) {
-		// Both sides say git_, because this subtest is about CASE, not
-		// branding. The GITEA_ -> GIT_ rebrand rewrote the expectation and left
-		// the input as gitea_deploy_key, so it had been asserting that
-		// upper-casing also renames — which the code has never done and must
-		// not start doing.
+		// Both sides say git_, because this subtest is about CASE, not the
+		// prefix. An earlier rebrand rewrote only the expectation and left the
+		// input on the old prefix, so this had been asserting that upper-casing
+		// also rewrites the prefix — which the code has never done and must not
+		// start doing.
 		inherit, mapping, err := ParseCallerSecrets(secretYAMLNode(t, `
 deploy_key: ${{ secrets.git_deploy_key }}
 `))

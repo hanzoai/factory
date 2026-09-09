@@ -1,11 +1,11 @@
 name: Feature Request
-description: Suggest an idea for Gitea.
+description: Suggest an idea.
 labels: ["type/proposal"]
 body:
   - type: markdown
     attributes:
       value: |
-        Search [existing issues](https://github.com/go-gitea/gitea/issues?q=is%3Aissue) first.
+        Search the existing issues in this repository first.
   - type: textarea
     id: problem
     attributes:

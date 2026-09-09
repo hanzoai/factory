@@ -14,11 +14,11 @@ const (
 	name             = "ConanPackage"
 	version          = "1.2"
 	license          = "MIT"
-	author           = "Gitea <info@gitea.io>"
-	homepage         = "https://gitea.io/"
-	url              = "https://gitea.com/"
+	author           = "Forge <info@example.org>"
+	homepage         = "https://example.org/"
+	url              = "https://example.com/"
 	description      = "Description of ConanPackage"
-	topic1           = "gitea"
+	topic1           = "forge"
 	topic2           = "conan"
 	contentConanfile = `from conans import ConanFile, CMake, tools
 

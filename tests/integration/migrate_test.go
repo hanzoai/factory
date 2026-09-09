@@ -114,7 +114,7 @@ func Test_UpdateCommentsMigrationsByType(t *testing.T) {
 
 // setupGitMockServer creates a mock HTTP server that replays API responses from fixture files.
 // If a GIT_TOKEN environment variable is set, the mock server proxies requests to the live
-// gitea.com instance and saves the responses as fixture files for future test runs.
+// example.com instance and saves the responses as fixture files for future test runs.
 // Example: GIT_TOKEN=your_token go test -run Test_MigrateFromGiteaToGitea
 func setupGitMockServer(t *testing.T) *httptest.Server {
 	t.Helper()
@@ -192,7 +192,7 @@ done
 
 	_, callerFile, _, _ := runtime.Caller(0)
 	fixtureDir := filepath.Join(filepath.Dir(callerFile), "_mock_data/Test_MigrateFromGiteaToGitea")
-	return unittest.NewMockWebServer(t, "https://gitea.com",
+	return unittest.NewMockWebServer(t, "https://example.com",
 		fixtureDir, liveMode,
 		unittest.MockServerOptions{
 			Routes: func(mux *http.ServeMux) {

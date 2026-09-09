@@ -462,7 +462,7 @@ func TestGithubMultiToken(t *testing.T) {
 
 	for _, tC := range testCases {
 		t.Run(tC.desc, func(t *testing.T) {
-			opts := base.MigrateOptions{CloneAddr: "https://github.com/go-gitea/gitea", AuthToken: tC.token}
+			opts := base.MigrateOptions{CloneAddr: "https://github.com/hanzoai/git", AuthToken: tC.token}
 			client, err := factory.New(t.Context(), opts)
 			require.NoError(t, err)
 

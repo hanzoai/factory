@@ -29,7 +29,7 @@ func detectGitTestRoot() string {
 	gitRoot := filepath.Dir(filepath.Dir(filepath.Dir(filename)))
 	fixturesDir := filepath.Join(gitRoot, "models", "fixtures")
 	if _, err := os.Stat(fixturesDir); err != nil {
-		panic("in gitea source code directory, fixtures directory not found: " + fixturesDir)
+		panic("in forge source code directory, fixtures directory not found: " + fixturesDir)
 	}
 	return gitRoot
 }
@@ -51,7 +51,7 @@ func SetupGitTestEnv() {
 		os.Exit(0)
 	}
 
-	initGiteaRoot := func() string {
+	initRoot := func() string {
 		gitRoot := os.Getenv("GIT_TEST_ROOT")
 		if gitRoot == "" {
 			gitRoot = detectGitTestRoot()
@@ -59,9 +59,9 @@ func SetupGitTestEnv() {
 		gitTestSourceRoot = &gitRoot
 		return gitRoot
 	}
-	gitRoot := initGiteaRoot()
+	gitRoot := initRoot()
 
-	initGiteaPaths := func() {
+	initPaths := func() {
 		// need to load assets (options, public) from the source code directory for testing
 		StaticRootPath = gitRoot
 		// during testing, the AppPath must point to the pre-built daemon in the source root
@@ -69,22 +69,22 @@ func SetupGitTestEnv() {
 		AppPath = filepath.Join(gitRoot, "gitd") + util.Iif(IsWindows, ".exe", "")
 	}
 
-	initGiteaConf := func() string {
-		// giteaConf (GIT_CONF) must be relative because it is used in the git hooks as "$GIT_ROOT/$GIT_CONF"
-		giteaConf := os.Getenv("GIT_TEST_CONF")
-		if giteaConf == "" {
+	initConf := func() string {
+		// conf (GIT_CONF) must be relative because it is used in the git hooks as "$GIT_ROOT/$GIT_CONF"
+		conf := os.Getenv("GIT_TEST_CONF")
+		if conf == "" {
 			// if no GIT_TEST_CONF, then it is in unit test, use a temp (non-existing / empty) config file
 			// do not really use such config file, the test can run concurrently, using the same config file will cause data-race between tests
-			giteaConf = "custom/conf/app-test-tmp.ini"
-			customConfBuiltin = filepath.Join(AppWorkPath, giteaConf)
+			conf = "custom/conf/app-test-tmp.ini"
+			customConfBuiltin = filepath.Join(AppWorkPath, conf)
 			CustomConf = customConfBuiltin
 			_ = os.Remove(CustomConf)
 		} else {
 			// CustomConf must be absolute path to make tests pass.
-			// At the moment, GIT_TEST_CONF is always in Gitea's source root
-			CustomConf = filepath.Join(gitRoot, giteaConf)
+			// At the moment, GIT_TEST_CONF is always in our source root
+			CustomConf = filepath.Join(gitRoot, conf)
 		}
-		return giteaConf
+		return conf
 	}
 
 	cleanUpEnv := func() {
@@ -112,8 +112,8 @@ func SetupGitTestEnv() {
 		PasswordHashAlgo, _ = hash.SetDefaultPasswordHashAlgorithm("dummy")
 	}
 
-	initGiteaPaths()
-	giteaConf := initGiteaConf()
+	initPaths()
+	conf := initConf()
 	cleanUpEnv()
 	initWorkPathAndConfig()
 
@@ -123,11 +123,11 @@ func SetupGitTestEnv() {
 
 	// TODO: some git repo hooks (test fixtures) still use these env variables, need to be refactored in the future
 	_ = os.Setenv("GIT_ROOT", gitRoot)
-	_ = os.Setenv("GIT_CONF", giteaConf) // test fixture git hooks use "$GIT_ROOT/$GIT_CONF" in their scripts
+	_ = os.Setenv("GIT_CONF", conf) // test fixture git hooks use "$GIT_ROOT/$GIT_CONF" in their scripts
 }
 
 func PrepareIntegrationTestConfig() error {
-	giteaTestRoot := detectGitTestRoot()
+	testRoot := detectGitTestRoot()
 	isInCI := os.Getenv("CI") != ""
 	testDatabase := os.Getenv("GIT_TEST_DATABASE")
 	if testDatabase == "" {
@@ -139,15 +139,15 @@ func PrepareIntegrationTestConfig() error {
 		_, _ = fmt.Fprintf(os.Stderr, "Environment variable GIT_TEST_DATABASE not set - defaulting to %s\n", testDatabase)
 	}
 
-	_ = os.Setenv("GIT_TEST_ROOT", giteaTestRoot)
+	_ = os.Setenv("GIT_TEST_ROOT", testRoot)
 	_ = os.Setenv("GIT_TEST_CONF", filepath.Join("tests", testDatabase+".ini"))
 
-	workPath := filepath.Join(giteaTestRoot, "tests/integration/gitea-integration-"+testDatabase)
+	workPath := filepath.Join(testRoot, "tests/integration/forge-integration-"+testDatabase)
 	if err := os.MkdirAll(workPath, 0o755); err != nil {
 		return err
 	}
 
-	confFile := filepath.Join(giteaTestRoot, "tests", testDatabase+".ini")
+	confFile := filepath.Join(testRoot, "tests", testDatabase+".ini")
 	tmplBuf, err := os.ReadFile(confFile + ".tmpl")
 	if err != nil {
 		return err

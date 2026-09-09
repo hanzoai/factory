@@ -17,11 +17,11 @@ import (
 )
 
 const (
-	packageName      = "gitea"
+	packageName      = "forge"
 	packageVersion   = "1.0.1"
 	description      = "Package Description"
-	projectURL       = "https://gitea.com"
-	repositoryURL    = "https://gitea.com/gitea/gitea"
+	projectURL       = "https://example.com"
+	repositoryURL    = "https://example.com/hanzoai/git"
 	documentationURL = "https://docs.hanzo.ai"
 )
 

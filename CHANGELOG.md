@@ -1,10 +1,9 @@
 # Changelog
 
 This changelog goes through the changes that have been made in each release
-without substantial changes to our git log; to see the highlights of what has
-been added to each release, please refer to the [blog](https://blog.gitea.com).
+without substantial changes to our git log.
 
-## [1.26.4](https://github.com/go-gitea/gitea/releases/tag/1.26.4) - 2026-06-21
+## 1.26.4 - 2026-06-21
 
 * SECURITY
   * fix(auth): do not auto-reactivate disabled users on OAuth2 callback (#38009) (#38183)
@@ -12,7 +11,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * BUGFIXES
   * fix: walk git log context error handling (#38182) (#38185)
 
-## [1.26.3](https://github.com/go-gitea/gitea/releases/tag/1.26.3) - 2026-06-18
+## 1.26.3 - 2026-06-18
 
 * BREAKING
   * fix(actions)!: require merged PR to bypass fork PR approval gate (#38010) (#38041)
@@ -54,7 +53,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * ci: add `tools/ci-tools.ts` for the PR labeler workflow (#37831)
   * fix(build): swagger css import (#37801) (#37803)
 
-## [1.26.2](https://github.com/go-gitea/gitea/releases/tag/1.26.2) - 2026-05-20
+## 1.26.2 - 2026-05-20
 
 * SECURITY
   * fix(permissions): Fix reading permission (#37769)
@@ -116,7 +115,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * MISC
   * Add CurrentURL template variable back (#37444) (#37449)
 
-## [1.26.1](https://github.com/go-gitea/gitea/releases/tag/v1.26.1) - 2026-04-21
+## 1.26.1 - 2026-04-21
 
 * BUGFIXES
   * Add event.schedule context for schedule actions task (#37320) (#37348)
@@ -138,7 +137,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix repo init README EOL (#37388) #37399
   * Fix: dump with default zip type produces uncompressed zip (#37401) #37402
 
-## [1.26.0](https://github.com/go-gitea/gitea/releases/tag/v1.26.0) - 2026-04-17
+## 1.26.0 - 2026-04-17
 
 * BREAKING
   * Correct swagger annotations for enums, status codes, and notification state (#37030)
@@ -245,7 +244,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Render merged pull request title as such in dashboard feed (#36479)
   * Feature to be able to filter project boards by milestones (#36321)
   * Use user id in noreply emails (#36550)
-  * Enable pagination on GiteaDownloader.getIssueReactions() (#36549)
+  * Enable pagination on the upstream-migration downloader's getIssueReactions() (#36549)
   * Remove striped tables in UI (#36509)
   * Improve control char rendering and escape button styling (#37094)
   * Support legacy run/job index-based URLs and refactor migration 326 (#37008)
@@ -381,14 +380,14 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Only turn links to current instance into hash links (#36237)
   * Fix typos in code comments: doesnt, dont, wont (#36890)
 * REFACTOR
-  * Clean up and improve non-gitea js error filter (#37148) (#37155)
+  * Clean up and improve the third-party js error filter (#37148) (#37155)
   * Always show owner/repo name in compare page dropdowns (#37172) (#37200)
   * Remove dead CSS rules (#37173) (#37177)
   * Replace Monaco with CodeMirror (#36764)
   * Replace CSRF cookie with `CrossOriginProtection` (#36183)
   * Replace index with id in actions routes (#36842)
   * Remove unnecessary function parameter (#35765)
-  * Move jobparser from act repository to Gitea (#36699)
+  * Move jobparser out of the act repository and into this one (#36699)
   * Refactor compare router param parse (#36105)
   * Optimize 'refreshAccesses' to perform update without removing then adding (#35702)
   * Clean up checkbox cursor styles (#37016)
@@ -472,7 +471,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Update JS deps, fix deprecations (#36040)
   * Update JS deps (#35978)
   * Add toolchain directive to go.mod (#35901)
-  * Move `gitea-vet` to use `go tool` (#35878)
+  * Move the vet tool to `go tool` (#35878)
   * Update to go 1.25.4 (#35877)
   * Enable TypeScript `strictNullChecks` (#35843)
   * Enable `vue/require-typed-ref` eslint rule (#35764)
@@ -538,7 +537,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Update Nix flake (#36857)
   * Update Nix flake (#36787)
 
-## [1.25.5](https://github.com/go-gitea/gitea/releases/tag/v1.25.5) - 2026-03-10
+## 1.25.5 - 2026-03-10
 
 * SECURITY
   * Toolchain Update to Go 1.25.6 (#36480) (#36487)
@@ -585,7 +584,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix data race when uploading container blobs concurrently (#36524) (#36526)
   * Correct spacing between username and bot label (#36473) (#36484)
 
-## [1.25.4](https://github.com/go-gitea/gitea/releases/tag/v1.25.4) - 2026-01-15
+## 1.25.4 - 2026-01-15
 
 * SECURITY
   * Release attachments must belong to the intended repo (#36347) (#36375)
@@ -617,7 +616,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix regression in writing authorized principals (#36213) (#36218)
   * Fix WebAuthn error checking (#36219) (#36235)
 
-## [1.25.3](https://github.com/go-gitea/gitea/releases/tag/v1.25.3) - 2025-12-17
+## 1.25.3 - 2025-12-17
 
 * SECURITY
   * Bump toolchain to go1.25.5, misc fixes (#36082)
@@ -644,7 +643,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix error handling in mailer and wiki services (#36041) (#36053)
   * Fix bugs when comparing and creating pull request (#36166) (#36144)
 
-## [1.25.2](https://github.com/go-gitea/gitea/releases/tag/v1.25.2) - 2025-11-23
+## 1.25.2 - 2025-11-23
 
 * SECURITY
   * Upgrade golang.org/x/crypto to 0.45.0 (#35985) (#35988)
@@ -673,7 +672,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Remove padding override on `.ui .sha.label` (#35864) (#35873)
   * Fix pull description code label background (#35865) (#35870)
 
-## [1.25.1](https://github.com/go-gitea/gitea/releases/tag/v1.25.1) - 2025-11-03
+## 1.25.1 - 2025-11-03
 
 * BUGFIXES
   * Make ACME email optional (#35849) #35857
@@ -692,11 +691,11 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix file extension on gogs.png (#35793) (#35799)
   * Add pnpm to Snapcraft (#35778)
 
-## [1.25.0](https://github.com/go-gitea/gitea/releases/tag/v1.25.0) - 2025-10-30
+## 1.25.0 - 2025-10-30
 
 * BREAKING
   * Return 201 Created for CreateVariable API responses (#34517)
-  * Add label 'state' to metric 'gitea_users' (#34326)
+  * Add label 'state' to the users metric (#34326)
 * SECURITY
   * Upgrade security public key (#34956)
   * Also include all security fixes in 1.24.x after 1.25.0-rc0
@@ -715,7 +714,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Improve the performance when detecting the file editable (#34653)
 * ENHANCEMENTS
   * Enable more markdown paste features in textarea editor (#35494)
-  * Don't store repo archives on `gitea dump` (#35467)
+  * Don't store repo archives on `gitd dump` (#35467)
   * Always return the relevant status information, even if no status exists. (#35335)
   * Add start time on perf trace because it seems some steps haven't been recorded. (#35282)
   * Remove deprecated auth sources (#35272)
@@ -919,7 +918,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Docs/fix typo and grammar in CONTRIBUTING.md (#35024)
   * Improve english grammar and readability in locale_en-US.ini (#35017)
 
-## [1.24.7](https://github.com/go-gitea/gitea/releases/tag/v1.24.7) - 2025-10-24
+## 1.24.7 - 2025-10-24
 
 * SECURITY
   * Refactor legacy code (#35708) (#35713)
@@ -931,7 +930,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Mock external service in hcaptcha TestCaptcha (#35604) (#35663)
   * Fix build (#35669)
 
-## [1.24.6](https://github.com/go-gitea/gitea/releases/tag/v1.24.6) - 2025-09-10
+## 1.24.6 - 2025-09-10
 
 * SECURITY
   * Upgrade xz to v0.5.15 (#35385)
@@ -950,7 +949,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix token lifetime, closes #35230 (#35271) (#35281)
   * Fix push commits comments when changing the pull request target branch (#35386) (#35443)
 
-## [1.24.5](https://github.com/go-gitea/gitea/releases/tag/v1.24.5) - 2025-08-12
+## 1.24.5 - 2025-08-12
 
 * BUGFIXES
   * Fix a bug where lfs gc never worked. (#35198) (#35255)
@@ -959,7 +958,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * MISC
   * Vertically center "Show Resolved" (#35211) (#35218)
 
-## [1.24.4](https://github.com/go-gitea/gitea/releases/tag/v1.24.4) - 2025-08-03
+## 1.24.4 - 2025-08-03
 
 * BUGFIXES
   * Fix various bugs (1.24) (#35186)
@@ -971,7 +970,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Don't use full-file highlight when there is a git diff textconv (#35114) (#35119)
   * Increase gap on latest commit (#35104) (#35113)
 
-## [1.24.3](https://github.com/go-gitea/gitea/releases/tag/v1.24.3) - 2025-07-15
+## 1.24.3 - 2025-07-15
 
 * BUGFIXES
   * Fix form property assignment edge case (#35073) (#35078)
@@ -1003,7 +1002,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Skip updating timestamp when sync branch (#34875)
   * Fix required contexts and commit status matching bug (#34815) (#34829)
 
-## [1.24.2](https://github.com/go-gitea/gitea/releases/tag/v1.24.2) - 2025-06-20
+## 1.24.2 - 2025-06-20
 
 * BUGFIXES
   * Fix container range bug (#34795) (#34796)
@@ -1011,7 +1010,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * BUILD
   * Bump poetry feature to new url for dev container (#34787) (#34790)
 
-## [1.24.1](https://github.com/go-gitea/gitea/releases/tag/v1.24.1) - 2025-06-18
+## 1.24.1 - 2025-06-18
 
 * ENHANCEMENTS
   * Improve alignment of commit status icon on commit page (#34750) (#34757)
@@ -1019,7 +1018,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 
 * BUGFIXES
   * When using rules to delete packages, remove unclean bugs (#34632) (#34761)
-  * Fix ghost user in feeds when pushing in an actions, it should be gitea-actions (#34703) (#34756)
+  * Fix ghost user in feeds when pushing in an actions, it should be the actions user (#34703) (#34756)
   * Prevent double markdown link brackets when pasting URL (#34745) (#34748)
   * Prevent duplicate form submissions when creating forks (#34714) (#34735)
   * Fix markdown wrap (#34697) (#34702)
@@ -1031,10 +1030,10 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Hide href attribute of a tag if there is no target_url (#34556) (#34684)
   * Fix tag target (#34781) #34783
 
-## [1.24.0](https://github.com/go-gitea/gitea/releases/tag/v1.24.0) - 2025-05-26
+## 1.24.0 - 2025-05-26
 
 * BREAKING
-  * Make Gitea always use its internal config, ignore `/etc/gitconfig` (#33076)
+  * Always use the internal git config, ignore `/etc/gitconfig` (#33076)
   * Improve log format (#33814)
   * Fix markdown render behaviors (#34122)
   * Add package version api endpoints (#34173)
@@ -1091,7 +1090,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
     * Download actions job logs from API (#33858)
     * Always show the "rerun" button for action jobs (#33692)
     * Add auto-expanding running actions step (#30058)
-    * Update status check for all supported on.pull_request.types in Gitea (#33117)
+    * Update status check for all supported on.pull_request.types (#33117)
     * Workflow_dispatch use workflow from trigger branch (#33098)
     * Add action auto-scroll (#30057)
     * Add workflow_job webhook (#33694)
@@ -1124,13 +1123,13 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
     * Allow admins and org owners to change org member public status (#28294)
     * Optimize the installation page (#32994)
     * Make public URL generation configurable (#34250)
-    * Add a --fullname arg to gitea admin user create. (#34241)
+    * Add a --fullname arg to gitd admin user create. (#34241)
 
   * Others
     * Improve oauth2 error handling (#33969)
     * Fail mirroring more gracefully (#34002)
     * Align User Details Page Header Layout with Design Specifications (#34192)
-    * Webhook add X-Gitea-Hook-Installation-Target-Type Header (#33752)
+    * Webhook: add a hook-installation-target-type header (#33752)
     * Optimize the dashboard (#32990)
     * Improve button layout on small screens (#33633)
     * Add cropping support when modifying the user/org/repo avatar (#33498)
@@ -1389,10 +1388,10 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Enable Typescript `noImplicitThis` (#33250)
   * Remove unused CSS styles and move some styles to proper files (#33217)
   * Add .run to gitignore (#33175)
-  * Fix typo in gitea downloader test and add missing codebase in `ToGitServiceType` (#33146)
+  * Fix typo in the upstream-migration downloader test and add missing codebase in `ToGitServiceType` (#33146)
   * Remove extended glob pattern from branch protection UI (#33125)
   * Clean up legacy form CSS styles (#33081)
-  * Unset XDG_HOME_CONFIG as gitea manages configuration locations (#33067)
+  * Unset XDG_HOME_CONFIG since the server manages configuration locations (#33067)
   * Add IntelliJ Gateway's .uuid to gitignore (#33052)
   * User facing messages for AGit errors (#33012)
   * Always show assignees on right (#33006)
@@ -1401,7 +1400,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Bump x/net (#32896) (#32900)
   * Only activity tab needs heatmap data loading (#34652)
 
-## [1.23.8](https://github.com/go-gitea/gitea/releases/tag/v1.23.8) - 2025-05-11
+## 1.23.8 - 2025-05-11
 
 * SECURITY
   * Fix a bug when uploading file via lfs ssh command (#34408) (#34411)
@@ -1428,7 +1427,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Bump go version in go.mod (#34160)
   * remove hardcoded 'code' string in clone_panel.tmpl (#34153) (#34158)
 
-## [1.23.7](https://github.com/go-gitea/gitea/releases/tag/v1.23.7) - 2025-04-07
+## 1.23.7 - 2025-04-07
 
 * Enhancements
   * Add a config option to block "expensive" pages for anonymous users (#34024) (#34071)
@@ -1454,7 +1453,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix the issue with error message logging for the `check-attr` command on Windows OS. (#34035) (#34036)
   * Polyfill WeakRef (#34025) (#34028)
 
-## [1.23.6](https://github.com/go-gitea/gitea/releases/tag/v1.23.6) - 2025-03-24
+## 1.23.6 - 2025-03-24
 
 * SECURITY
   * Fix LFS URL (#33840) (#33843)
@@ -1476,7 +1475,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Try to fix ACME (3rd) (#33807) (#33808)
   * Fix incorrect code search indexer options (#33992) #33999
 
-## [1.23.5](https://github.com/go-gitea/gitea/releases/tag/v1.23.5) - 2025-03-04
+## 1.23.5 - 2025-03-04
 
 * SECURITY
   * Bump x/oauth2 & x/crypto (#33704) (#33727)
@@ -1498,7 +1497,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Adjust appearance of commit status webhook (#33778) #33789
   * Upgrade golang net from 0.35.0 -> 0.36.0 (#33795) #33796
 
-## [1.23.4](https://github.com/go-gitea/gitea/releases/tag/v1.23.4) - 2025-02-16
+## 1.23.4 - 2025-02-16
 
 * SECURITY
   * Enhance routers for the Actions variable operations (#33547) (#33553)
@@ -1519,14 +1518,14 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Make actions URL in commit status webhooks absolute (#33620) #33632
   * Add missing locale (#33641) #33642
 
-## [1.23.3](https://github.com/go-gitea/gitea/releases/tag/v1.23.3) - 2025-02-06
+## 1.23.3 - 2025-02-06
 
 * Security
-  * Build Gitea with Golang v1.23.6 to fix security bugs
+  * Build with Golang v1.23.6 to fix security bugs
 * BUGFIXES
   * Fix a bug caused by status webhook template #33512
 
-## [1.23.2](https://github.com/go-gitea/gitea/releases/tag/v1.23.2) - 2025-02-04
+## 1.23.2 - 2025-02-04
 
 * BREAKING
   * Add tests for webhook and fix some webhook bugs (#33396) (#33442)
@@ -1572,7 +1571,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Update katex to latest version (#33361)
   * Update go tool dependencies (#32916) (#33355)
 
-## [1.23.1](https://github.com/go-gitea/gitea/releases/tag/v1.23.1) - 2025-01-09
+## 1.23.1 - 2025-01-09
 
 * ENHANCEMENTS
   * Move repo size to sidebar (#33155) (#33182)
@@ -1586,7 +1585,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix sync fork for consistency (#33147) #33192
   * Fix editor markdown not incrementing in a numbered list (#33187) #33193
 
-## [1.23.0](https://github.com/go-gitea/gitea/releases/tag/v1.23.0) - 2025-01-08
+## 1.23.0 - 2025-01-08
 
 * BREAKING
   * Rename config option `[camo].Allways` to `[camo].Always` (#32097)
@@ -1622,7 +1621,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Issue time estimate, meaningful time tracking (#23113)
   * GitHub like repo home page (#32213 & #32847)
   * Rearrange Clone Panel (#31142)
-  * Enhancing Gitea OAuth2 Provider with Granular Scopes for Resource Access (#32573)
+  * Enhance the OAuth2 provider with granular scopes for Resource Access (#32573)
   * Use env GIT_RUNNER_REGISTRATION_TOKEN as global runner token (#32946) #32964
   * Update i18n.go - Language Picker (#32933) #32935
 
@@ -1898,7 +1897,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Do not display `attestation-manifest` and use short sha256 instead of full sha256 (#32851)
   * Upgrade htmx to 2.0.4 (#32834)
   * Improve JSX/TSX support in code editor (#32833)
-  * Add User-Agent for gitea's self-implemented lfs client. (#32832)
+  * Add a User-Agent for our self-implemented lfs client. (#32832)
   * Use errors.New to replace fmt.Errorf with no parameters (#32800)
   * Add "n commits" link to contributors in contributors graph page (#32799)
   * Update dependencies, tweak eslint (#32719)
@@ -1979,7 +1978,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Use -s -w ldflags for release artifacts (#33041) #33042
   * Remove aws go sdk package dependency (#33029) #33047
 
-## [1.22.6](https://github.com/go-gitea/gitea/releases/tag/v1.22.6) - 2024-12-12
+## 1.22.6 - 2024-12-12
 
 * SECURITY
   * Fix misuse of PublicKeyCallback(#32810)
@@ -1989,7 +1988,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * TESTING
   * Avoid MacOS keychain dialog in integration tests (#32813) (#32816)
 
-## [1.22.5](https://github.com/go-gitea/gitea/releases/tag/v1.22.5) - 2024-12-11
+## 1.22.5 - 2024-12-11
 
 * SECURITY
   * Upgrade crypto library (#32791)
@@ -2009,7 +2008,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
 * MISC
   * Don't create action when syncing mirror pull refs (#32659) (#32664)
 
-## [1.22.4](https://github.com/go-gitea/gitea/releases/tag/v1.22.4) - 2024-11-14
+## 1.22.4 - 2024-11-14
 
 * SECURITY
   * Fix basic auth with webauthn (#32531) (#32536)
@@ -2066,7 +2065,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Update github.com/go-enry/go-enry to v2.9.1 (#32295) (#32296)
   * Warn users when they try to use a non-root-url to sign in/up (#32272) (#32273)
 
-## [1.22.3](https://github.com/go-gitea/gitea/releases/tag/v1.22.3) - 2024-10-08
+## 1.22.3 - 2024-10-08
 
 * SECURITY
   * Fix bug when a token is given public only (#32204) (#32218)
@@ -2107,7 +2106,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Lazy load avatar images (#32051) (#32063)
   * Upgrade cache to v0.2.1 (#32003) (#32009)
 
-## [1.22.2](https://github.com/go-gitea/gitea/releases/tag/v1.22.2) - 2024-08-28
+## 1.22.2 - 2024-08-28
 
 * Security
   * Replace v-html with v-text in search inputbox (#31966) (#31973)
@@ -2163,7 +2162,7 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Upgrade micromatch to 4.0.8 (#31944)
   * Update webpack to 5.94.0 (#31941)
 
-## [1.22.1](https://github.com/go-gitea/gitea/releases/tag/v1.22.1) - 2024-07-04
+## 1.22.1 - 2024-07-04
 
 * SECURITY
   * Add replacement module for `mholt/archiver` (#31267) (#31270)
@@ -2236,13 +2235,13 @@ been added to each release, please refer to the [blog](https://blog.gitea.com).
   * Fix DashboardRepoList margin (#31121) (#31128)
   * Update pip related commands for docker (#31106) (#31111)
 
-## [1.22.0](https://github.com/go-gitea/gitea/releases/tag/v1.22.0) - 2024-05-27
+## 1.22.0 - 2024-05-27
 
-This release stands as a monumental milestone in our development journey with a record-breaking incorporation of [1528](https://github.com/go-gitea/gitea/pulls?q=is%3Apr+milestone%3A1.22.0+is%3Amerged) pull requests. It marks the most extensive update in Gitea's history, showcasing a plethora of new features and infrastructure improvements.
+This release merged 1528 pull requests, the largest count of any release in this codebase's history.
 
 Noteworthy advancements in this release include the introduction of `HTMX` and `Tailwind`, signaling a strategic shift as we gradually phase out `jquery` and `Fomantic UI`. These changes reflect our commitment to embracing modern technologies and enhancing the user experience.
 
-Key highlights of this release encompass significant changes categorized under `BREAKING`, `FEATURES`, `ENHANCEMENTS`, and `PERFORMANCE`, each contributing to a more robust and efficient Gitea platform.
+The entries below are grouped as `BREAKING`, `FEATURES`, `ENHANCEMENTS` and `PERFORMANCE`.
 
 * BREAKING
   * Improve reverse proxy documents and clarify the AppURL guessing behavior (#31003) (#31020)
@@ -2255,7 +2254,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Use restricted sanitizer for repository description (#28141)
   * Support storage base path as prefix (#27827)
   * Enhanced auth token / remember me (#27606)
-  * Rename the default themes to `gitea-light`, `gitea-dark`, `gitea-auto` (#27419)
+  * Rename the default themes to a light/dark/auto triple (#27419)
     * If you didn't see the new themes, please remove the `[ui].THEMES` config option from `app.ini`
   * Require MySQL 8.0, PostgreSQL 12, MSSQL 2012 (#27337)
 * FEATURES
@@ -2288,7 +2287,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Add support for sha256 repositories (#23894)
   * Add admin API route for managing user's badges (#23106)
 * ENHANCEMENTS
-  * Make gitea webhooks openproject compatible (#28435) (#31081)
+  * Make our webhooks openproject compatible (#28435) (#31081)
   * Support using label names when changing issue labels (#30943) (#30958)
   * Fix various problems around project board view (#30696) (#30902)
   * Improve context popup rendering (#30824) (#30829)
@@ -2402,7 +2401,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Some performance optimization on the dashboard and issues page (#29010)
   * Add combined index for issue_user.uid and issue_id (#28080)
 
-## [1.21.11](https://github.com/go-gitea/gitea/releases/tag/v1.21.11) - 2024-04-07
+## 1.21.11 - 2024-04-07
 
 * SECURITY
   * Use go1.21.9 to include Golang security fix
@@ -2415,7 +2414,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Include encoding in signature payload (#30174) (#30181)
   * Move from `max( id )` to `max( index )` for latest commit statuses (#30076) (#30155)
   * Load attachments for code comments (#30124) (#30126)
-  * Fix gitea doctor will remove repo-avatar files when executing command storage-archives (#30094) (#30120)
+  * Fix gitd doctor will remove repo-avatar files when executing command storage-archives (#30094) (#30120)
   * Fix possible data race on tests (#30093) (#30108)
   * Fix duplicate migrated milestones (#30102) (#30105)
   * Fix panic for fixBrokenRepoUnits16961 (#30068) (#30100)
@@ -2438,7 +2437,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Update katex to 0.16.10 (#30089)
   * Upgrade go-sqlite to v1.14.22 (#30462)
 
-## [1.21.10](https://github.com/go-gitea/gitea/releases/tag/v1.21.10) - 2024-03-25
+## 1.21.10 - 2024-03-25
 
 * BUGFIXES
   * Fix Add/Remove WIP on pull request title failure (#29999) (#30066)
@@ -2448,7 +2447,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Remove duplicate option in admin screen and now-unused translation keys (#28492) (#30024)
   * Fix manual merge form and 404 page templates (#30000)
 
-## [1.21.9](https://github.com/go-gitea/gitea/releases/tag/v1.21.9) - 2024-03-21
+## 1.21.9 - 2024-03-21
 
 * PERFORMANCE
   * Only do counting when count_only=true for repo dashboard (#29884) (#29905)
@@ -2481,7 +2480,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Performance improvements for pull request list page (#29900) (#29972)
   * Fix bugs in rerunning jobs (#29983) (#29955)
 
-## [1.21.8](https://github.com/go-gitea/gitea/releases/tag/v1.21.8) - 2024-03-12
+## 1.21.8 - 2024-03-12
 
 * SECURITY
   * Only use supported sort orders for "/explore/users" page (#29430) (#29443)
@@ -2526,7 +2525,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fixing the issue when status checks per rule matches multiple actions (#29631) (#29655)
   * Improve contrast on blame timestamp, fix double border (#29482) (#29485)
 
-## [1.21.7](https://github.com/go-gitea/gitea/releases/tag/v1.21.7) - 2024-02-26
+## 1.21.7 - 2024-02-26
 
 * ENHANCEMENTS
   * Users with `read` permission of pull requests can be assigned too (#27263) (#29372)
@@ -2541,7 +2540,7 @@ Key highlights of this release encompass significant changes categorized under `
 * MISC
   * Enforce maxlength in frontend (#29389) (#29396)
 
-## [1.21.6](https://github.com/go-gitea/gitea/releases/tag/v1.21.6) - 2024-02-22
+## 1.21.6 - 2024-02-22
 
 * SECURITY
   * Fix XSS vulnerabilities (#29336)
@@ -2580,12 +2579,12 @@ Key highlights of this release encompass significant changes categorized under `
   * Dont load Review if Comment is CommentTypeReviewRequest (#28551) (#29160)
   * Refactor parseSignatureFromCommitLine (#29054) (#29108)
   * Avoid showing unnecessary JS errors when there are elements with different origin on the page (#29081) (#29089)
-  * Fix gitea-origin-url with default ports (#29085) (#29088)
+  * Fix the origin-url template helper with default ports (#29085) (#29088)
   * Fix orgmode link resolving (#29024) (#29076)
   * Fix Elasticsearh Request Entity Too Large #28117 (#29062) (#29075)
   * Do not render empty comments (#29039) (#29049)
   * Avoid sending update/delete release notice when it is draft (#29008) (#29025)
-  * Fix gitea-action user avatar broken on edited menu (#29190) (#29307)
+  * Fix the actions user avatar broken on edited menu (#29190) (#29307)
   * Disallow merge when required checked are missing (#29143) (#29268)
   * Fix incorrect link to swift doc and swift package-registry login command (#29096) (#29103)
   * Convert visibility to number (#29226) (#29244)
@@ -2594,7 +2593,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix typos in the documentation (#29048) (#29056)
   * Explained where create issue/PR template (#29035)
 
-## [1.21.5](https://github.com/go-gitea/gitea/releases/tag/v1.21.5) - 2024-01-31
+## 1.21.5 - 2024-01-31
 
 * SECURITY
   * Prevent anonymous container access if `RequireSignInView` is enabled (#28877) (#28882)
@@ -2627,7 +2626,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Warn that `DISABLE_QUERY_AUTH_TOKEN` is false only if it's explicitly defined (#28783) (#28868)
   * Remove duplicated checkinit on git module (#28824) (#28831)
 
-## [1.21.4](https://github.com/go-gitea/gitea/releases/tag/v1.21.4) - 2024-01-16
+## 1.21.4 - 2024-01-16
 
 * SECURITY
   * Update github.com/cloudflare/circl (#28789) (#28790)
@@ -2635,7 +2634,7 @@ Key highlights of this release encompass significant changes categorized under `
 * BUGFIXES
   * Use refname:strip-2 instead of refname:short when syncing tags (#28797) (#28811)
   * Fix links in issue card (#28806) (#28807)
-  * Fix nil pointer panic when exec some gitea cli command (#28791) (#28795)
+  * Fix nil pointer panic when exec some CLI command (#28791) (#28795)
   * Require token for GET subscription endpoint (#28765) (#28778)
   * Fix button size in "attached header right" (#28770) (#28774)
   * Fix `convert.ToTeams` on empty input (#28426) (#28767)
@@ -2681,7 +2680,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Concatenate error in `checkIfPRContentChanged` (#28731) (#28737)
   * Improve 1.21 document for Database Preparation (#28643) (#28644)
 
-## [1.21.3](https://github.com/go-gitea/gitea/releases/tag/v1.21.3) - 2023-12-21
+## 1.21.3 - 2023-12-21
 
 * SECURITY
   * Update golang.org/x/crypto (#28519)
@@ -2709,7 +2708,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix Chinese translation of config cheat sheet[API] (#28472) (#28473)
   * Retry SSH key verification with additional CRLF if it failed (#28392) (#28464)
 
-## [1.21.2](https://github.com/go-gitea/gitea/releases/tag/v1.21.2) - 2023-12-12
+## 1.21.2 - 2023-12-12
 
 * SECURITY
   * Rebuild with recently released golang version
@@ -2748,7 +2747,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Use full width for project boards (#28225) (#28245)
   * Enable system users search via the API (#28013) (#28018)
 
-## [1.21.1](https://github.com/go-gitea/gitea/releases/tag/v1.21.1) - 2023-11-26
+## 1.21.1 - 2023-11-26
 
 * SECURITY
   * Fix comment permissions (#28213) (#28216)
@@ -2775,7 +2774,7 @@ Key highlights of this release encompass significant changes categorized under `
 * MISC
   * Use full width for PR comparison (#28182) (#28186)
 
-## [1.21.0](https://github.com/go-gitea/gitea/releases/tag/v1.21.0) - 2023-11-14
+## 1.21.0 - 2023-11-14
 
 * BREAKING
   * Restrict certificate type for builtin SSH server (#26789)
@@ -2807,7 +2806,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Allow Organisations to have a E-Mail (#25082)
   * Add codeowners feature (#24910)
   * Actions Artifacts support uploading multiple files and directories (#24874)
-  * Support configuration variables on Gitea Actions (#24724)
+  * Support configuration variables in Actions (#24724)
   * Support downloading raw task logs (#24451)
 * API
   * Unify two factor check (#27915) (#27929)
@@ -2914,7 +2913,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Remove IsWarning in  tmpl (#26120)
   * Fix loading `LFS_JWT_SECRET` from wrong section (#26109)
   * Fixing redirection issue for logged-in users (#26105)
-  * Improve "gitea doctor" sub-command and fix "help" commands (#26072)
+  * Improve "gitd doctor" sub-command and fix "help" commands (#26072)
   * Fix the truncate and alignment problem for some admin tables (#26042)
   * Update minimum password length requirements (#25946)
   * Do not "guess" the file encoding/BOM when using API to upload files (#25828)
@@ -3118,7 +3117,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Refactor "Content" for file uploading (#25851)
   * Add error info if no user can fork the repo (#25820)
   * Show edit title button on commits tab of PR, too (#25791)
-  * Introduce `flex-list` & `flex-item` elements for Gitea UI (#25790)
+  * Introduce `flex-list` & `flex-item` elements for the UI (#25790)
   * Don't stack PR tab menu on small screens (#25789)
   * Repository Archived text title center align (#25767)
   * Make route middleware/handler mockable (#25766)
@@ -3197,9 +3196,9 @@ Key highlights of this release encompass significant changes categorized under `
   * Add template linting via djlint (#25212)
 * DOCS
   * Change default size of issue/pr attachments and repo file (#27946) (#28017)
-  * Remove `known issue` section in Gitea Actions Doc (#27930) (#27938)
-  * Remove outdated paragraphs when comparing Gitea Actions to GitHub Actions (#27119)
-  * Update brew installation documentation since gitea moved to brew core package (#27070)
+  * Remove the `known issue` section in the Actions doc (#27930) (#27938)
+  * Remove outdated paragraphs comparing our Actions to GitHub Actions (#27119)
+  * Update brew installation documentation for the move to the brew core package (#27070)
   * Actions are no longer experimental, so enable them by default (#27054)
   * Add a documentation note for Windows Service (#26938)
   * Add sparse url in cargo package guide (#26937)
@@ -3223,7 +3222,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Replace deprecated `elliptic.Marshal` (#26800)
   * Add elapsed time on debug for slow git commands (#25642)
 
-## [1.20.5](https://github.com/go-gitea/gitea/releases/tag/v1.20.5) - 2023-10-03
+## 1.20.5 - 2023-10-03
 
 * ENHANCEMENTS
   * Fix z-index on markdown completion (#27237) (#27242 & #27238)
@@ -3250,7 +3249,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Add logs for data broken of comment review (#27326) (#27344)
   * Load reviewer before sending notification (#27063) (#27064)
 
-## [1.20.4](https://github.com/go-gitea/gitea/releases/tag/v1.20.4) - 2023-09-08
+## 1.20.4 - 2023-09-08
 
 * SECURITY
   * Check blocklist for emails when adding them to account (#26812) (#26831)
@@ -3278,7 +3277,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix being unable to use a repo that prohibits accepting PRs as a PR source. (#26785) (#26790)
   * Fix Page Not Found error (#26768)
 
-## [1.20.3](https://github.com/go-gitea/gitea/releases/tag/v1.20.3) - 2023-08-20
+## 1.20.3 - 2023-08-20
 
 * BREAKING
   * Fix the wrong derive path (#26271) (#26318)
@@ -3338,7 +3337,7 @@ Key highlights of this release encompass significant changes categorized under `
   * [docs] Add missing backtick in quickstart.zh-cn.md (#26349) (#26357)
   * Upgrade x/net to 0.13.0 (#26301)
 
-## [1.20.2](https://github.com/go-gitea/gitea/releases/tag/v1.20.2) - 2023-07-29
+## 1.20.2 - 2023-07-29
 
 * ENHANCEMENTS
   * Calculate MAX_WORKERS default value by CPU number (#26177) (#26183)
@@ -3366,7 +3365,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix wrong workflow status when rerun a job in an already finished workflow (#26119) (#26124)
   * Fix duplicated url prefix on issue context menu (#26066) (#26067)
 
-## [1.20.1](https://github.com/go-gitea/gitea/releases/tag/v1.20.1) - 2023-07-22
+## 1.20.1 - 2023-07-22
 
 * SECURITY
   * Disallow dangerous URL schemes (#25960) (#25964)
@@ -3394,7 +3393,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Add shutting down notice (#25920) (#25922)
   * Fix incorrect milestone count when provide a keyword (#25880) (#25904)
 
-## [1.20.0](https://github.com/go-gitea/gitea/releases/tag/v1.20.0) - 2023-07-16
+## 1.20.0 - 2023-07-16
 
 * BREAKING
   * Fix WORK_DIR for docker (root) image (#25738) (#25811)
@@ -3417,7 +3416,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Reserve ".png" suffix for user/org names (#23992)
   * Prefer native parser for SSH public key parsing (#23798)
   * Editor preview support for external renderers (#23333)
-  * Add Gitea Profile Readmes (#23260)
+  * Add profile readmes (#23260)
   * Refactor `ctx` in templates (#23105)
 * SECURITY
   * Test if container blob is accessible before mounting (#22759) (#25784)
@@ -3587,7 +3586,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Improve updating Actions tasks (#24600)
   * Attach a tooltip to the action control button (#24595)
   * Make repository response support HTTP range request (#24592)
-  * Improve Gitea's web context, decouple "issue template" code into service package (#24590)
+  * Improve the web context, decouple "issue template" code into service package (#24590)
   * Modify luminance calculation and extract related functions into single files (#24586)
   * Simplify template helper functions (#24570)
   * Split "modules/context.go" to separate files (#24569)
@@ -3699,7 +3698,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Remove fomantic ".link" selector and styles (#23888)
   * Added close/open button to details page of milestone (#23877)
   * Introduce GitHub markdown editor, keep EasyMDE as fallback (#23876)
-  * Introduce GiteaLocaleNumber custom element to handle number localization on pages. (#23861)
+  * Introduce a locale-number custom element to handle number localization on pages. (#23861)
   * Make first section on home page full width (#23854)
   * Use different SVG for pending and running actions (#23836)
   * Display image size for multiarch container images (#23821)
@@ -3772,7 +3771,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Remove unnecessary and incorrect `find('.menu').toggle()` (#22987)
   * Improve GetBoards and getDefaultBoard (#22981)
   * Improve squash merge commit author and co-author with private emails (#22977)
-  * Add --quiet option to gitea dump (#22969)
+  * Add --quiet option to gitd dump (#22969)
   * Add pagination for dashboard and user activity feeds (#22937)
   * Handle files starting with colons in WalkGitLog (#22935)
   * Add "Reviewed by you" filter for pull requests (#22927)
@@ -3886,7 +3885,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Change `add_on` translation to `added_on` and include placeholder for the date (#24562)
   * Change `join_on` translation to `joined_on` and include placeholder for the date (#24550)
   * Use double quotes consistently in en-US (#24141)
-  * Clarify Gitea/Crowdin locale behaviors, add tests for LocaleStore, fix some strings with semicolons (#23819)
+  * Clarify our Crowdin locale behaviors, add tests for LocaleStore, fix some strings with semicolons (#23819)
   * Update localization.zh-cn.md (#23448)
   * Fix grammar in error message (#23273)
 * BUILD
@@ -3920,25 +3919,25 @@ Key highlights of this release encompass significant changes categorized under `
   * Rename docs packages title from xxx Packages Repository -> xxx Package Registry (#24895)
   * Replace `drone exec` to `act_runner exec` in test README.md (#24791)
   * Update packages overview page (#24730)
-  * Docs for creating a user to run Gitea on Fedora/RHEL/CentOS (#24725)
+  * Docs for creating a service user on Fedora/RHEL/CentOS (#24725)
   * Move actions as usage's subdirectory and update comparison zh-cn version (#24719)
   * Document `redis-cluster` explicitly in config (#24717)
   * Improve reverse-proxy document and fix nginx config bug (#24616)
   * Fix broken `README` link (#24546)
   * Update `CONTRIBUTING.md` (#24492)
-  * Docs for Gitea Actions (#24405)
+  * Docs for Actions (#24405)
   * Zh-cn support on doc pages (#24166)
   * Fix https setup doc zh-cn (#24015)
   * Adjust some documentations titles (#23941)
   * More specific and unique feed name for NuGet install command template. (#23889)
-  * Clarify that Gitea requires JavaScript (#23677)
+  * Clarify that the web UI requires JavaScript (#23677)
   * Rename develop -> development, contribute -> contributing, administer -> administration (#23662)
   * Update PR documentation (#23620)
   * Add package registry architecture overview (#23445)
   * Add gradle samples in maven doc of packages (#23374)
   * Improve the frontend guideline (#23298)
   * Add document for `webcomponents` (#23261)
-  * Add Gitea Community Code of Conduct (#23188)
+  * Add the community Code of Conduct (#23188)
   * Avoid Hugo from adding quote to actions url (#23097)
   * Improve reverse proxies documentation (#23068)
   * Docs: HTTPS configuration for zh-cn (#23039)
@@ -3963,11 +3962,11 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix strange UI behavior of cancelling dismiss review modal (#25172)
   * Update js dependencies (#25137) (#25151)
   * Fix swagger documentation for multiple files API endpoint (#25110)
-  * Fix link to customizing-gitea (#25056)
+  * Fix link to the customization docs (#25056)
   * Add Link to Stars and Forks Page to Repo List (#24931)
   * Improve confusable character string (#24911)
   * Fix install page context, make the install page tests really test (#24858)
-  * Add gitea manager reload-templates command (#24843)
+  * Add gitd manager reload-templates command (#24843)
   * Create pull request for base after editing file, if not enabled on fork (#24841)
   * Fix video width overflow in markdown, and other changes to match img (#24834)
   * Support Copy Link for video attachments (#24833)
@@ -3988,10 +3987,10 @@ Key highlights of this release encompass significant changes categorized under `
   * Use globally shared HTMLRender (#24436)
   * Changelog 1.19.2 (#24365) (#24403)
   * Fix layouts of admin table / adapt repo / email test (#24370)
-  * Gitea Actions add `base_ref`, `head_ref`, `api_url`, `ref_type` fields (#24356)
+  * Actions: add `base_ref`, `head_ref`, `api_url`, `ref_type` fields (#24356)
   * Fix 404 error when leaving the last private org team (#24322)
   * Improve External Wiki in Repo Header (#24304)
-  * Updated upgrade script that is informing user that Gitea service has to be running in order to upgrade it (#24260)
+  * Update the upgrade script to tell the user the service must be running to upgrade it (#24260)
   * Add run status in action view page (#24223)
   * Update JS dependencies (#24218)
   * Bump vm2 from 3.9.15 to 3.9.16 (#24089)
@@ -4008,7 +4007,7 @@ Key highlights of this release encompass significant changes categorized under `
   * More detailed branch delete message (#22696)
   * Add tooltips to `Hide comment type` settings where necessary (#21306)
 
-## [1.19.4](https://github.com/go-gitea/gitea/releases/tag/v1.19.4) - 2023-07-04
+## 1.19.4 - 2023-07-04
 
 * SECURITY
   * Fix open redirect check for more cases (#25143) (#25155)
@@ -4056,7 +4055,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Improve decryption failure message (#24573) (#24575)
   * Makefile: Use portable !, not GNUish -not, with find(1). (#24565) (#24572)
 
-## [1.19.3](https://github.com/go-gitea/gitea/releases/tag/v1.19.3) - 2023-05-03
+## 1.19.3 - 2023-05-03
 
 * SECURITY
   * Use golang 1.20.4 to fix CVE-2023-24539, CVE-2023-24540, and CVE-2023-29400
@@ -4069,7 +4068,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix incorrect CurrentUser check for docker rootless (#24435)
   * Getting the tag list does not require being signed in (#24413) (#24416)
 
-## [1.19.2](https://github.com/go-gitea/gitea/releases/tag/v1.19.2) - 2023-04-26
+## 1.19.2 - 2023-04-26
 
 * SECURITY
   * Require repo scope for PATs for private repos and basic authentication (#24362) (#24364)
@@ -4116,7 +4115,7 @@ Key highlights of this release encompass significant changes categorized under `
 * BUILD
   * Support converting varchar to nvarchar for mssql database (#24105) (#24168)
 
-## [1.19.1](https://github.com/go-gitea/gitea/releases/tag/v1.19.1) - 2023-04-12
+## 1.19.1 - 2023-04-12
 
 * BREAKING
   * Rename actions unit to `repo.actions` and add docs for it (#23733) (#23881)
@@ -4195,7 +4194,7 @@ Key highlights of this release encompass significant changes categorized under `
 * BUILD
   * Hardcode the path to docker images (#23955) (#23968)
 * DOCS
-  * Update documentation to explain which projects allow Gitea to host static pages (#23993) (#24058)
+  * Update documentation to explain which projects can host static pages for us (#23993) (#24058)
   * Merge `push to create`, `open PR from push`, and `push options` docs articles into one (#23744) (#23959)
   * Fix code blocks in the cheat sheet (#23664) (#23669)
 * MISC
@@ -4205,7 +4204,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Make minio package support legacy MD5 checksum (#23768) (#23770)
   * Improve template error reporting (#23396) (#23600)
 
-## [1.19.0](https://github.com/go-gitea/gitea/releases/tag/v1.19.0) - 2023-03-19
+## 1.19.0 - 2023-03-19
 
 * BREAKING
   * Add loading yaml label template files (#22976) (#23232)
@@ -4448,7 +4447,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Preserve file size when creating attachments (#23406) (#23426)
   * Fix broken Chroma CSS styles (#23174) (#23402)
   * Fix incorrect NotFound conditions in org/projects.go (#23384) (#23395)
-  * Set `X-Gitea-Debug` header once (#23361) (#23381)
+  * Set the debug response header once (#23361) (#23381)
   * Pass context to avatar for projects view (#23359) (#23378)
   * Fix panic when getting notes by ref (#23372) (#23377)
   * Do not recognize text files as audio (#23355) (#23368)
@@ -4472,7 +4471,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix incorrect checkbox behaviors in the dashboard repolist's filter (#23147) (#23205)
   * Properly flush unique queues on startup (#23154) (#23201)
   * Pass `--global` when calling `git config --get`, for consistency with `git config --set` (#23157) (#23199)
-  * Make `gitea serv` respect git binary home (#23138) (#23197)
+  * Make `gitd serv` respect git binary home (#23138) (#23197)
   * Change button text for commenting and closing an issue at the same time (#23135) (#23182)
   * Fix DBConsistency checks on MSSQL (#23132) (#23134)
   * Show empty repos in Admin Repository Management page (#23114) (#23130)
@@ -4529,9 +4528,9 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix webpack license warning (#21815)
 * DOCS
   * Update documentation for the new YAML label file format  (#23020) (#23341)
-  * Update hacking-on-gitea-zh_cn documentation (#23315) (#23323)
+  * Update the zh_cn hacking documentation (#23315) (#23323)
   * Add basic documentation for labels, including scoped labels (#23304) (#23309)
-  * Re-add accidentally removed `hacking-on-gitea.zh-cn.md` (#23297) (#23305)
+  * Re-add the accidentally removed zh-cn hacking doc (#23297) (#23305)
   * Fix secrets overview page missing from docs sidebar (#23143) (#23145)
   * Add some guidelines for refactoring (#22880)
   * Explain that the no-access team unit does not affect public repositories (#22661)
@@ -4555,7 +4554,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Update chroma to v2.4.0 (#22000)
   * Hide collapse icon in diff with no lines (#21094)
 
-## [1.18.5](https://github.com/go-gitea/gitea/releases/tag/v1.18.5) - 2023-02-21
+## 1.18.5 - 2023-02-21
 
 * ENHANCEMENTS
   * Hide 2FA status from other members in organization members list (#22999) (#23023)
@@ -4568,7 +4567,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Display attachments of review comment when comment content is blank (#23035) (#23046)
   * Return empty url for submodule tree entries (#23043) (#23048)
 
-## [1.18.4](https://github.com/go-gitea/gitea/releases/tag/v1.18.4) - 2023-02-20
+## 1.18.4 - 2023-02-20
 
 * SECURITY
   * Provide the ability to set password hash algorithm parameters (#22942) (#22943)
@@ -4605,7 +4604,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Use proxy for pull mirror (#22771) (#22772)
   * Use `--index-url` in PyPi description (#22620) (#22636)
 
-## [1.18.3](https://github.com/go-gitea/gitea/releases/tag/v1.18.3) - 2023-01-23
+## 1.18.3 - 2023-01-23
 
 * SECURITY
   * Prevent multiple `To` recipients (#22566) (#22569)
@@ -4613,7 +4612,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Truncate commit summary on repo files table. (#22551) (#22552)
   * Mute all links in issue timeline (#22534)
 
-## [1.18.2](https://github.com/go-gitea/gitea/releases/tag/v1.18.2) - 2023-01-19
+## 1.18.2 - 2023-01-19
 
 * BUGFIXES
   * Fix issue not auto-closing when it includes a reference to a branch (#22514) (#22521)
@@ -4624,7 +4623,7 @@ Key highlights of this release encompass significant changes categorized under `
 * BUILD
   * cgo cross-compile for freebsd (#22397) (#22519)
 
-## [1.18.1](https://github.com/go-gitea/gitea/releases/tag/v1.18.1) - 2023-01-17
+## 1.18.1 - 2023-01-17
 
 * API
   * Add `sync_on_commit` option for push mirrors api (#22271) (#22292)
@@ -4665,7 +4664,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Restore previous official review when an official review is deleted (#22449) (#22460)
   * Log STDERR of external renderer when it fails (#22442) (#22444)
 
-## [1.18.0](https://github.com/go-gitea/gitea/releases/tag/v1.18.0) - 2022-12-29
+## 1.18.0 - 2022-12-29
 
 * SECURITY
   * Remove ReverseProxy authentication from the API (#22219) (#22251)
@@ -4771,7 +4770,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Show language name on hover (#20923)
   * Show instructions for all generic package files (#20917)
   * Refactor AssertExistsAndLoadBean to use generics (#20797)
-  * Move the official website link at the footer of gitea (#20777)
+  * Move the official website link in the footer (#20777)
   * Add support for full name in reverse proxy auth (#20776)
   * Remove useless JS operation for relative time tooltips (#20756)
   * Replace some icons with SVG (#20741)
@@ -4786,7 +4785,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Show hint to link package to repo when viewing empty repo package list (#20504)
   * Add Tar ZSTD support (#20493)
   * Make code review checkboxes clickable (#20481)
-  * Add "X-Gitea-Object-Type" header for GET `/raw/` & `/media/` API (#20438)
+  * Add an object-type response header for GET `/raw/` & `/media/` API (#20438)
   * Display project in issue list (#20434)
   * Prepend commit message to template content when opening a new PR (#20429)
   * Replace fomantic popup module with tippy.js (#20428)
@@ -4861,7 +4860,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Update JS dependencies, adjust eslint (#20659)
   * Add more linters to improve code readability (#19989)
 
-## [1.17.4](https://github.com/go-gitea/gitea/releases/tag/v1.17.4) - 2022-12-21
+## 1.17.4 - 2022-12-21
 
 * SECURITY
   * Do not allow Ghost access to limited visible user/org (#21849) (#21875)
@@ -4887,7 +4886,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Upgrade golang.org/x/crypto (#21792) (#21794)
   * Init git module before database migration (#21764) (#21766)
   * Set last login when activating account (#21731) (#21754)
-  * Add HEAD fix to gitea doctor (#21352) (#21751)
+  * Add HEAD fix to gitd doctor (#21352) (#21751)
   * Fix UI language switching bug (#21597) (#21748)
   * Remove semver compatible flag and change pypi to an array of test cases (#21708) (#21729)
   * Allow local package identifiers for PyPI packages (#21690) (#21726)
@@ -4915,7 +4914,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix warn in database structs sync (#22111)
   * Allow for resolution of NPM registry paths that match upstream (#21568) (#21723)
 
-## [1.17.3](https://github.com/go-gitea/gitea/releases/tag/v1.17.3) - 2022-10-15
+## 1.17.3 - 2022-10-15
 
 * SECURITY
   * Sanitize and Escape refs in git backend (#21464) (#21463)
@@ -4949,9 +4948,9 @@ Key highlights of this release encompass significant changes categorized under `
 * TESTING
   * Fix missing m.Run() in TestMain (#21341)
 * BUILD
-  * Use Go 1.19 fmt for Gitea 1.17, sync emoji data (#21239)
+  * Use Go 1.19 fmt for 1.17, sync emoji data (#21239)
 
-## [1.17.2](https://github.com/go-gitea/gitea/releases/tag/v1.17.2) - 2022-09-06
+## 1.17.2 - 2022-09-06
 
 * SECURITY
   * Double check CloneURL is acceptable (#20869) (#20892)
@@ -4969,7 +4968,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Ensure delete user deletes all comments (#21067) (#21068)
   * Delete unreferenced packages when deleting a package version (#20977) (#21060)
   * Redirect if user does not exist on admin pages (#20981) (#21059)
-  * Set uploadpack.allowFilter etc on gitea serv to enable partial clones with ssh (#20902) (#21058)
+  * Set uploadpack.allowFilter etc in `gitd serv` to enable partial clones with ssh (#20902) (#21058)
   * Fix 500 on time in timeline API (#21052) (#21057)
   * Fill the specified ref in webhook test payload (#20961) (#21055)
   * Add another index for Action table on postgres (#21033) (#21054)
@@ -4995,7 +4994,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix the mode of custom dir to 0700 in docker-rootless (#20861) (#20867)
   * Fix UI mis-align for PR commit history (#20845) (#20859)
 
-## [1.17.1](https://github.com/go-gitea/gitea/releases/tag/v1.17.1) - 2022-08-17
+## 1.17.1 - 2022-08-17
 
 * SECURITY
   * Correctly escape within tribute.js (#20831) (#20832)
@@ -5034,16 +5033,16 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix owners cannot create organization repos bug (#20841) (#20854)
   * Prevent 500 is head repo does not have PullRequest unit in IsUserAllowedToUpdate (#20839) (#20848)
 
-## [1.17.0](https://github.com/go-gitea/gitea/releases/tag/v1.17.0) - 2022-07-30
+## 1.17.0 - 2022-07-30
 
 * BREAKING
-  * Require go1.18 for Gitea 1.17 (#19918)
+  * Require go1.18 for 1.17 (#19918)
   * Make AppDataPath absolute against the AppWorkPath if it is not (#19815)
   * Nuke the incorrect permission report on /api/v1/notifications (#19761)
-  * Refactor git module, make Gitea use internal git config (#19732)
+  * Refactor git module, use an internal git config (#19732)
   * Remove `RequireHighlightJS` field, update plantuml example. (#19615)
   * Increase minimal required git version to 2.0 (#19577)
-  * Add a directory prefix `gitea-src-VERSION` to release-tar-file (#19396)
+  * Add a directory prefix `<name>-src-VERSION` to release-tar-file (#19396)
   * Use "main" as default branch name (#19354)
   * Make cron task no notice on success (#19221)
   * Add pam account authorization check (#19040)
@@ -5163,7 +5162,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Disallow selecting the text of buttons (#19330)
   * Allow custom redirect for landing page (#19324)
   * Remove dependent on session auth for api/v1 routers (#19321)
-  * Never use /api/v1 from Gitea UI Pages (#19318)
+  * Never use /api/v1 from UI pages (#19318)
   * Remove legacy unmaintained packages, refactor to support change default locale (#19308)
   * Move milestone to models/issues/ (#19278)
   * Configure OpenSSH log level via Environment in Docker (#19274)
@@ -5215,7 +5214,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Limit max-height of CodeMirror editors for issue comment and wiki (#18271)
   * Validate migration files (#18203)
   * Format with gofumpt (#18184)
-  * Allow custom default merge message with .gitea/default_merge_message/<merge_style>_TEMPLATE.md (#18177)
+  * Allow custom default merge message with a default_merge_message/<merge_style>_TEMPLATE.md template (#18177)
   * Prettify number of issues (#17760)
   * Add a "admin user generate-access-token" subcommand (#17722)
   * Custom regexp external issues (#17624)
@@ -5299,13 +5298,13 @@ Key highlights of this release encompass significant changes categorized under `
   * Add `ContextUser` (#18798)
   * Fix some mirror bugs (#18649)
   * Quote MAKE to prevent path expansion with space error (#18622)
-  * Preserve users if restoring a repository on the same Gitea instance (#18604)
+  * Preserve users if restoring a repository on the same instance (#18604)
   * Fix non-ASCII search on database  (#18437)
   * Automatically pause queue if index service is unavailable (#15066)
 * TESTING
   * Allow postgres integration tests to run over unix pipe (#19875)
   * Prevent intermittent NPE in queue tests (#19301)
-  * Add test for importing pull requests in gitea uploader for migrations (#18752)
+  * Add test for importing pull requests in the migration uploader for migrations (#18752)
   * Remove redundant comparison in repo dump/restore (#18660)
   * More repo dump/restore tests, including pull requests  (#18621)
   * Add test coverage for original author conversion during migrations (#18506)
@@ -5318,7 +5317,7 @@ Key highlights of this release encompass significant changes categorized under `
 * DOCS
   * Update documents (git/fomantic/db, etc) (#19868)
   * Update the ROOT documentation and error messages (#19832)
-  * Update document to use FHS `/usr/local/bin/gitea` instead of `/app/...` for Docker (#19794)
+  * Update document to use FHS `/usr/local/bin/gitd` instead of `/app/...` for Docker (#19794)
   * Update documentation to disable duration settings with -1 instead of 0 (#19647)
   * Add warning to set SENDMAIL_ARGS to --  (#19102)
   * Update nginx reverse proxy docs (#18922)
@@ -5342,7 +5341,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Prevent showing webauthn error for every time visiting `/user/settings/security` (#18385)
   * Use correct translation key for errors (#18342)
 
-## [1.16.9](https://github.com/go-gitea/gitea/releases/tag/v1.16.9) - 2022-07-12
+## 1.16.9 - 2022-07-12
 
 * SECURITY
   * Add write check for creating Commit status (#20332) (#20334)
@@ -5367,7 +5366,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Fix doctor pq: syntax error at or near "." quote user table name (#19765) (#19770)
   * Fix bug with assigneees (#19757)
 
-## [1.16.8](https://github.com/go-gitea/gitea/releases/tag/v1.16.8) - 2022-05-16
+## 1.16.8 - 2022-05-16
 
 * ENHANCEMENTS
   * Add doctor check/fix for bogus action rows (#19656) (#19669)
@@ -5384,7 +5383,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Ignore DNS error when doing migration allow/block check (#19566) (#19567)
   * Fix issue overview for teams (#19652) (#19653)
 
-## [1.16.7](https://github.com/go-gitea/gitea/releases/tag/v1.16.7) - 2022-05-02
+## 1.16.7 - 2022-05-02
 
 * SECURITY
   * Escape git fetch remote (#19487) (#19490)
@@ -5407,7 +5406,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Set correct PR status on 3way on conflict checking (#19457) (#19458)
   * Mark TemplateLoading error as "UnprocessableEntity" (#19445) (#19446)
 
-## [1.16.6](https://github.com/go-gitea/gitea/releases/tag/v1.16.6) - 2022-04-20
+## 1.16.6 - 2022-04-20
 
 * ENHANCEMENTS
   * Only request write when necessary (#18657) (#19422)
@@ -5442,7 +5441,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Performance improvement for add team user when org has more than 1000 repositories (#19227) (#19289)
   * Check go and nodejs version by go.mod and package.json (#19197) (#19254)
 
-## [1.16.5](https://github.com/go-gitea/gitea/releases/tag/v1.16.5) - 2022-03-23
+## 1.16.5 - 2022-03-23
 
 * BREAKING
   * Bump to build with go1.18 (#19120 et al) (#19127)
@@ -5473,7 +5472,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Update json-iterator to allow compilation with go1.18 (#18644) (#19100)
   * Update golang.org/x/crypto (#19097) (#19098)
 
-## [1.16.4](https://github.com/go-gitea/gitea/releases/tag/v1.16.4) - 2022-03-14
+## 1.16.4 - 2022-03-14
 
 * SECURITY
   * Restrict email address validation (#17688) (#19085)
@@ -5495,7 +5494,7 @@ Key highlights of this release encompass significant changes categorized under `
 * MISC
   * Fix potential assignee query for repo (#18994) (#18999)
 
-## [1.16.3](https://github.com/go-gitea/gitea/releases/tag/v1.16.3) - 2022-03-02
+## 1.16.3 - 2022-03-02
 
 * SECURITY
   * Git backend ignore replace objects (#18979) (#18980)
@@ -5524,7 +5523,7 @@ Key highlights of this release encompass significant changes categorized under `
 * MISC
   * Don't update email for organisation (#18905) (#18906)
 
-## [1.16.2](https://github.com/go-gitea/gitea/releases/tag/v1.16.2) - 2022-02-24
+## 1.16.2 - 2022-02-24
 
 * ENHANCEMENTS
   * Show fullname on issue edits and gpg/ssh signing info (#18828)
@@ -5572,7 +5571,7 @@ Key highlights of this release encompass significant changes categorized under `
   * C preprocessor colors improvement (#18671) (#18696)
   * Fix the missing i18n key for update checker (#18646) (#18665)
 
-## [1.16.1](https://github.com/go-gitea/gitea/releases/tag/v1.16.1) - 2022-02-06
+## 1.16.1 - 2022-02-06
 
 * SECURITY
   * Update JS dependencies, fix lint (#18389) (#18540)
@@ -5597,11 +5596,11 @@ Key highlights of this release encompass significant changes categorized under `
   * Use "read" value for General Access (#18496) (#18500)
   * Prevent NPE on partial match of compare URL and allow short SHA1 compare URLs (#18472) (#18473)
 * BUILD
-  * Make docker gitea/gitea:v1.16-dev etc refer to the latest build on that branch (#18551) (#18569)
+  * Make the :v1.16-dev docker tags etc refer to the latest build on that branch (#18551) (#18569)
 * DOCS
   * Update 1.16.0 changelog to set #17846 as breaking (#18533) (#18534)
 
-## [1.16.0](https://github.com/go-gitea/gitea/releases/tag/v1.16.0) - 2022-01-30
+## 1.16.0 - 2022-01-30
 
 * BREAKING
   * Remove golang vendored directory (#18277)
@@ -5626,7 +5625,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Add Reindex buttons to repository settings page (#17494)
   * Make SSL cipher suite configurable (#17440)
   * Add groups scope/claim to OIDC/OAuth2 Provider (#17367)
-  * Add simple update checker to Gitea (#17212)
+  * Add a simple update checker (#17212)
   * Migrated Repository will show modifications when possible (#17191)
   * Create pub/priv keypair for federation (#17071)
   * Make LDAP be able to skip local 2FA (#16954)
@@ -5647,7 +5646,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Add support for corporate WeChat webhooks (#15910)
   * Add a simple way to rename branch like gh (#15870)
   * Add bundle download for repository (#14538)
-  * Add agit flow support in gitea (#14295)
+  * Add agit flow support (#14295)
 * API
   * Add MirrorUpdated field to Repository API type (#18267)
   * Adjust Fork API to allow setting a custom repository name (#18066)
@@ -5737,7 +5736,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Frontend refactor, PascalCase to camelCase, remove unused code (#17365)
   * Hide command line merge instructions when user can't push (#17339)
   * Move session to models/login (#17338)
-  * Sync gitea app path for git hooks and authorized keys when starting (#17335)
+  * Sync the app path for git hooks and authorized keys when starting (#17335)
   * Make the Mirror Queue a queue (#17326)
   * Add "Copy branch name" button to pull request page (#17323)
   * Fix repository summary on mobile (#17322)
@@ -5758,7 +5757,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Always set a unique Message-ID header (#17206)
   * Add projects and project boards in exposed metrics (#17202)
   * Add metrics to get issues by label (#17201)
-  * Add protection to disable Gitea when run as root (#17168)
+  * Refuse to start when run as root (#17168)
   * Don't return binary file changes in raw PR diffs by default (#17158)
   * Support sorting for project board issuses (#17152)
   * Force color-adjust for markdown checkboxes (#17146)
@@ -5853,7 +5852,7 @@ Key highlights of this release encompass significant changes categorized under `
   * Allow admin to associate missing LFS objects for repositories (#18143)
   * When attempting to subscribe other user to issue report why access denied (#18091)
   * Add option to convert CRLF to LF line endings for sendmail (#18075)
-  * Only create pprof files for gitea serv if explicitly asked for (#18068)
+  * Only create pprof files for `gitd serv` if explicitly asked for (#18068)
   * Abort merge if head has been updated before pressing merge (#18032)
   * Improve TestPatch to use git read-tree -m and implement git-merge-one-file functionality (#18004)
   * Use JSON module instead of stdlib json (#18003)

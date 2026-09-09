@@ -132,7 +132,7 @@ func APIUnauthorizedError(ctx *context.Context) {
 	requireSignIn := owner != nil && owner.Visibility != structs.VisibleTypePublic
 	requireSignIn = requireSignIn || setting.Service.RequireSignInViewStrict
 	if requireSignIn {
-		// support apple container like: container registry login <gitea-host> -u
+		// support apple container like: container registry login <forge-host> -u
 		ctx.Resp.Header().Add("WWW-Authenticate", `Basic realm="Forge Container Registry"`)
 	}
 	apiErrorDefined(ctx, errUnauthorized)
@@ -792,7 +792,6 @@ func GetTagsList(ctx *context.Context) {
 
 // FIXME: Workaround to be removed in v1.20.
 // Update maybe we should never really remote it, as long as there is legacy data?
-// https://github.com/go-gitea/gitea/issues/19586
 func workaroundGetContainerBlob(ctx *context.Context, opts *container_model.BlobSearchOptions) (*packages_model.PackageFileDescriptor, error) {
 	blob, err := container_model.GetContainerBlob(ctx, opts)
 	if err != nil {

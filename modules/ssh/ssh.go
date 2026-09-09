@@ -35,7 +35,7 @@ import (
 //	serverHandshake+serverAuthenticate:
 //		PublicKeyCallback:
 //			PublicKeyHandler (our code):
-//				reset(ctx.Permissions) and set ctx.Permissions.giteaKeyID = keyID
+//				reset(ctx.Permissions) and set ctx.Permissions.gitKeyID = keyID
 //		pubKey.Verify
 //		return ctx.Permissions // only reaches here, the pub key is really authenticated
 //	set conn.Permissions from serverAuthenticate

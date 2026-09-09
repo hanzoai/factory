@@ -58,7 +58,7 @@ func TestOAuth2AvatarFromPicture(t *testing.T) {
 		emptyTestSession(t).MakeRequest(t, req, http.StatusSeeOther)
 
 		user := unittest.AssertExistsAndLoadBean(t, &user_model.User{LoginName: "oidc-user-ua-pic"})
-		assert.True(t, user.UseCustomAvatar, "avatar must sync (requires Gitea UA)")
+		assert.True(t, user.UseCustomAvatar, "avatar must sync (requires Forge UA)")
 		assert.NotEmpty(t, user.Avatar)
 	})
 

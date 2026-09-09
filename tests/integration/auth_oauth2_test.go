@@ -43,7 +43,7 @@ import (
 func TestMigrateAzureADV2ToOIDC(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 	defer test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true)()
-	// Use UserID (gothUser.UserID) as the Gitea username so that different ExternalID values produce different, non-conflicting usernames.
+	// Use UserID (gothUser.UserID) as the Forge username so that different ExternalID values produce different, non-conflicting usernames.
 	defer test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameUserid)()
 
 	const (
@@ -345,7 +345,7 @@ func doOIDCSignIn(t *testing.T, sourceName string) {
 	// Step 1: initiate login
 	resp := session.MakeRequest(t, NewRequest(t, "GET", "/user/oauth2/"+sourceName), http.StatusTemporaryRedirect)
 
-	// Step 2: extract the UUID state that Gitea embedded in the redirect URL.
+	// Step 2: extract the UUID state that Forge embedded in the redirect URL.
 	location := resp.Header().Get("Location")
 	u, err := url.Parse(location)
 	require.NoError(t, err)

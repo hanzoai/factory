@@ -42,8 +42,7 @@ var UI = struct {
 
 	AmbiguousUnicodeDetection bool
 
-	// TODO: DefaultShowFullName is introduced by https://github.com/go-gitea/gitea/pull/6710
-	// But there are still many edge cases:
+	// TODO: DefaultShowFullName still has many edge cases:
 	// * Many places still use "username", not respecting this setting
 	// * Many places use "Full Name" if it is not empty, cause inconsistent UI for users who have set their full name but some others don't
 	// * Even if DefaultShowFullName=false, many places still need to show the full name

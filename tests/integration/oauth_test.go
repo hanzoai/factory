@@ -1218,29 +1218,29 @@ func testOAuthGrantScopesClaimAllGroups(t *testing.T) {
 }
 
 func testOAuth2WellKnown(t *testing.T) {
-	defer test.MockVariableValue(&setting.AppURL, "https://try.gitea.io/")()
+	defer test.MockVariableValue(&setting.AppURL, "https://try.example.com/")()
 	urlOpenidConfiguration := "/.well-known/openid-configuration"
 
 	t.Run("WellKnown", func(t *testing.T) {
 		req := NewRequest(t, "GET", urlOpenidConfiguration)
 		resp := MakeRequest(t, req, http.StatusOK)
 		respMap := DecodeJSON(t, resp, map[string]any{})
-		assert.Equal(t, "https://try.gitea.io", respMap["issuer"])
-		assert.Equal(t, "https://try.gitea.io/login/oauth/authorize", respMap["authorization_endpoint"])
-		assert.Equal(t, "https://try.gitea.io/login/oauth/access_token", respMap["token_endpoint"])
-		assert.Equal(t, "https://try.gitea.io/login/oauth/keys", respMap["jwks_uri"])
-		assert.Equal(t, "https://try.gitea.io/login/oauth/userinfo", respMap["userinfo_endpoint"])
-		assert.Equal(t, "https://try.gitea.io/login/oauth/introspect", respMap["introspection_endpoint"])
+		assert.Equal(t, "https://try.example.com", respMap["issuer"])
+		assert.Equal(t, "https://try.example.com/login/oauth/authorize", respMap["authorization_endpoint"])
+		assert.Equal(t, "https://try.example.com/login/oauth/access_token", respMap["token_endpoint"])
+		assert.Equal(t, "https://try.example.com/login/oauth/keys", respMap["jwks_uri"])
+		assert.Equal(t, "https://try.example.com/login/oauth/userinfo", respMap["userinfo_endpoint"])
+		assert.Equal(t, "https://try.example.com/login/oauth/introspect", respMap["introspection_endpoint"])
 		assert.Equal(t, []any{"RS256"}, respMap["id_token_signing_alg_values_supported"])
 	})
 
 	t.Run("WellKnownWithIssuer", func(t *testing.T) {
-		defer test.MockVariableValue(&setting.OAuth2.JWTClaimIssuer, "https://try.gitea.io/")()
+		defer test.MockVariableValue(&setting.OAuth2.JWTClaimIssuer, "https://try.example.com/")()
 		req := NewRequest(t, "GET", urlOpenidConfiguration)
 		resp := MakeRequest(t, req, http.StatusOK)
 		respMap := DecodeJSON(t, resp, map[string]any{})
-		assert.Equal(t, "https://try.gitea.io/", respMap["issuer"]) // has trailing by JWTClaimIssuer
-		assert.Equal(t, "https://try.gitea.io/login/oauth/authorize", respMap["authorization_endpoint"])
+		assert.Equal(t, "https://try.example.com/", respMap["issuer"]) // has trailing by JWTClaimIssuer
+		assert.Equal(t, "https://try.example.com/login/oauth/authorize", respMap["authorization_endpoint"])
 	})
 
 	defer test.MockVariableValue(&setting.OAuth2.Enabled, false)()
@@ -1248,7 +1248,7 @@ func testOAuth2WellKnown(t *testing.T) {
 }
 
 func addOAuth2Source(t *testing.T, authName string, cfg oauth2.Source) {
-	cfg.Provider = util.IfZero(cfg.Provider, "gitea")
+	cfg.Provider = util.IfZero(cfg.Provider, "forge")
 	err := auth_model.CreateSource(t.Context(), &auth_model.Source{
 		Type:     auth_model.OAuth2,
 		Name:     authName,

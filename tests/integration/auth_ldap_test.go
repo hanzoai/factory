@@ -141,7 +141,7 @@ func (te *ldapTestEnv) buildAuthSourcePayload(m map[string]string) map[string]st
 		"name":                     "ldap",
 		"host":                     te.serverHost,
 		"port":                     te.serverPort,
-		"bind_dn":                  "uid=gitea,ou=service,dc=planetexpress,dc=com",
+		"bind_dn":                  "uid=forge,ou=service,dc=planetexpress,dc=com",
 		"bind_password":            "password",
 		"user_base":                "ou=people,dc=planetexpress,dc=com",
 		"filter":                   "(&(objectClass=inetOrgPerson)(memberOf=cn=git,ou=people,dc=planetexpress,dc=com)(uid=%s))",
@@ -226,7 +226,7 @@ func testLDAPAuthChange(t *testing.T) {
 	host, _ := doc.Find(`input[name="host"]`).Attr("value")
 	assert.Equal(t, te.serverHost, host)
 	bindDN, _ := doc.Find(`input[name="bind_dn"]`).Attr("value")
-	assert.Equal(t, "uid=gitea,ou=service,dc=planetexpress,dc=com", bindDN)
+	assert.Equal(t, "uid=forge,ou=service,dc=planetexpress,dc=com", bindDN)
 
 	req = NewRequestWithValues(t, "POST", hrefAuthSource, te.buildAuthSourcePayload(map[string]string{"group_team_map_removal": "off"}))
 	session.MakeRequest(t, req, http.StatusSeeOther)
@@ -237,7 +237,7 @@ func testLDAPAuthChange(t *testing.T) {
 	host, _ = doc.Find(`input[name="host"]`).Attr("value")
 	assert.Equal(t, te.serverHost, host)
 	bindDN, _ = doc.Find(`input[name="bind_dn"]`).Attr("value")
-	assert.Equal(t, "uid=gitea,ou=service,dc=planetexpress,dc=com", bindDN)
+	assert.Equal(t, "uid=forge,ou=service,dc=planetexpress,dc=com", bindDN)
 }
 
 func testLDAPUserSyncWithAttributeUsername(t *testing.T) {
@@ -504,7 +504,7 @@ func testLDAPEmailSignin(t *testing.T) {
 				UserName: "u1",
 				Password: "xx",
 				FullName: "user 1",
-				Email:    "u1@gitea.com",
+				Email:    "u1@example.com",
 			},
 		},
 		serverHost: "mock-host",

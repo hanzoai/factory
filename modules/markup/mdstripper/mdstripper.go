@@ -24,8 +24,8 @@ import (
 )
 
 var (
-	giteaHostInit sync.Once
-	giteaHost     *url.URL
+	appHostInit sync.Once
+	appHost     *url.URL
 )
 
 type stripRenderer struct {
@@ -188,11 +188,11 @@ func StripMarkdownBytes(rawBytes []byte) ([]byte, []string) {
 
 // getGitHostName returns a normalized string with the local host name, with no scheme or port information
 func getGitHost() *url.URL {
-	giteaHostInit.Do(func() {
+	appHostInit.Do(func() {
 		var err error
-		if giteaHost, err = url.Parse(setting.AppURL); err != nil {
-			giteaHost = &url.URL{}
+		if appHost, err = url.Parse(setting.AppURL); err != nil {
+			appHost = &url.URL{}
 		}
 	})
-	return giteaHost
+	return appHost
 }

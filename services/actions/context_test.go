@@ -325,7 +325,7 @@ func TestGitContextCarriesTheActionsURLUnderBothNames(t *testing.T) {
 	// A runner composes an action's clone URL as <default_actions_url>/<owner>/<repo>.
 	// Find neither name and it composes "https://" + "" + "/actions/checkout", which
 	// fails as `http: no Host in request URL` — a missing field that reads as a broken
-	// runner. act_runner reads the gitea_ spelling; ours reads git_. Both must resolve.
+	// runner. act_runner reads the forge_ spelling; ours reads git_. Both must resolve.
 	assert.NoError(t, unittest.PrepareTestDatabase())
 
 	run := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{ID: 791})

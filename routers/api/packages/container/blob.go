@@ -57,8 +57,7 @@ func saveAsPackageBlobInternal(ctx context.Context, hsr packages_module.HashedSi
 			log.Error("Error inserting package blob: %v", err)
 			return err
 		}
-		// FIXME: Workaround to be removed in v1.20
-		// https://github.com/go-gitea/gitea/issues/19586
+		// FIXME: Workaround to be removed in v1.20, for blobs still stored under the old path.
 		if exists {
 			err = contentStore.Has(packages_module.BlobHash256Key(pb.HashSHA256))
 			if err != nil && (errors.Is(err, util.ErrNotExist) || errors.Is(err, os.ErrNotExist)) {

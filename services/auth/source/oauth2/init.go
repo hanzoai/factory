@@ -23,7 +23,7 @@ import (
 var gothRWMutex = sync.RWMutex{}
 
 // ProviderHeaderKey is the HTTP header key
-const ProviderHeaderKey = "gitea-oauth2-provider"
+const ProviderHeaderKey = "forge-oauth2-provider"
 
 // Init initializes the oauth source
 func Init(ctx context.Context) error {

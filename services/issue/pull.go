@@ -89,8 +89,8 @@ func PullRequestCodeOwnersReview(ctx context.Context, pr *issues_model.PullReque
 	if err != nil {
 		return nil, err
 	}
-	// https://github.com/go-gitea/gitea/issues/29763, we need to get the files changed
-	// between the merge base and the head commit but not the base branch and the head commit
+	// We need the files changed between the merge base and the head commit,
+	// not between the base branch and the head commit.
 	changedFiles, err := repo.GetFilesChangedBetween(mergeBase, pr.GetGitHeadRefName())
 	if err != nil {
 		return nil, err

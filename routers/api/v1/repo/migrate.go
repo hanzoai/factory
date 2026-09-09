@@ -32,7 +32,7 @@ import (
 	repo_service "github.com/hanzoai/git/services/repository"
 )
 
-// Migrate migrate remote git repository to gitea
+// Migrate migrate remote git repository to forge
 func Migrate(ctx *context.APIContext) {
 	// swagger:operation POST /repos/migrate repository repoMigrate
 	// ---
@@ -205,7 +205,7 @@ func Migrate(ctx *context.APIContext) {
 	}
 
 	// use a background context, don't cancel the migration even if the client goes away
-	// HammerContext doesn't seem right (from https://github.com/go-gitea/gitea/pull/9335/files)
+	// HammerContext doesn't seem right here.
 	// There are other abuses, maybe most HammerContext abuses should be fixed together in the future.
 	migratedRepo, err := doLongTimeMigrate(graceful.GetManager().HammerContext(), ctx.Doer)
 	if err != nil {

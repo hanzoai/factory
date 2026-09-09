@@ -67,7 +67,7 @@ cpu.out
 /log
 /public/assets/img/avatar
 /tests/e2e-output
-/tests/integration/gitea-integration-*
+/tests/integration/forge-integration-*
 /tests/integration/indexers-*
 /tests/*.ini
 /tests/**/*.git/**/*.sample

@@ -1,7 +1,7 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
 // SPDX-License-Identifier: MIT
 
-// Package log provides logging capabilities for Gitea.
+// Package log provides logging capabilities for Forge.
 // Concepts:
 //
 // * Logger: a Logger provides logging functions and dispatches log events to all its writers

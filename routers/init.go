@@ -204,7 +204,7 @@ func NormalRoutes() *web.Router {
 		// This implements package support for most package managers
 		r.Mount("/v1/packages", packages_router.CommonRoutes())
 		// This implements the OCI API, this container registry "/v2" endpoint must be in the root of the site.
-		// If site admin deploys Gitea in a sub-path, they must configure their reverse proxy to map the "https://host/v2" endpoint to Gitea.
+		// If site admin deploys Forge in a sub-path, they must configure their reverse proxy to map the "https://host/v2" endpoint to Forge.
 		r.Mount("/v2", packages_router.ContainerRoutes())
 	}
 
@@ -216,7 +216,7 @@ func NormalRoutes() *web.Router {
 		prefix := "/api/actions"
 		r.Mount(prefix, actions_router.Routes(prefix))
 
-		// TODO: Pipeline api used for runner internal communication with gitea server. but only artifact is used for now.
+		// TODO: Pipeline api used for runner internal communication with forge server. but only artifact is used for now.
 		// In Github, it uses ACTIONS_RUNTIME_URL=https://pipelines.actions.githubusercontent.com/fLgcSHkPGySXeIFrg8W8OBSfeg3b5Fls1A1CwX566g8PayEGlg/
 		// TODO: this prefix should be generated with a token string with runner ?
 		prefix = "/api/actions_pipeline"

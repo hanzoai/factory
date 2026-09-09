@@ -26,11 +26,11 @@ func TestMailNewReleaseFiltersUnauthorizedWatchers(t *testing.T) {
 	defer test.MockVariableValue(&setting.AppURL)()
 
 	setting.MailService = &setting.Mailer{
-		From:      "Gitea",
+		From:      "Forge",
 		FromEmail: "noreply@example.com",
 	}
 	setting.Domain = "example.com"
-	setting.AppName = "Gitea"
+	setting.AppName = "Forge"
 	setting.AppURL = "https://example.com/"
 	defer mockMailTemplates(string(tplNewReleaseMail), "{{.Subject}}", "<p>{{.Release.TagName}}</p>")()
 

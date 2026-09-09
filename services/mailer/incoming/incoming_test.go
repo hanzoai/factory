@@ -56,8 +56,8 @@ func TestIsAutomaticReply(t *testing.T) {
 
 	for _, c := range cases {
 		b := enmime.Builder().
-			From("Dummy", "dummy@gitea.io").
-			To("Dummy", "dummy@gitea.io")
+			From("Dummy", "dummy@example.org").
+			To("Dummy", "dummy@example.org")
 		for k, v := range c.Headers {
 			b = b.Header(k, v)
 		}

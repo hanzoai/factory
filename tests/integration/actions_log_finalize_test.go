@@ -24,7 +24,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Regression for https://gitea.com/gitea/runner/issues/950: a runner that
+// Regression for https://example.com/forge/runner/issues/950: a runner that
 // finalizes a task with no log output sends UpdateLog{Rows:[], NoMore:true}.
 // The previous short-circuit on len(Rows)==0 skipped TransferLogs, leaving
 // an orphan dbfs_data row. Verify the row is now archived and removed.

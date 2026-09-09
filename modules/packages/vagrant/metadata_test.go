@@ -16,10 +16,10 @@ import (
 )
 
 const (
-	author        = "gitea"
+	author        = "forge"
 	description   = "Package Description"
-	projectURL    = "https://gitea.io"
-	repositoryURL = "https://gitea.io/gitea/gitea"
+	projectURL    = "https://example.org"
+	repositoryURL = "https://example.org/hanzoai/git"
 )
 
 func TestParseMetadataFromBox(t *testing.T) {

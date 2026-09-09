@@ -33,7 +33,7 @@ func syncGitConfig(ctx context.Context) (err error) {
 		}
 	}
 
-	// Set git some configurations - these must be set to these values for gitea to work correctly
+	// Set git some configurations - these must be set to these values for forge to work correctly
 	if err := configSet(ctx, "core.quotePath", "false"); err != nil {
 		return err
 	}
@@ -69,7 +69,6 @@ func syncGitConfig(ctx context.Context) (err error) {
 	// However, some docker users and samba users find it difficult to configure their systems correctly,
 	// so that Forge's git repositories are owned by the Forge user.
 	// (Possibly Windows Service users - but ownership in this case should really be set correctly on the filesystem.)
-	// See issue: https://github.com/go-gitea/gitea/issues/19455
 	// As Forge now always use its internal git config file, and access to the git repositories is managed through Forge,
 	// it is now safe to set "safe.directory=*" for internal usage only.
 	// Although this setting is only supported by some new git versions, it is also tolerated by earlier versions

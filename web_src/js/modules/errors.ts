@@ -44,10 +44,10 @@ export function showGlobalErrorMessage(msg: string, msgType: Intent = 'error', d
   parentContainer.prepend(msgContainer);
 }
 
-// Detect whether an error originated from Gitea's own scripts, not from
+// Detect whether an error originated from our own scripts, not from
 // browser extensions or other external scripts.
 const extensionRe = /(chrome|moz|safari(-web)?)-extension:\/\//;
-export function isGiteaError(filename: string, stack: string): boolean {
+export function isOwnError(filename: string, stack: string): boolean {
   if (extensionRe.test(filename) || extensionRe.test(stack)) return false;
   const assetBaseUrl = new URL(`${window.config.assetUrlPrefix}/`, window.location.origin).href;
   if (filename && !filename.startsWith(assetBaseUrl) && !filename.startsWith(window.location.origin)) return false;
@@ -60,14 +60,13 @@ export function processWindowErrorEvent({error, reason, message, type, filename,
   // non-critical event from the browser. We log them but don't show them to users. Examples:
   // - https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver#observation_errors
   // - https://github.com/mozilla-mobile/firefox-ios/issues/10817
-  // - https://github.com/go-gitea/gitea/issues/20240
   if (!err) {
     if (message) console.error(new Error(message));
     if (window.config.runModeIsProd) return;
   }
 
-  // Filter out errors from browser extensions or other non-Gitea scripts.
-  if (!isGiteaError(filename ?? '', err?.stack ?? '')) return;
+  // Filter out errors from browser extensions or other non-Forge scripts.
+  if (!isOwnError(filename ?? '', err?.stack ?? '')) return;
 
   const renderedType = type === 'unhandledrejection' ? 'promise rejection' : type;
   let msg = err?.message ?? message;
