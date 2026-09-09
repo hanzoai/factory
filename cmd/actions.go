@@ -16,7 +16,7 @@ import (
 func newActionsCommand() *cli.Command {
 	return &cli.Command{
 		Name:  "actions",
-		Usage: "Manage Hanzo Git Actions",
+		Usage: "Manage Forge Actions",
 		Commands: []*cli.Command{
 			newActionsGenerateRunnerTokenCommand(),
 		},

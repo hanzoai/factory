@@ -152,8 +152,8 @@ var UI = struct {
 		Description string
 		Keywords    string
 	}{
-		Author:      "Hanzo Git",
-		Description: "Hanzo Git is the self-hosted git service of the Hanzo platform",
+		Author:      "Forge",
+		Description: "Forge is the self-hosted git service of the Hanzo platform",
 		Keywords:    "git,self-hosted,hanzo",
 	},
 }

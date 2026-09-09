@@ -77,7 +77,7 @@ func init() {
 		}))
 
 	RegisterGothProvider(NewCustomProvider(
-		"gitea", "Hanzo Git", &CustomURLSettings{
+		"gitea", "Forge", &CustomURLSettings{
 			TokenURL:   requiredAttribute(gitea.TokenURL),
 			AuthURL:    requiredAttribute(gitea.AuthURL),
 			ProfileURL: requiredAttribute(gitea.ProfileURL),

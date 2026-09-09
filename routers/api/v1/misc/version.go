@@ -11,11 +11,11 @@ import (
 	"github.com/hanzoai/git/services/context"
 )
 
-// Version shows the version of the Hanzo Git server
+// Version shows the version of the Forge server
 func Version(ctx *context.APIContext) {
 	// swagger:operation GET /version miscellaneous getVersion
 	// ---
-	// summary: Returns the version of the Hanzo Git application
+	// summary: Returns the version of the Forge application
 	// produces:
 	// - application/json
 	// responses:

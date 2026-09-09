@@ -526,8 +526,8 @@ Please try upgrading to a lower version first (suggested v1.6.4), then upgrade t
 
 	// Downgrading the database version is not supported
 	if maxDBVer < curDBVer {
-		msg := fmt.Sprintf("Your database (migration version: %d) is for a newer Hanzo Git, you can not use the newer database for this old Hanzo Git release (%d).", curDBVer, maxDBVer)
-		msg += "\nHanzo Git will exit to keep your database safe and unchanged. Please use the correct Hanzo Git release, do not change the migration version manually (incorrect manual operation may lose data)."
+		msg := fmt.Sprintf("Your database (migration version: %d) is for a newer Forge, you can not use the newer database for this old Forge release (%d).", curDBVer, maxDBVer)
+		msg += "\nForge will exit to keep your database safe and unchanged. Please use the correct Forge release, do not change the migration version manually (incorrect manual operation may lose data)."
 		if !setting.IsProd {
 			msg += fmt.Sprintf("\nIf you are in development and really know what you're doing, you can force changing the migration version by executing: UPDATE version SET version=%d WHERE id=1;", maxDBVer)
 		}

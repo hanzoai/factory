@@ -19,7 +19,7 @@ func cmdConfig() *cli.Command {
 		Name:  "edit-ini",
 		Usage: "Load an existing INI file, apply environment variables, keep specified keys, and output to a new INI file.",
 		Description: `
-Help users to edit the Hanzo Git configuration INI file.
+Help users to edit the Forge configuration INI file.
 
 # Keep Specified Keys
 
@@ -81,7 +81,7 @@ $ ./gitd config edit-ini --config app.ini --config-keep-keys app-keys.ini --appl
 
 	return &cli.Command{
 		Name:  "config",
-		Usage: "Manage Hanzo Git configuration",
+		Usage: "Manage Forge configuration",
 		Commands: []*cli.Command{
 			subcmdConfigEditIni,
 		},

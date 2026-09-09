@@ -1,4 +1,4 @@
-# Hanzo Git - Docker
+# Forge - Docker
 
 Dockerfile is found in the root of the repository.
 

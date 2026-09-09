@@ -1,4 +1,4 @@
-# Hanzo Git — `github.com/hanzoai/git`
+# Forge — `github.com/hanzoai/git`
 
 The rebranded **Gitea fork** that serves `git.hanzo.ai`: IAM-native code hosting
 for the Hanzo / Lux / Zoo orgs, with native GitHub-Actions-compatible CI.
@@ -50,7 +50,7 @@ for the Hanzo / Lux / Zoo orgs, with native GitHub-Actions-compatible CI.
 ## Upstream naming: what stays, and why
 
 The rendered UI, locale strings, CLI help, log/error text, outbound User-Agents
-and our own `X-*` headers are Hanzo Git. What is left is left on purpose — it is
+and our own `X-*` headers are Forge. What is left is left on purpose — it is
 either legally required or an addressing value where a rename silently points at
 a different resource. Do NOT sed these:
 
