@@ -9,7 +9,7 @@ name: Sync from GitHub
 # either side.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch: {}
 concurrency:
   group: sync-from-github
