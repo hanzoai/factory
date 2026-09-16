@@ -181,3 +181,24 @@ func TestAnUnreachableProviderIsLeftAlone(t *testing.T) {
 	}
 	assert.Equal(t, 1, dials, "the provider was dialled once per request")
 }
+
+// A suspended account's IAM token stops working. The password form is closed to
+// them and their tokens can be revoked, so a credential that kept answering
+// would be the one way back in.
+func TestIAMTokenRefusedWhenTheAccountMayNotSignIn(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	link(t, "sub-of-user-2", u)
+	token := p.sign(t, p.url, "sub-of-user-2", time.Hour)
+	require.NotNil(t, iamUser(t.Context(), token), "the account resolves while it may sign in")
+
+	u.IsActive = false
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "is_active"))
+	assert.Nil(t, iamUser(t.Context(), token), "a deactivated account resolves to nobody")
+
+	u.IsActive, u.ProhibitLogin = true, true
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "is_active", "prohibit_login"))
+	assert.Nil(t, iamUser(t.Context(), token), "a prohibited account resolves to nobody")
+}
