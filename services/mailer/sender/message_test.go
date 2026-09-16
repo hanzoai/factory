@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package sender
@@ -16,7 +15,7 @@ import (
 
 func TestGenerateMessageID(t *testing.T) {
 	mailService := setting.Mailer{
-		From: "test@gitea.com",
+		From: "test@example.com",
 	}
 
 	setting.MailService = &mailService
@@ -45,13 +44,13 @@ func TestToMessage(t *testing.T) {
 		setting.MailService = oldConf
 	}()
 	setting.MailService = &setting.Mailer{
-		From: "test@gitea.com",
+		From: "test@example.com",
 	}
 
 	m1 := Message{
 		Info:            "info",
-		FromAddress:     "test@gitea.com",
-		FromDisplayName: "Test Gitea",
+		FromAddress:     "test@example.com",
+		FromDisplayName: "Test Forge",
 		To:              "a@b.com",
 		Subject:         "Issue X Closed",
 		Body:            "Some Issue got closed by Y-Man",
@@ -70,7 +69,7 @@ func TestToMessage(t *testing.T) {
 	assertHeaders(t, map[string]string{
 		"Content-Type":             "multipart/alternative;",
 		"Date":                     "Mon, 01 Jan 0001 00:00:00 +0000",
-		"From":                     "\"Test Gitea\" <test@gitea.com>",
+		"From":                     "\"Test Forge\" <test@example.com>",
 		"Message-ID":               "<autogen--6795364578871-69c000786adc60dc@localhost>",
 		"MIME-Version":             "1.0",
 		"Subject":                  "Issue X Closed",
@@ -90,7 +89,7 @@ func TestToMessage(t *testing.T) {
 	assertHeaders(t, map[string]string{
 		"Content-Type":             "multipart/alternative;",
 		"Date":                     "Mon, 01 Jan 0001 00:00:00 +0000",
-		"From":                     "\"Test Gitea\" <test@gitea.com>",
+		"From":                     "\"Test Forge\" <test@example.com>",
 		"Message-ID":               "",
 		"MIME-Version":             "1.0",
 		"Subject":                  "Issue X Closed",

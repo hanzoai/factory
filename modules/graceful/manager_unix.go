@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 //go:build !windows
@@ -51,7 +50,7 @@ func (g *Manager) start() {
 
 	g.isChild = len(os.Getenv(listenFDsEnv)) > 0 && os.Getppid() > 1
 
-	g.notify(statusMsg("Starting Hanzo Git"))
+	g.notify(statusMsg("Starting Forge"))
 	g.notify(pidMsg())
 	go g.handleSignals(g.managerCtx)
 
@@ -190,7 +189,7 @@ func (g *Manager) DoGracefulRestart() {
 				log.Error("Error whilst forking from PID: %d : %v", os.Getpid(), err)
 			}
 		}
-		// doFork calls RestartProcess which starts a new Hanzo Git process, so this parent process needs to exit
+		// doFork calls RestartProcess which starts a new Forge process, so this parent process needs to exit
 		// Otherwise some resources (eg: leveldb lock) will be held by this parent process and the new process will fail to start
 		log.Info("PID: %d. Shutting down after forking ...", os.Getpid())
 		g.doShutdown()

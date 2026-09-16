@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package repository
@@ -298,7 +297,7 @@ func SyncBranchesToDB(ctx context.Context, repoID, pusherID int64, branchNames, 
 	// 4. Check the branches in DB if they are already synced.
 	//
 	// If the user pushes many branches at once, the Git hook will call the internal API in batches, rather than all at once.
-	// See https://github.com/go-gitea/gitea/blob/cb52b17f92e2d2293f7c003649743464492bca48/cmd/hook.go#L27
+	// See the batch size in cmd/hook.go.
 	// For the first batch, it will hit optimization 3.
 	// For other batches, it will hit optimization 4.
 

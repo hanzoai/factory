@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package asymkey
@@ -64,7 +63,7 @@ func rewriteAllPublicKeys(ctx context.Context) error {
 			return err
 		}
 		if isExist {
-			bakPath := fmt.Sprintf("%s_%d.gitea_bak", fPath, time.Now().Unix())
+			bakPath := fmt.Sprintf("%s_%d.bak", fPath, time.Now().Unix())
 			if err = util.CopyFile(fPath, bakPath); err != nil {
 				return err
 			}

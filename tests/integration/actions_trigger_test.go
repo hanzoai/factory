@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -1781,7 +1780,7 @@ func TestActionRunNameWithContextVariables(t *testing.T) {
 					ContentReader: strings.NewReader(`name: test
 on:
   [create,delete]
-run-name: ${{ gitea.actor }} is running this workflow
+run-name: ${{ forge.actor }} is running this workflow
 jobs:
   test:
     runs-on: ubuntu-latest

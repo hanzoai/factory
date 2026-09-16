@@ -1,6 +1,6 @@
 module github.com/hanzoai/git
 
-go 1.26.5
+go 1.26.8
 
 require (
 	codeberg.org/gusted/mcaptcha v0.0.0-20220723083913-4f3072e1d570

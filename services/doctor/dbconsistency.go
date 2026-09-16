@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package doctor
@@ -251,7 +250,7 @@ func prepareDBConsistencyChecks() []consistencyCheck {
 func checkDBConsistency(ctx context.Context, logger log.Logger, autofix bool) error {
 	// make sure DB version is uptodate
 	if err := db.InitEngineWithMigration(ctx, migrations.EnsureUpToDate); err != nil {
-		logger.Critical("Model version on the database does not match the current Hanzo Git version. Model consistency will not be checked until the database is upgraded")
+		logger.Critical("Model version on the database does not match the current Forge version. Model consistency will not be checked until the database is upgraded")
 		return err
 	}
 	consistencyChecks := prepareDBConsistencyChecks()

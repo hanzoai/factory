@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package db_test
@@ -57,9 +56,8 @@ func TestDeleteOrphanedObjects(t *testing.T) {
 }
 
 func TestPrimaryKeys(t *testing.T) {
-	// Some dbs require that all tables have primary keys, see
-	//   https://github.com/go-gitea/gitea/issues/21086
-	//   https://github.com/go-gitea/gitea/issues/16802
+	// Some databases require every table to have a primary key; tables added without
+	// one have broken migrations more than once.
 	// To avoid creating tables without primary key again, this test will check them.
 	// Import "github.com/hanzoai/git/cmd" to make sure each db.RegisterModel in init functions has been called.
 

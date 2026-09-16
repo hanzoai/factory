@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -177,10 +176,10 @@ func runHookPreReceive(ctx context.Context, c *cli.Command) error {
 	setup(ctx, c.Bool("debug"))
 
 	if len(os.Getenv("SSH_ORIGINAL_COMMAND")) == 0 {
-		if setting.OnlyAllowPushIfGiteaEnvironmentSet {
-			return fail(ctx, `Rejecting changes as Hanzo Git environment not set.
+		if setting.OnlyAllowPushIfEnvironmentSet {
+			return fail(ctx, `Rejecting changes as Forge environment not set.
 If you are pushing over SSH you must push with a key managed by
-Hanzo Git or set your environment appropriately.`, "")
+Forge or set your environment appropriately.`, "")
 		}
 		return nil
 	}
@@ -329,10 +328,10 @@ func runHookPostReceive(ctx context.Context, c *cli.Command) error {
 	}
 
 	if len(os.Getenv("SSH_ORIGINAL_COMMAND")) == 0 {
-		if setting.OnlyAllowPushIfGiteaEnvironmentSet {
-			return fail(ctx, `Rejecting changes as Hanzo Git environment not set.
+		if setting.OnlyAllowPushIfEnvironmentSet {
+			return fail(ctx, `Rejecting changes as Forge environment not set.
 If you are pushing over SSH you must push with a key managed by
-Hanzo Git or set your environment appropriately.`, "")
+Forge or set your environment appropriately.`, "")
 		}
 		return nil
 	}
@@ -465,10 +464,10 @@ func runHookProcReceive(ctx context.Context, c *cli.Command) error {
 	setup(ctx, c.Bool("debug"))
 
 	if len(os.Getenv("SSH_ORIGINAL_COMMAND")) == 0 {
-		if setting.OnlyAllowPushIfGiteaEnvironmentSet {
-			return fail(ctx, `Rejecting changes as Hanzo Git environment not set.
+		if setting.OnlyAllowPushIfEnvironmentSet {
+			return fail(ctx, `Rejecting changes as Forge environment not set.
 If you are pushing over SSH you must push with a key managed by
-Hanzo Git or set your environment appropriately.`, "")
+Forge or set your environment appropriately.`, "")
 		}
 		return nil
 	}

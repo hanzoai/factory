@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -28,7 +27,7 @@ type CatFileObject struct {
 type CatFileBatch interface {
 	// QueryInfo queries the object info from the git repository by its object name using "git cat-file --batch" family commands.
 	// "git cat-file" accepts "<rev>" for the object name, it can be a ref name, object id, etc. https://git-scm.com/docs/gitrevisions
-	// In Gitea, we only use the simple ref name or object id, no other complex rev syntax like "suffix" or "git describe" although they are supported by git.
+	// In Forge, we only use the simple ref name or object id, no other complex rev syntax like "suffix" or "git describe" although they are supported by git.
 	QueryInfo(obj string) (*CatFileObject, error)
 
 	// QueryContent is similar to QueryInfo, it queries the object info and additionally returns a reader for its content.

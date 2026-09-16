@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package common
@@ -48,7 +47,7 @@ func ProtocolMiddlewares() (handlers []any) {
 	return handlers
 }
 
-// SecurityHeadersHandler sets headers globally for every response that leaves Gitea.
+// SecurityHeadersHandler sets headers globally for every response that leaves Forge.
 func SecurityHeadersHandler() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(resp http.ResponseWriter, req *http.Request) {

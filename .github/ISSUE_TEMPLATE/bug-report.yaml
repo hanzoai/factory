@@ -5,13 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        - **Security issue?** Email security@gitea.io instead of opening a public issue.
-        - **Need help** with setup or configuration? Ask on [Discord](https://discord.gg/Gitea) or the [forum](https://forum.gitea.com).
-        - Search [existing issues](https://github.com/go-gitea/gitea/issues?q=is%3Aissue) first.
+        - **Security issue?** Email security@hanzo.ai instead of opening a public issue.
+        - Search the existing issues in this repository first.
   - type: input
-    id: gitea-ver
+    id: version
     attributes:
-      label: Gitea Version
+      label: Version
     validations:
       required: true
   - type: textarea
@@ -24,5 +23,5 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: How are you running Gitea?
+      label: How are you running the server?
       description: Install method (binary, Docker, package), operating system, and database.

@@ -1,11 +1,11 @@
 # The full repository name
-repo: go-gitea/gitea
+repo: hanzoai/git
 
-# Service type (gitea or github)
+# Service type (forge or github)
 service: github
 
-# Base URL for Gitea instance if using gitea service type (optional)
-# Default: https://gitea.com
+# Base URL for instance if using forge service type (optional)
+# Default: https://example.com
 base-url:
 
 # Changelog groups and which labeled PRs to add to each group

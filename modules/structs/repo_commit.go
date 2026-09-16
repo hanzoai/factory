@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2018 The Gogs Authors. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package structs
@@ -69,9 +67,9 @@ type Commit struct {
 	HTMLURL string `json:"html_url"`
 	// RepoCommit contains the commit information
 	RepoCommit *RepoCommit `json:"commit"`
-	// Author is the GitHub/Gitea user who authored the commit
+	// Author is the GitHub/Forge user who authored the commit
 	Author *User `json:"author"`
-	// Committer is the GitHub/Gitea user who committed the commit
+	// Committer is the GitHub/Forge user who committed the commit
 	Committer *User `json:"committer"`
 	// Parents contains the parent commit information
 	Parents []*CommitMeta `json:"parents"`

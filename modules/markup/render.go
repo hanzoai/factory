@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package markup
@@ -35,7 +34,7 @@ const (
 )
 
 var RenderBehaviorForTesting struct {
-	// Gitea will emit some additional attributes for various purposes, these attributes don't affect rendering.
+	// We emit some additional attributes for various purposes, these attributes don't affect rendering.
 	// But there are too many hard-coded test cases, to avoid changing all of them again and again, we can disable emitting these internal attributes.
 	DisableAdditionalAttributes bool
 }

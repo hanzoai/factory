@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -50,10 +49,10 @@ func GrepSearch(ctx context.Context, repo *Repository, search string, opts GrepO
 	 The output is like this ( "^@" means \x00):
 
 	 HEAD:.air.toml
-	 6^@bin = "gitea"
+	 6^@bin = "forge"
 
 	 HEAD:.changelog.yml
-	 2^@repo: go-gitea/gitea
+	 2^@repo: hanzoai/git
 	*/
 	var results []*GrepResult
 	cmd := gitcmd.NewCommand("grep", "--null", "--break", "--heading", "--line-number", "--full-name")

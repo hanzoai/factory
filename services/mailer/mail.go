@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2016 The Gogs Authors. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package mailer
@@ -44,7 +42,7 @@ func SendTestMail(email string) error {
 		// No mail service configured
 		return nil
 	}
-	return sender_service.Send(sender, sender_service.NewMessage(email, "Hanzo Git Test Email!", "Hanzo Git Test Email!"))
+	return sender_service.Send(sender, sender_service.NewMessage(email, "Forge Test Email!", "Forge Test Email!"))
 }
 
 func sanitizeSubject(subject string) string {
@@ -84,7 +82,7 @@ func (b64embedder *mailAttachmentBase64Embedder) Base64InlineImages(ctx context.
 						attachmentSrc := attr.Val
 						dataURI, err := b64embedder.AttachmentSrcToBase64DataURI(ctx, attachmentSrc)
 						if err != nil {
-							// Not an error, just skip. This is probably an image from outside the gitea instance.
+							// Not an error, just skip. This is probably an image from outside the forge instance.
 							log.Trace("Unable to embed attachment %q to mail body: %v", attachmentSrc, err)
 						} else {
 							n.Attr[i].Val = dataURI
@@ -186,7 +184,7 @@ func generateMetadataHeaders(repo *repo_model.Repository) map[string]string {
 		// https://datatracker.ietf.org/doc/html/rfc2369
 		"List-Archive": fmt.Sprintf("<%s>", repo.HTMLURL()),
 
-		"X-Mailer": "Hanzo Git",
+		"X-Mailer": "Forge",
 
 		"X-Gitea-Repository":      repo.Name,
 		"X-Gitea-Repository-Path": repo.FullName(),

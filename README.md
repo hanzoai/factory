@@ -5,7 +5,7 @@
 > It also declared `ghcr.io/hanzoai/git`, the tag `hanzoai/git` owns, so a push here
 > could have published over it. That declaration is removed.
 
-# Hanzo Git
+# Forge
 
 [![](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT "License: MIT")
 
@@ -13,9 +13,9 @@ Hanzo's self-hosted Git forge — Git hosting, code review, issues, packages, an
 CI/CD (GitHub-Actions-compatible), IAM-native via hanzo.id OIDC. Runs at
 [git.hanzo.ai](https://git.hanzo.ai).
 
-A white-label fork of [Gitea](https://gitea.com) (MIT). Upstream copyright and
+A white-label fork of [Gitea](https://github.com/go-gitea/gitea) (MIT). Upstream copyright and
 licensing are preserved in [LICENSE](LICENSE); identity is wired to Hanzo IAM
-rather than local accounts, and the product is branded Hanzo Git.
+rather than local accounts, and the product is branded Forge.
 
 ## Build & deploy
 

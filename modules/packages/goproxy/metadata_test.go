@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package goproxy
@@ -13,7 +12,7 @@ import (
 )
 
 const (
-	packageName    = "gitea.com/go-gitea/gitea"
+	packageName    = "example.com/hanzoai/git"
 	packageVersion = "v0.0.1"
 )
 
@@ -57,7 +56,7 @@ func TestParsePackage(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, packageName, p.Name)
 		assert.Equal(t, packageVersion, p.Version)
-		assert.Equal(t, "module gitea.com/go-gitea/gitea", p.GoMod)
+		assert.Equal(t, "module example.com/hanzoai/git", p.GoMod)
 	})
 
 	t.Run("InvalidVersion", func(t *testing.T) {

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package graceful
@@ -15,8 +14,8 @@ func newHTTPServer(network, address, name string, handler http.Handler) (*Server
 	server := NewServer(network, address, name)
 	protocols := http.Protocols{}
 	protocols.SetHTTP1(true)
-	protocols.SetHTTP2(true)            // HTTP/2 can only be used when Gitea is configured to use TLS
-	protocols.SetUnencryptedHTTP2(true) // Allow HTTP/2 without TLS, in case Gitea is behind a reverse proxy
+	protocols.SetHTTP2(true)            // HTTP/2 can only be used when the server is configured to use TLS
+	protocols.SetUnencryptedHTTP2(true) // Allow HTTP/2 without TLS, in case the server is behind a reverse proxy
 	httpServer := http.Server{
 		Protocols:   &protocols,
 		Handler:     handler,

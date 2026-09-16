@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 //go:build ignore
@@ -24,7 +23,7 @@ import (
 
 func main() {
 	var (
-		prefix         = "gitea-gitignore"
+		prefix         = "forge-gitignore"
 		url            = "https://api.github.com/repos/github/gitignore/tarball"
 		githubApiToken = ""
 		githubUsername = ""

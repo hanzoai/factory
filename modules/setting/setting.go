@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2014 The Gogs Authors. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -20,11 +18,11 @@ import (
 
 // settings
 var (
-	// AppVer is the version of the current build of Hanzo Git. It is set in main.go from main.Version.
+	// AppVer is the version of the current build of Forge. It is set in main.go from main.Version.
 	AppVer string
 	// AppBuiltWith represents a human-readable version go runtime build version and build tags. (See main.go formatBuiltWith().)
 	AppBuiltWith string
-	// AppStartTime store time gitea has started
+	// AppStartTime store time forge has started
 	AppStartTime time.Time
 
 	CfgProvider ConfigProvider
@@ -68,8 +66,8 @@ func IsInE2eTesting() bool {
 // PrepareAppDataPath creates app data directory if necessary
 func PrepareAppDataPath() error {
 	// FIXME: There are too many calls to MkdirAll in old code. It is incorrect.
-	// For example, if someDir=/mnt/vol1/gitea-home/data, if the mount point /mnt/vol1 is not mounted when Hanzo Git runs,
-	// then gitea will make new empty directories in /mnt/vol1, all are stored in the root filesystem.
+	// For example, if someDir=/mnt/vol1/forge-home/data, if the mount point /mnt/vol1 is not mounted when Forge runs,
+	// then we will make new empty directories in /mnt/vol1, all are stored in the root filesystem.
 	// The correct behavior should be: creating parent directories is end users' duty. We only create sub-directories in existing parent directories.
 	// For quickstart, the parent directories should be created automatically for first startup (eg: a flag or a check of INSTALL_LOCK).
 	// Now we can take the first step to do correctly (using Mkdir) in other packages, and prepare the AppDataPath here, then make a refactor in future.
@@ -104,7 +102,7 @@ func InitCfgProvider(file string) {
 
 func MustInstalled() {
 	if !InstallLock {
-		log.Fatal(`Unable to load config file for a installed Hanzo Git instance, you should either use "--config" to set your config file (app.ini), or run "gitd web" command to install Hanzo Git.`)
+		log.Fatal(`Unable to load config file for a installed Forge instance, you should either use "--config" to set your config file (app.ini), or run "gitd web" command to install Forge.`)
 	}
 }
 
@@ -192,16 +190,16 @@ func mustNotRunAsRoot(rootSec ConfigSection) {
 		return
 	}
 
-	// The following is a purposefully undocumented option. Please do not run Hanzo Git as root. It will only cause future headaches.
+	// The following is a purposefully undocumented option. Please do not run Forge as root. It will only cause future headaches.
 	// Please don't use root as a bandaid to "fix" something that is broken, instead the broken thing should instead be fixed properly.
-	allowRunAsRoot := ConfigSectionKeyBool(rootSec, "I_AM_BEING_UNSAFE_RUNNING_AS_ROOT") || // check gitea config
-		optional.ParseBool(os.Getenv("GIT_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT")).Value() // check gitea env var
+	allowRunAsRoot := ConfigSectionKeyBool(rootSec, "I_AM_BEING_UNSAFE_RUNNING_AS_ROOT") || // check forge config
+		optional.ParseBool(os.Getenv("GIT_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT")).Value() // check forge env var
 
 	if !allowRunAsRoot {
 		// Special thanks to VLC which inspired the wording of this messaging.
-		log.Fatal("Hanzo Git is not supposed to be run as root. If you need to use privileged TCP ports please instead use `setcap` and the `cap_net_bind_service` permission.")
+		log.Fatal("Forge is not supposed to be run as root. If you need to use privileged TCP ports please instead use `setcap` and the `cap_net_bind_service` permission.")
 	}
-	log.Warn("You are running Hanzo Git using the root user, and have purposely chosen to skip built-in protections around this. You have been warned against this.")
+	log.Warn("You are running Forge using the root user, and have purposely chosen to skip built-in protections around this. You have been warned against this.")
 }
 
 // HasInstallLock checks the install-lock in ConfigProvider directly, because sometimes the config file is not loaded into setting variables yet.

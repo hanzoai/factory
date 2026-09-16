@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2014 The Gogs Authors. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package gitdiff
@@ -42,7 +40,7 @@ func TestParsePatch_skipTo(t *testing.T) {
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -53,7 +51,7 @@ diff --git "\\a/README.md" "\\b/README.md"
 --- "\\a/README.md"
 +++ "\\b/README.md"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -73,7 +71,7 @@ diff --git "\\a/README.md" "\\b/README.md"
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -92,7 +90,7 @@ diff --git "\\a/README.md" "\\b/README.md"
 --- "\\a/README.md"
 +++ "\\b/README.md"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -103,7 +101,7 @@ diff --git "a/A \\ B" "b/A \\ B"
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -122,7 +120,7 @@ diff --git "a/A \\ B" "b/A \\ B"
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -133,7 +131,7 @@ diff --git "a/A \\ B" "b/A \\ B"
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -144,7 +142,7 @@ diff --git "\\a/README.md" "\\b/README.md"
 --- "\\a/README.md"
 +++ "\\b/README.md"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -207,7 +205,7 @@ func TestParsePatch_singlefile(t *testing.T) {
 --- "\\a/README.md"
 +++ "\\b/README.md"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -226,7 +224,7 @@ func TestParsePatch_singlefile(t *testing.T) {
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -487,7 +485,7 @@ index 0000000..6bb8f39
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -503,7 +501,7 @@ index 0000000..6bb8f39
 --- "a/A \\ B"
 +++ "b/A \\ B"
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -519,7 +517,7 @@ index 0000000..6bb8f39
 --- "a/A \\ B"
 +++ b/A/B
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -535,7 +533,7 @@ index 0000000..6bb8f39
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release

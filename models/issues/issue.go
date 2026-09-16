@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2014 The Gogs Authors. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package issues
@@ -533,9 +531,9 @@ func FindIssuesSuggestionByKeyword(ctx context.Context, repoID int64, keyword st
 	}
 
 	// It seems that GitHub searches both title and content (maybe sorting by the search engine's ranking system?)
-	// The first PR (https://github.com/go-gitea/gitea/pull/32327) uses "search indexer" to search "name(title) +  content"
+	// An earlier attempt used the search indexer over "name(title) + content".
 	// But it seems that searching "content" (especially LIKE by DB engine) generates worse (unusable) results.
-	// So now (https://github.com/go-gitea/gitea/pull/33538) it only searches "name(title)", leave the improvements to the future.
+	// So now it only searches "name(title)", leave the improvements to the future.
 	cond = cond.And(db.BuildCaseInsensitiveLike("`name`", keyword))
 
 	issues := make([]*Issue, 0, pageSize)

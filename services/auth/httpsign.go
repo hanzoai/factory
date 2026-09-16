@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package auth
@@ -191,7 +190,7 @@ func VerifyCert(r *http.Request) (*asymkey_model.PublicKey, error) {
 		return publicKey, nil
 	}
 
-	// No public key matching a principal in the certificate is registered in gitea
+	// No public key matching a principal in the certificate is registered in forge
 	return nil, errors.New("no valid principal found")
 }
 

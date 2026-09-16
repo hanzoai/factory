@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package private
@@ -106,7 +105,7 @@ func RemoveLogger(ctx context.Context, logger, writer string) ResponseExtra {
 	return requestJSONClientMsg(req, "Removed")
 }
 
-// Processes return the current processes from this gitea instance
+// Processes return the current processes from this forge instance
 func Processes(ctx context.Context, out io.Writer, flat, noSystem, stacktraces, json bool, cancel string) ResponseExtra {
 	reqURL := internalURL(fmt.Sprintf("manager/processes?flat=%t&no-system=%t&stacktraces=%t&json=%t&cancel-pid=%s", flat, noSystem, stacktraces, json, url.QueryEscape(cancel)))
 

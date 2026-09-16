@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package issues
@@ -18,7 +17,7 @@ type IssueLockOptions struct {
 
 	// Reason is the doer-provided comment message for the locked issue
 	// GitHub doesn't support changing the "reasons" by config file, so GitHub has pre-defined "reason" enum values.
-	// Gitea is not like GitHub, it allows site admin to define customized "reasons" in the config file.
+	// Unlike GitHub, we allow the site admin to define customized "reasons" in the config file.
 	// So the API caller might not know what kind of "reasons" are valid, and the customized reasons are not translatable.
 	// To make things clear and simple: doer have the chance to use any reason they like, we do not do validation.
 	Reason string

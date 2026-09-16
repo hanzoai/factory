@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package markup
@@ -40,13 +39,13 @@ func TestRenderHelperMention(t *testing.T) {
 	req, err := http.NewRequest(http.MethodGet, "/", nil)
 	assert.NoError(t, err)
 	base := git_context.NewBaseContextForTest(httptest.NewRecorder(), req)
-	giteaCtx := git_context.NewWebContext(base, &contexttest.MockRender{}, nil)
+	gitCtx := git_context.NewWebContext(base, &contexttest.MockRender{}, nil)
 
-	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(giteaCtx, userPublic))
-	assert.False(t, FormalRenderHelperFuncs().IsUsernameMentionable(giteaCtx, userPrivate))
+	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(gitCtx, userPublic))
+	assert.False(t, FormalRenderHelperFuncs().IsUsernameMentionable(gitCtx, userPrivate))
 
-	giteaCtx.Doer, err = user.GetUserByName(t.Context(), userPrivate)
+	gitCtx.Doer, err = user.GetUserByName(t.Context(), userPrivate)
 	assert.NoError(t, err)
-	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(giteaCtx, userPublic))
-	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(giteaCtx, userPrivate))
+	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(gitCtx, userPublic))
+	assert.True(t, FormalRenderHelperFuncs().IsUsernameMentionable(gitCtx, userPrivate))
 }

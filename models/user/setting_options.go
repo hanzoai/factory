@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package user
@@ -19,10 +18,10 @@ const (
 
 	SettingsKeyCodeViewShowFileTree = "code_view.show_file_tree"
 
-	SettingsKeyEmailNotificationGiteaActions        = "email_notification.gitea_actions"
-	SettingEmailNotificationGiteaActionsAll         = "all"
-	SettingEmailNotificationGiteaActionsFailureOnly = "failure-only" // Default for actions email preference
-	SettingEmailNotificationGiteaActionsDisabled    = "disabled"
+	SettingsKeyEmailNotificationActions        = "email_notification.gitea_actions"
+	SettingEmailNotificationActionsAll         = "all"
+	SettingEmailNotificationActionsFailureOnly = "failure-only" // Default for actions email preference
+	SettingEmailNotificationActionsDisabled    = "disabled"
 
 	SettingsKeyActionsConfig = "actions.config"
 )

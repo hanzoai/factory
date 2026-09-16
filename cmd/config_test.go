@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -34,7 +33,7 @@ k3=v3
 	t.Run("OutputToNewWithEnv", func(t *testing.T) {
 		configNew := tmpDir + "/app-new.ini"
 		err := NewMainApp(AppVersion{}).Run(t.Context(), []string{
-			"./gitea", "--config", configOld,
+			"./forge", "--config", configOld,
 			"config", "edit-ini",
 			"--apply-env",
 			"--config-keep-keys", configTemplate,
@@ -59,7 +58,7 @@ KeY = val
 		// the legacy "environment-to-ini" (now a wrapper script) behavior:
 		// if no "--out", then "--in-place" must be used to overwrite the existing "--config" file
 		err := NewMainApp(AppVersion{}).Run(t.Context(), []string{
-			"./gitea", "config", "edit-ini",
+			"./forge", "config", "edit-ini",
 			"--apply-env",
 			"--config", configOld,
 		})
@@ -67,7 +66,7 @@ KeY = val
 
 		// simulate the "environment-to-ini" behavior with "--in-place"
 		err = NewMainApp(AppVersion{}).Run(t.Context(), []string{
-			"./gitea", "config", "edit-ini",
+			"./forge", "config", "edit-ini",
 			"--in-place",
 			"--apply-env",
 			"--config", configOld,

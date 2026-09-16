@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package webhook
@@ -56,11 +55,9 @@ func newPayload[T any](rc payloadConvertor[T], data []byte, event webhook_module
 		// previous code sometimes sent s.PullRequest(p.(*api.PullRequestPayload))
 		// however I couldn't find in notifier.go such a payload with an HookEvent***Comment event
 
-		// History (most recent first):
-		//  - refactored in https://github.com/go-gitea/gitea/pull/12310
-		//  - assertion added in https://github.com/go-gitea/gitea/pull/12046
-		//  - issue raised in https://github.com/go-gitea/gitea/issues/11940#issuecomment-645713996
-		//    > That's because for HookEventPullRequestComment event, some places use IssueCommentPayload and others use PullRequestPayload
+		// The assertion was added, and later refactored, after a report that for the
+		// HookEventPullRequestComment event some places use IssueCommentPayload and
+		// others use PullRequestPayload.
 
 		// In modules/actions/workflows.go:183 the type assertion is always payload.(*api.IssueCommentPayload)
 		return convertUnmarshalledJSON(rc.IssueComment, data)

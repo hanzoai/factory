@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -39,8 +38,8 @@ func TestDefaultCommand(t *testing.T) {
 		assert.NoError(t, cmd.Run(t.Context(), args))
 		assert.True(t, called)
 	}
-	test(t, []string{"./gitea"}, "", true)
-	test(t, []string{"./gitea", "test"}, "", true)
-	test(t, []string{"./gitea", "other"}, "other", false)
-	test(t, []string{"./gitea", "test", "extra"}, "extra", false)
+	test(t, []string{"./forge"}, "", true)
+	test(t, []string{"./forge", "test"}, "", true)
+	test(t, []string{"./forge", "other"}, "other", false)
+	test(t, []string{"./forge", "test", "extra"}, "extra", false)
 }

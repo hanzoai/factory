@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2018 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -22,7 +21,7 @@ func NewKeysCommand() *cli.Command {
 		Name:        "keys",
 		Usage:       "(internal) Should only be called by SSH server",
 		Hidden:      true, // internal commands shouldn't be visible
-		Description: "Queries the Hanzo Git database to get the authorized command for a given ssh key fingerprint",
+		Description: "Queries the Forge database to get the authorized command for a given ssh key fingerprint",
 		Before:      PrepareConsoleLoggerLevel(log.FATAL),
 		Action:      runKeys,
 		Flags: []cli.Flag{

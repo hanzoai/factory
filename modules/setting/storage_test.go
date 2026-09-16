@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -14,28 +13,28 @@ import (
 func Test_getStorageMultipleName(t *testing.T) {
 	iniStr := `
 [lfs]
-S3_BUCKET = gitea-lfs
+S3_BUCKET = test-lfs
 
 [attachment]
-S3_BUCKET = gitea-attachment
+S3_BUCKET = test-attachment
 
 [storage]
 STORAGE_TYPE = s3
-S3_BUCKET = gitea-storage
+S3_BUCKET = test-storage
 `
 	cfg, err := NewConfigProviderFromData(iniStr)
 	assert.NoError(t, err)
 
 	assert.NoError(t, loadAttachmentFrom(cfg))
-	assert.Equal(t, "gitea-attachment", Attachment.Storage.S3Config.Bucket)
+	assert.Equal(t, "test-attachment", Attachment.Storage.S3Config.Bucket)
 	assert.Equal(t, "attachments/", Attachment.Storage.S3Config.BasePath)
 
 	assert.NoError(t, loadLFSFrom(cfg))
-	assert.Equal(t, "gitea-lfs", LFS.Storage.S3Config.Bucket)
+	assert.Equal(t, "test-lfs", LFS.Storage.S3Config.Bucket)
 	assert.Equal(t, "lfs/", LFS.Storage.S3Config.BasePath)
 
 	assert.NoError(t, loadAvatarsFrom(cfg))
-	assert.Equal(t, "gitea-storage", Avatar.Storage.S3Config.Bucket)
+	assert.Equal(t, "test-storage", Avatar.Storage.S3Config.Bucket)
 	assert.Equal(t, "avatars/", Avatar.Storage.S3Config.BasePath)
 }
 
@@ -82,17 +81,17 @@ STORAGE_TYPE = lfs
 
 [storage.lfs]
 STORAGE_TYPE = s3
-S3_BUCKET = gitea-storage
+S3_BUCKET = test-storage
 `
 	cfg, err := NewConfigProviderFromData(iniStr)
 	assert.NoError(t, err)
 
 	assert.NoError(t, loadAttachmentFrom(cfg))
-	assert.Equal(t, "gitea-storage", Attachment.Storage.S3Config.Bucket)
+	assert.Equal(t, "test-storage", Attachment.Storage.S3Config.Bucket)
 	assert.Equal(t, "attachments/", Attachment.Storage.S3Config.BasePath)
 
 	assert.NoError(t, loadLFSFrom(cfg))
-	assert.Equal(t, "gitea-storage", LFS.Storage.S3Config.Bucket)
+	assert.Equal(t, "test-storage", LFS.Storage.S3Config.Bucket)
 	assert.Equal(t, "lfs/", LFS.Storage.S3Config.BasePath)
 }
 
@@ -212,16 +211,16 @@ func Test_getStorageInheritStorageTypeLocalPath(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage]
 STORAGE_TYPE = local
-PATH = /data/gitea
+PATH = /data/forge
 `, []testLocalStoragePathCase{
-		{loadAttachmentFrom, &Attachment.Storage, "/data/gitea/attachments"},
-		{loadLFSFrom, &LFS.Storage, "/data/gitea/lfs"},
-		{loadActionsFrom, &Actions.ArtifactStorage, "/data/gitea/actions_artifacts"},
-		{loadPackagesFrom, &Packages.Storage, "/data/gitea/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/repo-archive"},
-		{loadActionsFrom, &Actions.LogStorage, "/data/gitea/actions_log"},
-		{loadAvatarsFrom, &Avatar.Storage, "/data/gitea/avatars"},
-		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/gitea/repo-avatars"},
+		{loadAttachmentFrom, &Attachment.Storage, "/data/forge/attachments"},
+		{loadLFSFrom, &LFS.Storage, "/data/forge/lfs"},
+		{loadActionsFrom, &Actions.ArtifactStorage, "/data/forge/actions_artifacts"},
+		{loadPackagesFrom, &Packages.Storage, "/data/forge/packages"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/repo-archive"},
+		{loadActionsFrom, &Actions.LogStorage, "/data/forge/actions_log"},
+		{loadAvatarsFrom, &Avatar.Storage, "/data/forge/avatars"},
+		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/forge/repo-avatars"},
 	})
 }
 
@@ -246,19 +245,19 @@ func Test_getStorageInheritStorageTypeLocalPathOverride(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage]
 STORAGE_TYPE = local
-PATH = /data/gitea
+PATH = /data/forge
 
 [repo-archive]
-PATH = /data/gitea/the-archives-dir
+PATH = /data/forge/the-archives-dir
 `, []testLocalStoragePathCase{
-		{loadAttachmentFrom, &Attachment.Storage, "/data/gitea/attachments"},
-		{loadLFSFrom, &LFS.Storage, "/data/gitea/lfs"},
-		{loadActionsFrom, &Actions.ArtifactStorage, "/data/gitea/actions_artifacts"},
-		{loadPackagesFrom, &Packages.Storage, "/data/gitea/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/the-archives-dir"},
-		{loadActionsFrom, &Actions.LogStorage, "/data/gitea/actions_log"},
-		{loadAvatarsFrom, &Avatar.Storage, "/data/gitea/avatars"},
-		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/gitea/repo-avatars"},
+		{loadAttachmentFrom, &Attachment.Storage, "/data/forge/attachments"},
+		{loadLFSFrom, &LFS.Storage, "/data/forge/lfs"},
+		{loadActionsFrom, &Actions.ArtifactStorage, "/data/forge/actions_artifacts"},
+		{loadPackagesFrom, &Packages.Storage, "/data/forge/packages"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/the-archives-dir"},
+		{loadActionsFrom, &Actions.LogStorage, "/data/forge/actions_log"},
+		{loadAvatarsFrom, &Avatar.Storage, "/data/forge/avatars"},
+		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/forge/repo-avatars"},
 	})
 }
 
@@ -266,18 +265,18 @@ func Test_getStorageInheritStorageTypeLocalPathOverrideEmpty(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage]
 STORAGE_TYPE = local
-PATH = /data/gitea
+PATH = /data/forge
 
 [repo-archive]
 `, []testLocalStoragePathCase{
-		{loadAttachmentFrom, &Attachment.Storage, "/data/gitea/attachments"},
-		{loadLFSFrom, &LFS.Storage, "/data/gitea/lfs"},
-		{loadActionsFrom, &Actions.ArtifactStorage, "/data/gitea/actions_artifacts"},
-		{loadPackagesFrom, &Packages.Storage, "/data/gitea/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/repo-archive"},
-		{loadActionsFrom, &Actions.LogStorage, "/data/gitea/actions_log"},
-		{loadAvatarsFrom, &Avatar.Storage, "/data/gitea/avatars"},
-		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/gitea/repo-avatars"},
+		{loadAttachmentFrom, &Attachment.Storage, "/data/forge/attachments"},
+		{loadLFSFrom, &LFS.Storage, "/data/forge/lfs"},
+		{loadActionsFrom, &Actions.ArtifactStorage, "/data/forge/actions_artifacts"},
+		{loadPackagesFrom, &Packages.Storage, "/data/forge/packages"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/repo-archive"},
+		{loadActionsFrom, &Actions.LogStorage, "/data/forge/actions_log"},
+		{loadAvatarsFrom, &Avatar.Storage, "/data/forge/avatars"},
+		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/forge/repo-avatars"},
 	})
 }
 
@@ -285,19 +284,19 @@ func Test_getStorageInheritStorageTypeLocalRelativePathOverride(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage]
 STORAGE_TYPE = local
-PATH = /data/gitea
+PATH = /data/forge
 
 [repo-archive]
 PATH = the-archives-dir
 `, []testLocalStoragePathCase{
-		{loadAttachmentFrom, &Attachment.Storage, "/data/gitea/attachments"},
-		{loadLFSFrom, &LFS.Storage, "/data/gitea/lfs"},
-		{loadActionsFrom, &Actions.ArtifactStorage, "/data/gitea/actions_artifacts"},
-		{loadPackagesFrom, &Packages.Storage, "/data/gitea/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/the-archives-dir"},
-		{loadActionsFrom, &Actions.LogStorage, "/data/gitea/actions_log"},
-		{loadAvatarsFrom, &Avatar.Storage, "/data/gitea/avatars"},
-		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/gitea/repo-avatars"},
+		{loadAttachmentFrom, &Attachment.Storage, "/data/forge/attachments"},
+		{loadLFSFrom, &LFS.Storage, "/data/forge/lfs"},
+		{loadActionsFrom, &Actions.ArtifactStorage, "/data/forge/actions_artifacts"},
+		{loadPackagesFrom, &Packages.Storage, "/data/forge/packages"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/the-archives-dir"},
+		{loadActionsFrom, &Actions.LogStorage, "/data/forge/actions_log"},
+		{loadAvatarsFrom, &Avatar.Storage, "/data/forge/avatars"},
+		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/data/forge/repo-avatars"},
 	})
 }
 
@@ -305,13 +304,13 @@ func Test_getStorageInheritStorageTypeLocalPathOverride3(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage.repo-archive]
 STORAGE_TYPE = local
-PATH = /data/gitea/archives
+PATH = /data/forge/archives
 `, []testLocalStoragePathCase{
 		{loadAttachmentFrom, &Attachment.Storage, "/appdata/attachments"},
 		{loadLFSFrom, &LFS.Storage, "/appdata/lfs"},
 		{loadActionsFrom, &Actions.ArtifactStorage, "/appdata/actions_artifacts"},
 		{loadPackagesFrom, &Packages.Storage, "/appdata/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/archives"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/archives"},
 		{loadActionsFrom, &Actions.LogStorage, "/appdata/actions_log"},
 		{loadAvatarsFrom, &Avatar.Storage, "/appdata/avatars"},
 		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/appdata/repo-avatars"},
@@ -339,7 +338,7 @@ func Test_getStorageInheritStorageTypeLocalPathOverride4(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage.repo-archive]
 STORAGE_TYPE = local
-PATH = /data/gitea/archives
+PATH = /data/forge/archives
 
 [repo-archive]
 PATH = /tmp/gitea/archives
@@ -359,7 +358,7 @@ func Test_getStorageInheritStorageTypeLocalPathOverride5(t *testing.T) {
 	testLocalStoragePath(t, "/appdata", `
 [storage.repo-archive]
 STORAGE_TYPE = local
-PATH = /data/gitea/archives
+PATH = /data/forge/archives
 
 [repo-archive]
 `, []testLocalStoragePathCase{
@@ -367,7 +366,7 @@ PATH = /data/gitea/archives
 		{loadLFSFrom, &LFS.Storage, "/appdata/lfs"},
 		{loadActionsFrom, &Actions.ArtifactStorage, "/appdata/actions_artifacts"},
 		{loadPackagesFrom, &Packages.Storage, "/appdata/packages"},
-		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/gitea/archives"},
+		{loadRepoArchiveFrom, &RepoArchive.Storage, "/data/forge/archives"},
 		{loadActionsFrom, &Actions.LogStorage, "/appdata/actions_log"},
 		{loadAvatarsFrom, &Avatar.Storage, "/appdata/avatars"},
 		{loadRepoAvatarFrom, &RepoAvatar.Storage, "/appdata/repo-avatars"},

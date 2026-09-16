@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -440,8 +439,7 @@ func TestAPIPullReviewCommentResolveEndpoints(t *testing.T) {
 }
 
 func TestAPIPullReviewStayDismissed(t *testing.T) {
-	// This test against issue https://github.com/go-gitea/gitea/issues/28542
-	// where old reviews surface after a review request got dismissed.
+	// Regression test: old reviews used to surface again after a review request was dismissed.
 	defer tests.PrepareTestEnv(t)()
 	pullIssue := unittest.AssertExistsAndLoadBean(t, &issues_model.Issue{ID: 3})
 	assert.NoError(t, pullIssue.LoadAttributes(t.Context()))

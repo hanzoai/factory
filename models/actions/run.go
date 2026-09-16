@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package actions
@@ -341,7 +340,7 @@ func UpdateRun(ctx context.Context, run *ActionRun, cols ...string) error {
 	}
 	if affected == 0 {
 		return errors.New("run has changed")
-		// It's impossible that the run is not found, since Gitea never deletes runs.
+		// It's impossible that the run is not found, since Forge never deletes runs.
 	}
 
 	return nil

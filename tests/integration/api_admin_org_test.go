@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -29,7 +28,7 @@ func TestAPIAdminOrgCreate(t *testing.T) {
 			UserName:    "user2_org",
 			FullName:    "User2's organization",
 			Description: "This organization created by admin for user2",
-			Website:     "https://try.gitea.io",
+			Website:     "https://try.example.com",
 			Location:    "Shanghai",
 			Visibility:  "private",
 		}
@@ -58,7 +57,7 @@ func TestAPIAdminOrgCreate(t *testing.T) {
 			UserName:    "user2_org",
 			FullName:    "User2's organization",
 			Description: "This organization created by admin for user2",
-			Website:     "https://try.gitea.io",
+			Website:     "https://try.example.com",
 			Location:    "Shanghai",
 			Visibility:  "notvalid",
 		}
@@ -75,7 +74,7 @@ func TestAPIAdminOrgCreate(t *testing.T) {
 			UserName:    "user2_org",
 			FullName:    "User2's organization",
 			Description: "This organization created by admin for user2",
-			Website:     "https://try.gitea.io",
+			Website:     "https://try.example.com",
 			Location:    "Shanghai",
 			Visibility:  "public",
 		}

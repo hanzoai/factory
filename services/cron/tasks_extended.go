@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cron
@@ -148,7 +147,7 @@ func registerUpdateGitChecker() {
 	RegisterTaskFatal("update_checker", &UpdateCheckerConfig{
 		BaseConfig: BaseConfig{
 			// Off by default: our releases ship via the hanzoai/git CR pipeline,
-			// not upstream's dl.gitea.com feed — phoning it would compare against
+			// not upstream's dl.example.com feed — phoning it would compare against
 			// the WRONG product's versions (and leak telemetry upstream).
 			Enabled:    false,
 			RunAtStart: false,

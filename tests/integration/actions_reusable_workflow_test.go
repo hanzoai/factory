@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -138,7 +137,7 @@ jobs:
     with:
       str_input: 'from_caller_job2'
       num_input: ${{ 2.3e2 }}
-      bool_input: ${{ gitea.event_name == 'push' }}
+      bool_input: ${{ forge.event_name == 'push' }}
       parent_var: ${{ vars.myvar }}
       needs_out: ${{ needs.caller_job1.outputs.prepared }}
     secrets:

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -35,7 +34,7 @@ func TestAPIListLicenseTemplates(t *testing.T) {
 func TestAPIGetLicenseTemplateInfo(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 
-	// If Gitea has for some reason no License templates, we need to skip this test
+	// If Forge has for some reason no License templates, we need to skip this test
 	if len(repo_module.Licenses) == 0 {
 		return
 	}

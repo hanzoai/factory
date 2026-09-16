@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package actions
@@ -69,7 +68,7 @@ func IsDefaultBranchWorkflow(triggedEvent webhook_module.HookEventType) bool {
 	return false
 }
 
-// canGithubEventMatch check if the input Github event can match any Gitea event.
+// canGithubEventMatch check if the input Github event can match any Forge event.
 func canGithubEventMatch(eventName string, triggedEvent webhook_module.HookEventType) bool {
 	switch eventName {
 	case GithubEventRegistryPackage:

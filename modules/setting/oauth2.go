@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -13,11 +12,11 @@ import (
 	"github.com/hanzoai/git/modules/log"
 )
 
-// OAuth2UsernameType is enum describing the way gitea generates its 'username' from oauth2 data
+// OAuth2UsernameType is enum describing the way forge generates its 'username' from oauth2 data
 type OAuth2UsernameType string
 
 const (
-	OAuth2UsernameUserid            OAuth2UsernameType = "userid"             // use user id (sub) field as gitea's username
+	OAuth2UsernameUserid            OAuth2UsernameType = "userid"             // use user id (sub) field as forge's username
 	OAuth2UsernameNickname          OAuth2UsernameType = "nickname"           // use nickname field
 	OAuth2UsernameEmail             OAuth2UsernameType = "email"              // use email field
 	OAuth2UsernamePreferredUsername OAuth2UsernameType = "preferred_username" // use preferred_username field

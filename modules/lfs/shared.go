@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package lfs
@@ -20,7 +19,7 @@ const (
 	// UserAgentHeader Add User-Agent for our self-implemented lfs client,
 	// and the version is consistent with the latest version of git lfs can be avoided incompatibilities.
 	// Some lfs servers check the "git-lfs/<version>" part, so only the product name in parentheses is ours.
-	UserAgentHeader = "git-lfs/3.6.0 (Hanzo Git)"
+	UserAgentHeader = "git-lfs/3.6.0 (Forge)"
 )
 
 // BatchRequest contains multiple requests processed in one batch operation.

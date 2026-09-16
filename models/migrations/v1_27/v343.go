@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package v1_27
@@ -8,11 +7,11 @@ import (
 	"github.com/hanzoai/git/models/db"
 )
 
-// RenameGiteaThemesToHanzo maps stored user theme selections onto the renamed
+// RenameBuiltinThemes maps stored user theme selections onto the renamed
 // built-in themes (theme-gitea-* → theme-hanzo-*). Without this, every user
 // who explicitly picked a theme would silently fall back to the default when
 // the old theme name stops resolving.
-func RenameGiteaThemesToHanzo(x db.EngineMigration) error {
+func RenameBuiltinThemes(x db.EngineMigration) error {
 	for _, m := range []struct{ old, new string }{
 		{"gitea-auto", "hanzo-auto"},
 		{"gitea-dark", "hanzo-dark"},

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package misc
@@ -12,11 +11,11 @@ import (
 	"github.com/hanzoai/git/services/context"
 )
 
-// Version shows the version of the Hanzo Git server
+// Version shows the version of the Forge server
 func Version(ctx *context.APIContext) {
 	// swagger:operation GET /version miscellaneous getVersion
 	// ---
-	// summary: Returns the version of the Hanzo Git application
+	// summary: Returns the version of the Forge application
 	// produces:
 	// - application/json
 	// responses:

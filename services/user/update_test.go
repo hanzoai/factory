@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package user
@@ -34,7 +33,7 @@ func TestUpdateUser(t *testing.T) {
 	opts := &UpdateOptions{
 		KeepEmailPrivate:             optional.Some(false),
 		FullName:                     optional.Some("Changed Name"),
-		Website:                      optional.Some("https://gitea.com/"),
+		Website:                      optional.Some("https://example.com/"),
 		Location:                     optional.Some("location"),
 		Description:                  optional.Some("description"),
 		AllowGitHook:                 optional.Some(true),

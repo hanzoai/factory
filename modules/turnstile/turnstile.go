@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package turnstile
@@ -18,7 +17,7 @@ import (
 	"github.com/hanzoai/git/modules/util"
 )
 
-// httpClient returns an HTTP client that honors Gitea's proxy configuration.
+// httpClient returns an HTTP client that honors our proxy configuration.
 var httpClient = util.OnceValue[*http.Client]{
 	Func: func() *http.Client {
 		transport := http.DefaultTransport.(*http.Transport).Clone()

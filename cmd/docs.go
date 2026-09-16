@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -18,7 +17,7 @@ func newDocsCommand() *cli.Command {
 	return &cli.Command{
 		Name:        "docs",
 		Usage:       "Output CLI documentation",
-		Description: "A command to output Hanzo Git's CLI documentation, optionally to a file.",
+		Description: "A command to output Forge's CLI documentation, optionally to a file.",
 		Action:      runDocs,
 		Flags: []cli.Flag{
 			&cli.BoolFlag{

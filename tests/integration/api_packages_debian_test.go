@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -31,7 +30,7 @@ func TestPackageDebian(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
 
-	packageName := "gitea"
+	packageName := "forge"
 	packageVersion := "1.0.3"
 	packageVersion2 := "1.0.4"
 	packageDescription := "Package Description"
@@ -62,7 +61,7 @@ func TestPackageDebian(t *testing.T) {
 		return &buf
 	}
 
-	distributions := []string{"test", "gitea"}
+	distributions := []string{"test", "forge"}
 	components := []string{"main", "stable"}
 	architectures := []string{"all", "amd64"}
 

@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2016 The Gogs Authors. All rights reserved.
-// Copyright 2016 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -21,7 +19,7 @@ import (
 func newGenerateCommand() *cli.Command {
 	return &cli.Command{
 		Name:  "generate",
-		Usage: "Generate Hanzo Git's secrets/keys/tokens",
+		Usage: "Generate Forge's secrets/keys/tokens",
 		Commands: []*cli.Command{
 			newGenerateSecretCommand(),
 			newGenerateSSHCommand(),

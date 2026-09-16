@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -15,7 +14,7 @@ const exampleDiff = `diff --git a/README.md b/README.md
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release
@@ -165,7 +164,7 @@ func ExampleCutDiffAroundLine() {
 --- a/README.md
 +++ b/README.md
 @@ -1,3 +1,6 @@
- # gitea-github-migrator
+ # forge-github-migrator
 +
 + Build Status
 - Latest Release

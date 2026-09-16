@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -25,10 +24,10 @@ func TestPackageGo(t *testing.T) {
 
 	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
 
-	packageName := "gitea.com/go-gitea/gitea"
+	packageName := "example.com/hanzoai/git"
 	packageVersion := "v0.0.1"
 	packageVersion2 := "v0.0.2"
-	goModContent := `module "gitea.com/go-gitea/gitea"`
+	goModContent := `module "example.com/hanzoai/git"`
 
 	url := fmt.Sprintf("/v1/packages/%s/go", user.Name)
 

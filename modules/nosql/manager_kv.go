@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package nosql
@@ -222,7 +221,7 @@ func getKVOptions(uri *url.URL) *kv.UniversalOptions {
 		if db, err := strconv.Atoi(uri.Path[1:]); err == nil {
 			opts.DB = db
 		} else {
-			log.Error("Provided database identifier '%s' is not a valid integer. Hanzo Git will ignore this option.", uri.Path)
+			log.Error("Provided database identifier '%s' is not a valid integer. Forge will ignore this option.", uri.Path)
 		}
 	}
 

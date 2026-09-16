@@ -1,14 +1,13 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
 
 // Global settings
 var (
-	// RunUser is the OS user that Gitea is running as. ini:"RUN_USER"
+	// RunUser is the OS user that the server is running as. ini:"RUN_USER"
 	RunUser string
-	// RunMode is the running mode of Gitea, it only accepts two values: "dev" and "prod".
+	// RunMode is the running mode of Forge, it only accepts two values: "dev" and "prod".
 	// Non-dev values will be replaced by "prod". ini: "RUN_MODE"
 	RunMode string
 	// IsProd is true if RunMode is not "dev"

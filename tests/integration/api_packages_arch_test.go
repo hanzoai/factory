@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -289,12 +288,12 @@ license = MIT`)
 		assert.NoError(t, err)
 		assert.Len(t, content, 2)
 
-		_, has := content["gitea-test-1.0.0/desc"]
+		_, has := content["forge-test-1.0.0/desc"]
 		assert.False(t, has)
-		_, has = content["gitea-test-1.0.1/desc"]
+		_, has = content["forge-test-1.0.1/desc"]
 		assert.True(t, has)
 
-		req = NewRequest(t, "DELETE", rootURL+"/gitea-test/1.0.1/aarch64").
+		req = NewRequest(t, "DELETE", rootURL+"/forge-test/1.0.1/aarch64").
 			AddBasicAuth(user.Name)
 		MakeRequest(t, req, http.StatusNoContent)
 
@@ -303,7 +302,7 @@ license = MIT`)
 		content, err = test.ReadAllTarGzContent(resp.Body)
 		assert.NoError(t, err)
 		assert.Len(t, content, 2)
-		_, has = content["gitea-test-1.0.0/desc"]
+		_, has = content["forge-test-1.0.0/desc"]
 		assert.True(t, has)
 	})
 }

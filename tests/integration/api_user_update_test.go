@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -20,7 +19,7 @@ func TestAPIUpdateUser(t *testing.T) {
 	token := getTokenForLoggedInUser(t, session, auth_model.AccessTokenScopeWriteUser)
 
 	req := NewRequestWithJSON(t, "PATCH", "/v1/user/settings", map[string]string{
-		"website": "https://gitea.com",
+		"website": "https://example.com",
 	}).AddTokenAuth(token)
 	MakeRequest(t, req, http.StatusOK)
 }

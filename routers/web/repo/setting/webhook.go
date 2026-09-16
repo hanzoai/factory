@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2015 The Gogs Authors. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -148,7 +146,7 @@ func WebhooksNew(ctx *context.Context) {
 	}
 	if hookType == "discord" {
 		ctx.Data["DiscordHook"] = map[string]any{
-			"Username": "Hanzo Git",
+			"Username": "Forge",
 		}
 	}
 	ctx.Data["BaseLink"] = orCtx.LinkNew
@@ -316,12 +314,12 @@ func editWebhook(ctx *context.Context, params webhookParams) {
 	ctx.Redirect(fmt.Sprintf("%s/%d", orCtx.Link, w.ID))
 }
 
-// NativeHooksNewPost response for creating Hanzo Git webhook
+// NativeHooksNewPost response for creating Forge webhook
 func NativeHooksNewPost(ctx *context.Context) {
 	createWebhook(ctx, gitHookParams(ctx))
 }
 
-// NativeHooksEditPost response for editing Hanzo Git webhook
+// NativeHooksEditPost response for editing Forge webhook
 func NativeHooksEditPost(ctx *context.Context) {
 	editWebhook(ctx, gitHookParams(ctx))
 }

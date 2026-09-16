@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package process
@@ -15,7 +14,7 @@ var (
 	NoneProcessType    = "none"
 )
 
-// process represents a working process inheriting from Gitea.
+// process represents a working process inheriting from Forge.
 type process struct {
 	PID         IDType // Process ID, not system one.
 	ParentPID   IDType

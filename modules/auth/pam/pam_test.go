@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 //go:build pam
@@ -13,7 +12,7 @@ import (
 )
 
 func TestPamAuth(t *testing.T) {
-	result, err := Auth("gitea", "user1", "false-pwd")
+	result, err := Auth("forge", "user1", "false-pwd")
 	assert.Error(t, err)
 	assert.EqualError(t, err, "Authentication failure")
 	assert.Empty(t, result)

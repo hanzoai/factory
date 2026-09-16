@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -26,10 +25,10 @@ func TestDoctorRun(t *testing.T) {
 	app := &cli.Command{
 		Commands: []*cli.Command{newDoctorCheckCommand()},
 	}
-	err := app.Run(t.Context(), []string{"./gitea", "check", "--run", "test-check"})
+	err := app.Run(t.Context(), []string{"./forge", "check", "--run", "test-check"})
 	assert.NoError(t, err)
-	err = app.Run(t.Context(), []string{"./gitea", "check", "--run", "no-such"})
+	err = app.Run(t.Context(), []string{"./forge", "check", "--run", "no-such"})
 	assert.ErrorContains(t, err, `unknown checks: "no-such"`)
-	err = app.Run(t.Context(), []string{"./gitea", "check", "--run", "test-check,no-such"})
+	err = app.Run(t.Context(), []string{"./forge", "check", "--run", "test-check,no-such"})
 	assert.ErrorContains(t, err, `unknown checks: "no-such"`)
 }

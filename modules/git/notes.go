@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -12,7 +11,7 @@ import (
 	"github.com/hanzoai/git/modules/log"
 )
 
-// NotesRef is the git ref where Gitea will look for git-notes data.
+// NotesRef is the git ref where we will look for git-notes data.
 // The value ("refs/notes/commits") is the default ref used by git-notes.
 const NotesRef = "refs/notes/commits"
 

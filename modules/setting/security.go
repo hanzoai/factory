@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -29,29 +28,29 @@ var Security = struct {
 }
 
 var (
-	InstallLock                        bool
-	SecretKey                          string
-	InternalToken                      string // internal access token
-	LogInRememberDays                  int
-	CookieRememberName                 string
-	ReverseProxyAuthUser               string
-	ReverseProxyAuthEmail              string
-	ReverseProxyAuthFullName           string
-	ReverseProxyLimit                  int
-	ReverseProxyLogoutRedirect         string
-	ReverseProxyTrustedProxies         []string
-	MinPasswordLength                  int
-	ImportLocalPaths                   bool
-	DisableGitHooks                    = true
-	DisableWebhooks                    bool
-	OnlyAllowPushIfGiteaEnvironmentSet bool
-	PasswordComplexity                 []string
-	PasswordHashAlgo                   string
-	PasswordCheckPwn                   bool
-	SuccessfulTokensCacheSize          int
-	DisableQueryAuthToken              bool
-	RecordUserSignupMetadata           = false
-	TwoFactorAuthEnforced              = false
+	InstallLock                   bool
+	SecretKey                     string
+	InternalToken                 string // internal access token
+	LogInRememberDays             int
+	CookieRememberName            string
+	ReverseProxyAuthUser          string
+	ReverseProxyAuthEmail         string
+	ReverseProxyAuthFullName      string
+	ReverseProxyLimit             int
+	ReverseProxyLogoutRedirect    string
+	ReverseProxyTrustedProxies    []string
+	MinPasswordLength             int
+	ImportLocalPaths              bool
+	DisableGitHooks               = true
+	DisableWebhooks               bool
+	OnlyAllowPushIfEnvironmentSet bool
+	PasswordComplexity            []string
+	PasswordHashAlgo              string
+	PasswordCheckPwn              bool
+	SuccessfulTokensCacheSize     int
+	DisableQueryAuthToken         bool
+	RecordUserSignupMetadata      = false
+	TwoFactorAuthEnforced         = false
 )
 
 // loadSecret load the secret from ini by uriKey or verbatimKey, only one of them could be set
@@ -120,8 +119,7 @@ func loadSecurityFrom(rootCfg ConfigProvider) {
 	LogInRememberDays = sec.Key("LOGIN_REMEMBER_DAYS").MustInt(31)
 	SecretKey = loadSecret(sec, "SECRET_KEY_URI", "SECRET_KEY")
 	if SecretKey == "" {
-		// FIXME: https://github.com/go-gitea/gitea/issues/16832
-		// Until it supports rotating an existing secret key, we shouldn't move users off of the widely used default value
+		// FIXME: until we can rotate an existing secret key, we shouldn't move users off of the widely used default value
 		SecretKey = "!#@FDEWREWR&*("
 	}
 
@@ -142,7 +140,7 @@ func loadSecurityFrom(rootCfg ConfigProvider) {
 	ImportLocalPaths = sec.Key("IMPORT_LOCAL_PATHS").MustBool(false)
 	DisableGitHooks = sec.Key("DISABLE_GIT_HOOKS").MustBool(true)
 	DisableWebhooks = sec.Key("DISABLE_WEBHOOKS").MustBool(false)
-	OnlyAllowPushIfGiteaEnvironmentSet = sec.Key("ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET").MustBool(true)
+	OnlyAllowPushIfEnvironmentSet = sec.Key("ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET").MustBool(true)
 
 	// Ensure that the provided default hash algorithm is a valid hash algorithm
 	var algorithm *hash.PasswordHashAlgorithm
@@ -173,7 +171,7 @@ func loadSecurityFrom(rootCfg ConfigProvider) {
 
 	InternalToken = loadSecret(sec, "INTERNAL_TOKEN_URI", "INTERNAL_TOKEN")
 	if InstallLock && InternalToken == "" {
-		// if Gitea has been installed but the InternalToken hasn't been generated (upgrade from an old release), we should generate
+		// if the server has been installed but the InternalToken hasn't been generated (upgrade from an old release), we should generate
 		// some users do cluster deployment, they still depend on this auto-generating behavior.
 		generateSaveInternalToken(rootCfg)
 	}
@@ -199,6 +197,6 @@ func loadSecurityFrom(rootCfg ConfigProvider) {
 
 	// warn if the setting is set to false explicitly
 	if sectionHasDisableQueryAuthToken && !DisableQueryAuthToken {
-		log.Warn("Enabling Query API Auth tokens is not recommended. DISABLE_QUERY_AUTH_TOKEN will default to true in gitea 1.23 and will be removed in gitea 1.24.")
+		log.Warn("Enabling Query API Auth tokens is not recommended. DISABLE_QUERY_AUTH_TOKEN defaults to true and support for it will be removed.")
 	}
 }

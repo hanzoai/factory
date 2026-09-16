@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -29,7 +28,7 @@ func Notifications(ctx *context.Context) {
 	ctx.Data["PageIsSettingsNotifications"] = true
 	ctx.Data["EmailNotificationsPreference"] = ctx.Doer.EmailNotificationsPreference
 
-	actionsEmailPref, err := user_model.GetUserSetting(ctx, ctx.Doer.ID, user_model.SettingsKeyEmailNotificationGiteaActions, user_model.SettingEmailNotificationGiteaActionsFailureOnly)
+	actionsEmailPref, err := user_model.GetUserSetting(ctx, ctx.Doer.ID, user_model.SettingsKeyEmailNotificationActions, user_model.SettingEmailNotificationActionsFailureOnly)
 	if err != nil {
 		ctx.ServerError("GetUserSetting", err)
 		return
@@ -66,7 +65,7 @@ func NotificationsEmailPost(ctx *context.Context) {
 	ctx.Redirect(setting.AppSubURL + "/user/settings/notifications")
 }
 
-// NotificationsActionsEmailPost set user's email notification preference on Gitea Actions
+// NotificationsActionsEmailPost set user's email notification preference on Actions
 func NotificationsActionsEmailPost(ctx *context.Context) {
 	if !setting.Actions.Enabled || unit.TypeActions.UnitGlobalDisabled() {
 		ctx.NotFound(nil)
@@ -74,14 +73,14 @@ func NotificationsActionsEmailPost(ctx *context.Context) {
 	}
 
 	preference := ctx.FormString("preference")
-	if !(preference == user_model.SettingEmailNotificationGiteaActionsAll ||
-		preference == user_model.SettingEmailNotificationGiteaActionsDisabled ||
-		preference == user_model.SettingEmailNotificationGiteaActionsFailureOnly) {
+	if !(preference == user_model.SettingEmailNotificationActionsAll ||
+		preference == user_model.SettingEmailNotificationActionsDisabled ||
+		preference == user_model.SettingEmailNotificationActionsFailureOnly) {
 		ctx.Flash.Error(ctx.Tr("invalid_data", preference))
 		ctx.Redirect(setting.AppSubURL + "/user/settings/notifications")
 		return
 	}
-	if err := user_model.SetUserSetting(ctx, ctx.Doer.ID, user_model.SettingsKeyEmailNotificationGiteaActions, preference); err != nil {
+	if err := user_model.SetUserSetting(ctx, ctx.Doer.ID, user_model.SettingsKeyEmailNotificationActions, preference); err != nil {
 		ctx.ServerError("SetUserSetting", err)
 		return
 	}

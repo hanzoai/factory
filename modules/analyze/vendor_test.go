@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package analyze
@@ -37,7 +36,7 @@ func TestIsVendor(t *testing.T) {
 		{"a/dasdocs/_build-vsdoc.js", true},
 		{"a/dasdocs/_build-vsdoc.j", false},
 
-		// Override: Git/GitHub/Gitea-related paths should NOT be detected as vendored
+		// Override: Git/GitHub/Forge-related paths should NOT be detected as vendored
 		{".gitignore", false},
 		{".gitattributes", false},
 		{".gitmodules", false},

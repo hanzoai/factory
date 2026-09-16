@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package auth_test
@@ -47,7 +46,7 @@ func TestDumpAuthSource(t *testing.T) {
 	}
 	require.NoError(t, auth_model.CreateSource(t.Context(), source))
 
-	// intentionally test the "dump" to make sure the dumped JSON is correct: https://github.com/go-gitea/gitea/pull/16847
+	// intentionally test the "dump" to make sure the dumped JSON is correct
 	sb := &strings.Builder{}
 	require.NoError(t, unittest.GetXORMEngine().DumpTables([]*schemas.Table{authSourceSchema}, sb))
 	// the dumped SQL is something like:

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package markup
@@ -24,7 +23,7 @@ func emailAddressProcessor(ctx *RenderContext, node *html.Node) {
 			nextByte = node.Data[m[3]]
 		}
 		if strings.IndexByte(":/", nextByte) != -1 {
-			// for cases: "git@gitea.com:owner/repo.git", "https://git@gitea.com/owner/repo.git"
+			// for cases: "git@example.com:owner/repo.git", "https://git@example.com/owner/repo.git"
 			return
 		}
 		mail := node.Data[m[2]:m[3]]

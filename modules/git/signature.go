@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2015 The Gogs Authors. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -36,7 +34,7 @@ func parseSignatureFromCommitLine(line string) *Signature {
 			sig.When = time.Unix(seconds, 0).In(tzTime.Location())
 		}
 	} else {
-		// the old gitea code tried to parse the date in a few different formats, but it's not clear why.
+		// the old forge code tried to parse the date in a few different formats, but it's not clear why.
 		// according to public document, only the standard format "timestamp timezone" could be found, so drop other formats.
 		log.Error("suspicious commit line format: %q", line)
 		for _, fmt := range []string{ /*"Mon Jan _2 15:04:05 2006 -0700"*/ } {

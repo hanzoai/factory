@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package unittest
@@ -47,7 +46,7 @@ type MockServerOptions struct {
 // default run (no token) works offline.
 //
 //	token := os.Getenv("GIT_TOKEN")
-//	mock := NewMockWebServer(t, "https://gitea.com", fixtureDir, token != "")
+//	mock := NewMockWebServer(t, "https://example.com", fixtureDir, token != "")
 func NewMockWebServer(t *testing.T, liveServerBaseURL, testDataDir string, liveMode bool, opts ...MockServerOptions) *httptest.Server {
 	t.Helper()
 

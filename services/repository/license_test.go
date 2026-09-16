@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package repository
@@ -29,7 +28,7 @@ func Test_detectLicense(t *testing.T) {
 		},
 		{
 			name: "no detected license",
-			arg:  "Copyright (c) 2023 Gitea",
+			arg:  "Copyright (c) 2023 Forge",
 			want: nil,
 		},
 	}
@@ -37,9 +36,9 @@ func Test_detectLicense(t *testing.T) {
 	require.NoError(t, repo_module.LoadRepoConfig())
 	for _, licenseName := range repo_module.Licenses {
 		license, err := repo_module.GetLicense(licenseName, &repo_module.LicenseValues{
-			Owner: "Gitea",
-			Email: "teabot@gitea.io",
-			Repo:  "gitea",
+			Owner: "Forge",
+			Email: "teabot@example.org",
+			Repo:  "forge",
 			Year:  "2024",
 		})
 		assert.NoError(t, err)

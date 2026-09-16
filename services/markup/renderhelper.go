@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package markup
@@ -22,14 +21,14 @@ func FormalRenderHelperFuncs() *markup.RenderHelperFuncs {
 				return false
 			}
 
-			giteaCtx := git_context.GetWebContext(ctx)
-			if giteaCtx == nil {
+			gitCtx := git_context.GetWebContext(ctx)
+			if gitCtx == nil {
 				// when using general context, use user's visibility to check
 				return mentionedUser.Visibility.IsPublic()
 			}
 
-			// when using gitea context (web context), use user's visibility and user's permission to check
-			return user.IsUserVisibleToViewer(giteaCtx, mentionedUser, giteaCtx.Doer)
+			// when using forge context (web context), use user's visibility and user's permission to check
+			return user.IsUserVisibleToViewer(gitCtx, mentionedUser, gitCtx.Doer)
 		},
 	}
 }

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2016 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package auth_test
@@ -33,7 +32,7 @@ func TestNewAccessToken(t *testing.T) {
 }
 
 func TestAccessTokenByNameExists(t *testing.T) {
-	name := "Token Gitea"
+	name := "Token Forge"
 
 	assert.NoError(t, unittest.PrepareTestDatabase())
 	token := &auth_model.AccessToken{

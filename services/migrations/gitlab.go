@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package migrations
@@ -683,7 +682,7 @@ func (g *GitlabDownloader) GetPullRequests(ctx context.Context, page, perPage in
 			awardPage++
 		}
 
-		// Generate new PR Numbers by the known Issue Numbers, because they share the same number space in Gitea, but they are independent in Gitlab
+		// Generate new PR Numbers by the known Issue Numbers, because they share the same number space in Forge, but they are independent in Gitlab
 		newPRNumber := g.iidResolver.generatePullRequestNumber(pr.IID)
 
 		allPRs = append(allPRs, &base.PullRequest{

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package maven
@@ -16,14 +15,14 @@ import (
 )
 
 const (
-	groupID              = "org.gitea"
+	groupID              = "org.forge"
 	artifactID           = "my-project"
 	version              = "1.0.1"
-	name                 = "My Gitea Project"
+	name                 = "My Forge Project"
 	description          = "Package Description"
-	projectURL           = "https://gitea.io"
+	projectURL           = "https://example.org"
 	license              = "MIT"
-	dependencyGroupID    = "org.gitea.core"
+	dependencyGroupID    = "org.forge.core"
 	dependencyArtifactID = "git"
 	dependencyVersion    = "5.0.0"
 )

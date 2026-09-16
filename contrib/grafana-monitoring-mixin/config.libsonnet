@@ -1,52 +1,50 @@
 {
   _config+:: {
     local c = self,
-    dashboardNamePrefix: 'Gitea',
-    dashboardTags: ['gitea'],
+    dashboardNamePrefix: 'Forge',
+    dashboardTags: ['forge'],
     dashboardPeriod: 'now-1h',
     dashboardTimezone: 'default',
     dashboardRefresh: '1m',
 
-    // please see https://docs.gitea.com/administration/config-cheat-sheet#metrics-metrics
-    // Show issue by repository metrics with format gitea_issues_by_repository{repository="org/repo"} 5.
-    // Requires Gitea 1.16.0 with ENABLED_ISSUE_BY_REPOSITORY set to true.
+    // Show issue by repository metrics with format git_issues_by_repository{repository="org/repo"} 5.
+    // Requires ENABLED_ISSUE_BY_REPOSITORY set to true.
     showIssuesByRepository: true,
-    // Show graphs for issue by label metrics with format gitea_issues_by_label{label="bug"} 2.
-    // Requires Gitea 1.16.0 with ENABLED_ISSUE_BY_LABEL set to true.
+    // Show graphs for issue by label metrics with format git_issues_by_label{label="bug"} 2.
+    // Requires ENABLED_ISSUE_BY_LABEL set to true.
     showIssuesByLabel: true,
 
-    // Requires Gitea 1.16.0.
     showIssuesOpenClose: true,
 
     // add or remove metrics from dashboard
-    giteaStatMetrics:
+    statMetrics:
       [
         {
-          name: 'gitea_organizations',
+          name: 'git_organizations',
           description: 'Organizations',
         },
         {
-          name: 'gitea_teams',
+          name: 'git_teams',
           description: 'Teams',
         },
         {
-          name: 'gitea_users',
+          name: 'git_users',
           description: 'Users',
         },
         {
-          name: 'gitea_repositories',
+          name: 'git_repositories',
           description: 'Repositories',
         },
         {
-          name: 'gitea_milestones',
+          name: 'git_milestones',
           description: 'Milestones',
         },
         {
-          name: 'gitea_stars',
+          name: 'git_stars',
           description: 'Stars',
         },
         {
-          name: 'gitea_releases',
+          name: 'git_releases',
           description: 'Releases',
         },
       ]
@@ -54,17 +52,17 @@
       if c.showIssuesOpenClose then
         [
           {
-            name: 'gitea_issues_open',
+            name: 'git_issues_open',
             description: 'Issues opened',
           },
           {
-            name: 'gitea_issues_closed',
+            name: 'git_issues_closed',
             description: 'Issues closed',
           },
         ] else
         [
           {
-            name: 'gitea_issues',
+            name: 'git_issues',
             description: 'Issues',
           },
         ],

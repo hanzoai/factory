@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2015 The Gogs Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -100,9 +99,9 @@ func (err *ErrPushRejected) GenerateMessage() {
 	// The stderr is like this:
 	//
 	// > remote: error: push is rejected .....
-	// > To /work/gitea/tests/integration/gitea-integration-sqlite/gitea-repositories/user2/repo1.git
+	// > To /srv/data/repositories/user2/repo1.git
 	// >  ! [remote rejected] 44e67c77559211d21b630b902cdcc6ab9d4a4f51 -> develop (pre-receive hook declined)
-	// > error: failed to push some refs to '/work/gitea/tests/integration/gitea-integration-sqlite/gitea-repositories/user2/repo1.git'
+	// > error: failed to push some refs to '/srv/data/repositories/user2/repo1.git'
 	//
 	// The local message contains sensitive information, so we only need the remote message
 	const prefixRemote = "remote: "

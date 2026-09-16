@@ -1,6 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2015 The Gogs Authors. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package git
@@ -94,7 +92,7 @@ func parseGitVersionLine(s string) (*version.Version, error) {
 	// versionString can be:
 	// * "2.5.3"
 	// * "2.29.3.windows.1"
-	// * "2.28.0.618.gf4bc123cb7": https://github.com/go-gitea/gitea/issues/12731
+	// * "2.28.0.618.gf4bc123cb7"
 	versionString := fields[2]
 	versionFields := strings.Split(versionString, ".")
 	if len(versionFields) > 3 {
@@ -128,17 +126,17 @@ func ensureGitVersion() error {
 				moreHint = "get git: https://git-scm.com/downloads/linux and https://ius.io"
 			}
 		}
-		return fmt.Errorf("installed git version %q is not supported, Hanzo Git requires git version >= %q, %s", DefaultFeatures().gitVersion.Original(), RequiredVersion, moreHint)
+		return fmt.Errorf("installed git version %q is not supported, Forge requires git version >= %q, %s", DefaultFeatures().gitVersion.Original(), RequiredVersion, moreHint)
 	}
 
 	if err := checkGitVersionCompatibility(DefaultFeatures().gitVersion); err != nil {
-		return fmt.Errorf("installed git version %s has a known compatibility issue with Hanzo Git: %w, please upgrade (or downgrade) git", DefaultFeatures().gitVersion.String(), err)
+		return fmt.Errorf("installed git version %s has a known compatibility issue with Forge: %w, please upgrade (or downgrade) git", DefaultFeatures().gitVersion.String(), err)
 	}
 	return nil
 }
 
 // InitSimple initializes git module with a very simple step, no config changes, no global command arguments.
-// This method doesn't change anything to filesystem. At the moment, it is only used by some Hanzo Git sub-commands.
+// This method doesn't change anything to filesystem. At the moment, it is only used by some Forge sub-commands.
 func InitSimple() error {
 	if setting.Git.HomePath == "" {
 		return errors.New("unable to init Git's HomeDir, incorrect initialization of the setting and git modules")

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package tempdir
@@ -15,7 +14,7 @@ import (
 
 type TempDir struct {
 	// base is the base directory for temporary files, it must exist before accessing and won't be created automatically.
-	// for example: base="/system-tmpdir", sub="gitea-tmp"
+	// for example: base="/system-tmpdir", sub="forge-tmp"
 	base, sub string
 }
 

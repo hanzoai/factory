@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -17,8 +16,8 @@ import (
 func newManagerCommand() *cli.Command {
 	return &cli.Command{
 		Name:        "manager",
-		Usage:       "Manage the running Hanzo Git process",
-		Description: "This is a command for managing the running Hanzo Git process",
+		Usage:       "Manage the running Forge process",
+		Description: "This is a command for managing the running Forge process",
 		Commands: []*cli.Command{
 			newShutdownCommand(),
 			newRestartCommand(),

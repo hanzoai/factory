@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -30,7 +29,7 @@ func TestPackageCran(t *testing.T) {
 	packageName := "test.package"
 	packageVersion := "1.0.3"
 	packageAuthor := "KN4CK3R"
-	packageDescription := "Gitea Test Package"
+	packageDescription := "Forge Test Package"
 
 	createDescription := func(name, version string) []byte {
 		var buf bytes.Buffer

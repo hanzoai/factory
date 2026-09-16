@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package meilisearch
@@ -33,7 +32,7 @@ func (i *Indexer) checkOldIndexes() {
 		indexName := versionedIndexName(i.indexName, v)
 		_, err := i.Client.GetIndex(indexName)
 		if err == nil {
-			log.Warn("Found older meilisearch index named %q, Hanzo Git will keep the old NOT DELETED. You can delete the old version after the upgrade succeed.", indexName)
+			log.Warn("Found older meilisearch index named %q, Forge will keep the old NOT DELETED. You can delete the old version after the upgrade succeed.", indexName)
 		}
 	}
 }

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -19,7 +18,7 @@ import (
 )
 
 var testLicenseContent = `
-Copyright (c) 2024 Gitea
+Copyright (c) 2024 Forge
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
@@ -52,7 +51,7 @@ func TestAPIRepoLicense(t *testing.T) {
 		resp = session.MakeRequest(t, req, http.StatusOK)
 		assert.NotEmpty(t, test.RedirectURL(resp))
 
-		// let gitea update repo license
+		// let forge update repo license
 		time.Sleep(time.Second)
 		checkRepoLicense(t, "user2", "repo1", []string{"BSD-2-Clause"})
 
@@ -64,7 +63,7 @@ func TestAPIRepoLicense(t *testing.T) {
 		}).AddTokenAuth(token)
 		session.MakeRequest(t, req, http.StatusOK)
 
-		// let gitea update repo license
+		// let forge update repo license
 		time.Sleep(time.Second)
 		checkRepoLicense(t, "user2", "repo1", []string{"MIT"})
 	})

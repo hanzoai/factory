@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // Copyright 2015 Kenneth Shaw
 // SPDX-License-Identifier: MIT
 
@@ -139,7 +138,7 @@ func generate() ([]byte, error) {
 		}
 	}
 
-	// gitea customizations
+	// forge customizations
 	i, ok := aliasMap["tada"]
 	if ok {
 		data[i].Aliases = append(data[i].Aliases, "hooray")
@@ -208,7 +207,6 @@ func generate() ([]byte, error) {
 }
 
 const hdr = `
-// Copyright 2020 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 

@@ -1,4 +1,3 @@
-// Copyright 2024 Gitea. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package util

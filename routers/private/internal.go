@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 // Package private contains all internal routes. The package name "internal" isn't usable because Golang reserves it for disabling cross-package usage.
@@ -64,13 +63,13 @@ func setRealIP(next http.Handler) http.Handler {
 }
 
 // Routes registers all internal APIs routes to web application.
-// These APIs will be invoked by internal commands for example `gitea serv` and etc.
+// These APIs will be invoked by internal commands for example `forge serv` and etc.
 func Routes() *web.Router {
 	r := web.NewRouter()
 	r.AfterRouting(context.PrivateContexter())
 	r.AfterRouting(authInternal)
 	// Log the real ip address of the request from SSH is really helpful for diagnosing sometimes.
-	// Since internal API will be sent only from Gitea sub commands and it's under control (checked by InternalToken), we can trust the headers.
+	// Since internal API will be sent only from Forge sub commands and it's under control (checked by InternalToken), we can trust the headers.
 	r.AfterRouting(setRealIP)
 
 	r.Get("/dummy", misc.DummyOK)

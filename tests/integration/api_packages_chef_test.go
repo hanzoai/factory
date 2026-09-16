@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -375,7 +374,7 @@ nwIDAQAB
 		}{
 			{"", 0, 0, 1, 1},
 			{"", 0, 10, 1, 1},
-			{"gitea", 0, 10, 0, 0},
+			{"forge", 0, 10, 0, 0},
 			{"test", 0, 10, 1, 1},
 			{"test", 1, 10, 1, 0},
 		}

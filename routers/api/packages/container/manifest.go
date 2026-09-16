@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package container
@@ -385,8 +384,7 @@ func createManifestBlob(ctx context.Context, contentStore *packages_module.Conte
 		log.Error("Error inserting package blob: %v", err)
 		return nil, false, "", err
 	}
-	// FIXME: Workaround to be removed in v1.20
-	// https://github.com/go-gitea/gitea/issues/19586
+	// FIXME: Workaround to be removed in v1.20, for blobs still stored under the old path.
 	if exists {
 		err = contentStore.Has(packages_module.BlobHash256Key(pb.HashSHA256))
 		if err != nil && (errors.Is(err, util.ErrNotExist) || errors.Is(err, os.ErrNotExist)) {

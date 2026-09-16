@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package repo_test
@@ -18,8 +17,8 @@ func TestRepository_WikiCloneLink(t *testing.T) {
 
 	repo := unittest.AssertExistsAndLoadBean(t, &repo_model.Repository{ID: 1})
 	cloneLink := repo.WikiCloneLink(t.Context(), nil)
-	assert.Equal(t, "ssh://sshuser@try.gitea.io:3000/user2/repo1.wiki.git", cloneLink.SSH)
-	assert.Equal(t, "https://try.gitea.io/user2/repo1.wiki.git", cloneLink.HTTPS)
+	assert.Equal(t, "ssh://sshuser@try.example.com:3000/user2/repo1.wiki.git", cloneLink.SSH)
+	assert.Equal(t, "https://try.example.com/user2/repo1.wiki.git", cloneLink.HTTPS)
 }
 
 func TestRepository_RelativeWikiPath(t *testing.T) {

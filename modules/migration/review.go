@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package migration
@@ -11,7 +10,7 @@ type Reviewable interface {
 	GetLocalIndex() int64
 
 	// GetForeignIndex presents the foreign index, which could be misused:
-	// For example, if there are 2 Gitea sites: site-A exports a dataset, then site-B imports it:
+	// For example, if there are 2 sites: site-A exports a dataset, then site-B imports it:
 	// * if site-A exports files by using its LocalIndex
 	// * from site-A's view, LocalIndex is site-A's IssueIndex while ForeignIndex is site-B's IssueIndex
 	// * but from site-B's view, LocalIndex is site-B's IssueIndex while ForeignIndex is site-A's IssueIndex

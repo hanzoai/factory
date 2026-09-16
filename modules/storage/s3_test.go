@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package storage
@@ -23,7 +22,7 @@ func TestS3Storage(t *testing.T) {
 			Endpoint:        endpoint,
 			AccessKeyID:     "123456",
 			SecretAccessKey: "12345678",
-			Bucket:          "gitea",
+			Bucket:          "forge",
 			Location:        "us-east-1",
 		},
 	}

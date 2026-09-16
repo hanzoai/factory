@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package sender
@@ -12,8 +11,8 @@ func TestSanitizeEmailAddress(t *testing.T) {
 		expected string
 		hasError bool
 	}{
-		{"abc@gitea.com", "abc@gitea.com", false},
-		{"<abc@gitea.com>", "abc@gitea.com", false},
+		{"abc@example.com", "abc@example.com", false},
+		{"<abc@example.com>", "abc@example.com", false},
 		{"ssss.com", "", true},
 		{"<invalid-email>", "", true},
 	}

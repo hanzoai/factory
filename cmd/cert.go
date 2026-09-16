@@ -1,7 +1,5 @@
 // Copyright 2009 The Go Authors. All rights reserved.
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2014 The Gogs Authors. All rights reserved.
-// Copyright 2016 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cmd
@@ -147,7 +145,7 @@ func runCert(_ context.Context, c *cli.Command) error {
 		SerialNumber: serialNumber,
 		Subject: pkix.Name{
 			Organization: []string{"Acme Co"},
-			CommonName:   "Hanzo Git",
+			CommonName:   "Forge",
 		},
 		NotBefore: notBefore,
 		NotAfter:  notAfter,

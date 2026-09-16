@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -43,8 +42,7 @@ var UI = struct {
 
 	AmbiguousUnicodeDetection bool
 
-	// TODO: DefaultShowFullName is introduced by https://github.com/go-gitea/gitea/pull/6710
-	// But there are still many edge cases:
+	// TODO: DefaultShowFullName still has many edge cases:
 	// * Many places still use "username", not respecting this setting
 	// * Many places use "Full Name" if it is not empty, cause inconsistent UI for users who have set their full name but some others don't
 	// * Even if DefaultShowFullName=false, many places still need to show the full name
@@ -153,8 +151,8 @@ var UI = struct {
 		Description string
 		Keywords    string
 	}{
-		Author:      "Hanzo Git",
-		Description: "Hanzo Git is the self-hosted git service of the Hanzo platform",
+		Author:      "Forge",
+		Description: "Forge is the self-hosted git service of the Hanzo platform",
 		Keywords:    "git,self-hosted,hanzo",
 	},
 }

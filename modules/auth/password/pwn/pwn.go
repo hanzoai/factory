@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package pwn
@@ -65,7 +64,7 @@ func newRequest(ctx context.Context, method, url string, body io.ReadCloser) (*h
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Add("User-Agent", "Hanzo Git "+setting.AppVer)
+	req.Header.Add("User-Agent", "Forge "+setting.AppVer)
 	return req, nil
 }
 

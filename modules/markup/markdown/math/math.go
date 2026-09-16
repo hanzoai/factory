@@ -1,12 +1,11 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package math
 
 import (
 	"github.com/hanzoai/git/modules/markup/internal"
-	giteaUtil "github.com/hanzoai/git/modules/util"
+	gitutil "github.com/hanzoai/git/modules/util"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/parser"
@@ -30,7 +29,7 @@ type Extension struct {
 
 // NewExtension creates a new math extension with the provided options
 func NewExtension(renderInternal *internal.RenderInternal, opts ...Options) *Extension {
-	opt := giteaUtil.OptionalArg(opts)
+	opt := gitutil.OptionalArg(opts)
 	r := &Extension{
 		renderInternal: renderInternal,
 		options:        opt,

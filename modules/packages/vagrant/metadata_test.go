@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package vagrant
@@ -17,10 +16,10 @@ import (
 )
 
 const (
-	author        = "gitea"
+	author        = "forge"
 	description   = "Package Description"
-	projectURL    = "https://gitea.io"
-	repositoryURL = "https://gitea.io/gitea/gitea"
+	projectURL    = "https://example.org"
+	repositoryURL = "https://example.org/hanzoai/git"
 )
 
 func TestParseMetadataFromBox(t *testing.T) {

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package system
@@ -13,7 +12,7 @@ import (
 )
 
 // AppState represents a state record in database
-// if one day we would make Gitea run as a cluster,
+// if one day we would make Forge run as a cluster,
 // we can introduce a new field `Scope` here to store different states for different nodes
 type AppState struct {
 	ID       string `xorm:"pk varchar(200)"`

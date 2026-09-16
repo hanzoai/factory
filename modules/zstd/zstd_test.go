@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package zstd
@@ -229,10 +228,10 @@ func TestSeekableWriterReader(t *testing.T) {
 // Random data is not suitable for testing compression,
 // so it collects code files from the project to get enough data.
 func prepareTestData(t *testing.T, size int) []byte {
-	// .../gitea/modules/zstd
+	// .../forge/modules/zstd
 	dir, err := os.Getwd()
 	require.NoError(t, err)
-	// .../gitea/
+	// .../forge/
 	dir = filepath.Join(dir, "../../")
 
 	textExt := []string{".go", ".tmpl", ".ts", ".yml", ".css"} // add more if not enough data collected

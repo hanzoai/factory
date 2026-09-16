@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package actions
@@ -114,8 +113,8 @@ func InsertRun(ctx context.Context, run *actions_model.ActionRun, content []byte
 		}
 		run.LatestAttemptID = runAttempt.ID
 
-		giteaCtx := GenerateGitContext(ctx, run, runAttempt, nil)
-		jobs, err := jobparser.Parse(content, jobparser.WithVars(vars), jobparser.WithGitContext(giteaCtx.ToGitHubContext()), jobparser.WithInputs(inputs))
+		gitCtx := GenerateGitContext(ctx, run, runAttempt, nil)
+		jobs, err := jobparser.Parse(content, jobparser.WithVars(vars), jobparser.WithGitContext(gitCtx.ToGitHubContext()), jobparser.WithInputs(inputs))
 		if err != nil {
 			return fmt.Errorf("parse workflow: %w", err)
 		}

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package admin
@@ -29,8 +28,8 @@ func TestNewUserPost_MustChangePassword(t *testing.T) {
 
 	ctx.Doer = u
 
-	username := "gitea"
-	email := "gitea@gitea.io"
+	username := "forge"
+	email := "user@example.org"
 
 	form := forms.AdminCreateUserForm{
 		LoginType:          "local",
@@ -66,8 +65,8 @@ func TestNewUserPost_MustChangePasswordFalse(t *testing.T) {
 
 	ctx.Doer = u
 
-	username := "gitea"
-	email := "gitea@gitea.io"
+	username := "forge"
+	email := "user@example.org"
 
 	form := forms.AdminCreateUserForm{
 		LoginType:          "local",
@@ -103,8 +102,8 @@ func TestNewUserPost_InvalidEmail(t *testing.T) {
 
 	ctx.Doer = u
 
-	username := "gitea"
-	email := "gitea@gitea.io\r\n"
+	username := "forge"
+	email := "user@example.org\r\n"
 
 	form := forms.AdminCreateUserForm{
 		LoginType:          "local",
@@ -133,8 +132,8 @@ func TestNewUserPost_VisibilityDefaultPublic(t *testing.T) {
 
 	ctx.Doer = u
 
-	username := "gitea"
-	email := "gitea@gitea.io"
+	username := "forge"
+	email := "user@example.org"
 
 	form := forms.AdminCreateUserForm{
 		LoginType:          "local",
@@ -171,8 +170,8 @@ func TestNewUserPost_VisibilityPrivate(t *testing.T) {
 
 	ctx.Doer = u
 
-	username := "gitea"
-	email := "gitea@gitea.io"
+	username := "forge"
+	email := "user@example.org"
 
 	form := forms.AdminCreateUserForm{
 		LoginType:          "local",

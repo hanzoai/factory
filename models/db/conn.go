@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package db
@@ -62,7 +61,7 @@ const (
 )
 
 var makeSQLiteConnStr = func(opts SQLiteConnStrOptions) (string, string, error) {
-	return "", "", errors.New(`this Hanzo Git binary was not built with SQLite3 support, get an official release or rebuild with correct "-tags"`)
+	return "", "", errors.New(`this Forge binary was not built with SQLite3 support, get an official release or rebuild with correct "-tags"`)
 }
 
 func registerSQLiteConnStrMaker(fn func(opts SQLiteConnStrOptions) (string, string, error)) {

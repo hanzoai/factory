@@ -1,10 +1,9 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package gtprof
 
-// This is a Gitea-specific profiling package,
+// This is a Forge-specific profiling package,
 // the name is chosen to distinguish it from the standard pprof tool and "GNU gprof"
 
 // LabelGracefulLifecycle is a label marking manager lifecycle phase

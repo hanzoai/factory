@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package backend
@@ -31,7 +30,7 @@ var Capabilities = []string{
 
 var _ transfer.Backend = (*GitBackend)(nil)
 
-// GitBackend is an adapter between git-lfs-transfer library and Gitea's internal LFS API
+// GitBackend is an adapter between git-lfs-transfer library and our internal LFS API
 type GitBackend struct {
 	ctx          context.Context
 	server       *url.URL

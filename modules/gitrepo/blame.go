@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2025 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package gitrepo
@@ -166,7 +165,7 @@ func CreateBlameReader(ctx context.Context, objectFormat git.ObjectFormat, repo 
 			rd.ignoreRevsFile = ignoreRevsFileName
 			rd.cleanupFuncs = append(rd.cleanupFuncs, ignoreRevsFileCleanup)
 			// Possible improvement: use --ignore-revs-file /dev/stdin on unix
-			// There is no equivalent on Windows. May be implemented if Gitea uses an external git backend.
+			// There is no equivalent on Windows. May be implemented if we use an external git backend.
 			cmd.AddOptionValues("--ignore-revs-file", ignoreRevsFileName)
 		}
 	}

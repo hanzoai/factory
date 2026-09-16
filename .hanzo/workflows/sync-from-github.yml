@@ -1,5 +1,5 @@
 name: Sync from GitHub
-# git.hanzo.ai is canonical for this fork (Hanzo Git reports mirror=false — it is
+# git.hanzo.ai is canonical for this fork (Forge reports mirror=false — it is
 # not a pull mirror of GitHub, it owns main); development also lands on
 # github.com/hanzoai/git. ONE deterministic direction: an in-cluster PULL. The
 # runner reaches both ends (GitHub outbound, this instance via the URL

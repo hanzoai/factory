@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -420,7 +419,7 @@ func testAPIRepoMigrateConflict(t *testing.T, u *url.URL) {
 		assert.NoError(t, err)
 		userID := user.ID
 
-		cloneURL := "https://github.com/go-gitea/test_repo.git"
+		cloneURL := "https://github.com/hanzoai/test_repo.git"
 
 		req := NewRequestWithJSON(t, "POST", "/v1/repos/migrate",
 			&api.MigrateRepoOptions{

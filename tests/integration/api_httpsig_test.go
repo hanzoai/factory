@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -110,7 +109,7 @@ func TestHTTPSigCert(t *testing.T) {
 
 	// parse our private key and create the httpsig request
 	sshSigner, _ := ssh.ParsePrivateKey([]byte(httpsigPrivateKey))
-	keyID := "gitea"
+	keyID := "forge"
 
 	// create our certificate signer using the ssh signer and our certificate
 	certSigner, err := ssh.NewCertSigner(pkcert.(*ssh.Certificate), sshSigner)

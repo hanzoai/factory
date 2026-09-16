@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -33,7 +32,7 @@ func TestAPIListLabelTemplates(t *testing.T) {
 func TestAPIGetLabelTemplateInfo(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 
-	// If Gitea has for some reason no Label templates, we need to skip this test
+	// If Forge has for some reason no Label templates, we need to skip this test
 	if len(repo_module.LabelTemplateFiles) == 0 {
 		return
 	}

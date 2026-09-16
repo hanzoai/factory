@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2026 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package actions
@@ -361,7 +360,7 @@ func ResolveUses(ctx context.Context, uses string) (*jobparser.UsesRef, error) {
 		// ParseGitSiteURL returns nil for URLs that do not belong to this instance.
 		gsu := httplib.ParseGitSiteURL(ctx, uses)
 		if gsu == nil {
-			return nil, fmt.Errorf("unsupported reusable workflow URL %q: an absolute URL must point to this Hanzo Git instance (%s)", uses, setting.AppURL)
+			return nil, fmt.Errorf("unsupported reusable workflow URL %q: an absolute URL must point to this Forge instance (%s)", uses, setting.AppURL)
 		}
 		// RoutePath is the instance-relative path (AppSubURL already stripped), e.g. "/owner/repo/.hanzo/workflows/file.yml@ref".
 		uses = strings.TrimPrefix(gsu.RoutePath, "/")

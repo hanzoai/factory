@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package pub
@@ -16,11 +15,11 @@ import (
 )
 
 const (
-	packageName      = "gitea"
+	packageName      = "forge"
 	packageVersion   = "1.0.1"
 	description      = "Package Description"
-	projectURL       = "https://gitea.com"
-	repositoryURL    = "https://gitea.com/gitea/gitea"
+	projectURL       = "https://example.com"
+	repositoryURL    = "https://example.com/hanzoai/git"
 	documentationURL = "https://docs.hanzo.ai"
 )
 

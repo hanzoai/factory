@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -30,7 +29,7 @@ func TestAPIListGitignoresTemplates(t *testing.T) {
 func TestAPIGetGitignoreTemplateInfo(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 
-	// If Gitea has for some reason no Gitignore templates, we need to skip this test
+	// If Forge has for some reason no Gitignore templates, we need to skip this test
 	if len(repo_module.Gitignores) == 0 {
 		return
 	}

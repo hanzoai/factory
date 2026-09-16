@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package ssh
@@ -36,7 +35,7 @@ import (
 //	serverHandshake+serverAuthenticate:
 //		PublicKeyCallback:
 //			PublicKeyHandler (our code):
-//				reset(ctx.Permissions) and set ctx.Permissions.giteaKeyID = keyID
+//				reset(ctx.Permissions) and set ctx.Permissions.gitKeyID = keyID
 //		pubKey.Verify
 //		return ctx.Permissions // only reaches here, the pub key is really authenticated
 //	set conn.Permissions from serverAuthenticate

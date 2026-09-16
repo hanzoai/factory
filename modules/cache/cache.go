@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2017 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package cache
@@ -42,7 +41,7 @@ func Init() error {
 const (
 	testCacheKey = "DefaultCache.TestKey"
 	// SlowCacheThreshold marks cache tests as slow
-	// set to 30ms per discussion: https://github.com/go-gitea/gitea/issues/33190
+	// set to 30ms
 	// TODO: Replace with metrics histogram
 	SlowCacheThreshold = 30 * time.Millisecond
 )

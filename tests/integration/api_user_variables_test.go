@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2024 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -57,7 +56,7 @@ func TestAPIUserVariables(t *testing.T) {
 				ExpectedStatus: http.StatusBadRequest,
 			},
 			{
-				Name:           "gitea_var",
+				Name:           "test_var",
 				ExpectedStatus: http.StatusBadRequest,
 			},
 		}

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package setting
@@ -207,7 +206,7 @@ DEFAULT_ACTIONS_URL = self
 			name: "custom url",
 			iniStr: `
 [actions]
-DEFAULT_ACTIONS_URL = https://gitea.com
+DEFAULT_ACTIONS_URL = https://example.com
 `,
 			wantErr: assert.NoError,
 			wantURL: "https://github.com",
@@ -216,7 +215,7 @@ DEFAULT_ACTIONS_URL = https://gitea.com
 			name: "custom urls",
 			iniStr: `
 [actions]
-DEFAULT_ACTIONS_URL = https://gitea.com,https://github.com
+DEFAULT_ACTIONS_URL = https://example.com,https://github.com
 `,
 			wantErr: assert.NoError,
 			wantURL: "https://github.com",
@@ -225,7 +224,7 @@ DEFAULT_ACTIONS_URL = https://gitea.com,https://github.com
 			name: "invalid",
 			iniStr: `
 [actions]
-DEFAULT_ACTIONS_URL = gitea
+DEFAULT_ACTIONS_URL = forge
 `,
 			wantErr: assert.Error,
 			wantURL: "https://github.com",

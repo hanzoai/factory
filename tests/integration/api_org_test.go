@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2018 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package integration
@@ -42,7 +41,7 @@ func testAPIOrgCreateRename(t *testing.T) {
 		UserName:    "user1_org",
 		FullName:    "User1's organization",
 		Description: "This organization created by user1",
-		Website:     "https://try.gitea.io",
+		Website:     "https://try.example.com",
 		Location:    "Shanghai",
 		Visibility:  "limited",
 	}

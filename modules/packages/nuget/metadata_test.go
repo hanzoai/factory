@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2021 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package nuget
@@ -13,22 +12,22 @@ import (
 )
 
 const (
-	authors                  = "Gitea Authors"
+	authors                  = "Forge Authors"
 	copyright                = "Package Copyright"
 	dependencyID             = "System.Text.Json"
 	dependencyVersion        = "5.0.0"
 	developmentDependency    = true
 	description              = "Package Description"
-	iconURL                  = "https://gitea.io/favicon.png"
-	id                       = "System.Gitea"
+	iconURL                  = "https://example.org/favicon.png"
+	id                       = "System.Forge"
 	language                 = "Package Language"
-	licenseURL               = "https://gitea.io/license"
+	licenseURL               = "https://example.org/license"
 	minClientVersion         = "1.0.0.0"
 	owners                   = "Package Owners"
-	projectURL               = "https://gitea.io"
+	projectURL               = "https://example.org"
 	readme                   = "Readme"
 	releaseNotes             = "Package Release Notes"
-	repositoryURL            = "https://gitea.io/gitea/gitea"
+	repositoryURL            = "https://example.org/hanzoai/git"
 	requireLicenseAcceptance = true
 	tags                     = "tag_1 tag_2 tag_3"
 	targetFramework          = ".NETStandard2.1"

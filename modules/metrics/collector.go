@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2018 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package metrics
@@ -14,10 +13,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-const namespace = "hanzogit_"
+const namespace = "git_"
 
 // Collector implements the prometheus.Collector interface and
-// exposes gitea metrics for prometheus
+// exposes forge metrics for prometheus
 type Collector struct {
 	Accesses           *prometheus.Desc
 	Attachments        *prometheus.Desc

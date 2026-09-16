@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2019 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package webhook
@@ -335,9 +334,9 @@ func packageTestPayload() *api.PackagePayload {
 				AvatarURL: "http://localhost:3000/user1/avatar",
 			},
 			Type:    "container",
-			Name:    "GiteaContainer",
+			Name:    "TestContainer",
 			Version: "latest",
-			HTMLURL: "http://localhost:3000/user1/-/packages/container/GiteaContainer/latest",
+			HTMLURL: "http://localhost:3000/user1/-/packages/container/TestContainer/latest",
 		},
 	}
 }

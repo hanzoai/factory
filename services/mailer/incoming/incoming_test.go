@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package incoming
@@ -57,8 +56,8 @@ func TestIsAutomaticReply(t *testing.T) {
 
 	for _, c := range cases {
 		b := enmime.Builder().
-			From("Dummy", "dummy@gitea.io").
-			To("Dummy", "dummy@gitea.io")
+			From("Dummy", "dummy@example.org").
+			To("Dummy", "dummy@example.org")
 		for k, v := range c.Headers {
 			b = b.Header(k, v)
 		}

@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2022 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package user
@@ -76,7 +75,7 @@ func GetActionsUserTaskID(u *User) (int64, bool) {
 	return 0, false
 }
 
-func (u *User) IsGiteaActions() bool {
+func (u *User) IsActions() bool {
 	return u != nil && u.ID == ActionsUserID
 }
 

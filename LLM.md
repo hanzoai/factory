@@ -1,12 +1,12 @@
-# Hanzo Git — `github.com/hanzoai/git`
+# Forge — `github.com/hanzoai/git`
 
-The rebranded **Gitea fork** that serves `git.hanzo.ai`: IAM-native code hosting
+The rebranded **fork** that serves `git.hanzo.ai`: IAM-native code hosting
 for the Hanzo / Lux / Zoo orgs, with native GitHub-Actions-compatible CI.
 
 ## What it is
 
-- **Base:** Gitea **1.26.4** (upstream `go-gitea/gitea`; see `CHANGELOG.md` top
-  entry). Module path forked to `github.com/hanzoai/git`. The daemon is **`gitd`**
+- **Base:** upstream **1.26.4** (see the `CHANGELOG.md` top entry).
+  Module path forked to `github.com/hanzoai/git`. The daemon is **`gitd`**
   (`/app/git/gitd`, wrapper `/usr/local/bin/gitd`); upstream's CLI subcommands
   are intact under the new name (`gitd admin auth …`, `gitd migrate`).
 
@@ -74,7 +74,7 @@ for the Hanzo / Lux / Zoo orgs, with native GitHub-Actions-compatible CI.
   `upload-artifact@v4+` / `download-artifact@v4+` step fails before it opens a
   connection: the v4 endpoints answer nobody today.
 - **Identity = hanzo.id OIDC only.** No fork-baked issuer; binding is a standard
-  Gitea OAuth2 auth source (goth `openidConnect`) pointed at
+  a standard OAuth2 auth source (goth `openidConnect`) pointed at
   `https://hanzo.id/.well-known/openid-configuration`. Org membership is driven by
   the IAM `owner` claim (`--group-claim-name owner --group-team-map …
   --group-team-map-removal`), reconciled declaratively by the deploy's `oauth-sync`
@@ -172,41 +172,78 @@ surface deserves its own name; the path carries `/v1/` and never a second
 ## Upstream naming: what stays, and why
 
 The rendered UI, locale strings, CLI help, log/error text, outbound User-Agents
-and our own `X-*` headers are Hanzo Git. What is left is left on purpose — it is
-either legally required or an addressing value where a rename silently points at
-a different resource. Do NOT sed these:
+and our own `X-*` headers are Forge. Prose, comments, docs, test data and
+example hostnames no longer name the upstream project either. What is left is
+left on purpose: it is either a legal record or an addressing value whose reader
+lives outside this repo, so a rename points at a resource that does not exist —
+usually in silence. Do NOT sed these.
 
-- **MIT attribution** — `Copyright ... The Gitea Authors` headers, `LICENSE`,
-  and the generated `licenses.txt` (17 hits, all dependency notices). Required.
-- **Dependency import paths** — `gitea.com/go-chi/*`, `gitea.com/gitea/runner/*`,
-  and `github.com/go-gitea/gitea` links in provenance comments.
-- **Addressing values.** Renaming these redirects to a resource that does not
-  exist, usually silently: webhook type `gitea` (DB column + API enum + the
-  `/settings/hooks/gitea/*` route and its templates), migration source service
-  `gitea`, `.gitea/` repo conventions (workflows, issue/PR templates — users'
-  own files), bleve analyzer `gitea/path`, indexer names `gitea_issues` /
-  `gitea_codes`, the `[storage]` S3/Azure default `gitea`, the user setting key
-  `email_notification.gitea_actions`, and `yaml:"gitea"` markdown front-matter.
-- **`/data/gitea`, `/etc/gitea`, `gitea.db`** — the durable volume layout. A
-  rename is a live PVC migration, not a branding change. `/app/git/gitd` and
-  `/usr/local/bin/gitd` (the binary) are already ours.
-- **`WWW-Authenticate: Basic realm="Gitea"`** in `routers/web/repo/githttp.go` —
-  Git Credential Manager matches this literal to offer built-in OAuth2
+**Legal record.** `LICENSE`, `NOTICE`, `modules/lfs/LICENSE`, and the license
+texts and module coordinates in the generated `assets/go-licenses.json`.
+
+**Dependency coordinates.** `gitea.dev/sdk` in `go.mod`/`go.sum` and its import
+in `services/migrations/gitea_downloader.go`; `gitea.com/xorm/sqlfiddle` in
+`go.sum`; goth's `providers/gitea`; the `gitea/test-openldap` CI image.
+
+**A foreign server we talk to.** `structs.GiteaService` and the `"gitea"`
+migration-service value (`services/convert/utils.go`, `modules/structs/repo.go`,
+`cmd/dump_repo.go`, `templates/repo/migrate/gitea.tmpl`), the whole Gitea
+downloader and its recorded fixtures under `_mock_data/`, the `"gitea"` OAuth2
+provider (`services/auth/source/oauth2/providers_custom.go`, persisted in
+`login_source`), and the "upgrade to Gitea 1.6.4 first" instruction in
+`models/migrations/migrations.go`. These must keep naming the real product.
+
+**On the wire.** Renaming one side breaks a consumer we cannot enumerate:
+
+- `X-GITEA-OTP` — `services/auth/basic.go`, the CORS allow-list, and both
+  generated swagger specs. A Go-only edit turns `make swagger-check` red.
+- `X-Gitea-{Delivery,Event,Event-Type,Signature,Hook-Installation-Target-Type}`
+  (`services/webhook/deliver.go`) — deliberate vendor-compat aliases beside
+  `X-Git-*`, `X-Gogs-*` and `X-GitHub-*`; `X-Git-*` is the one we own.
+- `X-Gitea-*` notification-mail headers (`services/mailer/`), `X-Gitea-Warning`
+  and `X-Gitea-Object-Type` API response headers,
+  `X-Gitea-Actions-Capabilities` (read by act_runner).
+- `io.gitea.commits` — Matrix payload key (`services/webhook/matrix.go` and the
+  v233 migration that rewrites stored payloads).
+- `gitea_default_actions_url` in the Actions task context (the runner reads it;
+  `git_default_actions_url` carries the same value beside it), and the `gitea`
+  expression context (`${{ gitea.event_name }}`) the runner exposes to workflows.
+- `WWW-Authenticate: Basic realm="Gitea"` (`routers/web/repo/githttp.go`) — Git
+  Credential Manager matches this literal to offer built-in OAuth2
   (git-ecosystem/git-credential-manager#1442). The OAuth2-disabled branch beside
   it is ours, because its job is to NOT match that probe.
-- **`ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET`** — renaming the key makes any
-  app.ini that set it `false` silently revert to the `true` default, which
-  rejects pushes. Needs a migration, not a rename.
 
-Still branded upstream and needing an owner decision, because each is a wire
-contract with consumers we cannot enumerate: the `X-GITEA-OTP` request header
-(`services/auth/basic.go`, CORS allow-list, both swagger specs), the webhook
-delivery headers `X-Gitea-{Delivery,Event,Event-Type,Signature,Hook-Installation-Target-Type}`
-(`services/webhook/deliver.go`), and the notification-mail headers `X-Gitea-*`
-(`services/mailer/`). All three already ship vendor-compat aliases beside them
-(`X-GitHub-*`, `X-Hub-Signature-256`, `X-Gogs-*`, `X-GitLab-*`), so the target
-names are the platform's `X-Webhook-*` convention — but dropping `X-Gitea-*`
-breaks any receiver verifying signatures on it.
+**Persisted or matched.** Renaming loses data or stops matching:
+
+- webhook type `gitea` — DB column, API enum, the `/settings/hooks/gitea/*`
+  route, `templates/repo/settings/webhook/gitea.tmpl` and the locale keys keyed
+  off it (`repo.settings.web_hook_name_gitea`, `repo.migrate.gitea.description`,
+  `admin.auths.tip.gitea`).
+- `ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET` — an app.ini that set it `false`
+  would silently revert to the `true` default, which rejects pushes.
+- `ssh/gitea.{rsa,ecdsa,ed25519}` and `"gitea."+keyType` — host key filenames.
+  A rename gives every client REMOTE HOST IDENTIFICATION HAS CHANGED.
+- `# gitea public key` — the marker in on-disk `authorized_keys`.
+- `gitea-perm-ext-key-id` — SSH certificate extension key id.
+- `legacyDelegateHookNames = ["gitea"]` and the `hooks/*.d/gitea` fixtures — the
+  delegate name written by the pre-rename binary, kept so those repos still work.
+- `gitea:globallock:` KV prefix, `gitea_versioned_migration` lock key.
+- indexer names `gitea_issues` / `gitea_codes`, bleve analyzer `gitea/path`.
+- `[storage]` S3 bucket / Azure container default `gitea`.
+- `email_notification.gitea_actions` user-setting key.
+- `yaml:"gitea"` markdown front-matter, read from users' own documents.
+- the `gitea-*` → `hanzo-*` theme map in `models/migrations/v1_27/v343.go` and
+  the older theme migrations that write `gitea-light` / `gitea-dark`.
+- `gitea-actions` in the reserved-username list, so nobody squats the old bot.
+- `.gitea/` folder-icon rules in `options/fileicon/` — keys are folder names in
+  users' repositories, values are ids in the shipped icon set.
+- `^GIT(EA|HUB)_` in `services/secrets/validation.go` — the control that stops a
+  user shadowing runner env vars.
+
+**On disk in every deployment.** `/data/gitea`, `/var/lib/gitea`, `/etc/gitea`,
+`gitea.db`, `gitea-repositories`, `gitea-trusted-user-ca-keys.pem`. A rename is
+a live volume migration, not a branding change. `/app/git/gitd` and
+`/usr/local/bin/gitd` (the binary) are already ours.
 
 ## Image / release lane
 
@@ -240,7 +277,7 @@ Operator-managed in `hanzoai/universe` (DOKS `hanzo-k8s`, namespace `hanzo`):
 - `infra/k8s/git-runner/` — the DinD pool that runs Actions jobs
   (`statefulset.yaml`, image `oci.hanzo.ai/hanzoai/git-runner`); maps
   `hanzo-build-linux-amd64`. It rolls in the same change as this image, one
-  after the other, because of the shared wire above.
+  after the other, because both speak the runner protocol above.
 - Push-to-deploy: a push webhook → cloud `/v1/git/webhook` → cloud's own
   `/v1/runner` build core — which is a different service on a different host that
   happens to share the path, not the runner surface described above.

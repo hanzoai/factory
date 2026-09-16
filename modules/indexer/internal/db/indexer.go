@@ -1,5 +1,4 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
-// Copyright 2023 The Gitea Authors. All rights reserved.
 // SPDX-License-Identifier: MIT
 
 package db
@@ -25,7 +24,7 @@ func (i *Indexer) Init(_ context.Context) (bool, error) {
 // Ping checks if the indexer is available
 func (i *Indexer) Ping(_ context.Context) error {
 	// No need to ping database to check if it is available.
-	// If the database goes down, Gitea will go down, so nobody will care if the indexer is available.
+	// If the database goes down, we will go down, so nobody will care if the indexer is available.
 	return nil
 }
 
