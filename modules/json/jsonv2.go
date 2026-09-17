@@ -28,6 +28,11 @@ func init() {
 	commonMarshalOptions := []jsonv2.Options{
 		jsonv2.FormatNilSliceAsNull(true),
 		jsonv2.FormatNilMapAsNull(true),
+		// v1 sorted a map's keys and v2 does not, so the same value encodes
+		// differently on each call. The Cargo index writes its entries — one of
+		// which is a map of features — into a git blob, and unsorted keys give
+		// every publish a changed blob and a commit that says nothing changed.
+		jsonv2.Deterministic(true),
 	}
 	jsonV2.marshalOptions = jsonv2.JoinOptions(commonMarshalOptions...)
 	jsonV2.unmarshalOptions = jsonv2.DefaultOptionsV2()
