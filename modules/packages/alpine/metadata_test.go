@@ -8,9 +8,11 @@ import (
 	"bytes"
 	"compress/gzip"
 	"io"
+	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 const (
@@ -88,14 +90,21 @@ func TestParsePackage(t *testing.T) {
 		assert.ErrorIs(t, err, ErrInvalidName)
 	})
 
+	// A package read from the tree, because the checksum is taken over the
+	// control segment's COMPRESSED bytes. Building the package here measured
+	// compress/gzip: the same fields, written by a newer standard library, hash
+	// differently and the expected value goes stale with the toolchain. The
+	// fixture holds the fields createPKGINFOContent declares, byte for byte.
 	t.Run("Valid", func(t *testing.T) {
-		data := createPackage(".PKGINFO", createPKGINFOContent(packageName, packageVersion))
+		data, err := os.Open("testdata/package.apk")
+		require.NoError(t, err)
+		defer data.Close()
 
 		p, err := ParsePackage(data)
 		assert.NoError(t, err)
 		assert.NotNil(t, p)
 
-		assert.Equal(t, "Q1gonTbGoSWuy0WMfIi+Mi1Wx1hp8=", p.FileMetadata.Checksum)
+		assert.Equal(t, "Q1vHDTj/834ESCxQQRUkRx8cKluLA=", p.FileMetadata.Checksum)
 	})
 }
 
