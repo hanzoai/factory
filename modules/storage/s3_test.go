@@ -119,6 +119,16 @@ func TestS3Credentials(t *testing.T) {
 	})
 
 	t.Run("Chain", func(t *testing.T) {
+		// The chain asks the environment first, so this test has to state the
+		// whole environment. On a machine that has its own AWS identity in
+		// AWS_ACCESS_KEY_ID, EnvAWS answers before any source declared below and
+		// the file and metadata providers are never reached — all three cases
+		// then assert against whatever credentials that machine happens to hold.
+		// Empty reads as absent, and each case names its own source.
+		t.Setenv("AWS_ACCESS_KEY_ID", "")
+		t.Setenv("AWS_SECRET_ACCESS_KEY", "")
+		t.Setenv("AWS_SESSION_TOKEN", "")
+
 		cfg := setting.S3StorageConfig{
 			IamEndpoint: FakeEndpoint,
 		}
