@@ -113,3 +113,8 @@ cpu.out
 
 # A Makefile for custom make targets
 Makefile.local
+
+# Local symlinks to LLM.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
