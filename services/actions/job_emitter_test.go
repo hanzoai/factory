@@ -150,6 +150,105 @@ jobs:
 			},
 			want: map[int64]actions_model.Status{2: actions_model.StatusWaiting},
 		},
+		// The shape of runs 12725 and 12731: a publishing job gated on two test
+		// jobs that were both skipped, whose `if:` calls cancelled().
+		{
+			name: "`if` calls cancelled() and every need was skipped",
+			jobs: actions_model.ActionJobList{
+				{ID: 1, JobID: "test", Status: actions_model.StatusSkipped, Needs: []string{}},
+				{ID: 2, JobID: "test-amd64", Status: actions_model.StatusSkipped, Needs: []string{}},
+				{ID: 3, JobID: "cicd", Status: actions_model.StatusBlocked, Needs: []string{"test", "test-amd64"}, WorkflowPayload: []byte(
+					`
+name: test
+on: push
+jobs:
+  cicd:
+    runs-on: ubuntu-latest
+    needs: [test, test-amd64]
+    if: always() && !cancelled() && (needs.test.result == 'success' || needs.test-amd64.result == 'success')
+    steps:
+      - run: echo "should be skipped"
+`)},
+			},
+			want: map[int64]actions_model.Status{3: actions_model.StatusSkipped},
+		},
+		{
+			name: "`if` calls cancelled() and a need succeeded",
+			jobs: actions_model.ActionJobList{
+				{ID: 1, JobID: "test", Status: actions_model.StatusSuccess, Needs: []string{}},
+				{ID: 2, JobID: "test-amd64", Status: actions_model.StatusSkipped, Needs: []string{}},
+				{ID: 3, JobID: "cicd", Status: actions_model.StatusBlocked, Needs: []string{"test", "test-amd64"}, WorkflowPayload: []byte(
+					`
+name: test
+on: push
+jobs:
+  cicd:
+    runs-on: ubuntu-latest
+    needs: [test, test-amd64]
+    if: always() && !cancelled() && (needs.test.result == 'success' || needs.test-amd64.result == 'success')
+    steps:
+      - run: echo "should run"
+`)},
+			},
+			want: map[int64]actions_model.Status{3: actions_model.StatusWaiting},
+		},
+		{
+			name: "`if` calls cancelled() and a need was cancelled",
+			jobs: actions_model.ActionJobList{
+				{ID: 1, JobID: "job1", Status: actions_model.StatusCancelled, Needs: []string{}},
+				{ID: 2, JobID: "job2", Status: actions_model.StatusBlocked, Needs: []string{"job1"}, WorkflowPayload: []byte(
+					`
+name: test
+on: push
+jobs:
+  job2:
+    runs-on: ubuntu-latest
+    needs: job1
+    if: cancelled()
+    steps:
+      - run: echo "should run"
+`)},
+			},
+			want: map[int64]actions_model.Status{2: actions_model.StatusWaiting},
+		},
+		{
+			name: "`if` calls failure() and a need failed",
+			jobs: actions_model.ActionJobList{
+				{ID: 1, JobID: "job1", Status: actions_model.StatusFailure, Needs: []string{}},
+				{ID: 2, JobID: "job2", Status: actions_model.StatusBlocked, Needs: []string{"job1"}, WorkflowPayload: []byte(
+					`
+name: test
+on: push
+jobs:
+  job2:
+    runs-on: ubuntu-latest
+    needs: job1
+    if: failure() && !cancelled()
+    steps:
+      - run: echo "should run"
+`)},
+			},
+			want: map[int64]actions_model.Status{2: actions_model.StatusWaiting},
+		},
+		{
+			name: "`if` calls success() and a need failed",
+			jobs: actions_model.ActionJobList{
+				{ID: 1, JobID: "job1", Status: actions_model.StatusFailure, Needs: []string{}},
+				{ID: 2, JobID: "job2", Status: actions_model.StatusBlocked, Needs: []string{"job1"}, WorkflowPayload: []byte(
+					`
+name: test
+on: push
+jobs:
+  job2:
+    runs-on: ubuntu-latest
+    needs: job1
+    if: success()
+    steps:
+      - run: echo "should be skipped"
+`)},
+			},
+			want: map[int64]actions_model.Status{2: actions_model.StatusSkipped},
+		},
 	}
 	assert.NoError(t, unittest.PrepareTestDatabase())
 	ctx := t.Context()

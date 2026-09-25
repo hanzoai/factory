@@ -4,6 +4,7 @@
 package jobparser
 
 import (
+	"maps"
 	"strings"
 	"testing"
 
@@ -380,6 +381,42 @@ func TestGetContinueOnError(t *testing.T) {
 		assert.False(t, jobFalse.GetContinueOnError())
 		assert.True(t, jobTrue.GetContinueOnError())
 	})
+}
+
+// A job-level `if:` is evaluated on the server before the job runs, so the
+// status functions answer from the needs' results.
+func TestEvaluateJobIfExpression_StatusFunctions(t *testing.T) {
+	results := func(needs []string, deps map[string]*JobResult) map[string]*JobResult {
+		out := map[string]*JobResult{"job": {Needs: needs}}
+		maps.Copy(out, deps)
+		return out
+	}
+	tests := []struct {
+		name  string
+		expr  string
+		needs []string
+		deps  map[string]*JobResult
+		want  bool
+	}{
+		{name: "cancelled with no needs", expr: "cancelled()", want: false},
+		{name: "cancelled with a cancelled need", expr: "cancelled()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Result: "cancelled"}}, want: true},
+		{name: "cancelled with a failed need", expr: "cancelled()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Result: "failure"}}, want: false},
+		{name: "not cancelled with skipped needs", expr: "always() && !cancelled()", needs: []string{"a", "b"}, deps: map[string]*JobResult{"a": {Result: "skipped"}, "b": {Result: "skipped"}}, want: true},
+		{name: "success with a succeeded need", expr: "success()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Result: "success"}}, want: true},
+		{name: "failure with a failed need", expr: "failure()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Result: "failure"}}, want: true},
+		{name: "success with a need that has no result", expr: "success()", needs: []string{"a"}, want: false},
+		{name: "failure with a need that has no result", expr: "failure()", needs: []string{"a"}, want: false},
+		{name: "success with a need whose own need has no result", expr: "success()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Needs: []string{"b"}, Result: "success"}}, want: false},
+		{name: "failure with a failed need of a need", expr: "failure()", needs: []string{"a"}, deps: map[string]*JobResult{"a": {Needs: []string{"b"}, Result: "success"}, "b": {Result: "failure"}}, want: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			job := &Job{If: yaml.Node{Kind: yaml.ScalarNode, Value: tt.expr}}
+			got, err := EvaluateJobIfExpression("job", job, map[string]any{}, results(tt.needs, tt.deps), nil, nil)
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
 }
 
 func TestParseMappingNode(t *testing.T) {

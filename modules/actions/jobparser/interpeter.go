@@ -44,6 +44,7 @@ func NewInterpeter(
 	}
 
 	jobs := run.Workflow.Jobs
+	closeNeeds(jobs, jobID)
 	jobNeeds := run.Job().Needs()
 
 	using := map[string]exprparser.Needs{}
@@ -59,7 +60,7 @@ func NewInterpeter(
 	ee := &exprparser.EvaluationEnvironment{
 		Github:   gitCtx,
 		Env:      nil, // no need
-		Job:      nil, // no need
+		Job:      &model.JobContext{Status: needsStatus(jobs, jobNeeds)},
 		Steps:    nil, // no need
 		Runner:   nil, // no need
 		Secrets:  nil, // no need
@@ -77,6 +78,42 @@ func NewInterpeter(
 	}
 
 	return exprparser.NewInterpeter(ee, config)
+}
+
+// needsStatus is the job status a job-level `if:` sees: what its needs finished
+// as, since the job itself has not run. cancelled() reads it, and a cancelled
+// need outranks a failed one.
+func needsStatus(jobs map[string]*model.Job, needs []string) string {
+	status := "success"
+	for _, need := range needs {
+		switch jobs[need].Result {
+		case "cancelled":
+			return "cancelled"
+		case "failure":
+			status = "failure"
+		}
+	}
+	return status
+}
+
+// closeNeeds gives every job reachable through `needs` from jobID an entry in
+// jobs. success() and failure() walk that graph, and a need with no result
+// behind it counts as neither succeeded nor failed.
+func closeNeeds(jobs map[string]*model.Job, jobID string) {
+	seen := map[string]bool{}
+	next := []string{jobID}
+	for len(next) > 0 {
+		id := next[len(next)-1]
+		next = next[:len(next)-1]
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		if jobs[id] == nil {
+			jobs[id] = &model.Job{}
+		}
+		next = append(next, jobs[id].Needs()...)
+	}
 }
 
 // JobResult is the minimum requirement of job results for Interpeter
