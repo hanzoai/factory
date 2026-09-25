@@ -25,8 +25,9 @@ import (
 
 // A signed-in user's IAM token is a git credential, and the properties that make
 // that safe are the ones tested here: only this instance's issuer is accepted,
-// only a subject the sign-in already linked resolves, an expired token resolves
-// to nobody, and a credential that is not a JWT is declined without a lookup.
+// only a subject a sign-in linked or an administrator provisioned resolves, an
+// expired token resolves to nobody, and a credential that is not a JWT is
+// declined without a lookup.
 
 // idp stands up an identity provider: a discovery document, a key set, and the
 // key to sign tokens the verifier will accept.
@@ -192,6 +193,77 @@ func TestIAMTokenRefusedWhenTheAccountMayNotSignIn(t *testing.T) {
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
 	link(t, "sub-of-user-2", u)
 	token := p.sign(t, p.url, "sub-of-user-2", time.Hour)
+	require.NotNil(t, iamUser(t.Context(), token), "the account resolves while it may sign in")
+
+	u.IsActive = false
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "is_active"))
+	assert.Nil(t, iamUser(t.Context(), token), "a deactivated account resolves to nobody")
+
+	u.IsActive, u.ProhibitLogin = true, true
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "is_active", "prohibit_login"))
+	assert.Nil(t, iamUser(t.Context(), token), "a prohibited account resolves to nobody")
+}
+
+// provision records what the admin API records for an account it makes for an
+// IAM identity: login_name is the subject.
+func provision(t *testing.T, sub string, id int64) *user_model.User {
+	t.Helper()
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: id})
+	u.LoginName = sub
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "login_name"))
+	return u
+}
+
+// An account an administrator provisioned for an IAM identity takes that
+// identity's token without a sign-in having linked it: login_name is the subject.
+func TestIAMTokenResolvesTheProvisionedAccount(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	u := provision(t, "iam-subject-4", 4)
+
+	got := iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour))
+	require.NotNil(t, got, "a token for a provisioned subject resolves")
+	assert.Equal(t, u.ID, got.ID)
+
+	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "iam-subject-5", time.Hour)), "a subject no account names resolves to nobody")
+	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "IAM-Subject-4", time.Hour)), "the match is exact")
+}
+
+// The link a sign-in wrote outranks a login_name naming the same subject.
+func TestIAMTokenLinkOutranksLoginName(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	provision(t, "iam-subject-4", 4)
+	linked := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	link(t, "iam-subject-4", linked)
+
+	got := iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour))
+	require.NotNil(t, got)
+	assert.Equal(t, linked.ID, got.ID, "the linked account, not the provisioned one")
+}
+
+// Two accounts naming one subject is not a choice to make on the caller's
+// behalf, so the subject resolves to nobody.
+func TestIAMTokenRefusedWhenTheLoginNameIsAmbiguous(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	provision(t, "iam-subject-4", 4)
+	provision(t, "iam-subject-4", 5)
+
+	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour)))
+}
+
+// A provisioned account that may not sign in may not sign in with its IAM token
+// either, exactly as for a linked one.
+func TestIAMTokenRefusedWhenTheProvisionedAccountMayNotSignIn(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	u := provision(t, "iam-subject-4", 4)
+	token := p.sign(t, p.url, "iam-subject-4", time.Hour)
 	require.NotNil(t, iamUser(t.Context(), token), "the account resolves while it may sign in")
 
 	u.IsActive = false

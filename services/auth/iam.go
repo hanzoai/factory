@@ -18,11 +18,16 @@ package auth
 // the ones minted by the identity provider users already sign in through, and
 // changing that provider changes this with it.
 //
-// WHOSE TOKEN IT IS is answered by the link the sign-in already wrote: the token's
-// `sub` against external_login_user for that source. No claim is trusted to NAME a
-// user — not the email, not the username — because those are mutable and a match
-// on one would let a renamed or re-registered identity land on somebody else's
-// account. A token whose subject was never linked here resolves to nobody.
+// WHOSE TOKEN IT IS is answered by the token's `sub` and nothing else. First
+// against external_login_user for that source, the link a sign-in wrote. Failing
+// that, against login_name: the one individual account whose login_name is the
+// subject. Only a site administrator sets login_name — the admin API and the admin
+// user form; a user's own settings cannot — so it records the IAM identity an
+// administrator provisioned the account for, as the link records one a sign-in
+// proved. The link outranks it. No other claim is trusted to NAME a user — not the
+// email, not the username — because those are mutable and a match on one would let
+// a renamed or re-registered identity land on somebody else's account. A subject
+// that names no account here, or more than one, resolves to nobody.
 //
 // WHAT IT MAY DO is write:repository — clone, fetch, push. It is deliberately not
 // the whole API: a credential that exists so a checkout works has no business
@@ -44,8 +49,10 @@ import (
 	"time"
 
 	"github.com/hanzoai/authz/edge"
+	"github.com/hanzoai/builder"
 
 	auth_model "github.com/hanzoai/git/models/auth"
+	"github.com/hanzoai/git/models/db"
 	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/auth/httpauth"
 	"github.com/hanzoai/git/modules/log"
@@ -81,8 +88,8 @@ var reader struct {
 
 // iamUser resolves the user a Hanzo IAM access token names, or nil when the
 // credential is not one — an empty string, a personal access token, anything this
-// instance's identity provider did not sign, or a subject that was never linked
-// here. Nil is "not applicable", never "authorized".
+// instance's identity provider did not sign, or a subject no account here is
+// linked or provisioned for. Nil is "not applicable", never "authorized".
 func iamUser(ctx context.Context, token string) *user_model.User {
 	// A JWT and nothing else. Personal access tokens and action tokens are hex, so
 	// this declines them without a lookup and without touching the network.
@@ -108,13 +115,14 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 		log.Error("GetExternalLogin: %v", err)
 		return nil
 	}
-	if !ok {
-		log.Trace("IAM Authorization: subject is not linked to an account here")
-		return nil
-	}
-	u, err := user_model.GetUserByID(ctx, link.UserID)
-	if err != nil {
-		log.Error("GetUserByID: %v", err)
+	var u *user_model.User
+	if ok {
+		if u, err = user_model.GetUserByID(ctx, link.UserID); err != nil {
+			log.Error("GetUserByID: %v", err)
+			return nil
+		}
+	} else if u = provisioned(ctx, claims.Subject); u == nil {
+		log.Trace("IAM Authorization: subject names no account here")
 		return nil
 	}
 	// An account that may not sign in may not sign in HERE either. Every other
@@ -128,6 +136,22 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 		return nil
 	}
 	return u
+}
+
+// provisioned returns the one individual account whose login_name is sub, or nil
+// when none or more than one is. The comparison is repeated in Go so the match is
+// exact on a database whose collation folds case or trailing space.
+func provisioned(ctx context.Context, sub string) *user_model.User {
+	var users []*user_model.User
+	cond := builder.Eq{"login_name": sub, "type": user_model.UserTypeIndividual}
+	if err := db.GetEngine(ctx).Where(cond).Limit(2).Find(&users); err != nil {
+		log.Error("IAM Authorization: login_name lookup: %v", err)
+		return nil
+	}
+	if len(users) != 1 || users[0].LoginName != sub {
+		return nil
+	}
+	return users[0]
 }
 
 // verifier returns the reader for this instance's OIDC login source and that
@@ -226,8 +250,9 @@ var _ Method = &IAM{}
 func (*IAM) Name() string { return IAMTokenMethodName }
 
 // Verify reads a Bearer (or ?token=) credential and accepts it when IAM signed it
-// for a subject linked to an account here. Declines everything else so the rest of
-// the chain still runs — a Gitea token reaching this method is not ours to answer.
+// for a subject an account here is linked or provisioned for. Declines everything
+// else so the rest of the chain still runs — a Gitea token reaching this method is
+// not ours to answer.
 func (*IAM) Verify(req *http.Request, _ http.ResponseWriter, store DataStore, _ SessionStore) (*user_model.User, error) {
 	token, ok := parseToken(req)
 	if !ok {
@@ -235,7 +260,7 @@ func (*IAM) Verify(req *http.Request, _ http.ResponseWriter, store DataStore, _ 
 	}
 	u := iamUser(req.Context(), token)
 	if u == nil {
-		return nil, nil //nolint:nilnil // not an IAM token, or its subject is unlinked
+		return nil, nil //nolint:nilnil // not an IAM token, or its subject names no account
 	}
 	log.Trace("IAM Authorization: Valid IAM token for user[%d]", u.ID)
 	setIAMTokenScope(store)
