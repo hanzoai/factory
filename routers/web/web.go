@@ -319,7 +319,6 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 
 	validation.AddBindingRules()
 
-
 	oauth2Enabled := func(ctx *context.Context) {
 		if !setting.OAuth2.Enabled {
 			ctx.HTTPError(http.StatusForbidden)
@@ -534,7 +533,6 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 	// second factor of our own to demand.
 	m.Any("/user/events", routing.MarkLongPolling(), events.Events)
 
-
 	m.Group("/user/settings", func() {
 		m.Get("", user_setting.Profile)
 		m.Post("", web.Bind(forms.UpdateProfileForm{}), user_setting.ProfilePost)
@@ -639,7 +637,14 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 		})
 	}, reqSignIn, user_setting.SettingsCtxData)
 
+	// Sign-in is Hanzo IAM's: the page, its attempt, IAM's authorize page, and the
+	// callback IAM returns every attempt to (routers/web/auth/login.go).
+	reqSignOut := verifyAuthWithOptions(&common.VerifyOptions{SignOutRequired: true})
 	m.Group("/user", func() {
+		m.Get("/login", reqSignOut, auth.SignIn)
+		m.Post("/login", verifyAuthWithOptions(&common.VerifyOptions{}), auth.Begin)
+		m.Get("/oauth2/hanzo", reqSignOut, auth.Authorize)
+		m.Get("/oauth2/hanzo/callback", auth.Callback)
 		m.Get("/avatar/{username}/{size}", user.AvatarByUsernameSize)
 		m.Get("/logout", auth.SignOut)
 		m.Get("/stopwatches", reqSignIn, user.GetStopwatches)

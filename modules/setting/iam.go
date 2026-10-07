@@ -3,38 +3,55 @@
 
 package setting
 
-import "github.com/hanzoai/git/modules/log"
+import (
+	"strings"
 
-// IAM is the identity provider this instance verifies credentials against.
+	"github.com/hanzoai/git/modules/log"
+)
+
+// IAM is the identity provider this instance signs people in with and verifies
+// credentials against.
 //
-// The deployment already writes this block — `[iam] ISSUER / AUDIENCE /
-// LOGIN_SOURCE` is in the shipped app.ini — and until now nothing in Go read it.
-// It was inert configuration describing the one thing the instance most needed to
-// know, which is why the verifier had no source but the database.
-//
-// It exists to DECOUPLE two questions that are not the same:
+// It answers two questions that are not the same, so a deployment can answer the
+// first without the second:
 //
 //   - "can I verify a bearer this issuer signed" — needs the issuer's public keys
-//     and nothing else, so it needs no secret and no row;
-//   - "can a browser sign in here" — needs a registered OAuth2 login source,
-//     because the authorization-code exchange authenticates the client.
+//     and nothing else, so ISSUER alone turns it on;
+//   - "can a browser sign in here" — the authorization-code exchange authenticates
+//     this instance as a client, so it also needs CLIENT_ID and CLIENT_SECRET.
 //
-// Coupling them cost the second's prerequisites to the first: with no login
-// source configured, a git push, a CI clone and a package pull — every one of
-// which presents a bearer and needs no client credential at all — could not be
-// verified either.
+// Coupling them once cost the second's prerequisites to the first: with no client
+// configured, a git push, a CI clone and a package pull — every one of which
+// presents a bearer and needs no client credential at all — could not be verified.
 var IAM = struct {
 	// Issuer is the OIDC issuer, e.g. https://hanzo.id. Discovery is derived from
-	// it, so a deployment states one URL rather than two that can disagree.
+	// it, so a deployment states one URL rather than several that can disagree.
 	Issuer string `ini:"ISSUER"`
-	// Audience is this instance's own client id, e.g. hanzo-git. Recorded for
-	// operators and for a future audience check; the issuer allowlist is what
-	// fails closed today (see services/auth/iam.go).
-	Audience string `ini:"AUDIENCE"`
-}{}
+	// ClientID is this instance's own IAM application, e.g. hanzo-git. Applications
+	// are named <org>-<app>, so it also names the organization people sign in to.
+	ClientID string `ini:"CLIENT_ID"`
+	// ClientSecret authenticates this instance at the token endpoint. Read from
+	// CLIENT_SECRET_URI (file:) or CLIENT_SECRET.
+	ClientSecret string `ini:"-"`
+	// SignUp is where the sign-in page sends a person with no account: the brand's
+	// own sign-up, since accounts are IAM's to make.
+	SignUp string `ini:"SIGNUP"`
+}{
+	SignUp: "https://hanzo.ai/signup",
+}
+
+// IAMOrganization is the organization this instance's application belongs to: the
+// first word of its client id.
+func IAMOrganization() string {
+	org, _, _ := strings.Cut(IAM.ClientID, "-")
+	return org
+}
 
 func loadIAMFrom(rootCfg ConfigProvider) {
-	if err := rootCfg.Section("iam").MapTo(&IAM); err != nil {
+	sec := rootCfg.Section("iam")
+	if err := sec.MapTo(&IAM); err != nil {
 		log.Fatal("Failed to map IAM settings: %v", err)
 	}
+	IAM.Issuer = strings.TrimRight(strings.TrimSpace(IAM.Issuer), "/")
+	IAM.ClientSecret = loadSecret(sec, "CLIENT_SECRET_URI", "CLIENT_SECRET")
 }

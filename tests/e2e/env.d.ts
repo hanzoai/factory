@@ -5,5 +5,6 @@ declare namespace NodeJS {
     GIT_TEST_E2E_EMAIL: string;
     GIT_TEST_E2E_PASSWORD: string;
     GIT_TEST_E2E_URL: string;
+    GIT_TEST_E2E_IAM_URL: string;
   }
 }

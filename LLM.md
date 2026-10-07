@@ -73,12 +73,28 @@ for the Hanzo / Lux / Zoo orgs, with native GitHub-Actions-compatible CI.
   `github.com`, `*.ghe.com` or `*.localhost`, so on `git.hanzo.ai` every
   `upload-artifact@v4+` / `download-artifact@v4+` step fails before it opens a
   connection: the v4 endpoints answer nobody today.
-- **Identity = hanzo.id OIDC only.** No fork-baked issuer; binding is a standard
-  a standard OAuth2 auth source (goth `openidConnect`) pointed at
-  `https://hanzo.id/.well-known/openid-configuration`. Org membership is driven by
-  the IAM `owner` claim (`--group-claim-name owner --group-team-map …
-  --group-team-map-removal`), reconciled declaratively by the deploy's `oauth-sync`
-  init container. hanzo.id IAM app: `hanzo-gitea`.
+- **Identity = Hanzo IAM only, and the sign-in page is embedded.** `/user/login`
+  (`routers/web/auth/login.go`, `templates/user/auth/signin.tmpl`,
+  `web_src/js/login.ts`) is hanzo.ai's `/login` flow on this origin: identifier
+  first, then what `/v1/iam/auth/methods` offers (password, emailed code, passkey,
+  social providers), silent resume of an IAM session once per tab. The forge is a
+  confidential OIDC relying party (`services/auth/login.go`): it opens the attempt
+  (state, S256 verifier, nonce, kept in the session), IAM mints the code, and
+  `/user/oauth2/hanzo/callback` (the redirect URI IAM holds, matched exactly)
+  redeems it with the client secret and reads the ID token (issuer keys, `aud`,
+  nonce). The account is `services/auth.Account(sub)` — the same resolver the IAM
+  bearer uses; a first sign-in registers one with `login_name = sub` when
+  `[oauth2_client] ENABLE_AUTO_REGISTRATION`, and never links by name or address.
+  - Config: `[iam] ISSUER`, `CLIENT_ID` (`hanzo-git`), `CLIENT_SECRET` or
+    `CLIENT_SECRET_URI`, `SIGNUP` (default `https://hanzo.ai/signup`).
+  - The page calls IAM on its own origin. Production needs the edge to answer
+    `/v1/iam/{login,verification-codes,auth/identifier,webauthn/signin/begin,webauthn/signin/finish}`
+    on `git.hanzo.ai` (universe `iam-on-*` routes, as hanzo.ai has); without it the
+    page sends nothing typed and hands off to the issuer's page.
+  - Not rebuilt from the old goth source: group→team sync, admin from `groups`,
+    avatar sync. Admin and teams are set here.
+  - Test: `GIT_TEST_E2E_FLAGS='tests/e2e/login.test.ts --project=chromium' make test-e2e`
+    (IAM stub and edge: `tests/e2e/iam.ts`).
 - **A Hanzo IAM access token IS a git credential.** `iamUser` (`services/auth/iam.go`),
   called from the basic-auth path (`services/auth/basic.go`), takes a hanzo.id access
   token as the git-over-HTTP password so CI and buildkit stop needing a hand-made PAT.
@@ -288,9 +304,8 @@ and the cloud embedded git seam as the host) is STAGED — the coordinator flips
 
 ## Credentials over https: the token a user already holds
 
-Sign-in here is EXTERNAL (`ENABLE_PASSWORD_SIGNIN_FORM=false`,
-`ALLOW_ONLY_EXTERNAL_REGISTRATION=true`), so a user has no password to hand git
-over https and the only credential left used to be a personal access token they
+Sign-in here is Hanzo IAM's (see Identity above), so a user has no password to
+hand git over https and the only credential left used to be a personal access token they
 had to go and make. `services/auth/iam.go` reads the one they already have: a
 Hanzo IAM access token is accepted as the basic-auth password, so
 

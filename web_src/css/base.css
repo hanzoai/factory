@@ -1,20 +1,4 @@
-/* Hanzo estate typeface — Zen / Zen Mono, self-hosted from the design estate
-   (design/assets/fonts). Variable weight axis; served from custom/public at the
-   runtime /assets path so no Google Fonts request leaves the login page. */
-@font-face {
-  font-family: "Zen";
-  src: url("/assets/fonts/Zen-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Zen Mono";
-  src: url("/assets/fonts/ZenMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import "./font.css";
 
 :root {
   /* fonts */

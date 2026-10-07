@@ -1,10 +1,76 @@
-{{template "base/head" .}}
-<div role="main" aria-label="{{.Title}}" class="page-content user signin{{if .LinkAccountMode}} icon{{end}}">
-	<div class="ui middle very relaxed page grid">
-		{{/* these styles are quite tricky and should also apply to the signup and link_account pages */}}
-		<div class="column tw-flex tw-flex-col tw-gap-4 tw-max-w-2xl tw-m-auto">
-			{{template "user/auth/signin_inner" .}}
-		</div>
-	</div>
-</div>
-{{template "base/footer" .}}
+<!DOCTYPE html>
+<html lang="{{ctx.Locale.Lang}}" data-theme="{{ctx.CurrentWebTheme.InternalName}}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="same-origin">
+	<title>{{.Title}} - {{AppName}}</title>
+	<link rel="icon" href="{{AssetUrlPrefix}}/img/favicon.svg" type="image/svg+xml">
+	<link rel="alternate icon" href="{{AssetUrlPrefix}}/img/favicon.png" type="image/png">
+	<link rel="stylesheet" href="{{ctx.CurrentWebTheme.PublicAssetURI}}">
+	{{AssetCSSLinks "web_src/js/login.ts" "web_src/css/login.css"}}
+	{{if .Ready}}<script type="module" src="{{AssetURI "web_src/js/login.ts"}}"></script>{{end}}
+</head>
+<body class="login">
+	<header class="login-bar">
+		<a class="login-mark" href="{{AppSubUrl}}/"><img src="{{AssetUrlPrefix}}/img/logo.svg" alt="" width="28" height="28">{{AppName}}</a>
+	</header>
+	<main class="login-main">
+		<p class="login-eyebrow">{{ctx.Locale.Tr "auth.login.eyebrow"}}</p>
+		<h1 class="login-title">{{ctx.Locale.Tr "auth.login.heading"}}</h1>
+		<p class="login-lede">{{ctx.Locale.Tr "auth.login.lede"}}</p>
+		{{/* The card is the region: the page's h1 heads it. Without script the address
+		goes to the issuer's own page as a login_hint; with it, the steps below. */}}
+		<section class="login-card" aria-label="{{ctx.Locale.Tr "auth.login.title"}}">
+		{{if .Ready}}
+			{{if .Providers}}
+			<div class="login-providers" data-step="email">
+				{{range .Providers}}
+				<a class="login-provider" href="{{.Href}}">{{if .Icon}}{{svg .Icon 18}}{{end}}{{ctx.Locale.Tr "auth.login.provider" .Type}}</a>
+				{{end}}
+			</div>
+			<div class="login-or" data-step="email">{{ctx.Locale.Tr "auth.login.or"}}</div>
+			{{end}}
+			<form id="login-form" class="login-form" action="{{AppSubUrl}}/user/oauth2/hanzo" method="get" novalidate>
+				{{if .To}}<input type="hidden" name="redirect_to" value="{{.To}}">{{end}}
+				<div class="login-who" data-step="password code" hidden>
+					<button type="button" class="login-back" data-back aria-label="{{ctx.Locale.Tr "auth.login.back"}}">{{svg "octicon-arrow-left" 16}}</button>
+					<span class="login-address" data-address></span>
+				</div>
+				<div class="login-field" data-step="email">
+					<label for="login-email">{{ctx.Locale.Tr "auth.login.email"}}</label>
+					<input id="login-email" name="login_hint" type="email" autocomplete="username" placeholder="you@company.com" aria-describedby="login-error" required autofocus>
+				</div>
+				{{/* No name on the credentials: nothing typed here is ever submitted as a form. */}}
+				<div class="login-field" data-step="password" hidden>
+					<label for="login-password">{{ctx.Locale.Tr "auth.login.password"}}</label>
+					<input id="login-password" type="password" autocomplete="current-password" aria-describedby="login-error">
+				</div>
+				<div class="login-field" data-step="code" hidden>
+					<p class="login-note" data-sent></p>
+					<label for="login-code">{{ctx.Locale.Tr "auth.login.code"}}</label>
+					<input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="login-error">
+				</div>
+				<p id="login-error" class="login-error" role="alert">{{with .Flash}}{{.ErrorMsg}}{{end}}</p>
+				<p class="login-status" role="status" data-status></p>
+				<button type="submit" class="login-submit" data-submit>{{ctx.Locale.Tr "auth.login.continue"}}</button>
+				{{if .Methods.Code}}
+				<button type="button" class="login-other" data-step="password" data-mail hidden>{{ctx.Locale.Tr "auth.login.mail_code"}}</button>
+				<button type="button" class="login-other" data-step="code" data-resend hidden>{{ctx.Locale.Tr "auth.login.resend"}}</button>
+				{{end}}
+				{{if .Methods.WebAuthn}}
+				<button type="button" class="login-passkey" data-step="email" data-passkey hidden>{{svg "octicon-passkey-fill" 18}}{{ctx.Locale.Tr "auth.login.passkey"}}</button>
+				{{end}}
+			</form>
+		{{else}}
+			<p class="login-error" role="alert">{{ctx.Locale.Tr "auth.login.error.unconfigured"}}</p>
+		{{end}}
+		</section>
+		<p class="login-switch">{{ctx.Locale.Tr "auth.login.signup"}} <a href="{{.SignUp}}">{{ctx.Locale.Tr "auth.login.signup_link"}}</a></p>
+		{{if .Ready}}
+		<p class="login-fallback" data-fallback{{if not .Failed}} hidden{{end}}><a href="{{.Fallback}}">{{ctx.Locale.Tr "auth.login.fallback" .Issuer}}</a></p>
+		{{end}}
+	</main>
+	<script type="application/json" id="login-config">{{.Config}}</script>
+</body>
+</html>

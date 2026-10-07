@@ -89,8 +89,11 @@ fi
 # Create isolated work directory
 WORK_DIR=$(mktemp -d)
 
-# Find a random free port
+# Find random free ports: the forge, the IAM stub, and the edge in front of the
+# forge that answers IAM's credential paths on its origin (tests/e2e/iam.ts).
 FREE_PORT=$(free_port)
+IAM_PORT=$(free_port)
+EDGE_PORT=$(free_port)
 
 cleanup() {
   if [ "$PLAYWRIGHT_MODE" = "container" ]; then
@@ -99,6 +102,10 @@ cleanup() {
   if [ -n "${SERVER_PID:-}" ]; then
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
+  fi
+  if [ -n "${IAM_PID:-}" ]; then
+    kill "$IAM_PID" 2>/dev/null || true
+    wait "$IAM_PID" 2>/dev/null || true
   fi
   rm -rf "$WORK_DIR"
 }
@@ -123,8 +130,17 @@ PATH = $WORK_DIR/data/forge.db
 
 [server]
 HTTP_PORT = $FREE_PORT
-ROOT_URL = http://localhost:$FREE_PORT
+ROOT_URL = http://localhost:$EDGE_PORT
 STATIC_ROOT_PATH = $(pwd)
+
+[iam]
+ISSUER = http://localhost:$IAM_PORT
+CLIENT_ID = hanzo-git
+CLIENT_SECRET = e2e-secret
+
+[oauth2_client]
+ENABLE_AUTO_REGISTRATION = true
+USERNAME = email
 
 [security]
 INSTALL_LOCK = true
@@ -150,8 +166,12 @@ EOF
 export GIT_WORK_DIR="$WORK_DIR"
 export GIT_TEST_E2E=true
 
+# IAM and the edge, before the forge they answer for
+IAM_PORT="$IAM_PORT" EDGE_PORT="$EDGE_PORT" FORGE_PORT="$FREE_PORT" node tests/e2e/iam.ts > "$WORK_DIR/iam.log" 2>&1 &
+IAM_PID=$!
+
 # Start server
-echo "Starting server on port $FREE_PORT (workdir: $WORK_DIR)..."
+echo "Starting server on port $FREE_PORT behind the edge on $EDGE_PORT (workdir: $WORK_DIR)..."
 if [ -n "${GIT_TEST_E2E_DEBUG:-}" ]; then
   "./$EXECUTABLE" web &
 else
@@ -160,7 +180,7 @@ fi
 SERVER_PID=$!
 
 # Wait for server to be reachable
-E2E_URL="http://localhost:$FREE_PORT"
+E2E_URL="http://localhost:$EDGE_PORT"
 MAX_WAIT=120
 ELAPSED=0
 while ! curl -sf --max-time 5 "$E2E_URL" > /dev/null 2>&1; do
@@ -204,6 +224,7 @@ if [ -z "${GIT_TEST_E2E_TIMEOUT_FACTOR:-}" ]; then
 fi
 
 export GIT_TEST_E2E_URL="$E2E_URL"
+export GIT_TEST_E2E_IAM_URL="http://localhost:$IAM_PORT"
 export GIT_TEST_E2E_DOMAIN
 export GIT_TEST_E2E_USER
 export GIT_TEST_E2E_PASSWORD

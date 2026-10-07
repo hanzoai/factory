@@ -5,29 +5,30 @@ package auth
 
 // A Hanzo IAM access token IS a git credential here.
 //
-// Sign-in on this deployment is external — ENABLE_PASSWORD_SIGNIN_FORM is off and
-// registration is external-only — so a user HAS no password to hand git over
-// https, and the only credential left was a personal access token they had to go
-// and make. That is a second credential, with a second lifetime and a second
-// revocation, for an identity IAM already issues tokens for. This reads the one
-// they already hold.
+// Sign-in on this instance is Hanzo IAM's (login.go), so a user HAS no password to
+// hand git over https, and the only credential left was a personal access token
+// they had to go and make. That is a second credential, with a second lifetime and
+// a second revocation, for an identity IAM already issues tokens for. This reads
+// the one they already hold.
 //
 // WHAT IS CHECKED. The same reader every Hanzo service uses (hanzoai/authz over
 // the issuer's JWKS): algorithm, key id, signature, issuer, expiry. Issuer and
-// keys come from THIS instance's own OIDC login source, so the tokens accepted are
-// the ones minted by the identity provider users already sign in through, and
-// changing that provider changes this with it.
+// keys come from discovery of THIS instance's configured issuer ([iam] ISSUER), so
+// the tokens accepted are the ones minted by the identity provider users sign in
+// through, and changing that provider changes this with it.
 //
-// WHOSE TOKEN IT IS is answered by the token's `sub` and nothing else. First
-// against external_login_user for that source, the link a sign-in wrote. Failing
-// that, against login_name: the one individual account whose login_name is the
-// subject. Only a site administrator sets login_name — the admin API and the admin
-// user form; a user's own settings cannot — so it records the IAM identity an
-// administrator provisioned the account for, as the link records one a sign-in
-// proved. The link outranks it. No other claim is trusted to NAME a user — not the
-// email, not the username — because those are mutable and a match on one would let
-// a renamed or re-registered identity land on somebody else's account. A subject
-// that names no account here, or more than one, resolves to nobody.
+// WHOSE TOKEN IT IS is answered by the token's `sub` and nothing else (Account,
+// shared with browser sign-in). First against external_login_user, the link a
+// sign-in wrote: every link here is IAM's, because no other identity source is
+// left to have written one. Failing that, against login_name: the one individual
+// account whose login_name is the subject. Only a site administrator sets
+// login_name — the admin API and the admin user form; a user's own settings
+// cannot — so it records the IAM identity an administrator provisioned the account
+// for, as the link records one a sign-in proved. The link outranks it. No other
+// claim is trusted to NAME a user — not the email, not the username — because
+// those are mutable and a match on one would let a renamed or re-registered
+// identity land on somebody else's account. A subject that names no account here,
+// or more than one, resolves to nobody.
 //
 // WHAT IT MAY DO is write:repository — clone, fetch, push. It is deliberately not
 // the whole API: a credential that exists so a checkout works has no business
@@ -75,15 +76,29 @@ const jwksTTL = 15 * time.Minute
 // should not take a quarter of an hour to notice.
 const quiet = 30 * time.Second
 
-// reader holds the verifier built from a login source, and the source it was built
-// from so a re-registered provider rebuilds it instead of verifying against the
-// old one forever.
+// reader holds what discovery said of the issuer and the two readers built over
+// its keys, and the discovery address and client they were built for, so a
+// changed provider rebuilds them instead of verifying against the old one forever.
 var reader struct {
 	sync.Mutex
-	verifier *edge.Verifier
-	sourceID int64
 	discover string
+	client   string
 	built    time.Time
+	provider *provider
+}
+
+// provider is the issuer as this instance uses it: where a browser is sent to sign
+// in, where a code is redeemed, and the two readers over the issuer's keys.
+type provider struct {
+	authorize string
+	token     string
+	// bearer reads a presented credential. No audience allowlist — see the file
+	// comment. The issuer list is what fails closed, and it always has exactly
+	// this instance's provider in it.
+	bearer *edge.Verifier
+	// id reads the ID token a code is redeemed for. It names this client, which
+	// OIDC requires of the relying party a token was minted for.
+	id *edge.Verifier
 }
 
 // iamUser resolves the user a Hanzo IAM access token names, or nil when the
@@ -96,32 +111,23 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 	if strings.Count(token, ".") != 2 || !strings.HasPrefix(token, "ey") {
 		return nil
 	}
-	v, sourceID := verifier(ctx)
-	if v == nil {
+	p := current(ctx)
+	if p == nil {
 		return nil
 	}
-	claims, err := v.VerifyRaw(token)
+	claims, err := p.bearer.VerifyRaw(token)
 	if err != nil {
 		// Trace, not Error: a credential that is not ours reaching here is ordinary,
 		// and the auth chain has other methods left to try.
 		log.Trace("IAM Authorization: token not accepted: %v", err)
 		return nil
 	}
-	if claims.Subject == "" {
-		return nil
-	}
-	link, ok, err := user_model.GetExternalLogin(ctx, sourceID, claims.Subject)
+	u, err := Account(ctx, claims.Subject)
 	if err != nil {
-		log.Error("GetExternalLogin: %v", err)
+		log.Error("IAM Authorization: %v", err)
 		return nil
 	}
-	var u *user_model.User
-	if ok {
-		if u, err = user_model.GetUserByID(ctx, link.UserID); err != nil {
-			log.Error("GetUserByID: %v", err)
-			return nil
-		}
-	} else if u = provisioned(ctx, claims.Subject); u == nil {
+	if u == nil {
 		log.Trace("IAM Authorization: subject names no account here")
 		return nil
 	}
@@ -136,6 +142,36 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 		return nil
 	}
 	return u
+}
+
+// Account is the account an IAM subject names here, or nil when none does or the
+// subject is ambiguous: the link a sign-in wrote, else the one individual account
+// an administrator provisioned for it. Whether the account may sign in is the
+// caller's question.
+func Account(ctx context.Context, sub string) (*user_model.User, error) {
+	if sub == "" {
+		return nil, nil //nolint:nilnil // no subject names nobody
+	}
+	var links []*user_model.ExternalLoginUser
+	if err := db.GetEngine(ctx).Where(builder.Eq{"external_id": sub}).Find(&links); err != nil {
+		return nil, err
+	}
+	ids := map[int64]bool{}
+	for _, l := range links {
+		ids[l.UserID] = true
+	}
+	switch len(ids) {
+	case 0:
+		return provisioned(ctx, sub), nil
+	case 1:
+		u, err := user_model.GetUserByID(ctx, links[0].UserID)
+		if user_model.IsErrUserNotExist(err) {
+			return nil, nil //nolint:nilnil // a link to a deleted account names nobody
+		}
+		return u, err
+	default:
+		return nil, nil //nolint:nilnil // two accounts linked to one subject is not a choice to make for the caller
+	}
 }
 
 // provisioned returns the one individual account whose login_name is sub, or nil
@@ -154,80 +190,83 @@ func provisioned(ctx context.Context, sub string) *user_model.User {
 	return users[0]
 }
 
-// verifier returns the reader for this instance's OIDC login source and that
-// source's id, rebuilding it when the source changes or the cache lapses.
+// current returns the issuer as discovery describes it, rebuilding when the
+// configuration changes or the cache lapses, or nil when none is configured or it
+// cannot be reached.
 //
-// The DISCOVERY document is the source of both the issuer and the key set, so the
-// two can never be configured to disagree: whatever answers as the provider users
-// sign in through is what signs the tokens accepted here.
-func verifier(ctx context.Context) (*edge.Verifier, int64) {
+// The DISCOVERY document is the source of the issuer, its keys and its endpoints,
+// so none of them can be configured to disagree: whatever answers as the provider
+// users sign in through is what signs the tokens accepted here.
+//
+// Verifying a bearer needs the issuer's public keys and nothing else — no client
+// credential, no registered source. Requiring one here made every credential this
+// instance can verify depend on the prerequisites of BROWSER SIGN-IN, so with no
+// client configured a git push, a CI clone and a package pull were all
+// unverifiable, though not one of them presents anything but a bearer.
+func current(ctx context.Context) *provider {
 	reader.Lock()
 	defer reader.Unlock()
-	// The login SOURCE if this instance has one, otherwise the configured issuer.
-	//
-	// Verifying a bearer needs the issuer's public keys and nothing else — no
-	// client credential, no registered source. Requiring a source row here made
-	// every credential this instance can verify depend on the prerequisites of
-	// BROWSER SIGN-IN, so with no source configured a git push, a CI clone and a
-	// package pull were all unverifiable, though not one of them presents
-	// anything but a bearer.
-	discover, sourceID := "", int64(0)
-	if iss := strings.TrimRight(strings.TrimSpace(setting.IAM.Issuer), "/"); iss != "" {
-		discover = iss + "/.well-known/openid-configuration"
+	if setting.IAM.Issuer == "" {
+		return nil
 	}
-	if discover == "" {
-		return nil, 0
+	discover := setting.IAM.Issuer + "/.well-known/openid-configuration"
+	fresh := reader.discover == discover && reader.client == setting.IAM.ClientID
+	if fresh && reader.provider != nil && time.Since(reader.built) < jwksTTL {
+		return reader.provider
 	}
-	fresh := reader.discover == discover && reader.sourceID == sourceID
-	if fresh && reader.verifier != nil && time.Since(reader.built) < jwksTTL {
-		return reader.verifier, reader.sourceID
+	if fresh && reader.provider == nil && time.Since(reader.built) < quiet {
+		return nil // the last attempt failed and the provider is still being left alone
 	}
-	if fresh && reader.verifier == nil && time.Since(reader.built) < quiet {
-		return nil, 0 // the last attempt failed and the provider is still being left alone
-	}
-	reader.verifier, reader.sourceID, reader.discover = nil, sourceID, discover
+	reader.provider, reader.discover, reader.client = nil, discover, setting.IAM.ClientID
 	reader.built = time.Now()
-	issuer, jwks := discoverAt(ctx, discover)
-	if issuer == "" || jwks == "" {
-		return nil, 0
+	doc, ok := discoverAt(ctx, discover)
+	if !ok {
+		return nil
 	}
-	// No audience allowlist — see the file comment. The issuer list is what fails
-	// closed, and it always has exactly this instance's provider in it.
-	reader.verifier = edge.NewVerifier(jwks, []string{issuer}, nil, jwksTTL)
-	return reader.verifier, reader.sourceID
+	issuers := []string{doc.Issuer}
+	reader.provider = &provider{
+		authorize: doc.Authorize,
+		token:     doc.Token,
+		bearer:    edge.NewVerifier(doc.JWKS, issuers, nil, jwksTTL),
+		id:        edge.NewVerifier(doc.JWKS, issuers, []string{setting.IAM.ClientID}, jwksTTL),
+	}
+	return reader.provider
 }
 
+// discovery is the part of an OIDC discovery document this instance reads.
+type discovery struct {
+	Issuer    string `json:"issuer"`
+	JWKS      string `json:"jwks_uri"`
+	Authorize string `json:"authorization_endpoint"`
+	Token     string `json:"token_endpoint"`
+}
 
-// discover reads the issuer and the key set address out of an OIDC discovery
-// document. Both empty on any failure, which leaves the credential unresolved
-// rather than verified against a guess.
-func discoverAt(ctx context.Context, url string) (issuer, jwks string) {
+// discoverAt reads an OIDC discovery document. Not ok on any failure, which leaves
+// the credential unresolved rather than verified against a guess.
+func discoverAt(ctx context.Context, url string) (doc discovery, ok bool) {
 	c, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	req, err := http.NewRequestWithContext(c, http.MethodGet, url, nil)
 	if err != nil {
-		return "", ""
+		return doc, false
 	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		log.Error("IAM discovery unreachable: %v", err)
-		return "", ""
+		return doc, false
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		log.Error("IAM discovery: status %d", resp.StatusCode)
-		return "", ""
-	}
-	var doc struct {
-		Issuer  string `json:"issuer"`
-		JWKSURI string `json:"jwks_uri"`
+		return doc, false
 	}
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
-	if err != nil || json.Unmarshal(body, &doc) != nil {
+	if err != nil || json.Unmarshal(body, &doc) != nil || doc.Issuer == "" || doc.JWKS == "" {
 		log.Error("IAM discovery: unreadable document")
-		return "", ""
+		return doc, false
 	}
-	return strings.TrimRight(doc.Issuer, "/"), doc.JWKSURI
+	doc.Issuer = strings.TrimRight(doc.Issuer, "/")
+	return doc, true
 }
 
 // IAM accepts a Hanzo IAM access token the way every other service in the estate

@@ -83,7 +83,7 @@ func issuedBy(t *testing.T, url string) {
 	setting.IAM.Issuer = url
 	t.Cleanup(func() { setting.IAM.Issuer = prev })
 	reader.Lock()
-	reader.verifier, reader.sourceID, reader.discover = nil, 0, ""
+	reader.provider, reader.discover, reader.client = nil, "", ""
 	reader.Unlock()
 }
 
@@ -91,10 +91,16 @@ func issuedBy(t *testing.T, url string) {
 // subject is this account.
 func link(t *testing.T, sub string, u *user_model.User) {
 	t.Helper()
+	linkFrom(t, 0, sub, u)
+}
+
+// linkFrom records the link as a sign-in through login source `source` wrote it.
+func linkFrom(t *testing.T, source int64, sub string, u *user_model.User) {
+	t.Helper()
 	require.NoError(t, user_model.LinkExternalToUser(t.Context(), u, &user_model.ExternalLoginUser{
 		ExternalID:    sub,
 		UserID:        u.ID,
-		LoginSourceID: 0,
+		LoginSourceID: source,
 		Provider:      "openidConnect",
 		Email:         u.Email,
 	}))
@@ -273,4 +279,30 @@ func TestIAMTokenRefusedWhenTheProvisionedAccountMayNotSignIn(t *testing.T) {
 	u.IsActive, u.ProhibitLogin = true, true
 	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "is_active", "prohibit_login"))
 	assert.Nil(t, iamUser(t.Context(), token), "a prohibited account resolves to nobody")
+}
+
+// A link the old OAuth2 login source wrote resolves too. Every link here is IAM's,
+// so the source a link names is history, not a second identity: an account linked
+// before the forge stopped keeping sources still signs in and still pushes.
+func TestIAMTokenResolvesALinkFromAnyEarlierSource(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	linkFrom(t, 7, "sub-from-the-old-source", u)
+
+	got := iamUser(t.Context(), p.sign(t, p.url, "sub-from-the-old-source", time.Hour))
+	require.NotNil(t, got)
+	assert.Equal(t, u.ID, got.ID)
+}
+
+// One subject linked to two accounts names neither.
+func TestIAMTokenRefusedWhenTheLinkIsAmbiguous(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	p := newIDP(t)
+	issuedBy(t, p.url)
+	linkFrom(t, 0, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}))
+	linkFrom(t, 7, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 4}))
+
+	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "sub-twice", time.Hour)))
 }
