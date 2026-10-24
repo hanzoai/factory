@@ -1,240 +1,402 @@
 {{template "base/head" .}}
-<div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home_title"}}{{end}}" class="page-content forge-home">
-	<!-- Background glow and subtle grid -->
-	<div class="forge-bg-glow"></div>
-	<div class="forge-grid-pattern"></div>
-
-	<div class="forge-container">
+<div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home_title"}}{{end}}" class="page-content portal-home">
+	<div class="portal-container">
 		<!-- Hero Section -->
-		<div class="forge-hero">
-			<a class="forge-pill" href="{{AppSubUrl}}/explore/repos">
-				<span class="forge-pill-dot"></span>
-				<span class="forge-pill-text">Hanzo Forge &bull; Unified Code, Work &amp; GitOps</span>
-				{{svg "octicon-arrow-right" 12 "forge-pill-arrow"}}
-			</a>
-
-			<h1 class="forge-hero-title">
-				The Sovereign Forge for<br><span class="forge-text-gradient">Frontier Engineering</span>
-			</h1>
-
-			<p class="forge-hero-desc">
-				A unified platform merging Git repositories, Kanban work &amp; issue tracking, 2-way mirrors with GitHub and GitLab, native container CI pipelines, and GitOps continuous delivery.
-			</p>
-
-			<div class="forge-hero-actions">
-				<a class="forge-btn forge-btn-primary" href="{{AppSubUrl}}/explore/repos">
-					{{svg "octicon-repo" 16}}
-					<span>Explore Repositories</span>
-					{{svg "octicon-arrow-right" 14}}
-				</a>
-				{{if .IsSigned}}
-					<a class="forge-btn forge-btn-secondary" href="{{AppSubUrl}}/">
-						{{svg "octicon-apps" 16}}
-						<span>Go to Dashboard</span>
-					</a>
-				{{else}}
-					<a class="forge-btn forge-btn-secondary" href="{{AppSubUrl}}/user/login">
-						{{svg "octicon-shield-check" 16}}
-						<span>Sign In with Hanzo IAM</span>
-					</a>
-				{{end}}
-				<a class="forge-btn forge-btn-ghost" href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer">
-					{{svg "octicon-book" 16}}
-					<span>Documentation</span>
-				</a>
-			</div>
-		</div>
-
-		<!-- Interactive Pipeline Flow Visual -->
-		<div class="forge-pipeline-card">
-			<div class="forge-pipeline-header">
-				<div class="forge-pipeline-dots">
-					<span class="forge-dot forge-dot-red"></span>
-					<span class="forge-dot forge-dot-yellow"></span>
-					<span class="forge-dot forge-dot-green"></span>
-				</div>
-				<span class="forge-pipeline-title">Unified Engineering Pipeline &bull; forge.hanzo.ai</span>
-				<span class="forge-pipeline-status">
-					<span class="forge-status-pulse"></span>
-					<span>Live Fleet Reconciled</span>
-				</span>
-			</div>
-
-			<div class="forge-pipeline-body">
-				<div class="forge-flow-row">
-					<div class="forge-flow-node">
-						<div class="forge-node-icon">{{svg "octicon-sync" 20}}</div>
-						<div class="forge-node-content">
-							<div class="forge-node-tag">2-Way Sync</div>
-							<div class="forge-node-title">GitHub / GitLab</div>
-							<div class="forge-node-desc">Bidirectional mirroring</div>
-						</div>
-					</div>
-
-					<div class="forge-flow-arrow">
-						<div class="forge-arrow-line"></div>
-						{{svg "octicon-arrow-right" 14 "forge-arrow-icon"}}
-					</div>
-
-					<div class="forge-flow-node forge-node-primary">
-						<div class="forge-node-icon forge-icon-primary">{{svg "octicon-repo" 20}}</div>
-						<div class="forge-node-content">
-							<div class="forge-node-tag forge-tag-primary">Core Hub</div>
-							<div class="forge-node-title">Hanzo Forge</div>
-							<div class="forge-node-desc">Code, Issues &amp; Kanban</div>
-						</div>
-					</div>
-
-					<div class="forge-flow-arrow">
-						<div class="forge-arrow-line"></div>
-						{{svg "octicon-arrow-right" 14 "forge-arrow-icon"}}
-					</div>
-
-					<div class="forge-flow-node">
-						<div class="forge-node-icon">{{svg "octicon-workflow" 20}}</div>
-						<div class="forge-node-content">
-							<div class="forge-node-tag">Native CI</div>
-							<div class="forge-node-title">ci.hanzo.ai</div>
-							<div class="forge-node-desc">Container act_runners</div>
-						</div>
-					</div>
-
-					<div class="forge-flow-arrow">
-						<div class="forge-arrow-line"></div>
-						{{svg "octicon-arrow-right" 14 "forge-arrow-icon"}}
-					</div>
-
-					<div class="forge-flow-node">
-						<div class="forge-node-icon">{{svg "octicon-rocket" 20}}</div>
-						<div class="forge-node-content">
-							<div class="forge-node-tag">GitOps CD</div>
-							<div class="forge-node-title">cd.hanzo.ai</div>
-							<div class="forge-node-desc">Cluster convergence</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Monospace terminal snippet -->
-				<div class="forge-terminal-snippet">
-					<div class="forge-terminal-line">
-						<span class="forge-terminal-prompt">$</span>
-						<span class="forge-terminal-cmd">git clone https://forge.hanzo.ai/hanzo/universe.git</span>
-					</div>
-					<div class="forge-terminal-output">
-						<span class="forge-terminal-success">&check;</span> Connected to sovereign forge &bull; 2-way pull/push mirror verified &bull; Native CI ready
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Capabilities Grid -->
-		<div class="forge-section-header">
-			<h2 class="forge-section-title">Built for Sovereign Speed &amp; Autonomy</h2>
-			<p class="forge-section-subtitle">Everything your engineering organization needs, consolidated into a single sovereign plane.</p>
-		</div>
-
-		<div class="forge-grid">
-			<!-- Card 1 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">2-Way Mirrors</div>
-				<div class="forge-card-icon">{{svg "octicon-sync" 24}}</div>
-				<h3 class="forge-card-title">Universal Git &amp; Remote Mirrors</h3>
-				<p class="forge-card-desc">
-					Seamless bidirectional sync with GitHub, GitLab, and custom git remotes. Push to either side, eliminate vendor lock-in, and keep your sovereign repo canonical.
+		<div class="portal-hero">
+			<div class="portal-hero-left">
+				<div class="portal-eyebrow">OPEN AI FOR A SMARTER WORLD</div>
+				<h1 class="portal-hero-title">
+					Build the future<br>with Hanzo.
+				</h1>
+				<p class="portal-hero-desc">
+					Explore open source projects, AI models, tools, and infrastructure built by Hanzo and our community. From frontier intelligence to production-ready infrastructure &mdash; all in one place.
 				</p>
-			</div>
-
-			<!-- Card 2 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">Work &amp; Planning</div>
-				<div class="forge-card-icon">{{svg "octicon-issue-opened" 24}}</div>
-				<h3 class="forge-card-title">Work, Issues &amp; Kanban Boards</h3>
-				<p class="forge-card-desc">
-					Sprint milestones, issue boards, branch protection rules, and granular code reviews. Unified issue tracking across human engineers and autonomous agents.
-				</p>
-			</div>
-
-			<!-- Card 3 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">Native CI</div>
-				<div class="forge-card-icon">{{svg "octicon-workflow" 24}}</div>
-				<h3 class="forge-card-title">Native Container CI Pipelines</h3>
-				<p class="forge-card-desc">
-					High-speed native container runner pipelines powered by <code>ci.hanzo.ai</code>. Zero reliance on third-party CI for sovereign core deployments.
-				</p>
-			</div>
-
-			<!-- Card 4 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">GitOps Delivery</div>
-				<div class="forge-card-icon">{{svg "octicon-rocket" 24}}</div>
-				<h3 class="forge-card-title">Continuous Delivery &amp; ArgoCD</h3>
-				<p class="forge-card-desc">
-					Direct integration with <code>cd.hanzo.ai</code>. Declarative manifests commit straight to cluster reconciliation with instant auditability and zero drift.
-				</p>
-			</div>
-
-			<!-- Card 5 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">AI Agent Native</div>
-				<div class="forge-card-icon">{{svg "octicon-agent" 24}}</div>
-				<h3 class="forge-card-title">Autonomous Agent First</h3>
-				<p class="forge-card-desc">
-					Designed from the ground up for AI coding agents and Hanzo Dev. Fine-grained API tokens, webhooks, and private repository isolation.
-				</p>
-			</div>
-
-			<!-- Card 6 -->
-			<div class="forge-card">
-				<div class="forge-card-badge">Sovereign IAM</div>
-				<div class="forge-card-icon">{{svg "octicon-shield-check" 24}}</div>
-				<h3 class="forge-card-title">Hanzo IAM &amp; Hardware Keys</h3>
-				<p class="forge-card-desc">
-					Enterprise Single Sign-On backed by Hanzo IAM (OAuth2/OIDC), hardware FIDO2 security keys, GPG/SSH signature verification, and private VPC networking.
-				</p>
-			</div>
-		</div>
-
-		<!-- Metrics Strip -->
-		<div class="forge-metrics">
-			<div class="forge-metric-item">
-				<div class="forge-metric-value">100%</div>
-				<div class="forge-metric-label">Sovereign Infrastructure</div>
-			</div>
-			<div class="forge-metric-separator"></div>
-			<div class="forge-metric-item">
-				<div class="forge-metric-value">&lt; 10ms</div>
-				<div class="forge-metric-label">Git Wire Protocol Latency</div>
-			</div>
-			<div class="forge-metric-separator"></div>
-			<div class="forge-metric-item">
-				<div class="forge-metric-value">0</div>
-				<div class="forge-metric-label">External CI Dependencies</div>
-			</div>
-			<div class="forge-metric-separator"></div>
-			<div class="forge-metric-item">
-				<div class="forge-metric-value">2-Way</div>
-				<div class="forge-metric-label">GitHub &amp; GitLab Sync</div>
-			</div>
-		</div>
-
-		<!-- Bottom CTA Banner -->
-		<div class="forge-cta-banner">
-			<div class="forge-cta-glow"></div>
-			<div class="forge-cta-content">
-				<h2 class="forge-cta-title">Ready to build on Hanzo Forge?</h2>
-				<p class="forge-cta-desc">Join sovereign engineering teams and autonomous agents shipping code at the speed of thought.</p>
-				<div class="forge-cta-actions">
-					<a class="forge-btn forge-btn-primary" href="{{AppSubUrl}}/explore/repos">
-						{{svg "octicon-repo" 16}}
+				<div class="portal-hero-actions">
+					<a class="portal-btn portal-btn-white" href="{{AppSubUrl}}/explore/repos">
 						<span>Explore Repositories</span>
+						{{svg "octicon-arrow-right" 14}}
 					</a>
-					{{if not .IsSigned}}
-						<a class="forge-btn forge-btn-secondary" href="{{AppSubUrl}}/user/login">
-							{{svg "octicon-sign-in" 16}}
-							<span>Sign In with Hanzo IAM</span>
+					<a class="portal-btn portal-btn-glass" href="https://discord.gg/hanzo" target="_blank" rel="noopener noreferrer">
+						{{svg "hanzo-discord" 16}}
+						<span>Join the Community</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="portal-hero-right">
+				<div class="portal-planet-wrapper">
+					<img class="portal-planet-img" src="{{AssetUrlPrefix}}/img/portal/planet.png" alt="Hanzo Forge Portal" width="850" height="344">
+				</div>
+			</div>
+		</div>
+
+		<!-- Metrics Bar -->
+		<div class="portal-metrics-bar">
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-package" 18}}</span>
+				<span class="portal-metric-num">120+</span>
+				<span class="portal-metric-label">Repositories</span>
+			</div>
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-organization" 18}}</span>
+				<span class="portal-metric-num">15+</span>
+				<span class="portal-metric-label">Organizations</span>
+			</div>
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-people" 18}}</span>
+				<span class="portal-metric-num">2.4k</span>
+				<span class="portal-metric-label">Contributors</span>
+			</div>
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-star" 18}}</span>
+				<span class="portal-metric-num">28k</span>
+				<span class="portal-metric-label">Stars</span>
+			</div>
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-repo-forked" 18}}</span>
+				<span class="portal-metric-num">4.1k</span>
+				<span class="portal-metric-label">Forks</span>
+			</div>
+			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-globe" 18}}</span>
+				<span class="portal-metric-num">Global</span>
+				<span class="portal-metric-label">Community</span>
+			</div>
+		</div>
+
+		<!-- Search Bar -->
+		<form class="portal-search-form" action="{{AppSubUrl}}/explore/repos" method="get">
+			<div class="portal-search-box">
+				{{svg "octicon-search" 18 "portal-search-icon"}}
+				<input type="text" name="q" class="portal-search-input" placeholder="Search repositories, organizations, users, topics..." autocomplete="off">
+				<span class="portal-search-kbd">⌘K</span>
+			</div>
+		</form>
+
+		<!-- Filter Tabs Navigation -->
+		<div class="portal-filter-tabs">
+			<a class="portal-tab active" href="{{AppSubUrl}}/explore/repos">
+				{{svg "octicon-star" 15}}
+				<span>Recommended</span>
+			</a>
+			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos">
+				{{svg "octicon-repo" 15}}
+				<span>Repositories</span>
+			</a>
+			<a class="portal-tab" href="{{AppSubUrl}}/explore/organizations">
+				{{svg "octicon-organization" 15}}
+				<span>Organizations</span>
+			</a>
+			<a class="portal-tab" href="{{AppSubUrl}}/explore/users">
+				{{svg "octicon-person" 15}}
+				<span>Users</span>
+			</a>
+			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos?sort=recentupdate">
+				{{svg "octicon-graph" 15}}
+				<span>Trending</span>
+			</a>
+			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos">
+				{{svg "octicon-tag" 15}}
+				<span>Topics</span>
+			</a>
+		</div>
+
+		<!-- Main 2-Column Content Layout -->
+		<div class="portal-content-layout">
+			<!-- Main Left Column -->
+			<div class="portal-main-col">
+				<!-- Featured Projects Section -->
+				<div class="portal-section">
+					<div class="portal-section-header">
+						<div class="portal-section-title-wrap">
+							<h2 class="portal-section-title">
+								{{svg "octicon-star" 18 "portal-section-star"}}
+								<span>Featured Projects</span>
+							</h2>
+							<p class="portal-section-subtitle">Top repositories from Hanzo and the community.</p>
+						</div>
+						<a class="portal-view-all" href="{{AppSubUrl}}/explore/repos">
+							<span>View all</span>
+							{{svg "octicon-arrow-right" 14}}
 						</a>
-					{{end}}
+					</div>
+
+					<div class="portal-cards-grid">
+						<!-- Card 1: enso -->
+						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/enso">
+							<div class="portal-card-banner">
+								<img src="{{AssetUrlPrefix}}/img/portal/banner_enso.png" alt="enso" width="251" height="60">
+							</div>
+							<div class="portal-card-body">
+								<div class="portal-card-top">
+									<div class="portal-card-name">
+										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
+										<span class="portal-card-repo">hanzoai/enso</span>
+									</div>
+									<span class="portal-badge-featured">Featured</span>
+								</div>
+								<p class="portal-card-desc">
+									Multi-model AI router. Best model for every task. Lower cost, higher performance.
+								</p>
+								<div class="portal-card-footer">
+									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
+									<span class="portal-stat">{{svg "octicon-star" 13}} 3.2k</span>
+									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 412</span>
+								</div>
+							</div>
+						</a>
+
+						<!-- Card 2: kai -->
+						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/kai">
+							<div class="portal-card-banner">
+								<img src="{{AssetUrlPrefix}}/img/portal/banner_kai.png" alt="kai" width="251" height="60">
+							</div>
+							<div class="portal-card-body">
+								<div class="portal-card-top">
+									<div class="portal-card-name">
+										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
+										<span class="portal-card-repo">hanzoai/kai</span>
+									</div>
+									<span class="portal-badge-featured">Featured</span>
+								</div>
+								<p class="portal-card-desc">
+									Decision model for fast, structured intelligence. Microsecond routing and tool selection.
+								</p>
+								<div class="portal-card-footer">
+									<span class="portal-lang"><span class="portal-lang-dot portal-dot-py"></span>Python</span>
+									<span class="portal-stat">{{svg "octicon-star" 13}} 2.8k</span>
+									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 391</span>
+								</div>
+							</div>
+						</a>
+
+						<!-- Card 3: zen -->
+						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/zen">
+							<div class="portal-card-banner">
+								<img src="{{AssetUrlPrefix}}/img/portal/banner_zen.png" alt="zen" width="251" height="60">
+							</div>
+							<div class="portal-card-body">
+								<div class="portal-card-top">
+									<div class="portal-card-name">
+										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
+										<span class="portal-card-repo">hanzoai/zen</span>
+									</div>
+									<span class="portal-badge-featured">Featured</span>
+								</div>
+								<p class="portal-card-desc">
+									Frontier generative models. Zen1 &rarr; Zen6, with Zen7 research preview.
+								</p>
+								<div class="portal-card-footer">
+									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
+									<span class="portal-stat">{{svg "octicon-star" 13}} 4.1k</span>
+									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 618</span>
+								</div>
+							</div>
+						</a>
+
+						<!-- Card 4: kata -->
+						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/kata">
+							<div class="portal-card-banner">
+								<img src="{{AssetUrlPrefix}}/img/portal/banner_kata.png" alt="kata" width="251" height="60">
+							</div>
+							<div class="portal-card-body">
+								<div class="portal-card-top">
+									<div class="portal-card-name">
+										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
+										<span class="portal-card-repo">hanzoai/kata</span>
+									</div>
+								</div>
+								<p class="portal-card-desc">
+									Agentic harness for building, evaluating, and running AI agents at scale.
+								</p>
+								<div class="portal-card-footer">
+									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
+									<span class="portal-stat">{{svg "octicon-star" 13}} 4.1k</span>
+									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 803</span>
+								</div>
+							</div>
+						</a>
+
+						<!-- Card 5: cloud -->
+						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/cloud">
+							<div class="portal-card-banner">
+								<img src="{{AssetUrlPrefix}}/img/portal/banner_cloud.png" alt="cloud" width="251" height="60">
+							</div>
+							<div class="portal-card-body">
+								<div class="portal-card-top">
+									<div class="portal-card-name">
+										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
+										<span class="portal-card-repo">hanzoai/cloud</span>
+									</div>
+								</div>
+								<p class="portal-card-desc">
+									Scalable AI infrastructure. Deploy models and agents anywhere.
+								</p>
+								<div class="portal-card-footer">
+									<span class="portal-lang"><span class="portal-lang-dot portal-dot-go"></span>Go</span>
+									<span class="portal-stat">{{svg "octicon-star" 13}} 1.4k</span>
+									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 287</span>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+
+				<!-- Organizations Section -->
+				<div class="portal-section">
+					<div class="portal-section-header">
+						<div class="portal-section-title-wrap">
+							<h2 class="portal-section-title">
+								{{svg "octicon-organization" 18}}
+								<span>Organizations</span>
+							</h2>
+							<p class="portal-section-subtitle">Explore all Hanzo organizations and their projects.</p>
+						</div>
+						<a class="portal-view-all" href="{{AppSubUrl}}/explore/organizations">
+							<span>View all organizations</span>
+							{{svg "octicon-arrow-right" 14}}
+						</a>
+					</div>
+
+					<div class="portal-orgs-grid">
+						<!-- Org 1: hanzoai -->
+						<div class="portal-org-card">
+							<div class="portal-org-left">
+								<div class="portal-org-badge portal-org-badge-white">
+									{{svg "hanzo-hanzo" 22}}
+								</div>
+								<div class="portal-org-info">
+									<a class="portal-org-name" href="{{AppSubUrl}}/hanzoai">hanzoai</a>
+									<div class="portal-org-sub">Main organization</div>
+									<div class="portal-org-stats">48 repos &bull; 12k stars</div>
+								</div>
+							</div>
+							<a class="portal-follow-btn" href="{{AppSubUrl}}/hanzoai">Follow</a>
+						</div>
+
+						<!-- Org 2: hanzo-community -->
+						<div class="portal-org-card">
+							<div class="portal-org-left">
+								<div class="portal-org-badge">
+									{{svg "octicon-people" 20}}
+								</div>
+								<div class="portal-org-info">
+									<a class="portal-org-name" href="{{AppSubUrl}}/hanzo-community">hanzo-community</a>
+									<div class="portal-org-sub">Community projects</div>
+									<div class="portal-org-stats">22 repos &bull; 4.1k stars</div>
+								</div>
+							</div>
+							<a class="portal-follow-btn" href="{{AppSubUrl}}/hanzo-community">Follow</a>
+						</div>
+
+						<!-- Org 3: alexandreayedzi -->
+						<div class="portal-org-card">
+							<div class="portal-org-left">
+								<div class="portal-org-badge">
+									{{svg "octicon-package" 20}}
+								</div>
+								<div class="portal-org-info">
+									<a class="portal-org-name" href="{{AppSubUrl}}/alexandreayedzi">alexandreayedzi</a>
+									<div class="portal-org-sub">Personal projects</div>
+									<div class="portal-org-stats">8 repos &bull; 1.2k stars</div>
+								</div>
+							</div>
+							<a class="portal-follow-btn" href="{{AppSubUrl}}/alexandreayedzi">Follow</a>
+						</div>
+
+						<!-- Org 4: obrereto -->
+						<div class="portal-org-card">
+							<div class="portal-org-left">
+								<div class="portal-org-badge">
+									{{svg "octicon-package" 20}}
+								</div>
+								<div class="portal-org-info">
+									<a class="portal-org-name" href="{{AppSubUrl}}/obrereto">obrereto</a>
+									<div class="portal-org-sub">AI applications</div>
+									<div class="portal-org-stats">6 repos &bull; 890 stars</div>
+								</div>
+							</div>
+							<a class="portal-follow-btn" href="{{AppSubUrl}}/obrereto">Follow</a>
+						</div>
+
+						<!-- Org 5: okokulc -->
+						<div class="portal-org-card">
+							<div class="portal-org-left">
+								<div class="portal-org-badge">
+									{{svg "octicon-package" 20}}
+								</div>
+								<div class="portal-org-info">
+									<a class="portal-org-name" href="{{AppSubUrl}}/okokulc">okokulc</a>
+									<div class="portal-org-sub">Research &amp; tools</div>
+									<div class="portal-org-stats">4 repos &bull; 520 stars</div>
+								</div>
+							</div>
+							<a class="portal-follow-btn" href="{{AppSubUrl}}/okokulc">Follow</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Right Sidebar: Get Started -->
+			<div class="portal-side-col">
+				<div class="portal-get-started-card">
+					<div class="portal-side-header">
+						<div class="portal-side-title">
+							{{svg "octicon-zap" 18 "portal-zap-icon"}}
+							<span>Get Started</span>
+						</div>
+						<p class="portal-side-desc">Everything you need to build with Hanzo.</p>
+					</div>
+
+					<div class="portal-side-links">
+						<!-- Link 1 -->
+						<a class="portal-side-item" href="{{AppSubUrl}}/explore/repos">
+							<div class="portal-side-icon-box">
+								{{svg "octicon-device-desktop" 18}}
+							</div>
+							<div class="portal-side-info">
+								<div class="portal-side-item-title">Explore Repositories</div>
+								<div class="portal-side-item-sub">Browse all projects</div>
+							</div>
+							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+						</a>
+
+						<!-- Link 2 -->
+						<a class="portal-side-item" href="{{AppSubUrl}}/explore/organizations">
+							<div class="portal-side-icon-box">
+								{{svg "octicon-people" 18}}
+							</div>
+							<div class="portal-side-info">
+								<div class="portal-side-item-title">Find an Organization</div>
+								<div class="portal-side-item-sub">Discover Hanzo teams</div>
+							</div>
+							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+						</a>
+
+						<!-- Link 3 -->
+						<a class="portal-side-item" href="https://discord.gg/hanzo" target="_blank" rel="noopener noreferrer">
+							<div class="portal-side-icon-box">
+								{{svg "octicon-organization" 18}}
+							</div>
+							<div class="portal-side-info">
+								<div class="portal-side-item-title">Meet the Community</div>
+								<div class="portal-side-item-sub">Connect with builders</div>
+							</div>
+							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+						</a>
+
+						<!-- Link 4 -->
+						<a class="portal-side-item" href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer">
+							<div class="portal-side-icon-box">
+								{{svg "octicon-book" 18}}
+							</div>
+							<div class="portal-side-info">
+								<div class="portal-side-item-title">Read the Docs</div>
+								<div class="portal-side-item-sub">Get started quickly</div>
+							</div>
+							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -242,590 +404,682 @@
 </div>
 
 <style>
-/* Hanzo Forge Landing Page Scoped Styles */
-.forge-home {
+/* Hanzo Forge Portal Scoped CSS */
+.portal-home {
 	background-color: #000000;
-	color: #ffffff;
-	position: relative;
-	min-height: calc(100vh - 50px);
-	overflow-x: hidden;
+	color: #ededed;
+	min-height: calc(100vh - 49px);
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	overflow-x: hidden;
 }
 
-.forge-bg-glow {
-	position: absolute;
-	top: -150px;
-	left: 50%;
-	transform: translateX(-50%);
-	width: 1000px;
-	height: 600px;
-	background: radial-gradient(ellipse 60% 50% at 50% 20%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 75%);
-	pointer-events: none;
-	z-index: 0;
-}
-
-.forge-grid-pattern {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 700px;
-	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-	                  linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-	background-size: 56px 56px;
-	mask-image: radial-gradient(ellipse 65% 50% at 50% 15%, #000 25%, transparent 75%);
-	-webkit-mask-image: radial-gradient(ellipse 65% 50% at 50% 15%, #000 25%, transparent 75%);
-	pointer-events: none;
-	z-index: 0;
-}
-
-.forge-container {
-	position: relative;
-	z-index: 1;
-	max-width: 1140px;
+.portal-container {
+	max-width: 1380px;
 	margin: 0 auto;
-	padding: 64px 24px 96px;
+	padding: 32px 24px 64px;
 }
 
-/* Hero Section */
-.forge-hero {
+/* Hero */
+.portal-hero {
 	display: flex;
-	flex-direction: column;
 	align-items: center;
-	text-align: center;
-	padding: 24px 0 48px;
+	justify-content: space-between;
+	gap: 32px;
+	padding: 24px 0 36px;
 }
 
-.forge-pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 14px;
-	border-radius: 9999px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.12);
-	color: #a1a1aa;
-	font-size: 13px;
-	font-weight: 500;
-	text-decoration: none;
-	margin-bottom: 28px;
-	transition: all 0.2s ease;
+.portal-hero-left {
+	flex: 1 1 50%;
+	max-width: 580px;
 }
 
-.forge-pill:hover {
-	background: rgba(255, 255, 255, 0.08);
-	border-color: rgba(255, 255, 255, 0.25);
-	color: #ffffff;
+.portal-eyebrow {
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	font-weight: 600;
+	color: #82828e;
+	text-transform: uppercase;
+	margin-bottom: 16px;
 }
 
-.forge-pill-dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background-color: #22c55e;
-	box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
-}
-
-.forge-pill-arrow {
-	opacity: 0.6;
-	transition: transform 0.2s ease;
-}
-
-.forge-pill:hover .forge-pill-arrow {
-	opacity: 1;
-	transform: translateX(2px);
-}
-
-.forge-hero-title {
-	font-size: 56px;
+.portal-hero-title {
+	font-size: 54px;
 	font-weight: 700;
-	line-height: 1.08;
+	line-height: 1.05;
 	letter-spacing: -0.035em;
 	color: #ffffff;
-	margin: 0 0 20px;
-	max-width: 860px;
+	margin: 0 0 18px;
 }
 
-.forge-text-gradient {
-	background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.65) 100%);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
-
-.forge-hero-desc {
-	font-size: 18px;
+.portal-hero-desc {
+	font-size: 15.5px;
 	line-height: 1.6;
 	color: #9ca3af;
-	max-width: 720px;
-	margin: 0 0 36px;
-	font-weight: 400;
+	margin: 0 0 28px;
+	max-width: 520px;
 }
 
-.forge-hero-actions {
+.portal-hero-actions {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: center;
 	gap: 12px;
+	flex-wrap: wrap;
 }
 
-.forge-btn {
+.portal-btn {
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
 	gap: 8px;
-	height: 42px;
+	height: 40px;
 	padding: 0 20px;
-	border-radius: 8px;
+	border-radius: 9999px;
 	font-size: 14px;
 	font-weight: 600;
 	text-decoration: none !important;
 	transition: all 0.2s ease;
-	cursor: pointer;
 }
 
-.forge-btn-primary {
+.portal-btn-white {
 	background: #ffffff;
 	color: #000000 !important;
-	border: 1px solid #ffffff;
 }
 
-.forge-btn-primary:hover {
+.portal-btn-white:hover {
 	background: #e4e4e7;
-	border-color: #e4e4e7;
-	color: #000000 !important;
 	transform: translateY(-1px);
 }
 
-.forge-btn-secondary {
-	background: rgba(255, 255, 255, 0.06);
-	color: #ffffff !important;
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	backdrop-filter: blur(8px);
-}
-
-.forge-btn-secondary:hover {
-	background: rgba(255, 255, 255, 0.12);
-	border-color: rgba(255, 255, 255, 0.3);
-	color: #ffffff !important;
-	transform: translateY(-1px);
-}
-
-.forge-btn-ghost {
-	background: transparent;
-	color: #a1a1aa !important;
-	border: 1px solid transparent;
-}
-
-.forge-btn-ghost:hover {
-	color: #ffffff !important;
+.portal-btn-glass {
 	background: rgba(255, 255, 255, 0.05);
+	color: #ffffff !important;
+	border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* Pipeline Card */
-.forge-pipeline-card {
-	margin: 24px 0 72px;
-	border-radius: 14px;
-	background: #09090b;
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
-	overflow: hidden;
+.portal-btn-glass:hover {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.25);
+	transform: translateY(-1px);
 }
 
-.forge-pipeline-header {
+.portal-hero-right {
+	flex: 1 1 50%;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.portal-planet-wrapper {
+	max-width: 680px;
+	width: 100%;
+	position: relative;
+}
+
+.portal-planet-img {
+	width: 100%;
+	height: auto;
+	display: block;
+	object-fit: contain;
+	filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.04));
+}
+
+/* Metrics Bar */
+.portal-metrics-bar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 12px 18px;
-	background: #111113;
+	padding: 18px 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	margin: 12px 0 24px;
+	overflow-x: auto;
+	gap: 16px;
 }
 
-.forge-pipeline-dots {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.forge-dot {
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-}
-.forge-dot-red { background: #ef4444; opacity: 0.8; }
-.forge-dot-yellow { background: #eab308; opacity: 0.8; }
-.forge-dot-green { background: #22c55e; opacity: 0.8; }
-
-.forge-pipeline-title {
-	font-size: 12px;
-	font-weight: 500;
-	color: #71717a;
-	font-family: monospace;
-}
-
-.forge-pipeline-status {
+.portal-metric {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	font-size: 12px;
-	color: #22c55e;
-	font-weight: 500;
+	gap: 8px;
+	white-space: nowrap;
 }
 
-.forge-status-pulse {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: #22c55e;
-	box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
-}
-
-.forge-pipeline-body {
-	padding: 32px 24px 24px;
-}
-
-.forge-flow-row {
+.portal-metric-icon {
+	color: #71717a;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	overflow-x: auto;
-	padding-bottom: 8px;
 }
 
-.forge-flow-node {
-	flex: 1;
-	min-width: 170px;
+.portal-metric-num {
+	font-size: 15px;
+	font-weight: 700;
+	color: #ffffff;
+}
+
+.portal-metric-label {
+	font-size: 13px;
+	color: #71717a;
+}
+
+/* Search Bar */
+.portal-search-form {
+	margin-bottom: 16px;
+}
+
+.portal-search-box {
 	display: flex;
-	align-items: flex-start;
-	gap: 12px;
-	padding: 16px;
+	align-items: center;
+	height: 48px;
+	padding: 0 16px;
 	border-radius: 10px;
-	background: rgba(255, 255, 255, 0.02);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	transition: all 0.2s ease;
+	background: #09090b;
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	transition: border-color 0.2s;
 }
 
-.forge-flow-node:hover {
-	background: rgba(255, 255, 255, 0.04);
-	border-color: rgba(255, 255, 255, 0.16);
+.portal-search-box:focus-within {
+	border-color: rgba(255, 255, 255, 0.25);
 }
 
-.forge-flow-node.forge-node-primary {
-	background: rgba(255, 255, 255, 0.06);
-	border-color: rgba(255, 255, 255, 0.22);
-	box-shadow: 0 0 20px rgba(255, 255, 255, 0.04);
-}
-
-.forge-node-icon {
-	color: #a1a1aa;
-	margin-top: 2px;
-}
-
-.forge-icon-primary {
-	color: #ffffff;
-}
-
-.forge-node-content {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-}
-
-.forge-node-tag {
-	font-size: 10px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
+.portal-search-icon {
 	color: #71717a;
-}
-
-.forge-tag-primary {
-	color: #ffffff;
-}
-
-.forge-node-title {
-	font-size: 14px;
-	font-weight: 600;
-	color: #ffffff;
-}
-
-.forge-node-desc {
-	font-size: 11px;
-	color: #71717a;
-}
-
-.forge-flow-arrow {
-	display: flex;
-	align-items: center;
-	color: #3f3f46;
+	margin-right: 12px;
 	flex-shrink: 0;
 }
 
-.forge-terminal-snippet {
-	margin-top: 24px;
-	padding: 14px 18px;
-	border-radius: 8px;
-	background: #000000;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	font-size: 13px;
+.portal-search-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	color: #ffffff;
+	font-size: 14px;
+	outline: none;
 }
 
-.forge-terminal-line {
+.portal-search-input::placeholder {
+	color: #52525b;
+}
+
+.portal-search-kbd {
+	font-size: 11px;
+	font-family: ui-monospace, SFMono-Regular, monospace;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #71717a;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Filter Tabs */
+.portal-filter-tabs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 28px;
+	overflow-x: auto;
+	padding-bottom: 4px;
+}
+
+.portal-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 9999px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #a1a1aa;
+	text-decoration: none !important;
+	background: transparent;
+	transition: all 0.2s;
+	white-space: nowrap;
+}
+
+.portal-tab:hover {
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.portal-tab.active {
+	background: rgba(255, 255, 255, 0.08);
+	color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 2-Column Layout */
+.portal-content-layout {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.portal-main-col {
+	flex: 1 1 73%;
+	min-width: 0;
+}
+
+.portal-side-col {
+	flex: 1 1 27%;
+	min-width: 280px;
+}
+
+/* Section Header */
+.portal-section {
+	margin-bottom: 36px;
+}
+
+.portal-section-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.portal-section-title-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.portal-section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #ffffff;
+	margin: 0;
+	letter-spacing: -0.02em;
+}
+
+.portal-section-star {
+	color: #ffffff;
+}
+
+.portal-section-subtitle {
+	font-size: 13px;
+	color: #71717a;
+	margin: 0;
+}
+
+.portal-view-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: #a1a1aa;
+	text-decoration: none !important;
+	transition: color 0.2s;
+}
+
+.portal-view-all:hover {
+	color: #ffffff;
+}
+
+/* 5 Cards Grid */
+.portal-cards-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 12px;
+}
+
+.portal-card {
+	background: #09090b;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	text-decoration: none !important;
+	transition: all 0.2s ease;
+}
+
+.portal-card:hover {
+	border-color: rgba(255, 255, 255, 0.22);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.7);
+}
+
+.portal-card-banner {
+	width: 100%;
+	height: 60px;
+	overflow: hidden;
+	background: #111113;
+}
+
+.portal-card-banner img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.portal-card-body {
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.portal-card-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	gap: 4px;
+}
+
+.portal-card-name {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.portal-card-avatar {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.portal-card-repo {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #ffffff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.portal-badge-featured {
+	font-size: 9px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 2px 6px;
+	border-radius: 9999px;
+	background: #1e3a8a;
+	color: #93c5fd;
+	flex-shrink: 0;
+}
+
+.portal-card-desc {
+	font-size: 11.5px;
+	line-height: 1.45;
+	color: #8b8d94;
+	margin: 0 0 12px;
+	flex: 1;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.portal-card-footer {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	color: #e4e4e7;
-}
-
-.forge-terminal-prompt {
+	font-size: 11px;
 	color: #71717a;
-	user-select: none;
+	padding-top: 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.forge-terminal-cmd {
-	color: #ffffff;
-	font-weight: 500;
-}
-
-.forge-terminal-output {
-	margin-top: 6px;
-	color: #71717a;
-	font-size: 12px;
-}
-
-.forge-terminal-success {
-	color: #22c55e;
-	font-weight: bold;
-}
-
-/* Capabilities Grid */
-.forge-section-header {
-	text-align: center;
-	margin: 64px 0 36px;
-}
-
-.forge-section-title {
-	font-size: 32px;
-	font-weight: 600;
-	letter-spacing: -0.025em;
-	color: #ffffff;
-	margin: 0 0 10px;
-}
-
-.forge-section-subtitle {
-	font-size: 16px;
-	color: #71717a;
-	max-width: 600px;
-	margin: 0 auto;
-}
-
-.forge-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 20px;
-	margin-bottom: 64px;
-}
-
-.forge-card {
-	position: relative;
-	padding: 28px 24px;
-	border-radius: 12px;
-	background: #09090b;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	transition: all 0.25s ease;
-	display: flex;
-	flex-direction: column;
-}
-
-.forge-card:hover {
-	border-color: rgba(255, 255, 255, 0.2);
-	transform: translateY(-2px);
-	box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.6);
-}
-
-.forge-card-badge {
-	position: absolute;
-	top: 20px;
-	right: 20px;
-	font-size: 10px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: #71717a;
-	padding: 3px 8px;
-	border-radius: 9999px;
-	background: rgba(255, 255, 255, 0.03);
-	border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.forge-card-icon {
-	color: #ffffff;
-	margin-bottom: 20px;
-	display: inline-flex;
-}
-
-.forge-card-title {
-	font-size: 17px;
-	font-weight: 600;
-	color: #ffffff;
-	margin: 0 0 10px;
-	letter-spacing: -0.015em;
-}
-
-.forge-card-desc {
-	font-size: 13.5px;
-	line-height: 1.55;
-	color: #8b8d94;
-	margin: 0;
-	flex-grow: 1;
-}
-
-.forge-card-desc code {
-	font-size: 12px;
-	padding: 2px 5px;
-	border-radius: 4px;
-	background: rgba(255, 255, 255, 0.06);
-	color: #e4e4e7;
-}
-
-/* Metrics */
-.forge-metrics {
+.portal-lang {
 	display: flex;
 	align-items: center;
-	justify-content: space-around;
-	padding: 36px 24px;
-	margin: 32px 0 64px;
+	gap: 5px;
+}
+
+.portal-lang-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+}
+.portal-dot-ts { background-color: #3178c6; }
+.portal-dot-py { background-color: #3572A5; }
+.portal-dot-go { background-color: #00ADD8; }
+
+.portal-stat {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Organizations Grid */
+.portal-orgs-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 12px;
+}
+
+.portal-org-card {
+	background: #09090b;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	padding: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	transition: all 0.2s ease;
+}
+
+.portal-org-card:hover {
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+.portal-org-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.portal-org-badge {
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+	background: #111113;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	flex-shrink: 0;
+}
+
+.portal-org-badge-white {
+	background: #ffffff;
+	color: #000000;
+	border: none;
+}
+
+.portal-org-info {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.portal-org-name {
+	font-size: 13px;
+	font-weight: 600;
+	color: #ffffff;
+	text-decoration: none !important;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.portal-org-sub {
+	font-size: 11px;
+	color: #71717a;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.portal-org-stats {
+	font-size: 10.5px;
+	color: #52525b;
+	white-space: nowrap;
+}
+
+.portal-follow-btn {
+	padding: 4px 10px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	font-size: 11.5px;
+	font-weight: 500;
+	color: #d4d4d8;
+	text-decoration: none !important;
+	transition: all 0.2s;
+	flex-shrink: 0;
+}
+
+.portal-follow-btn:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: #ffffff;
+}
+
+/* Sidebar Get Started */
+.portal-get-started-card {
+	background: #09090b;
+	border: 1px solid rgba(255, 255, 255, 0.08);
 	border-radius: 12px;
-	background: rgba(255, 255, 255, 0.02);
-	border: 1px solid rgba(255, 255, 255, 0.06);
+	padding: 18px;
 }
 
-.forge-metric-item {
-	text-align: center;
+.portal-side-header {
+	margin-bottom: 16px;
 }
 
-.forge-metric-value {
-	font-size: 36px;
-	font-weight: 700;
-	letter-spacing: -0.03em;
+.portal-side-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 16px;
+	font-weight: 600;
 	color: #ffffff;
 	margin-bottom: 4px;
 }
 
-.forge-metric-label {
+.portal-zap-icon {
+	color: #ffffff;
+}
+
+.portal-side-desc {
 	font-size: 12.5px;
 	color: #71717a;
-	font-weight: 500;
+	margin: 0;
 }
 
-.forge-metric-separator {
-	width: 1px;
-	height: 40px;
-	background: rgba(255, 255, 255, 0.08);
-}
-
-/* CTA Banner */
-.forge-cta-banner {
-	position: relative;
-	border-radius: 16px;
-	padding: 60px 32px;
-	background: #09090b;
-	border: 1px solid rgba(255, 255, 255, 0.12);
-	text-align: center;
-	overflow: hidden;
-}
-
-.forge-cta-glow {
-	position: absolute;
-	top: -100px;
-	left: 50%;
-	transform: translateX(-50%);
-	width: 500px;
-	height: 250px;
-	background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
-	pointer-events: none;
-}
-
-.forge-cta-content {
-	position: relative;
-	z-index: 1;
-	max-width: 600px;
-	margin: 0 auto;
-}
-
-.forge-cta-title {
-	font-size: 32px;
-	font-weight: 600;
-	letter-spacing: -0.025em;
-	color: #ffffff;
-	margin: 0 0 12px;
-}
-
-.forge-cta-desc {
-	font-size: 16px;
-	color: #8b8d94;
-	margin: 0 0 28px;
-}
-
-.forge-cta-actions {
+.portal-side-links {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 12px;
+	flex-direction: column;
+	gap: 6px;
 }
 
-/* Mobile Responsiveness */
+.portal-side-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.02);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	text-decoration: none !important;
+	transition: all 0.2s;
+}
+
+.portal-side-item:hover {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+.portal-side-icon-box {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.04);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	flex-shrink: 0;
+}
+
+.portal-side-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.portal-side-item-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #ffffff;
+	line-height: 1.2;
+}
+
+.portal-side-item-sub {
+	font-size: 11px;
+	color: #71717a;
+	line-height: 1.3;
+}
+
+.portal-side-chevron {
+	color: #52525b;
+	transition: transform 0.2s, color 0.2s;
+}
+
+.portal-side-item:hover .portal-side-chevron {
+	color: #ffffff;
+	transform: translateX(2px);
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+	.portal-cards-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.portal-orgs-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
 @media (max-width: 960px) {
-	.forge-grid {
+	.portal-hero {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.portal-hero-right {
+		width: 100%;
+		justify-content: center;
+	}
+	.portal-content-layout {
+		flex-direction: column;
+	}
+	.portal-side-col {
+		width: 100%;
+	}
+	.portal-cards-grid {
 		grid-template-columns: repeat(2, 1fr);
 	}
-	.forge-hero-title {
-		font-size: 42px;
-	}
-	.forge-metrics {
-		flex-wrap: wrap;
-		gap: 24px;
-	}
-	.forge-metric-separator {
-		display: none;
-	}
-	.forge-metric-item {
-		flex: 1 1 40%;
+	.portal-orgs-grid {
+		grid-template-columns: repeat(2, 1fr);
 	}
 }
 
 @media (max-width: 640px) {
-	.forge-container {
-		padding: 36px 16px 64px;
+	.portal-container {
+		padding: 20px 14px 48px;
 	}
-	.forge-hero-title {
-		font-size: 32px;
+	.portal-hero-title {
+		font-size: 36px;
 	}
-	.forge-hero-desc {
-		font-size: 15px;
-	}
-	.forge-grid {
+	.portal-cards-grid {
 		grid-template-columns: 1fr;
 	}
-	.forge-flow-row {
-		flex-direction: column;
-		align-items: stretch;
-	}
-	.forge-flow-arrow {
-		transform: rotate(90deg);
-		margin: 8px 0;
-		justify-content: center;
-	}
-	.forge-flow-node {
-		min-width: auto;
-	}
-	.forge-cta-banner {
-		padding: 40px 20px;
-	}
-	.forge-cta-title {
-		font-size: 24px;
+	.portal-orgs-grid {
+		grid-template-columns: 1fr;
 	}
 }
 </style>
