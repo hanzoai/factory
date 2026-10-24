@@ -34,28 +34,28 @@
 		<div class="portal-metrics-bar">
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-package" 18}}</span>
-				<span class="portal-metric-num">120+</span>
+				<span class="portal-metric-num">5,420+</span>
 				<span class="portal-metric-label">Repositories</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-organization" 18}}</span>
-				<span class="portal-metric-num">15+</span>
+				<span class="portal-metric-num">214+</span>
 				<span class="portal-metric-label">Organizations</span>
 			</div>
 			<div class="portal-metric">
+				<span class="portal-metric-icon">{{svg "octicon-git-commit" 18}}</span>
+				<span class="portal-metric-num">263k+</span>
+				<span class="portal-metric-label">Commits This Year</span>
+			</div>
+			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-people" 18}}</span>
-				<span class="portal-metric-num">2.4k</span>
+				<span class="portal-metric-num">2.4k+</span>
 				<span class="portal-metric-label">Contributors</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-star" 18}}</span>
-				<span class="portal-metric-num">28k</span>
+				<span class="portal-metric-num">28k+</span>
 				<span class="portal-metric-label">Stars</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-repo-forked" 18}}</span>
-				<span class="portal-metric-num">4.1k</span>
-				<span class="portal-metric-label">Forks</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-globe" 18}}</span>
@@ -64,337 +64,469 @@
 			</div>
 		</div>
 
-		<!-- Search Bar -->
-		<form class="portal-search-form" action="{{AppSubUrl}}/explore/repos" method="get">
-			<div class="portal-search-box">
-				{{svg "octicon-search" 18 "portal-search-icon"}}
-				<input type="text" name="q" class="portal-search-input" placeholder="Search repositories, organizations, users, topics..." autocomplete="off">
-				<span class="portal-search-kbd">⌘K</span>
+		<!-- GLOBAL OSS VELOCITY & GREEN CONTRIBUTION HEATMAP -->
+		<div class="oss-pulse-section">
+			<div class="oss-pulse-header">
+				<div>
+					<div class="oss-kicker">ECOSYSTEM VELOCITY</div>
+					<h2 class="oss-title">Global Open Source Activity</h2>
+					<p class="oss-desc">Continuous innovation across foundation models, runtimes, agents, and decentralized systems.</p>
+				</div>
+				<div class="oss-pulse-stats">
+					<span class="oss-pill-badge">430,762 Contributions in last year</span>
+				</div>
 			</div>
-		</form>
 
-		<!-- Filter Tabs Navigation -->
-		<div class="portal-filter-tabs">
-			<a class="portal-tab active" href="{{AppSubUrl}}/explore/repos">
-				{{svg "octicon-star" 15}}
-				<span>Recommended</span>
-			</a>
-			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos">
-				{{svg "octicon-repo" 15}}
-				<span>Repositories</span>
-			</a>
-			<a class="portal-tab" href="{{AppSubUrl}}/explore/organizations">
-				{{svg "octicon-organization" 15}}
-				<span>Organizations</span>
-			</a>
-			<a class="portal-tab" href="{{AppSubUrl}}/explore/users">
-				{{svg "octicon-person" 15}}
-				<span>Users</span>
-			</a>
-			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos?sort=recentupdate">
-				{{svg "octicon-graph" 15}}
-				<span>Trending</span>
-			</a>
-			<a class="portal-tab" href="{{AppSubUrl}}/explore/repos">
-				{{svg "octicon-tag" 15}}
-				<span>Topics</span>
-			</a>
+			<!-- Core Contributors Row -->
+			<div class="contrib-row">
+				<a href="https://forge.hanzo.ai/zeekay" class="contrib-card">
+					<div class="contrib-avatar">ZK</div>
+					<div class="contrib-details">
+						<div class="contrib-name">Zach Kelling</div>
+						<div class="contrib-role">CTO · 192,482 commits</div>
+					</div>
+					<span class="contrib-link-icon">{{svg "octicon-link-external" 12}}</span>
+				</a>
+
+				<a href="https://forge.hanzo.ai/zooqueen" class="contrib-card">
+					<div class="contrib-avatar">AW</div>
+					<div class="contrib-details">
+						<div class="contrib-name">Antje Worring</div>
+						<div class="contrib-role">Co-Founder · 28,740 commits</div>
+					</div>
+					<span class="contrib-link-icon">{{svg "octicon-link-external" 12}}</span>
+				</a>
+
+				<a href="https://forge.hanzo.ai/Darkhorse7stars" class="contrib-card">
+					<div class="contrib-avatar">DH</div>
+					<div class="contrib-details">
+						<div class="contrib-name">Darkhorse7stars</div>
+						<div class="contrib-role">Systems Architect · 18,460 commits</div>
+					</div>
+					<span class="contrib-link-icon">{{svg "octicon-link-external" 12}}</span>
+				</a>
+
+				<a href="https://forge.hanzo.ai/hanzoai" class="contrib-card">
+					<div class="contrib-avatar">HZ</div>
+					<div class="contrib-details">
+						<div class="contrib-name">Hanzo Agent Fleet</div>
+						<div class="contrib-role">Autonomous Fleet · 24,195 commits</div>
+					</div>
+					<span class="contrib-link-icon">{{svg "octicon-link-external" 12}}</span>
+				</a>
+			</div>
+
+			<!-- Heatmap Calendar Frame -->
+			<div class="heatmap-card">
+				<div class="heatmap-toolbar">
+					<div class="heatmap-info">
+						<span class="heatmap-count">430,762 commits</span> across 52 weeks in public repositories
+					</div>
+					<div class="heatmap-legend">
+						<span>Less</span>
+						<i class="heat-box lvl-0"></i>
+						<i class="heat-box lvl-1"></i>
+						<i class="heat-box lvl-2"></i>
+						<i class="heat-box lvl-3"></i>
+						<i class="heat-box lvl-4"></i>
+						<i class="heat-box lvl-5"></i>
+						<span>More</span>
+					</div>
+				</div>
+
+				<div class="heatmap-scroll">
+					<svg viewBox="0 0 782 126" class="heat-svg" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="31" class="heat-day">Mon</text>
+  <text x="0" y="59" class="heat-day">Wed</text>
+  <text x="0" y="87" class="heat-day">Fri</text>
+  <text x="60" y="12" class="heat-month">Nov</text><text x="116" y="12" class="heat-month">Dec</text><text x="186" y="12" class="heat-month">Jan</text><text x="242" y="12" class="heat-month">Feb</text><text x="298" y="12" class="heat-month">Mar</text><text x="368" y="12" class="heat-month">Apr</text><text x="424" y="12" class="heat-month">May</text><text x="480" y="12" class="heat-month">Jun</text><text x="550" y="12" class="heat-month">Jul</text><text x="606" y="12" class="heat-month">Aug</text><text x="676" y="12" class="heat-month">Sep</text><text x="732" y="12" class="heat-month">Oct</text>
+  <rect x="32" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,232 commits on Oct 20, 2025</title></rect><rect x="32" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,263 commits on Oct 21, 2025</title></rect><rect x="32" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,417 commits on Oct 22, 2025</title></rect><rect x="32" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Oct 23, 2025</title></rect><rect x="32" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Oct 24, 2025</title></rect><rect x="32" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>906 commits on Oct 25, 2025</title></rect><rect x="32" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,061 commits on Oct 26, 2025</title></rect><rect x="46" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on Oct 27, 2025</title></rect><rect x="46" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,173 commits on Oct 28, 2025</title></rect><rect x="46" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,204 commits on Oct 29, 2025</title></rect><rect x="46" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Oct 30, 2025</title></rect><rect x="46" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Oct 31, 2025</title></rect><rect x="46" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,030 commits on Nov 01, 2025</title></rect><rect x="46" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>784 commits on Nov 02, 2025</title></rect><rect x="60" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,142 commits on Nov 03, 2025</title></rect><rect x="60" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,297 commits on Nov 04, 2025</title></rect><rect x="60" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,328 commits on Nov 05, 2025</title></rect><rect x="60" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Nov 06, 2025</title></rect><rect x="60" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,113 commits on Nov 07, 2025</title></rect><rect x="60" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>817 commits on Nov 08, 2025</title></rect><rect x="60" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>971 commits on Nov 09, 2025</title></rect><rect x="74" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,330 commits on Nov 10, 2025</title></rect><rect x="74" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,084 commits on Nov 11, 2025</title></rect><rect x="74" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,115 commits on Nov 12, 2025</title></rect><rect x="74" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,270 commits on Nov 13, 2025</title></rect><rect x="74" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Nov 14, 2025</title></rect><rect x="74" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>728 commits on Nov 15, 2025</title></rect><rect x="74" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>758 commits on Nov 16, 2025</title></rect><rect x="88" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,241 commits on Nov 17, 2025</title></rect><rect x="88" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,272 commits on Nov 18, 2025</title></rect><rect x="88" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,026 commits on Nov 19, 2025</title></rect><rect x="88" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Nov 20, 2025</title></rect><rect x="88" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,212 commits on Nov 21, 2025</title></rect><rect x="88" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>915 commits on Nov 22, 2025</title></rect><rect x="88" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,070 commits on Nov 23, 2025</title></rect><rect x="102" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,028 commits on Nov 24, 2025</title></rect><rect x="102" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,183 commits on Nov 25, 2025</title></rect><rect x="102" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,213 commits on Nov 26, 2025</title></rect><rect x="102" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,368 commits on Nov 27, 2025</title></rect><rect x="102" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Nov 28, 2025</title></rect><rect x="102" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>826 commits on Nov 29, 2025</title></rect><rect x="102" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>857 commits on Nov 30, 2025</title></rect><rect x="116" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,306 commits on Dec 01, 2025</title></rect><rect x="116" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,337 commits on Dec 02, 2025</title></rect><rect x="116" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,092 commits on Dec 03, 2025</title></rect><rect x="116" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,122 commits on Dec 04, 2025</title></rect><rect x="116" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,277 commits on Dec 05, 2025</title></rect><rect x="116" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>980 commits on Dec 06, 2025</title></rect><rect x="116" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>735 commits on Dec 07, 2025</title></rect><rect x="130" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,093 commits on Dec 08, 2025</title></rect><rect x="130" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Dec 09, 2025</title></rect><rect x="130" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,279 commits on Dec 10, 2025</title></rect><rect x="130" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,033 commits on Dec 11, 2025</title></rect><rect x="130" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,064 commits on Dec 12, 2025</title></rect><rect x="130" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>891 commits on Dec 13, 2025</title></rect><rect x="130" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>922 commits on Dec 14, 2025</title></rect><rect x="144" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,281 commits on Dec 15, 2025</title></rect><rect x="144" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,035 commits on Dec 16, 2025</title></rect><rect x="144" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,066 commits on Dec 17, 2025</title></rect><rect x="144" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,221 commits on Dec 18, 2025</title></rect><rect x="144" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,252 commits on Dec 19, 2025</title></rect><rect x="144" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,079 commits on Dec 20, 2025</title></rect><rect x="144" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>709 commits on Dec 21, 2025</title></rect><rect x="158" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,192 commits on Dec 22, 2025</title></rect><rect x="158" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,223 commits on Dec 23, 2025</title></rect><rect x="158" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,377 commits on Dec 24, 2025</title></rect><rect x="158" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,408 commits on Dec 25, 2025</title></rect><rect x="158" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,162 commits on Dec 26, 2025</title></rect><rect x="158" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>866 commits on Dec 27, 2025</title></rect><rect x="158" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,021 commits on Dec 28, 2025</title></rect><rect x="172" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,379 commits on Dec 29, 2025</title></rect><rect x="172" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,133 commits on Dec 30, 2025</title></rect><rect x="172" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,164 commits on Dec 31, 2025</title></rect><rect x="172" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Jan 01, 2026</title></rect><rect x="172" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Jan 02, 2026</title></rect><rect x="172" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>706 commits on Jan 03, 2026</title></rect><rect x="172" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>860 commits on Jan 04, 2026</title></rect><rect x="186" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Jan 05, 2026</title></rect><rect x="186" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Jan 06, 2026</title></rect><rect x="186" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,405 commits on Jan 07, 2026</title></rect><rect x="186" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,159 commits on Jan 08, 2026</title></rect><rect x="186" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,190 commits on Jan 09, 2026</title></rect><rect x="186" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,017 commits on Jan 10, 2026</title></rect><rect x="186" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Jan 11, 2026</title></rect><rect x="200" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,130 commits on Jan 12, 2026</title></rect><rect x="200" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,161 commits on Jan 13, 2026</title></rect><rect x="200" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,315 commits on Jan 14, 2026</title></rect><rect x="200" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,346 commits on Jan 15, 2026</title></rect><rect x="200" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,101 commits on Jan 16, 2026</title></rect><rect x="200" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>804 commits on Jan 17, 2026</title></rect><rect x="200" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>959 commits on Jan 18, 2026</title></rect><rect x="214" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,317 commits on Jan 19, 2026</title></rect><rect x="214" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,071 commits on Jan 20, 2026</title></rect><rect x="214" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,102 commits on Jan 21, 2026</title></rect><rect x="214" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,133 commits on Jan 22, 2026</title></rect><rect x="214" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,288 commits on Jan 23, 2026</title></rect><rect x="214" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>991 commits on Jan 24, 2026</title></rect><rect x="214" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>746 commits on Jan 25, 2026</title></rect><rect x="228" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,104 commits on Jan 26, 2026</title></rect><rect x="228" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,259 commits on Jan 27, 2026</title></rect><rect x="228" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,290 commits on Jan 28, 2026</title></rect><rect x="228" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,044 commits on Jan 29, 2026</title></rect><rect x="228" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,075 commits on Jan 30, 2026</title></rect><rect x="228" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>902 commits on Jan 31, 2026</title></rect><rect x="228" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>869 commits on Feb 01, 2026</title></rect><rect x="242" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,228 commits on Feb 02, 2026</title></rect><rect x="242" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,383 commits on Feb 03, 2026</title></rect><rect x="242" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,414 commits on Feb 04, 2026</title></rect><rect x="242" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,168 commits on Feb 05, 2026</title></rect><rect x="242" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,199 commits on Feb 06, 2026</title></rect><rect x="242" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,026 commits on Feb 07, 2026</title></rect><rect x="242" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Feb 08, 2026</title></rect><rect x="256" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,139 commits on Feb 09, 2026</title></rect><rect x="256" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,170 commits on Feb 10, 2026</title></rect><rect x="256" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,324 commits on Feb 11, 2026</title></rect><rect x="256" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,355 commits on Feb 12, 2026</title></rect><rect x="256" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,110 commits on Feb 13, 2026</title></rect><rect x="256" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>813 commits on Feb 14, 2026</title></rect><rect x="256" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>968 commits on Feb 15, 2026</title></rect><rect x="270" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,326 commits on Feb 16, 2026</title></rect><rect x="270" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,081 commits on Feb 17, 2026</title></rect><rect x="270" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,112 commits on Feb 18, 2026</title></rect><rect x="270" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,266 commits on Feb 19, 2026</title></rect><rect x="270" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,297 commits on Feb 20, 2026</title></rect><rect x="270" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>724 commits on Feb 21, 2026</title></rect><rect x="270" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>755 commits on Feb 22, 2026</title></rect><rect x="284" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,237 commits on Feb 23, 2026</title></rect><rect x="284" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,268 commits on Feb 24, 2026</title></rect><rect x="284" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,022 commits on Feb 25, 2026</title></rect><rect x="284" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,053 commits on Feb 26, 2026</title></rect><rect x="284" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on Feb 27, 2026</title></rect><rect x="284" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>911 commits on Feb 28, 2026</title></rect><rect x="284" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>928 commits on Mar 01, 2026</title></rect><rect x="298" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,177 commits on Mar 02, 2026</title></rect><rect x="298" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on Mar 03, 2026</title></rect><rect x="298" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,363 commits on Mar 04, 2026</title></rect><rect x="298" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,394 commits on Mar 05, 2026</title></rect><rect x="298" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,148 commits on Mar 06, 2026</title></rect><rect x="298" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>851 commits on Mar 07, 2026</title></rect><rect x="298" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,006 commits on Mar 08, 2026</title></rect><rect x="312" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,365 commits on Mar 09, 2026</title></rect><rect x="312" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,119 commits on Mar 10, 2026</title></rect><rect x="312" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,150 commits on Mar 11, 2026</title></rect><rect x="312" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,304 commits on Mar 12, 2026</title></rect><rect x="312" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,335 commits on Mar 13, 2026</title></rect><rect x="312" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>762 commits on Mar 14, 2026</title></rect><rect x="312" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>793 commits on Mar 15, 2026</title></rect><rect x="326" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,275 commits on Mar 16, 2026</title></rect><rect x="326" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,306 commits on Mar 17, 2026</title></rect><rect x="326" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,061 commits on Mar 18, 2026</title></rect><rect x="326" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,092 commits on Mar 19, 2026</title></rect><rect x="326" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,246 commits on Mar 20, 2026</title></rect><rect x="326" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>950 commits on Mar 21, 2026</title></rect><rect x="326" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>731 commits on Mar 22, 2026</title></rect><rect x="340" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,062 commits on Mar 23, 2026</title></rect><rect x="340" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,217 commits on Mar 24, 2026</title></rect><rect x="340" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Mar 25, 2026</title></rect><rect x="340" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Mar 26, 2026</title></rect><rect x="340" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,033 commits on Mar 27, 2026</title></rect><rect x="340" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>860 commits on Mar 28, 2026</title></rect><rect x="340" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>891 commits on Mar 29, 2026</title></rect><rect x="354" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Mar 30, 2026</title></rect><rect x="354" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,405 commits on Mar 31, 2026</title></rect><rect x="354" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,372 commits on Apr 01, 2026</title></rect><rect x="354" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,126 commits on Apr 02, 2026</title></rect><rect x="354" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,157 commits on Apr 03, 2026</title></rect><rect x="354" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>984 commits on Apr 04, 2026</title></rect><rect x="354" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,015 commits on Apr 05, 2026</title></rect><rect x="368" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,097 commits on Apr 06, 2026</title></rect><rect x="368" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,128 commits on Apr 07, 2026</title></rect><rect x="368" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Apr 08, 2026</title></rect><rect x="368" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,314 commits on Apr 09, 2026</title></rect><rect x="368" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,344 commits on Apr 10, 2026</title></rect><rect x="368" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>771 commits on Apr 11, 2026</title></rect><rect x="368" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>802 commits on Apr 12, 2026</title></rect><rect x="382" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,284 commits on Apr 13, 2026</title></rect><rect x="382" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,315 commits on Apr 14, 2026</title></rect><rect x="382" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,070 commits on Apr 15, 2026</title></rect><rect x="382" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,101 commits on Apr 16, 2026</title></rect><rect x="382" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,255 commits on Apr 17, 2026</title></rect><rect x="382" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>959 commits on Apr 18, 2026</title></rect><rect x="382" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>713 commits on Apr 19, 2026</title></rect><rect x="396" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,071 commits on Apr 20, 2026</title></rect><rect x="396" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,226 commits on Apr 21, 2026</title></rect><rect x="396" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,257 commits on Apr 22, 2026</title></rect><rect x="396" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,412 commits on Apr 23, 2026</title></rect><rect x="396" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Apr 24, 2026</title></rect><rect x="396" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>869 commits on Apr 25, 2026</title></rect><rect x="396" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>900 commits on Apr 26, 2026</title></rect><rect x="410" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,383 commits on Apr 27, 2026</title></rect><rect x="410" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,414 commits on Apr 28, 2026</title></rect><rect x="410" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,168 commits on Apr 29, 2026</title></rect><rect x="410" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,199 commits on Apr 30, 2026</title></rect><rect x="410" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,321 commits on May 01, 2026</title></rect><rect x="410" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,024 commits on May 02, 2026</title></rect><rect x="410" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>778 commits on May 03, 2026</title></rect><rect x="424" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,137 commits on May 04, 2026</title></rect><rect x="424" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,292 commits on May 05, 2026</title></rect><rect x="424" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,323 commits on May 06, 2026</title></rect><rect x="424" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,077 commits on May 07, 2026</title></rect><rect x="424" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,108 commits on May 08, 2026</title></rect><rect x="424" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>935 commits on May 09, 2026</title></rect><rect x="424" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>966 commits on May 10, 2026</title></rect><rect x="438" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on May 11, 2026</title></rect><rect x="438" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,079 commits on May 12, 2026</title></rect><rect x="438" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,233 commits on May 13, 2026</title></rect><rect x="438" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,264 commits on May 14, 2026</title></rect><rect x="438" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on May 15, 2026</title></rect><rect x="438" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>729 commits on May 16, 2026</title></rect><rect x="438" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>877 commits on May 17, 2026</title></rect><rect x="452" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,235 commits on May 18, 2026</title></rect><rect x="452" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,266 commits on May 19, 2026</title></rect><rect x="452" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,021 commits on May 20, 2026</title></rect><rect x="452" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,051 commits on May 21, 2026</title></rect><rect x="452" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,206 commits on May 22, 2026</title></rect><rect x="452" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>910 commits on May 23, 2026</title></rect><rect x="452" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,064 commits on May 24, 2026</title></rect><rect x="466" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,022 commits on May 25, 2026</title></rect><rect x="466" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,177 commits on May 26, 2026</title></rect><rect x="466" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on May 27, 2026</title></rect><rect x="466" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,363 commits on May 28, 2026</title></rect><rect x="466" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,394 commits on May 29, 2026</title></rect><rect x="466" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>820 commits on May 30, 2026</title></rect><rect x="466" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>851 commits on May 31, 2026</title></rect><rect x="480" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,146 commits on Jun 01, 2026</title></rect><rect x="480" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Jun 02, 2026</title></rect><rect x="480" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,332 commits on Jun 03, 2026</title></rect><rect x="480" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,086 commits on Jun 04, 2026</title></rect><rect x="480" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,117 commits on Jun 05, 2026</title></rect><rect x="480" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>944 commits on Jun 06, 2026</title></rect><rect x="480" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>975 commits on Jun 07, 2026</title></rect><rect x="494" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Jun 08, 2026</title></rect><rect x="494" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,088 commits on Jun 09, 2026</title></rect><rect x="494" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,243 commits on Jun 10, 2026</title></rect><rect x="494" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,274 commits on Jun 11, 2026</title></rect><rect x="494" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,028 commits on Jun 12, 2026</title></rect><rect x="494" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>731 commits on Jun 13, 2026</title></rect><rect x="494" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>886 commits on Jun 14, 2026</title></rect><rect x="508" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,244 commits on Jun 15, 2026</title></rect><rect x="508" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Jun 16, 2026</title></rect><rect x="508" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,030 commits on Jun 17, 2026</title></rect><rect x="508" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,184 commits on Jun 18, 2026</title></rect><rect x="508" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,215 commits on Jun 19, 2026</title></rect><rect x="508" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Jun 20, 2026</title></rect><rect x="508" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,073 commits on Jun 21, 2026</title></rect><rect x="522" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,155 commits on Jun 22, 2026</title></rect><rect x="522" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,186 commits on Jun 23, 2026</title></rect><rect x="522" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,341 commits on Jun 24, 2026</title></rect><rect x="522" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,372 commits on Jun 25, 2026</title></rect><rect x="522" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,126 commits on Jun 26, 2026</title></rect><rect x="522" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>951 commits on Jun 27, 2026</title></rect><rect x="522" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>986 commits on Jun 28, 2026</title></rect><rect x="536" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,343 commits on Jun 29, 2026</title></rect><rect x="536" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Jun 30, 2026</title></rect><rect x="536" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,294 commits on Jul 01, 2026</title></rect><rect x="536" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Jul 02, 2026</title></rect><rect x="536" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,474 commits on Jul 03, 2026</title></rect><rect x="536" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,328 commits on Jul 04, 2026</title></rect><rect x="536" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>920 commits on Jul 05, 2026</title></rect><rect x="550" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,097 commits on Jul 06, 2026</title></rect><rect x="550" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,252 commits on Jul 07, 2026</title></rect><rect x="550" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Jul 08, 2026</title></rect><rect x="550" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,121 commits on Jul 09, 2026</title></rect><rect x="550" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,002 commits on Jul 10, 2026</title></rect><rect x="550" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,108 commits on Jul 11, 2026</title></rect><rect x="550" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,181 commits on Jul 12, 2026</title></rect><rect x="564" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,408 commits on Jul 13, 2026</title></rect><rect x="564" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,423 commits on Jul 14, 2026</title></rect><rect x="564" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,428 commits on Jul 15, 2026</title></rect><rect x="564" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,585 commits on Jul 16, 2026</title></rect><rect x="564" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,381 commits on Jul 17, 2026</title></rect><rect x="564" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,605 commits on Jul 18, 2026</title></rect><rect x="564" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Jul 19, 2026</title></rect><rect x="578" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,195 commits on Jul 20, 2026</title></rect><rect x="578" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Jul 21, 2026</title></rect><rect x="578" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,799 commits on Jul 22, 2026</title></rect><rect x="578" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,135 commits on Jul 23, 2026</title></rect><rect x="578" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,166 commits on Jul 24, 2026</title></rect><rect x="578" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Jul 25, 2026</title></rect><rect x="578" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,947 commits on Jul 26, 2026</title></rect><rect x="592" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,209 commits on Jul 27, 2026</title></rect><rect x="592" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,100 commits on Jul 28, 2026</title></rect><rect x="592" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,292 commits on Jul 29, 2026</title></rect><rect x="592" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,597 commits on Jul 30, 2026</title></rect><rect x="592" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Jul 31, 2026</title></rect><rect x="592" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,779 commits on Aug 01, 2026</title></rect><rect x="592" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,243 commits on Aug 02, 2026</title></rect><rect x="606" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,406 commits on Aug 03, 2026</title></rect><rect x="606" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,123 commits on Aug 04, 2026</title></rect><rect x="606" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,774 commits on Aug 05, 2026</title></rect><rect x="606" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,204 commits on Aug 06, 2026</title></rect><rect x="606" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,319 commits on Aug 07, 2026</title></rect><rect x="606" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,547 commits on Aug 08, 2026</title></rect><rect x="606" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,195 commits on Aug 09, 2026</title></rect><rect x="620" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,417 commits on Aug 10, 2026</title></rect><rect x="620" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Aug 11, 2026</title></rect><rect x="620" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Aug 12, 2026</title></rect><rect x="620" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,732 commits on Aug 13, 2026</title></rect><rect x="620" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,009 commits on Aug 14, 2026</title></rect><rect x="620" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,386 commits on Aug 15, 2026</title></rect><rect x="620" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,599 commits on Aug 16, 2026</title></rect><rect x="634" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,204 commits on Aug 17, 2026</title></rect><rect x="634" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Aug 18, 2026</title></rect><rect x="634" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Aug 19, 2026</title></rect><rect x="634" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,838 commits on Aug 20, 2026</title></rect><rect x="634" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,688 commits on Aug 21, 2026</title></rect><rect x="634" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,144 commits on Aug 22, 2026</title></rect><rect x="634" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,268 commits on Aug 23, 2026</title></rect><rect x="648" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,226 commits on Aug 24, 2026</title></rect><rect x="648" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,146 commits on Aug 25, 2026</title></rect><rect x="648" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Aug 26, 2026</title></rect><rect x="648" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,332 commits on Aug 27, 2026</title></rect><rect x="648" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,350 commits on Aug 28, 2026</title></rect><rect x="648" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,164 commits on Aug 29, 2026</title></rect><rect x="648" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>990 commits on Aug 30, 2026</title></rect><rect x="662" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,303 commits on Aug 31, 2026</title></rect><rect x="662" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,270 commits on Sep 01, 2026</title></rect><rect x="662" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,024 commits on Sep 02, 2026</title></rect><rect x="662" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,055 commits on Sep 03, 2026</title></rect><rect x="662" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,210 commits on Sep 04, 2026</title></rect><rect x="662" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>913 commits on Sep 05, 2026</title></rect><rect x="662" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,068 commits on Sep 06, 2026</title></rect><rect x="676" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,068 commits on Sep 07, 2026</title></rect><rect x="676" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,437 commits on Sep 08, 2026</title></rect><rect x="676" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,212 commits on Sep 09, 2026</title></rect><rect x="676" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,366 commits on Sep 10, 2026</title></rect><rect x="676" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,397 commits on Sep 11, 2026</title></rect><rect x="676" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>824 commits on Sep 12, 2026</title></rect><rect x="676" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>855 commits on Sep 13, 2026</title></rect><rect x="690" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,337 commits on Sep 14, 2026</title></rect><rect x="690" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,368 commits on Sep 15, 2026</title></rect><rect x="690" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Sep 16, 2026</title></rect><rect x="690" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,153 commits on Sep 17, 2026</title></rect><rect x="690" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,184 commits on Sep 18, 2026</title></rect><rect x="690" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,011 commits on Sep 19, 2026</title></rect><rect x="690" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Sep 20, 2026</title></rect><rect x="704" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,124 commits on Sep 21, 2026</title></rect><rect x="704" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,155 commits on Sep 22, 2026</title></rect><rect x="704" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,830 commits on Sep 23, 2026</title></rect><rect x="704" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,341 commits on Sep 24, 2026</title></rect><rect x="704" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,095 commits on Sep 25, 2026</title></rect><rect x="704" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>798 commits on Sep 26, 2026</title></rect><rect x="704" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,015 commits on Sep 27, 2026</title></rect><rect x="718" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,312 commits on Sep 28, 2026</title></rect><rect x="718" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,253 commits on Sep 29, 2026</title></rect><rect x="718" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Sep 30, 2026</title></rect><rect x="718" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Oct 01, 2026</title></rect><rect x="718" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,250 commits on Oct 02, 2026</title></rect><rect x="718" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,172 commits on Oct 03, 2026</title></rect><rect x="718" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>968 commits on Oct 04, 2026</title></rect><rect x="732" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,190 commits on Oct 05, 2026</title></rect><rect x="732" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,221 commits on Oct 06, 2026</title></rect><rect x="732" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,375 commits on Oct 07, 2026</title></rect><rect x="732" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,406 commits on Oct 08, 2026</title></rect><rect x="732" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,161 commits on Oct 09, 2026</title></rect><rect x="732" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>864 commits on Oct 10, 2026</title></rect><rect x="732" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on Oct 11, 2026</title></rect><rect x="746" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,377 commits on Oct 12, 2026</title></rect><rect x="746" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,132 commits on Oct 13, 2026</title></rect><rect x="746" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,162 commits on Oct 14, 2026</title></rect><rect x="746" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,317 commits on Oct 15, 2026</title></rect><rect x="746" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,352 commits on Oct 16, 2026</title></rect><rect x="746" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>877 commits on Oct 17, 2026</title></rect><rect x="746" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,053 commits on Oct 18, 2026</title></rect><rect x="760" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,288 commits on Oct 19, 2026</title></rect><rect x="760" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,319 commits on Oct 20, 2026</title></rect><rect x="760" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,073 commits on Oct 21, 2026</title></rect><rect x="760" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,104 commits on Oct 22, 2026</title></rect><rect x="760" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,259 commits on Oct 23, 2026</title></rect><rect x="760" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>962 commits on Oct 24, 2026</title></rect><rect x="760" y="104" width="11" height="11" rx="2" class="heat-cell lvl-0"><title>0 commits on Oct 25, 2026</title></rect>
+</svg>
+				</div>
+
+				<div class="heatmap-footer-note">
+					<div class="privacy-note">
+						<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm1.5 2h5V4a2.5 2.5 0 0 0-5 0ZM3.5 7.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25Z"/></svg>
+						<span><strong>Enterprise Isolation:</strong> Proprietary repositories under <code>hanzo-inc/*</code> run in private enclaves and are excluded from the public activity graph.</span>
+					</div>
+				</div>
+			</div>
 		</div>
 
-		<!-- Main 2-Column Content Layout -->
-		<div class="portal-content-layout">
-			<!-- Main Left Column -->
-			<div class="portal-main-col">
+		<!-- RECENT ACTIVITY STREAM (LIVE PULSE) -->
+		<div class="pulse-stream-section">
+			<div class="section-top-row">
+				<div class="section-title-wrap">
+					<span class="portal-section-icon">{{svg "octicon-broadcast" 18}}</span>
+					<h2 class="portal-section-title">Live Ecosystem Pulse</h2>
+				</div>
+				<span class="live-beacon"><span class="beacon-dot"></span> Real-time commits & pushes</span>
+			</div>
+
+			<div class="pulse-grid">
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/enso">hanzoai/enso</a>
+						<span class="pulse-sha">c4481ce</span>
+					</div>
+					<div class="pulse-msg">feat(kernel): hardware-accelerated speculative decoding pipeline</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">zeekay</span>
+						<span class="pulse-time">14m ago</span>
+					</div>
+				</div>
+
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/zen">hanzoai/zen</a>
+						<span class="pulse-sha">e0c1773</span>
+					</div>
+					<div class="pulse-msg">perf(inference): reduce TTFT latency by 14% on ROCm and Metal</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">Darkhorse7stars</span>
+						<span class="pulse-time">32m ago</span>
+					</div>
+				</div>
+
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/kai">hanzoai/kai</a>
+						<span class="pulse-sha">v2.4.0</span>
+					</div>
+					<div class="pulse-msg">release v2.4.0: multimodal cognitive reasoning checkpoint</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">hanzo-agents</span>
+						<span class="pulse-time">1h ago</span>
+					</div>
+				</div>
+
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/cloud">hanzoai/cloud</a>
+						<span class="pulse-sha">92362d8</span>
+					</div>
+					<div class="pulse-msg">feat(orchestrator): auto-scaling distributed build runner pool</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">zeekay</span>
+						<span class="pulse-time">2h ago</span>
+					</div>
+				</div>
+
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/kata">hanzoai/kata</a>
+						<span class="pulse-sha">5a678b1</span>
+					</div>
+					<div class="pulse-msg">fix(vm): zero-copy memory page boundary alignment in kernel</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">Darkhorse7stars</span>
+						<span class="pulse-time">3h ago</span>
+					</div>
+				</div>
+
+				<div class="pulse-card">
+					<div class="pulse-repo-tag">
+						<a href="https://forge.hanzo.ai/hanzoai/iam">hanzoai/iam</a>
+						<span class="pulse-sha">7060dbb</span>
+					</div>
+					<div class="pulse-msg">feat(oauth): confidential-client PKCE token revocation endpoint</div>
+					<div class="pulse-meta">
+						<span class="pulse-author">zooqueen</span>
+						<span class="pulse-time">4h ago</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Search Bar & Filters -->
+		<div class="portal-search-bar">
+			<form class="portal-search-form" action="{{AppSubUrl}}/explore/repos" method="get">
+				<div class="portal-search-input-wrap">
+					{{svg "octicon-search" 16}}
+					<input type="text" name="q" placeholder="Search repositories, organizations, users, topics..." autocomplete="off">
+					<kbd class="portal-search-kbd">⌘K</kbd>
+				</div>
+			</form>
+			<div class="portal-filter-pills">
+				<a class="portal-pill active" href="{{AppSubUrl}}/explore/repos">{{svg "octicon-star" 14}} Recommended</a>
+				<a class="portal-pill" href="{{AppSubUrl}}/explore/repos">{{svg "octicon-repo" 14}} Repositories</a>
+				<a class="portal-pill" href="{{AppSubUrl}}/explore/organizations">{{svg "octicon-organization" 14}} Organizations</a>
+				<a class="portal-pill" href="{{AppSubUrl}}/explore/users">{{svg "octicon-person" 14}} Users</a>
+				<a class="portal-pill" href="{{AppSubUrl}}/explore/repos?sort=recentupdate">{{svg "octicon-graph" 14}} Trending</a>
+				<a class="portal-pill" href="{{AppSubUrl}}/explore/repos?tab=topics">{{svg "octicon-tag" 14}} Topics</a>
+			</div>
+		</div>
+
+		<!-- Main 2-Column Section -->
+		<div class="portal-main-grid">
+			<!-- Left Column: Featured Projects & Organizations -->
+			<div class="portal-content-col">
 				<!-- Featured Projects Section -->
-				<div class="portal-section">
-					<div class="portal-section-header">
-						<div class="portal-section-title-wrap">
-							<h2 class="portal-section-title">
-								{{svg "octicon-star" 18 "portal-section-star"}}
-								<span>Featured Projects</span>
-							</h2>
-							<p class="portal-section-subtitle">Top repositories from Hanzo and the community.</p>
+				<div class="portal-section-header">
+					<div class="portal-section-title-wrap">
+						<span class="portal-section-icon">{{svg "octicon-star" 18}}</span>
+						<div>
+							<h2 class="portal-section-title">Featured Projects</h2>
+							<p class="portal-section-subtitle">Top repositories from Hanzo and the open community.</p>
 						</div>
-						<a class="portal-view-all" href="{{AppSubUrl}}/explore/repos">
-							<span>View all</span>
-							{{svg "octicon-arrow-right" 14}}
-						</a>
+					</div>
+					<a class="portal-view-all" href="{{AppSubUrl}}/explore/repos">
+						<span>View all</span>
+						{{svg "octicon-arrow-right" 14}}
+					</a>
+				</div>
+
+				<!-- Featured Cards Grid -->
+				<div class="portal-cards-grid">
+					<!-- Project 1: Enso -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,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" alt="enso" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/enso">hanzoai/enso</a>
+								</span>
+								<span class="portal-badge portal-badge-blue">FEATURED</span>
+							</div>
+							<p class="portal-card-desc">
+								Autonomous AI Engineering Platform. Best model for every task, lower cost, higher performance.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 3.2k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 412</span>
+							</div>
+						</div>
 					</div>
 
-					<div class="portal-cards-grid">
-						<!-- Card 1: enso -->
-						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/enso">
-							<div class="portal-card-banner">
-								<img src="data:image/webp;base64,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" alt="enso" width="251" height="60">
+					<!-- Project 2: Kai -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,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" alt="kai" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/kai">hanzoai/kai</a>
+								</span>
+								<span class="portal-badge portal-badge-blue">FEATURED</span>
 							</div>
-							<div class="portal-card-body">
-								<div class="portal-card-top">
-									<div class="portal-card-name">
-										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
-										<span class="portal-card-repo">hanzoai/enso</span>
-									</div>
-									<span class="portal-badge-featured">Featured</span>
-								</div>
-								<p class="portal-card-desc">
-									Multi-model AI router. Best model for every task. Lower cost, higher performance.
-								</p>
-								<div class="portal-card-footer">
-									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
-									<span class="portal-stat">{{svg "octicon-star" 13}} 3.2k</span>
-									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 412</span>
-								</div>
+							<p class="portal-card-desc">
+								Decision model for fast, structured intelligence. Microsecond routing and tool execution.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-python"></span> Python</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 2.8k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 391</span>
 							</div>
-						</a>
+						</div>
+					</div>
 
-						<!-- Card 2: kai -->
-						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/kai">
-							<div class="portal-card-banner">
-								<img src="data:image/webp;base64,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" alt="kai" width="251" height="60">
+					<!-- Project 3: Zen -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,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" alt="zen" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/zen">hanzoai/zen</a>
+								</span>
+								<span class="portal-badge portal-badge-blue">FEATURED</span>
 							</div>
-							<div class="portal-card-body">
-								<div class="portal-card-top">
-									<div class="portal-card-name">
-										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
-										<span class="portal-card-repo">hanzoai/kai</span>
-									</div>
-									<span class="portal-badge-featured">Featured</span>
-								</div>
-								<p class="portal-card-desc">
-									Decision model for fast, structured intelligence. Microsecond routing and tool selection.
-								</p>
-								<div class="portal-card-footer">
-									<span class="portal-lang"><span class="portal-lang-dot portal-dot-py"></span>Python</span>
-									<span class="portal-stat">{{svg "octicon-star" 13}} 2.8k</span>
-									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 391</span>
-								</div>
+							<p class="portal-card-desc">
+								Ultra-high throughput AI inference runtime. Native ROCm, CUDA & Metal kernel pipelines.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 4.1k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 618</span>
 							</div>
-						</a>
+						</div>
+					</div>
 
-						<!-- Card 3: zen -->
-						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/zen">
-							<div class="portal-card-banner">
-								<img src="data:image/webp;base64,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" alt="zen" width="251" height="60">
+					<!-- Project 4: Kata -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,UklGRkYFAABXRUJQVlA4IDoFAABwIQCdASr7ADwAPlEmjkUjoiEiqhZouHAKCWkAz4l/8P63KvA34k/1nkn/wHDa51/i/9d6gXs987/1n5XfLJN6/3tLPp9qnP+54VXsI/xv+4/8gW+w2LRkJrpI0I71WrBpWlx0sR67nvkBILI17Z1avwjaagS4BhxOsoPFTZNxIO0O8hoWy9hXaeKjr8eJKKTZQziyY00NqKC+hdm5j8GKqYSzUBB9t0wuvZJYhsAZq+/5/+ITo3iC+ODLf0fdwB7elWMYk89EFOWu74nWtQE5/24rZQHyZtf5iclyI0wxAJUCfgqP/AXwei9fOdqyt0mbijr566BqB4iVMr4dGzepYXMKv5ekhH7PNv6hXbuGv/Rs1wAA/v8aV/L/5Ksvlcc/3T1mog52HP23WHSzBPgg7jdWCZ5JWKQlB6oz9DmA3TrZH49c4HbfmKlWu9AXi9fpZy7qu0UT3w4+60WaJTZgeZpvniVDBdEctVvef+3PlFfNXZnLkpSlW2AYEkJd9bY9/Fl9PpfK7Plfxa6cZBzE+EmOTVgKpi+vPRjOuSz/Z0/MzVVMwvgBQwb6G9chPnUHNiR3YeY0iAhb0BT8N/6gEId+GutZUw69eZQDubLIOXRTusocn4hXtn7RPhol1O8ge6qmQ21iN9Gb02kyJYiJUxuZ/YCAy0qeDGf/qh7vW2s0BhQhq7wr1Vw93gBEFpFyZ4080Q0hvgv25vwPH98pzCEpazApSFLuN5qr0Zdt7ny54wRzLq9WOnfRNlZu9MhmefG+C/hvvIrVIE7iDMULJ0tD1vmys9Ga3+WvJeeBQUhCW72dCo8Mv9nTHNrM6V+aJ9kYo1Rq/BVHuyg1CY5phTNfN2gyoHInFTDrfaM5lvcZC+9zYv3vORBBj6Sj2Efal3Vp3UH8Bhi2X7+iWeX+6Hpg/u67U7pRzLt07vVeowUbeWXA+bTXuRbbjmNScQi/W124znTHpFH5ezhR+Sip63RnnJfZKRQjZF3D2XWKB7PboFk5V2GEBJP6vvvbMKLh9FoZWL87O8qgC5Ca6p7FZoy2w2doi8FmFvvfOvqjW92zH+gDl7DF2w5bepJe1QwDTSy3TqvRUZlbf5qrfDkeZF8WLM1D81jciArh4Vs+xAY+vAZpeFWPnGQEWNbewObn2Zn1b8E7NMrsXQZDKbI7RkdP5efuHBtVXPW172y0ff6NSGm1HXyzuj9J5S+V/pSG1jztzI8qMpSjW6myL4ga9+pu+Pj85m6Z+kDgpKSO2/+Bq5xlOs2YdJqSZ5Gj0iuQimdRya4SzgQ+JDW1Ld+HWGhymjD1u6TC/j+YU4RYLkIVWJK1t6HhQGH7txdst0WvTjS0RFSvjjyp6mKaqlTzKfh/FWm5Iic0PsHAGmej3GGCAzQiYwivckjcL7Jh+lnyWyvuYwac2WWDq+nV1oc37FYaTc6t7/Esic229CIuCdlkUcrLBOX1IFvP9a5BVPzEaS3q/0BAhMnzeTaivU8TBnr1n4W/TJQm5hdoMapdkyybbeh15HDV/oNzm6/R3XYbLPtoEcHUdjWyAouKyyDPIsqk5lhNh0vxKTC4vRcczXCsjLKdyltSkJrK+u5Bkmjg0JnX5KNaIVrcwul0J0CqN4G3C/zo2Of8f3L/5+LvKx3JoRkXbDjxqk/h86Rg/2gCa4LbOMpgvtF8SuUbiwX6fkftyl7pputc9Zi1d3XVAsYqFFERnSdFEh9b+ZqN7mak5PdLMgJf8o3cxiQGUmiG0Btgc/mu7QZrzxLsIiVS2GkO6Hr59QgAAAA=" alt="kata" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/kata">hanzoai/kata</a>
+								</span>
 							</div>
-							<div class="portal-card-body">
-								<div class="portal-card-top">
-									<div class="portal-card-name">
-										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
-										<span class="portal-card-repo">hanzoai/zen</span>
-									</div>
-									<span class="portal-badge-featured">Featured</span>
-								</div>
-								<p class="portal-card-desc">
-									Frontier generative models. Zen1 &rarr; Zen6, with Zen7 research preview.
-								</p>
-								<div class="portal-card-footer">
-									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
-									<span class="portal-stat">{{svg "octicon-star" 13}} 4.1k</span>
-									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 618</span>
-								</div>
+							<p class="portal-card-desc">
+								Agentic harness for building, evaluating, and running AI agents at scale with deterministic execution.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 4.1k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 803</span>
 							</div>
-						</a>
+						</div>
+					</div>
 
-						<!-- Card 4: kata -->
-						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/kata">
-							<div class="portal-card-banner">
-								<img src="data:image/webp;base64,UklGRkYFAABXRUJQVlA4IDoFAABwIQCdASr7ADwAPlEmjkUjoiEiqhZouHAKCWkAz4l/8P63KvA34k/1nkn/wHDa51/i/9d6gXs987/1n5XfLJN6/3tLPp9qnP+54VXsI/xv+4/8gW+w2LRkJrpI0I71WrBpWlx0sR67nvkBILI17Z1avwjaagS4BhxOsoPFTZNxIO0O8hoWy9hXaeKjr8eJKKTZQziyY00NqKC+hdm5j8GKqYSzUBB9t0wuvZJYhsAZq+/5/+ITo3iC+ODLf0fdwB7elWMYk89EFOWu74nWtQE5/24rZQHyZtf5iclyI0wxAJUCfgqP/AXwei9fOdqyt0mbijr566BqB4iVMr4dGzepYXMKv5ekhH7PNv6hXbuGv/Rs1wAA/v8aV/L/5Ksvlcc/3T1mog52HP23WHSzBPgg7jdWCZ5JWKQlB6oz9DmA3TrZH49c4HbfmKlWu9AXi9fpZy7qu0UT3w4+60WaJTZgeZpvniVDBdEctVvef+3PlFfNXZnLkpSlW2AYEkJd9bY9/Fl9PpfK7Plfxa6cZBzE+EmOTVgKpi+vPRjOuSz/Z0/MzVVMwvgBQwb6G9chPnUHNiR3YeY0iAhb0BT8N/6gEId+GutZUw69eZQDubLIOXRTusocn4hXtn7RPhol1O8ge6qmQ21iN9Gb02kyJYiJUxuZ/YCAy0qeDGf/qh7vW2s0BhQhq7wr1Vw93gBEFpFyZ4080Q0hvgv25vwPH98pzCEpazApSFLuN5qr0Zdt7ny54wRzLq9WOnfRNlZu9MhmefG+C/hvvIrVIE7iDMULJ0tD1vmys9Ga3+WvJeeBQUhCW72dCo8Mv9nTHNrM6V+aJ9kYo1Rq/BVHuyg1CY5phTNfN2gyoHInFTDrfaM5lvcZC+9zYv3vORBBj6Sj2Efal3Vp3UH8Bhi2X7+iWeX+6Hpg/u67U7pRzLt07vVeowUbeWXA+bTXuRbbjmNScQi/W124znTHpFH5ezhR+Sip63RnnJfZKRQjZF3D2XWKB7PboFk5V2GEBJP6vvvbMKLh9FoZWL87O8qgC5Ca6p7FZoy2w2doi8FmFvvfOvqjW92zH+gDl7DF2w5bepJe1QwDTSy3TqvRUZlbf5qrfDkeZF8WLM1D81jciArh4Vs+xAY+vAZpeFWPnGQEWNbewObn2Zn1b8E7NMrsXQZDKbI7RkdP5efuHBtVXPW172y0ff6NSGm1HXyzuj9J5S+V/pSG1jztzI8qMpSjW6myL4ga9+pu+Pj85m6Z+kDgpKSO2/+Bq5xlOs2YdJqSZ5Gj0iuQimdRya4SzgQ+JDW1Ld+HWGhymjD1u6TC/j+YU4RYLkIVWJK1t6HhQGH7txdst0WvTjS0RFSvjjyp6mKaqlTzKfh/FWm5Iic0PsHAGmej3GGCAzQiYwivckjcL7Jh+lnyWyvuYwac2WWDq+nV1oc37FYaTc6t7/Esic229CIuCdlkUcrLBOX1IFvP9a5BVPzEaS3q/0BAhMnzeTaivU8TBnr1n4W/TJQm5hdoMapdkyybbeh15HDV/oNzm6/R3XYbLPtoEcHUdjWyAouKyyDPIsqk5lhNh0vxKTC4vRcczXCsjLKdyltSkJrK+u5Bkmjg0JnX5KNaIVrcwul0J0CqN4G3C/zo2Of8f3L/5+LvKx3JoRkXbDjxqk/h86Rg/2gCa4LbOMpgvtF8SuUbiwX6fkftyl7pputc9Zi1d3XVAsYqFFERnSdFEh9b+ZqN7mak5PdLMgJf8o3cxiQGUmiG0Btgc/mu7QZrzxLsIiVS2GkO6Hr59QgAAAA=" alt="kata" width="251" height="60">
+					<!-- Project 5: Cloud -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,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" alt="cloud" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/cloud">hanzoai/cloud</a>
+								</span>
 							</div>
-							<div class="portal-card-body">
-								<div class="portal-card-top">
-									<div class="portal-card-name">
-										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
-										<span class="portal-card-repo">hanzoai/kata</span>
-									</div>
-								</div>
-								<p class="portal-card-desc">
-									Agentic harness for building, evaluating, and running AI agents at scale.
-								</p>
-								<div class="portal-card-footer">
-									<span class="portal-lang"><span class="portal-lang-dot portal-dot-ts"></span>TypeScript</span>
-									<span class="portal-stat">{{svg "octicon-star" 13}} 4.1k</span>
-									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 803</span>
-								</div>
+							<p class="portal-card-desc">
+								Scalable AI infrastructure. Deploy models, agents, and pipelines anywhere with sovereign control.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-go"></span> Go</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 1.4k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 287</span>
 							</div>
-						</a>
+						</div>
+					</div>
 
-						<!-- Card 5: cloud -->
-						<a class="portal-card" href="{{AppSubUrl}}/hanzoai/cloud">
-							<div class="portal-card-banner">
-								<img src="data:image/webp;base64,UklGRh4HAABXRUJQVlA4IBIHAAAQJwCdASr7ADwAPk0ijUQioiGYfATwKATEs4BnkHQnD5sEweziUWfKtux4Y5MfMHjacYu03lVfX/9n6j8oXou4y8x/qX+oPUi/vBe2iak75pUc/BZj0fhwFoTtCug1OYCQNB23CnveZ1K/Rmi3OrXmmx6FR8aNyRF7T24/bSCKgnLRnYqYVGJKXqUKgrfwVEZzYRdy7rhj3rnlxzotZhWT4n6xZ6ZsZRFltzjiVmdPUj3DAoP396NPoJmv/uceNyhemJqbWOf00+PhENa7Er5ehccVlsr3elx3mMbPSPUGwF9KmQxhuy1EcdyXOwfXcEXSzHrtRYFpgJ3L2C1QNEYeTu9FNFc1AIh+Mq/Mwuj4MNBUdbUdh31Jc2fcS/oU4iTO+vaFucWNhQMsvGuh+KIpTnfYEKv//YlNtnYgRjtF08AA/v1AV+/ndXnuCV/OTtkLHP6TbWHgUSOCGTM/NT/KIcCXHaM97EXwTXyfTK0At5BEXWNh2RkTAQAof0jhYUWGOdfKVki6Na6Ean3AaOD8VCzNDBOAKUq+CsbKZXCEtocYHdvhXmyZdOPkDaBmyDN9AiD0qae43PZRmOaV6l70M/9oYP29YpJdthMiRiW+eHnGQy00clCCcXawCsSMJYkDaT2uNAAKXOcTXAHHAUtJjyuV+xaYyYnYJSPbZ5sjNYSwjGRt61c1QKq+YY6uZVz3QBQZeZkpBFECZIctP6bHpvJrN5MOxKupHUe3PMgr4VBAe6vB7/DRhi28+OihF08HmZsT6id2vTDK34VM458aKB0ovCArEvCWZFCnnt1qiSPBUbgrONe6AcW9U5xiRIAuv8hzFUIDYhhLM14IbrErN3spuLeWwKuxbuTcSokqKDD1e+Nc7RJi7YEJn4reOIlz5nsHnGW4OemnoO/Z07CJ9OhTyIDVnr7SFz9uQmeJBXiqEZmjVV2j5Lwe47EsBZd1QBspcZC2OptYEVJVi1bdJKmD7q4Yq7rLptGSPJLqFodwe0UoduKG77hFadl+pRN8hFfRbqfXHNd+2xl8+deVD+Td2lLRhAKd/GDt31+6a3+Ewb7b0moBN8/9Ik9sc3n09oX7e7JCXFSt4FJ8m+FAX3TaeyLpW5we3Nbv3EKoIRbSSRh7j53L/JsfcMm7oYbTmUKigdMmGStHJkGpAy8f11Sxc5fzS7HuOZHgAyNULO4udPfr7brLGPJO61lLVjw2y/rpnqYaFmZWYTHFi4hlGhZZp6QDp5/R6QDdHf22b/wlXauBXIMlXM3DEU3RvUo0Oa0IzVEOMSoRYQvQgsdzXdk0uyFbwOBNI5gB1rQuL0yvU+h2fwR8KXlvZcWbyCm6JTIJ2LyBxmUnQMvYFc/p0FzYRJb/Lg27A8ce8kXlxn8S2SbY4pzvYUj7gyTaad35ROkhizq0F1y8lAToPekAbmOWIU7dN4demDtMyoaUFCFQegDhGGCGeSJVWcPNmhE0nmZrHJwZY96Ft2DUt5tKG7mDroci9gAHpXPc9W7vsUZszbgQYbrUTI1hO2ptg3/9RQs4mMGACG5QEhTPs6UsPdu5lV7elKp7I8WsbVD/28/ZJ4l3u4DkYH1v+cfrQWGHSI603dasoyLVC/lpNmXT1IumQhj4yOYM0Gs1qDgVm/CAVh1qVaUnCGzGsA13YZ3Zg3+CmSYdpyv98JXWwZKvRiE7jkCbp1/D6Pl+k5fozemD1lcODbvtJ9wd75YVUQk00CHyc6fFvKfV51TB38RhFhHYLgqkoumdXEZxu16EirPpfyxHCow6hz+wILNS5gZd2oEuXLHaOHDlRhl2k/cjWLtr9gkVLxkHnp6s+1C05mXCmzujtv3XhPfeDobaV3Tdq6FlXsqK5ytkQTcuKtlyf3SdeqXrtqX8CsS0VSrUeufIshKelV7EIbr8hGDAhZ2zrAO8P03q+MmMpymuU+HvIE7m7TeclcMU47vxX0jYbgWvsbyJEQuBDhaEjtXoqw6BmEubj9EjyqFmiNDenkBM3tPVSNuWfSXvXRwwtaZB6JUMDVLDn3CvI+AyO6/V0eB1pSC1VguHqrxnWUkcwZyZ9O5KbdYDep4X52/PWrscbWGd4Yhj19AWlj5XpJmUDzAXLaxIxGBheXfwIz6KFqEtQ8fugBPJJsDLC0mNoACMtkudf6uC8pioTaXO/VFmq6mqcqH6UqGxBXhj/O4iTpuCLBX+KTAcQV6ijVp9wqiZWt/u1M1sZTWcCehARGdx12MWydXFgHs0L+08Ym9Sjczib0v7DmV7x9i1eMHSldNfxoMVPHkblEKIV23lbKY/76d2+cLevX4d/77Oxb071lzPHd/jCzvfj1pTG5vlV+9y3tu1vAMMX9RnTyEvwB2OWRgjp213C7p709/jHt4WRn8GZtF8amCff3NfRg2oTfr0GmAA" alt="cloud" width="251" height="60">
+					<!-- Project 6: IAM -->
+					<div class="portal-card">
+						<div class="portal-card-banner">
+							<img src="data:image/webp;base64,UklGRjoKAABXRUJQVlA4IC4KAADwKQCdASr7ADwAPlEijkWjoiETyZ20OAUEs4OEA3IUkOudqmNrVezP7Lanb1f+q8OfM/6s9rM5V9kvxv5h8rfAI/Ev5b/hvy34p7RP8/6AXqb8x/0f9o/dn/FekX/dekXeq/o/+k9W/8X4YdAD+X/3L1RP6P/r/538mfbd+V/53/x/6P4Bv51/X/+T/fiovjrayCF4AWIXgDl07TrolcaIfCD4tycM/4LUgRGQ55xUr5cVRjxK+97q87Nkz0bz8SguBhex/Mtd97LtIvuDtbkh/pzSgyRQlKOtV9U9K4L/SArSOjvvTFX/KUYaLJ8JN7XPbIHVfKhdPX+pH6qh/IqpuR6CzB9LSfSfzqyL/iF5VBS7Ct9RK8DqMP/ujwf8iH8qQFRBFhELnBaDzTx4W6asVRCnlhDkGeanIB9fN0muz0gfCuuNfkHZ54ymbQHrm1kPJ1LBXWUUAAD+/5LC84qgD/YhQrgycAW8eQhhoeaDRZfFuck2lMRsW2EW5PIreaFTsllsGk25yTUxyvSCVocYmi+N1TagLDVcLzY7VbLpbqM5n0bkSRwOrjkZzggeU6jrAS00Mt/mOGOuHEmJaA1PcER3Pys3uzWe92M5yywPS3kQk2nsYRCkpw9+/qgri+Gf53fnWS+JWt0KuEGAPmu2MnplkQKGnZEdBizPBGJ7ta+6B/CDpD8KeNs88ueqixuV1Xh2/gvsO6+vvkibw+EBmT5cIvHjE8Tibcd3w9h78zyXgJzXAeVVZfndVu3rWKEmmNsnQJlEwUXsUcYageHDLunPLczhMu9EP4UNffLDOOhzDihuq80WvoRpUiS69TP2SnGuszThrl3re+qi2XfF9zfd1ZxW9MNhC+oaFKSy5CzN9cL83W2eW3Kl49s5PVUs470zZcYGZIQzvwsPmjzUIqgR+g+ylMmmVQXQk8BVOSYT/iQhoihcHeXE8cxvvuY+qt/JaW1m9lgdt7kWk/+GZGANNSz0/9uv2/mFUzbHxpGzXDKDiUJ74Thf/iwv/hraiA2p4OE5vqFaQ40QL8ALENlRX0BOCxxlPXYSBMOaLzIK5RwY4SOv4ZvGwWHOFoVGiStXv/535au6Zm5O8TVn3tkEBmOjbgb/vc5ucFcEsK4yWNMDF4pCNp3X6qu0fkGkjUu4sPJtyguZWhIu6o6FP1vaRXdbqkCLD40hi2NOmQ1S65dKGRfRfeJee87E/k/84yQ+y1QCqSxkdTkE0mvudYPkPA61lna9KVcO8A9E9jtTw7O5spPIgV4LR4jfhLXP+yff/29J7nIRXj0evIdjY5HSV1fkOUiBckWxVDeSBQE1XqMeXhxXpX4M4mnOndoCYv/CKr/Fs7Du/KAGB/j+IBsH4lhWmsReLItbLfKrQDJFqE2UTEE5Jwwjb8gYitMYXbPb9xdrc2Kqw5i9GOIRwvbNMzJl9mPVIz1+Moho8LRVfa9NMEVn4tdLsldAZx0XXmPtjPhchRpbw/eY+avaC3Fj+OfKQZH8k95iCG5ZvS/dLJZ5DVN9Ym5/vmKkZfUDwLqYU4BfRtxXyQU6vdR5lzLFXQJGyqbtW1HPuY+v5tKz1+z6h4yOs0ohrxs/39PPz59IqFVITIjXUgOUtIUWqmuKoYU9fD6YwGRM1rsAdVbqnIZjKZUq1DwIXMRwlumVlExYlmBP4WR16U86uE1BczqeC7XdNMdTzddHYOjjU22vI6nuil6AqEisVq2OFBak9MOjP9uEd80u+6Si2Ygn3h5d9VPs5qwZwWkAddMXNz77xFpF7/3ROJ52QJ3CDdYNxk1QqxmEbXVKHoMWuihqtrf1ywMwMIf+Xhm3Yd//gg5Uzc2tqNod4vzc/f/3/1LC6svz6gVngMQPbQPNqA6UOSsBlsJohSBRV8Er2oiC4fsFHAh64coCvygiTSMSSM7mrJvH9z8dd1HNd7cF1BZWIixR/g+gF4KCuYOtgqFXZZ+7owwbbI4a22zyH4pdJykJDRAGb+o8223+q3vJC2QSv+4TjvlqrymBE16YaduswRw3wAkuGjPRx5vLKdTOfyqVJoiDmbMNiv883Lq1vx0ou1CQ6Psj+aNsIP5ahW83K1My7McPBLjtVLyLFN+bDGRMToujL6XxpMFoEL3vKlDlZBvVvkPbzI43IF1CqJHhmJopkdGO0mMnt66lkEl2o2o1C17WTwfGccM3b/PRnwCgnMOBab4v7uUr9jZEKW4Kqn4j5JHxruScjWUkpjbi7Zr4a8f3lx6zkCaKiD6UnNF4jQWed2J131MJ55RQcXMUMPuJwE536W8S+RGahjWtwF8jY3hj0na1OtTh16HVLEtdSLwy/FOw1A8NRtGO9pMLTKEIyzSN9YtpMltFzvjYPvYzBD0YcGHZ/8nn4STijemrs92wsM+3Pzb2uoUB6DWzfr+lWrAlkhDaKhSj7YLGnTJkp/e5cIuZmc2H7/7Bhqh+XZgzPTleH60u62grUIfP9zeF9A02B6v2PdOBQu0/E7e3xJcRvhScKd3MaCf432uDaTGzxlcqSL5uIjB04bNgxotOP4pIlC8BOI0aVspgr9wU3DzarIHvrovzPhrWx7vqAU4zOz9rgDACkB6YK78LaNUAcB564VDTerdsGZLb+UGdRNUpilM/kX8Hb/nJIt8Yiry8J/TATOtA6uvntVORxNkIJfrT1W0VLH/yf4C76iI9cE9ky1gMtougddEPSoJ8Oj5EgB7ueYkw9ppfL1KnsEaR9qou42Y4kdvefF4HUIcqf81B4crYREFr8MlaC28GJlyEWQHvjOdGnr5jY5iuq/Kc3+Ht8Wv3vLIGiVt2zX/CA+zLGeP24oq3XEAibJI/vhgM2BU2iXoALjtU2mDEs7WTtsT5qwzjn69VQGtznsYu3DXv8c1enyzyTsRCN3CHND0Iw+N2Z55DmfCxJDDp2dyww71I7B//+6Kx+YU49yDNu/CzKxLlKigpVg+cWQEpVQqnR9mZx24xwOOBZ9osoSNaJsgDCzHxiEi7qrhqUX0mMYT8EPU6bIOd9qvjdO3JoSlDGHolZebqpPhO1JkjABP7sLH8s1rvBPKxC6sY9Dn3bYWZdQM3IvtNd/1kn5jzuMZYWwPkGP25nP7I+MhHjlT+S/JZcJTCgFrzPoFlwdwUuO2QenWSXNLWS6PsEtNxq4W4zEkFXm8JwlONOz5/msLlESk/T8Z1937kPLhbS15vrfOwRuRQuazKMcS3NPVQWHhoAzxqdEBjSohhT5YYoBB9O9mKS324VwJW8OxKn8FcH8T3acgyL697IRSjFyhLA+NseeFHRV6vAAyQfZ4xzZz+JoRQNCU63vRbBkxM4TsF+R1chlv/OAjkfVjpDSY7AMAx3MPLRuFC52bLexkGiC9CHAaPPa2V7xaiiwSowDYOZxecPAueCAmbk6b+ymjuU4r6zPxql08x2sCVSGl/T7cb18etStHI+HUUsKwk9a/d22h9ABYI8xLP0gAAAA==" alt="iam" width="251" height="60">
+						</div>
+						<div class="portal-card-body">
+							<div class="portal-card-top">
+								<span class="portal-card-name">
+									<a href="https://forge.hanzo.ai/hanzoai/iam">hanzoai/iam</a>
+								</span>
 							</div>
-							<div class="portal-card-body">
-								<div class="portal-card-top">
-									<div class="portal-card-name">
-										<span class="portal-card-avatar">{{svg "hanzo-hanzo" 18}}</span>
-										<span class="portal-card-repo">hanzoai/cloud</span>
-									</div>
-								</div>
-								<p class="portal-card-desc">
-									Scalable AI infrastructure. Deploy models and agents anywhere.
-								</p>
-								<div class="portal-card-footer">
-									<span class="portal-lang"><span class="portal-lang-dot portal-dot-go"></span>Go</span>
-									<span class="portal-stat">{{svg "octicon-star" 13}} 1.4k</span>
-									<span class="portal-stat">{{svg "octicon-repo-forked" 13}} 287</span>
-								</div>
+							<p class="portal-card-desc">
+								Sovereign Identity and Access Management. Zero-trust OIDC, WebAuthn, Passkeys, and Multi-Org.
+							</p>
+							<div class="portal-card-footer">
+								<span class="portal-card-lang"><span class="lang-dot lang-go"></span> Go</span>
+								<span class="portal-card-stat">{{svg "octicon-star" 12}} 1.9k</span>
+								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 314</span>
 							</div>
-						</a>
+						</div>
 					</div>
 				</div>
 
 				<!-- Organizations Section -->
-				<div class="portal-section">
-					<div class="portal-section-header">
-						<div class="portal-section-title-wrap">
-							<h2 class="portal-section-title">
-								{{svg "octicon-organization" 18}}
-								<span>Organizations</span>
-							</h2>
-							<p class="portal-section-subtitle">Explore all Hanzo organizations and their projects.</p>
+				<div class="portal-section-header tw-mt-12">
+					<div class="portal-section-title-wrap">
+						<span class="portal-section-icon">{{svg "octicon-organization" 18}}</span>
+						<div>
+							<h2 class="portal-section-title">Organizations</h2>
+							<p class="portal-section-subtitle">Explore Hanzo organizations and community foundations.</p>
 						</div>
-						<a class="portal-view-all" href="{{AppSubUrl}}/explore/organizations">
-							<span>View all organizations</span>
-							{{svg "octicon-arrow-right" 14}}
+					</div>
+					<a class="portal-view-all" href="{{AppSubUrl}}/explore/organizations">
+						<span>View all organizations</span>
+						{{svg "octicon-arrow-right" 14}}
+					</a>
+				</div>
+
+				<!-- Organizations Row -->
+				<div class="portal-orgs-grid">
+					<div class="portal-org-card">
+						<a href="https://forge.hanzo.ai/hanzoai" class="portal-org-avatar">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
 						</a>
+						<div class="portal-org-info">
+							<div class="portal-org-name"><a href="https://forge.hanzo.ai/hanzoai">hanzoai</a></div>
+							<div class="portal-org-sub">Main core organization</div>
+							<div class="portal-org-meta">48 repos · 12k stars</div>
+						</div>
+						<a href="https://forge.hanzo.ai/hanzoai" class="portal-org-btn">View Org</a>
 					</div>
 
-					<div class="portal-orgs-grid">
-						<!-- Org 1: hanzoai -->
-						<div class="portal-org-card">
-							<div class="portal-org-left">
-								<div class="portal-org-badge portal-org-badge-white">
-									{{svg "hanzo-hanzo" 22}}
-								</div>
-								<div class="portal-org-info">
-									<a class="portal-org-name" href="{{AppSubUrl}}/hanzoai">hanzoai</a>
-									<div class="portal-org-sub">Main organization</div>
-									<div class="portal-org-stats">48 repos &bull; 12k stars</div>
-								</div>
-							</div>
-							<a class="portal-follow-btn" href="{{AppSubUrl}}/hanzoai">Follow</a>
+					<div class="portal-org-card">
+						<a href="https://forge.hanzo.ai/hanzo-community" class="portal-org-avatar">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+						</a>
+						<div class="portal-org-info">
+							<div class="portal-org-name"><a href="https://forge.hanzo.ai/hanzo-community">hanzo-community</a></div>
+							<div class="portal-org-sub">Community projects</div>
+							<div class="portal-org-meta">22 repos · 4.1k stars</div>
 						</div>
+						<a href="https://forge.hanzo.ai/hanzo-community" class="portal-org-btn">View Org</a>
+					</div>
 
-						<!-- Org 2: hanzo-community -->
-						<div class="portal-org-card">
-							<div class="portal-org-left">
-								<div class="portal-org-badge">
-									{{svg "octicon-people" 20}}
-								</div>
-								<div class="portal-org-info">
-									<a class="portal-org-name" href="{{AppSubUrl}}/hanzo-community">hanzo-community</a>
-									<div class="portal-org-sub">Community projects</div>
-									<div class="portal-org-stats">22 repos &bull; 4.1k stars</div>
-								</div>
-							</div>
-							<a class="portal-follow-btn" href="{{AppSubUrl}}/hanzo-community">Follow</a>
+					<div class="portal-org-card">
+						<a href="https://forge.hanzo.ai/hanzo-models" class="portal-org-avatar">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+						</a>
+						<div class="portal-org-info">
+							<div class="portal-org-name"><a href="https://forge.hanzo.ai/hanzo-models">hanzo-models</a></div>
+							<div class="portal-org-sub">Weights & fine-tunes</div>
+							<div class="portal-org-meta">16 repos · 3.8k stars</div>
 						</div>
+						<a href="https://forge.hanzo.ai/hanzo-models" class="portal-org-btn">View Org</a>
+					</div>
 
-						<!-- Org 3: alexandreayedzi -->
-						<div class="portal-org-card">
-							<div class="portal-org-left">
-								<div class="portal-org-badge">
-									{{svg "octicon-package" 20}}
-								</div>
-								<div class="portal-org-info">
-									<a class="portal-org-name" href="{{AppSubUrl}}/alexandreayedzi">alexandreayedzi</a>
-									<div class="portal-org-sub">Personal projects</div>
-									<div class="portal-org-stats">8 repos &bull; 1.2k stars</div>
-								</div>
-							</div>
-							<a class="portal-follow-btn" href="{{AppSubUrl}}/alexandreayedzi">Follow</a>
+					<div class="portal-org-card">
+						<a href="https://forge.hanzo.ai/hanzo-infra" class="portal-org-avatar">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+						</a>
+						<div class="portal-org-info">
+							<div class="portal-org-name"><a href="https://forge.hanzo.ai/hanzo-infra">hanzo-infra</a></div>
+							<div class="portal-org-sub">Controllers & operators</div>
+							<div class="portal-org-meta">14 repos · 1.9k stars</div>
 						</div>
-
-						<!-- Org 4: obrereto -->
-						<div class="portal-org-card">
-							<div class="portal-org-left">
-								<div class="portal-org-badge">
-									{{svg "octicon-package" 20}}
-								</div>
-								<div class="portal-org-info">
-									<a class="portal-org-name" href="{{AppSubUrl}}/obrereto">obrereto</a>
-									<div class="portal-org-sub">AI applications</div>
-									<div class="portal-org-stats">6 repos &bull; 890 stars</div>
-								</div>
-							</div>
-							<a class="portal-follow-btn" href="{{AppSubUrl}}/obrereto">Follow</a>
-						</div>
-
-						<!-- Org 5: okokulc -->
-						<div class="portal-org-card">
-							<div class="portal-org-left">
-								<div class="portal-org-badge">
-									{{svg "octicon-package" 20}}
-								</div>
-								<div class="portal-org-info">
-									<a class="portal-org-name" href="{{AppSubUrl}}/okokulc">okokulc</a>
-									<div class="portal-org-sub">Research &amp; tools</div>
-									<div class="portal-org-stats">4 repos &bull; 520 stars</div>
-								</div>
-							</div>
-							<a class="portal-follow-btn" href="{{AppSubUrl}}/okokulc">Follow</a>
-						</div>
+						<a href="https://forge.hanzo.ai/hanzo-infra" class="portal-org-btn">View Org</a>
 					</div>
 				</div>
 			</div>
 
-			<!-- Right Sidebar: Get Started -->
-			<div class="portal-side-col">
-				<div class="portal-get-started-card">
-					<div class="portal-side-header">
-						<div class="portal-side-title">
-							{{svg "octicon-zap" 18 "portal-zap-icon"}}
-							<span>Get Started</span>
+			<!-- Right Column: Get Started Sidebar -->
+			<div class="portal-sidebar-col">
+				<div class="portal-sidebar-card">
+					<div class="portal-sidebar-header">
+						{{svg "octicon-rocket" 16}}
+						<div>
+							<h3 class="portal-sidebar-title">Get Started</h3>
+							<p class="portal-sidebar-desc">Everything you need to build with Hanzo.</p>
 						</div>
-						<p class="portal-side-desc">Everything you need to build with Hanzo.</p>
 					</div>
 
-					<div class="portal-side-links">
-						<!-- Link 1 -->
-						<a class="portal-side-item" href="{{AppSubUrl}}/explore/repos">
-							<div class="portal-side-icon-box">
-								{{svg "octicon-device-desktop" 18}}
+					<div class="portal-sidebar-list">
+						<a class="portal-sidebar-item" href="{{AppSubUrl}}/explore/repos">
+							<span class="portal-sidebar-item-icon">{{svg "octicon-repo" 18}}</span>
+							<div class="portal-sidebar-item-text">
+								<div class="portal-sidebar-item-title">Explore Repositories</div>
+								<div class="portal-sidebar-item-sub">Browse all open source projects</div>
 							</div>
-							<div class="portal-side-info">
-								<div class="portal-side-item-title">Explore Repositories</div>
-								<div class="portal-side-item-sub">Browse all projects</div>
-							</div>
-							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+							{{svg "octicon-chevron-right" 14}}
 						</a>
 
-						<!-- Link 2 -->
-						<a class="portal-side-item" href="{{AppSubUrl}}/explore/organizations">
-							<div class="portal-side-icon-box">
-								{{svg "octicon-people" 18}}
+						<a class="portal-sidebar-item" href="{{AppSubUrl}}/explore/organizations">
+							<span class="portal-sidebar-item-icon">{{svg "octicon-organization" 18}}</span>
+							<div class="portal-sidebar-item-text">
+								<div class="portal-sidebar-item-title">Find an Organization</div>
+								<div class="portal-sidebar-item-sub">Discover Hanzo teams</div>
 							</div>
-							<div class="portal-side-info">
-								<div class="portal-side-item-title">Find an Organization</div>
-								<div class="portal-side-item-sub">Discover Hanzo teams</div>
-							</div>
-							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+							{{svg "octicon-chevron-right" 14}}
 						</a>
 
-						<!-- Link 3 -->
-						<a class="portal-side-item" href="https://discord.gg/hanzo" target="_blank" rel="noopener noreferrer">
-							<div class="portal-side-icon-box">
-								{{svg "octicon-organization" 18}}
+						<a class="portal-sidebar-item" href="{{AppSubUrl}}/explore/users">
+							<span class="portal-sidebar-item-icon">{{svg "octicon-people" 18}}</span>
+							<div class="portal-sidebar-item-text">
+								<div class="portal-sidebar-item-title">Meet the Community</div>
+								<div class="portal-sidebar-item-sub">Connect with builders & contributors</div>
 							</div>
-							<div class="portal-side-info">
-								<div class="portal-side-item-title">Meet the Community</div>
-								<div class="portal-side-item-sub">Connect with builders</div>
-							</div>
-							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+							{{svg "octicon-chevron-right" 14}}
 						</a>
 
-						<!-- Link 4 -->
-						<a class="portal-side-item" href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer">
-							<div class="portal-side-icon-box">
-								{{svg "octicon-book" 18}}
+						<a class="portal-sidebar-item" href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer">
+							<span class="portal-sidebar-item-icon">{{svg "octicon-book" 18}}</span>
+							<div class="portal-sidebar-item-text">
+								<div class="portal-sidebar-item-title">Read the Docs</div>
+								<div class="portal-sidebar-item-sub">Guides, SDKs & API references</div>
 							</div>
-							<div class="portal-side-info">
-								<div class="portal-side-item-title">Read the Docs</div>
-								<div class="portal-side-item-sub">Get started quickly</div>
-							</div>
-							{{svg "octicon-chevron-right" 16 "portal-side-chevron"}}
+							{{svg "octicon-chevron-right" 14}}
 						</a>
 					</div>
 				</div>
@@ -404,68 +536,60 @@
 </div>
 
 <style>
-/* Hanzo Forge Portal Scoped CSS */
+/* CSS Styles for Heatmap, Pulse Stream & Layout */
 .portal-home {
 	background-color: #000000;
-	color: #ededed;
-	min-height: calc(100vh - 49px);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	overflow-x: hidden;
+	color: #f5f6f5;
+	font-family: var(--fonts-regular);
+	min-height: calc(100vh - 56px);
+	padding: 40px 24px 64px;
 }
-
 .portal-container {
-	max-width: 1380px;
+	max-width: 1320px;
 	margin: 0 auto;
-	padding: 32px 24px 64px;
 }
-
-/* Hero */
 .portal-hero {
-	display: flex;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 48px;
 	align-items: center;
-	justify-content: space-between;
-	gap: 32px;
-	padding: 24px 0 36px;
+	margin-bottom: 48px;
 }
-
-.portal-hero-left {
-	flex: 1 1 50%;
-	max-width: 580px;
+@media (max-width: 960px) {
+	.portal-hero {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
 }
-
 .portal-eyebrow {
 	font-size: 11px;
-	letter-spacing: 0.14em;
-	font-weight: 600;
-	color: #82828e;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	color: #949a9e;
 	text-transform: uppercase;
 	margin-bottom: 16px;
 }
-
 .portal-hero-title {
-	font-size: 54px;
+	font-size: clamp(38px, 4.5vw, 64px);
 	font-weight: 700;
+	letter-spacing: -0.04em;
 	line-height: 1.05;
-	letter-spacing: -0.035em;
 	color: #ffffff;
-	margin: 0 0 18px;
+	margin: 0 0 20px;
 }
-
 .portal-hero-desc {
-	font-size: 15.5px;
+	font-size: 15px;
 	line-height: 1.6;
-	color: #9ca3af;
-	margin: 0 0 28px;
-	max-width: 520px;
+	color: #8f989d;
+	max-width: 500px;
+	margin: 0 0 32px;
 }
-
 .portal-hero-actions {
 	display: flex;
-	align-items: center;
 	gap: 12px;
+	align-items: center;
 	flex-wrap: wrap;
 }
-
 .portal-btn {
 	display: inline-flex;
 	align-items: center;
@@ -473,615 +597,726 @@
 	height: 40px;
 	padding: 0 20px;
 	border-radius: 9999px;
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 600;
 	text-decoration: none !important;
-	transition: all 0.2s ease;
+	transition: all 0.15s ease;
 }
-
 .portal-btn-white {
 	background: #ffffff;
-	color: #000000 !important;
+	color: #0a0a0a !important;
+	border: 1px solid #ffffff;
 }
-
 .portal-btn-white:hover {
-	background: #e4e4e7;
+	background: #e5e7e8;
 	transform: translateY(-1px);
 }
-
 .portal-btn-glass {
-	background: rgba(255, 255, 255, 0.05);
-	color: #ffffff !important;
-	border: 1px solid rgba(255, 255, 255, 0.14);
+	background: rgba(255, 255, 255, 0.06);
+	color: #f5f6f5 !important;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(8px);
 }
-
 .portal-btn-glass:hover {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.12);
 	border-color: rgba(255, 255, 255, 0.25);
 	transform: translateY(-1px);
 }
-
-.portal-hero-right {
-	flex: 1 1 50%;
-	display: flex;
-	justify-content: flex-end;
-}
-
 .portal-planet-wrapper {
-	max-width: 680px;
-	width: 100%;
 	position: relative;
+	width: 100%;
+	display: flex;
+	justify-content: center;
 }
-
 .portal-planet-img {
 	width: 100%;
+	max-width: 620px;
 	height: auto;
 	display: block;
-	object-fit: contain;
-	filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.04));
+	border-radius: 16px;
 }
-
-/* Metrics Bar */
 .portal-metrics-bar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 18px 12px;
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-	margin: 12px 0 24px;
-	overflow-x: auto;
-	gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 12px;
+	padding: 16px 20px;
+	background: rgba(18, 22, 25, 0.6);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 12px;
+	margin-bottom: 40px;
 }
-
+@media (max-width: 800px) {
+	.portal-metrics-bar {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+@media (max-width: 500px) {
+	.portal-metrics-bar {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
 .portal-metric {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	white-space: nowrap;
-}
-
-.portal-metric-icon {
-	color: #71717a;
 	display: flex;
 	align-items: center;
+	gap: 10px;
 }
-
+.portal-metric-icon {
+	color: #8b949e;
+}
 .portal-metric-num {
 	font-size: 15px;
 	font-weight: 700;
 	color: #ffffff;
 }
-
 .portal-metric-label {
+	font-size: 12px;
+	color: #7b858a;
+}
+
+/* OSS Heatmap Section */
+.oss-pulse-section {
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+	background: linear-gradient(180deg, rgba(16, 20, 24, 0.8) 0%, rgba(10, 12, 14, 0.9) 100%);
+	padding: 28px 28px 24px;
+	margin-bottom: 40px;
+}
+.oss-pulse-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	margin-bottom: 24px;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.oss-kicker {
+	font-size: 10px;
+	letter-spacing: 0.16em;
+	font-weight: 700;
+	color: #10b981;
+	text-transform: uppercase;
+	margin-bottom: 8px;
+}
+.oss-title {
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+	margin: 0 0 6px;
+}
+.oss-desc {
 	font-size: 13px;
-	color: #71717a;
+	color: #8f989d;
+	margin: 0;
 }
-
-/* Search Bar */
-.portal-search-form {
-	margin-bottom: 16px;
+.oss-pill-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 9999px;
+	font-size: 11px;
+	font-weight: 600;
+	background: rgba(16, 185, 129, 0.1);
+	border: 1px solid rgba(16, 185, 129, 0.25);
+	color: #34d399;
 }
-
-.portal-search-box {
+.contrib-row {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin-bottom: 24px;
+}
+@media (max-width: 900px) {
+	.contrib-row {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 500px) {
+	.contrib-row {
+		grid-template-columns: 1fr;
+	}
+}
+.contrib-card {
 	display: flex;
 	align-items: center;
-	height: 48px;
-	padding: 0 16px;
+	gap: 12px;
+	padding: 12px 14px;
 	border-radius: 10px;
-	background: #09090b;
-	border: 1px solid rgba(255, 255, 255, 0.09);
-	transition: border-color 0.2s;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	text-decoration: none !important;
+	color: inherit;
+	transition: all 0.15s ease;
 }
-
-.portal-search-box:focus-within {
-	border-color: rgba(255, 255, 255, 0.25);
+.contrib-card:hover {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.16);
+	transform: translateY(-1px);
 }
-
-.portal-search-icon {
-	color: #71717a;
-	margin-right: 12px;
+.contrib-avatar {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: #1e252a;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	color: #f5f6f5;
 	flex-shrink: 0;
 }
+.contrib-details {
+	min-width: 0;
+	flex: 1;
+}
+.contrib-name {
+	font-size: 13px;
+	font-weight: 600;
+	color: #f5f6f5;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.contrib-role {
+	font-size: 11px;
+	color: #828c92;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.contrib-link-icon {
+	color: #555e64;
+}
+.heatmap-card {
+	background: rgba(8, 10, 12, 0.7);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 10px;
+	padding: 20px;
+}
+.heatmap-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 14px;
+	font-size: 12px;
+	color: #8b949e;
+}
+.heatmap-count {
+	font-weight: 700;
+	color: #f5f6f5;
+}
+.heatmap-legend {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 10px;
+	color: #7b858a;
+}
+.heat-box {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+.heat-box.lvl-0 { background: #161b22; }
+.heat-box.lvl-1 { background: #0e4429; }
+.heat-box.lvl-2 { background: #006d32; }
+.heat-box.lvl-3 { background: #26a641; }
+.heat-box.lvl-4 { background: #39d353; }
+.heat-box.lvl-5 { background: #56e36d; }
+.heatmap-scroll {
+	overflow-x: auto;
+	padding-bottom: 6px;
+}
+.heat-svg {
+	display: block;
+	width: 100%;
+	min-width: 720px;
+	height: auto;
+}
+.heat-month, .heat-day {
+	fill: #727a80;
+	font-size: 9px;
+	font-family: var(--fonts-regular);
+}
+.heat-cell {
+	cursor: pointer;
+	transition: transform 0.1s ease, filter 0.1s ease;
+}
+.heat-cell:hover {
+	stroke: #ffffff;
+	stroke-width: 1.5px;
+	filter: brightness(1.3);
+}
+.heat-cell.lvl-0 { fill: #161b22; }
+.heat-cell.lvl-1 { fill: #0e4429; }
+.heat-cell.lvl-2 { fill: #006d32; }
+.heat-cell.lvl-3 { fill: #26a641; }
+.heat-cell.lvl-4 { fill: #39d353; filter: drop-shadow(0 0 2px rgba(57, 211, 83, 0.4)); }
+.heat-cell.lvl-5 { fill: #56e36d; filter: drop-shadow(0 0 4px rgba(86, 227, 109, 0.6)); }
+.heatmap-footer-note {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.privacy-note {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	color: #7b858a;
+}
+.privacy-note code {
+	font-size: 10px;
+	color: #a4a9ad;
+	background: rgba(255, 255, 255, 0.06);
+	padding: 2px 5px;
+	border-radius: 4px;
+}
 
-.portal-search-input {
+/* Live Pulse Stream */
+.pulse-stream-section {
+	margin-bottom: 40px;
+}
+.section-top-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+}
+.section-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.live-beacon {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	color: #8b949e;
+}
+.beacon-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #10b981;
+	box-shadow: 0 0 8px #10b981;
+	display: inline-block;
+}
+.pulse-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+}
+@media (max-width: 900px) {
+	.pulse-grid {
+		grid-template-columns: 1fr;
+	}
+}
+.pulse-card {
+	padding: 14px 16px;
+	background: rgba(18, 22, 25, 0.5);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	border-radius: 10px;
+	transition: all 0.15s ease;
+}
+.pulse-card:hover {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.14);
+}
+.pulse-repo-tag {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8px;
+}
+.pulse-repo-tag a {
+	font-size: 12px;
+	font-weight: 650;
+	color: #f5f6f5;
+	text-decoration: none;
+}
+.pulse-repo-tag a:hover {
+	color: #38bdf8;
+}
+.pulse-sha {
+	font-family: var(--fonts-monospace);
+	font-size: 10px;
+	padding: 2px 6px;
+	background: rgba(255, 255, 255, 0.06);
+	border-radius: 4px;
+	color: #8b949e;
+}
+.pulse-msg {
+	font-size: 12px;
+	line-height: 1.45;
+	color: #c9d1d9;
+	margin-bottom: 10px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pulse-meta {
+	display: flex;
+	justify-content: space-between;
+	font-size: 11px;
+	color: #727a80;
+}
+
+/* Search bar */
+.portal-search-bar {
+	margin-bottom: 40px;
+}
+.portal-search-input-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	background: #0d1117;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	padding: 0 14px;
+	height: 42px;
+	margin-bottom: 14px;
+}
+.portal-search-input-wrap input {
 	flex: 1;
 	background: transparent;
 	border: none;
 	color: #ffffff;
-	font-size: 14px;
+	font-size: 13px;
+	padding: 0 10px;
 	outline: none;
 }
-
-.portal-search-input::placeholder {
-	color: #52525b;
-}
-
 .portal-search-kbd {
-	font-size: 11px;
-	font-family: ui-monospace, SFMono-Regular, monospace;
+	font-family: var(--fonts-regular);
+	font-size: 10px;
 	padding: 2px 6px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.12);
 	border-radius: 4px;
-	background: rgba(255, 255, 255, 0.08);
-	color: #71717a;
-	border: 1px solid rgba(255, 255, 255, 0.1);
+	color: #8b949e;
 }
-
-/* Filter Tabs */
-.portal-filter-tabs {
+.portal-filter-pills {
 	display: flex;
-	align-items: center;
 	gap: 8px;
-	margin-bottom: 28px;
-	overflow-x: auto;
-	padding-bottom: 4px;
+	flex-wrap: wrap;
 }
-
-.portal-tab {
+.portal-pill {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 7px 14px;
+	gap: 6px;
+	height: 30px;
+	padding: 0 12px;
 	border-radius: 9999px;
-	font-size: 13px;
-	font-weight: 500;
-	color: #a1a1aa;
+	font-size: 12px;
+	color: #8b949e !important;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
 	text-decoration: none !important;
-	background: transparent;
-	transition: all 0.2s;
-	white-space: nowrap;
+	transition: all 0.15s ease;
+}
+.portal-pill:hover {
+	color: #ffffff !important;
+	border-color: rgba(255, 255, 255, 0.2);
+}
+.portal-pill.active {
+	color: #ffffff !important;
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.25);
 }
 
-.portal-tab:hover {
-	color: #ffffff;
-	background: rgba(255, 255, 255, 0.05);
+/* Main Grid */
+.portal-main-grid {
+	display: grid;
+	grid-template-columns: 1fr 340px;
+	gap: 32px;
 }
-
-.portal-tab.active {
-	background: rgba(255, 255, 255, 0.08);
-	color: #ffffff;
-	border: 1px solid rgba(255, 255, 255, 0.12);
+@media (max-width: 990px) {
+	.portal-main-grid {
+		grid-template-columns: 1fr;
+	}
 }
-
-/* 2-Column Layout */
-.portal-content-layout {
-	display: flex;
-	gap: 24px;
-	align-items: flex-start;
-}
-
-.portal-main-col {
-	flex: 1 1 73%;
-	min-width: 0;
-}
-
-.portal-side-col {
-	flex: 1 1 27%;
-	min-width: 280px;
-}
-
-/* Section Header */
-.portal-section {
-	margin-bottom: 36px;
-}
-
 .portal-section-header {
 	display: flex;
-	align-items: flex-end;
 	justify-content: space-between;
-	margin-bottom: 16px;
+	align-items: flex-end;
+	margin-bottom: 20px;
 }
-
 .portal-section-title-wrap {
 	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-
-.portal-section-title {
-	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 12px;
+}
+.portal-section-icon {
+	color: #8b949e;
+}
+.portal-section-title {
 	font-size: 18px;
-	font-weight: 600;
-	color: #ffffff;
-	margin: 0;
+	font-weight: 700;
 	letter-spacing: -0.02em;
-}
-
-.portal-section-star {
 	color: #ffffff;
-}
-
-.portal-section-subtitle {
-	font-size: 13px;
-	color: #71717a;
 	margin: 0;
 }
-
+.portal-section-subtitle {
+	font-size: 12px;
+	color: #7b858a;
+	margin: 2px 0 0;
+}
 .portal-view-all {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	font-size: 13px;
-	color: #a1a1aa;
+	font-size: 12px;
+	color: #8b949e !important;
 	text-decoration: none !important;
-	transition: color 0.2s;
 }
-
 .portal-view-all:hover {
-	color: #ffffff;
+	color: #ffffff !important;
 }
 
-/* 5 Cards Grid */
+/* Cards Grid */
 .portal-cards-grid {
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
-	gap: 12px;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+	margin-bottom: 32px;
 }
-
+@media (max-width: 650px) {
+	.portal-cards-grid {
+		grid-template-columns: 1fr;
+	}
+}
 .portal-card {
-	background: #09090b;
+	background: #0d1117;
 	border: 1px solid rgba(255, 255, 255, 0.08);
 	border-radius: 10px;
 	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-	text-decoration: none !important;
-	transition: all 0.2s ease;
+	transition: all 0.15s ease;
 }
-
 .portal-card:hover {
-	border-color: rgba(255, 255, 255, 0.22);
+	border-color: rgba(255, 255, 255, 0.2);
 	transform: translateY(-2px);
-	box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.7);
 }
-
 .portal-card-banner {
 	width: 100%;
 	height: 60px;
 	overflow: hidden;
-	background: #111113;
+	background: #161b22;
 }
-
 .portal-card-banner img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	display: block;
 }
-
 .portal-card-body {
-	padding: 12px;
+	padding: 16px;
 	display: flex;
 	flex-direction: column;
 	flex: 1;
 }
-
 .portal-card-top {
 	display: flex;
-	align-items: center;
 	justify-content: space-between;
+	align-items: center;
 	margin-bottom: 8px;
-	gap: 4px;
 }
-
-.portal-card-name {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	min-width: 0;
-}
-
-.portal-card-avatar {
-	display: flex;
-	align-items: center;
-	flex-shrink: 0;
-}
-
-.portal-card-repo {
-	font-size: 12.5px;
-	font-weight: 600;
+.portal-card-name a {
+	font-size: 14px;
+	font-weight: 650;
 	color: #ffffff;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	text-decoration: none;
 }
-
-.portal-badge-featured {
-	font-size: 9px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
+.portal-card-name a:hover {
+	color: #38bdf8;
+}
+.portal-badge {
+	font-size: 10px;
+	font-weight: 700;
 	padding: 2px 6px;
-	border-radius: 9999px;
-	background: #1e3a8a;
-	color: #93c5fd;
-	flex-shrink: 0;
+	border-radius: 4px;
+	letter-spacing: 0.05em;
 }
-
+.portal-badge-blue {
+	background: rgba(56, 189, 248, 0.15);
+	color: #38bdf8;
+}
 .portal-card-desc {
-	font-size: 11.5px;
-	line-height: 1.45;
-	color: #8b8d94;
-	margin: 0 0 12px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #8b949e;
+	margin: 0 0 16px;
 	flex: 1;
-	display: -webkit-box;
-	-webkit-line-clamp: 3;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
 }
-
 .portal-card-footer {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 14px;
 	font-size: 11px;
-	color: #71717a;
-	padding-top: 8px;
-	border-top: 1px solid rgba(255, 255, 255, 0.05);
+	color: #7b858a;
 }
-
-.portal-lang {
-	display: flex;
+.portal-card-lang {
+	display: inline-flex;
 	align-items: center;
-	gap: 5px;
+	gap: 6px;
 }
-
-.portal-lang-dot {
-	width: 7px;
-	height: 7px;
+.lang-dot {
+	width: 8px;
+	height: 8px;
 	border-radius: 50%;
+	display: inline-block;
 }
-.portal-dot-ts { background-color: #3178c6; }
-.portal-dot-py { background-color: #3572A5; }
-.portal-dot-go { background-color: #00ADD8; }
-
-.portal-stat {
-	display: flex;
+.lang-ts { background: #3178c6; }
+.lang-python { background: #3572a5; }
+.lang-go { background: #00add8; }
+.portal-card-stat {
+	display: inline-flex;
 	align-items: center;
 	gap: 4px;
 }
 
-/* Organizations Grid */
+/* Orgs Grid */
 .portal-orgs-grid {
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
+	grid-template-columns: repeat(2, 1fr);
 	gap: 12px;
 }
-
+@media (max-width: 650px) {
+	.portal-orgs-grid {
+		grid-template-columns: 1fr;
+	}
+}
 .portal-org-card {
-	background: #09090b;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 10px;
-	padding: 12px;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	transition: all 0.2s ease;
+	gap: 12px;
+	padding: 12px 16px;
+	background: #0d1117;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	transition: all 0.15s ease;
 }
-
 .portal-org-card:hover {
 	border-color: rgba(255, 255, 255, 0.2);
 }
-
-.portal-org-left {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-width: 0;
-}
-
-.portal-org-badge {
-	width: 34px;
-	height: 34px;
+.portal-org-avatar {
+	width: 38px;
+	height: 38px;
 	border-radius: 8px;
-	background: #111113;
+	background: #161b22;
 	border: 1px solid rgba(255, 255, 255, 0.1);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #ffffff;
+	color: #f5f6f5;
 	flex-shrink: 0;
 }
-
-.portal-org-badge-white {
-	background: #ffffff;
-	color: #000000;
-	border: none;
-}
-
 .portal-org-info {
-	display: flex;
-	flex-direction: column;
+	flex: 1;
 	min-width: 0;
 }
-
-.portal-org-name {
+.portal-org-name a {
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 650;
 	color: #ffffff;
-	text-decoration: none !important;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	text-decoration: none;
 }
-
+.portal-org-name a:hover {
+	color: #38bdf8;
+}
 .portal-org-sub {
 	font-size: 11px;
-	color: #71717a;
+	color: #8b949e;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-
-.portal-org-stats {
-	font-size: 10.5px;
-	color: #52525b;
-	white-space: nowrap;
+.portal-org-meta {
+	font-size: 10px;
+	color: #6e7681;
 }
-
-.portal-follow-btn {
+.portal-org-btn {
+	font-size: 11px;
+	font-weight: 600;
 	padding: 4px 10px;
 	border-radius: 6px;
-	background: rgba(255, 255, 255, 0.05);
+	background: rgba(255, 255, 255, 0.06);
 	border: 1px solid rgba(255, 255, 255, 0.12);
-	font-size: 11.5px;
-	font-weight: 500;
-	color: #d4d4d8;
+	color: #ffffff !important;
 	text-decoration: none !important;
-	transition: all 0.2s;
-	flex-shrink: 0;
 }
-
-.portal-follow-btn:hover {
+.portal-org-btn:hover {
 	background: rgba(255, 255, 255, 0.12);
-	color: #ffffff;
 }
 
-/* Sidebar Get Started */
-.portal-get-started-card {
-	background: #09090b;
+/* Sidebar */
+.portal-sidebar-card {
+	background: #0d1117;
 	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 12px;
-	padding: 18px;
+	border-radius: 10px;
+	padding: 20px;
 }
-
-.portal-side-header {
-	margin-bottom: 16px;
-}
-
-.portal-side-title {
+.portal-sidebar-header {
 	display: flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 16px;
-	font-weight: 600;
-	color: #ffffff;
-	margin-bottom: 4px;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 20px;
+	color: #38bdf8;
 }
-
-.portal-zap-icon {
+.portal-sidebar-title {
+	font-size: 15px;
+	font-weight: 700;
 	color: #ffffff;
+	margin: 0 0 2px;
 }
-
-.portal-side-desc {
-	font-size: 12.5px;
-	color: #71717a;
+.portal-sidebar-desc {
+	font-size: 12px;
+	color: #7b858a;
 	margin: 0;
 }
-
-.portal-side-links {
+.portal-sidebar-list {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 8px;
 }
-
-.portal-side-item {
+.portal-sidebar-item {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	padding: 10px 12px;
 	border-radius: 8px;
 	background: rgba(255, 255, 255, 0.02);
-	border: 1px solid rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.06);
 	text-decoration: none !important;
-	transition: all 0.2s;
+	color: #8b949e !important;
+	transition: all 0.15s ease;
 }
-
-.portal-side-item:hover {
+.portal-sidebar-item:hover {
 	background: rgba(255, 255, 255, 0.06);
-	border-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.16);
+	color: #ffffff !important;
+	transform: translateX(2px);
 }
-
-.portal-side-icon-box {
-	width: 32px;
-	height: 32px;
-	border-radius: 6px;
-	background: rgba(255, 255, 255, 0.04);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: #ffffff;
-	flex-shrink: 0;
+.portal-sidebar-item-icon {
+	color: #f5f6f5;
 }
-
-.portal-side-info {
+.portal-sidebar-item-text {
 	flex: 1;
 	min-width: 0;
 }
-
-.portal-side-item-title {
+.portal-sidebar-item-title {
 	font-size: 13px;
 	font-weight: 600;
-	color: #ffffff;
-	line-height: 1.2;
+	color: #f5f6f5;
 }
-
-.portal-side-item-sub {
+.portal-sidebar-item-sub {
 	font-size: 11px;
-	color: #71717a;
-	line-height: 1.3;
-}
-
-.portal-side-chevron {
-	color: #52525b;
-	transition: transform 0.2s, color 0.2s;
-}
-
-.portal-side-item:hover .portal-side-chevron {
-	color: #ffffff;
-	transform: translateX(2px);
-}
-
-/* Responsiveness */
-@media (max-width: 1200px) {
-	.portal-cards-grid {
-		grid-template-columns: repeat(3, 1fr);
-	}
-	.portal-orgs-grid {
-		grid-template-columns: repeat(3, 1fr);
-	}
-}
-
-@media (max-width: 960px) {
-	.portal-hero {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-	.portal-hero-right {
-		width: 100%;
-		justify-content: center;
-	}
-	.portal-content-layout {
-		flex-direction: column;
-	}
-	.portal-side-col {
-		width: 100%;
-	}
-	.portal-cards-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-	.portal-orgs-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (max-width: 640px) {
-	.portal-container {
-		padding: 20px 14px 48px;
-	}
-	.portal-hero-title {
-		font-size: 36px;
-	}
-	.portal-cards-grid {
-		grid-template-columns: 1fr;
-	}
-	.portal-orgs-grid {
-		grid-template-columns: 1fr;
-	}
+	color: #7b858a;
 }
 </style>
-
 {{template "base/footer" .}}
