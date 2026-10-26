@@ -71,10 +71,16 @@ func Sync(w http.ResponseWriter, req *http.Request) {
 			queued[repo.ID] = repo.FullName()
 		}
 	}
-	if repos, err := repo_model.GetMirrorReposByOriginalURL(req.Context(), urls...); err == nil {
-		for _, repo := range repos {
-			queued[repo.ID] = repo.FullName()
-		}
+	repos, err := repo_model.GetMirrorReposByOriginalURL(req.Context(), urls...)
+	if err != nil {
+		// A lookup that failed is not "no such mirror": the sender is told to try
+		// again rather than that nothing needed pulling.
+		log.Error("sync: mirrors of %s: %v", strings.Join(urls, " "), err)
+		http.Error(w, "mirror lookup failed", http.StatusServiceUnavailable)
+		return
+	}
+	for _, repo := range repos {
+		queued[repo.ID] = repo.FullName()
 	}
 	if len(queued) == 0 {
 		_, _ = w.Write([]byte("ok"))
