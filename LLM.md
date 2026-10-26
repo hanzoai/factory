@@ -276,6 +276,12 @@ a live volume migration, not a branding change. `/app/git/gitd` and
   `canonical` is `git.hanzo.ai/hanzoai/git`. Pushing a tag to the GitHub mirror
   builds NOTHING: `sync-from-github.yml` fast-forwards `main` and nothing else,
   by design — releases are declared where CI runs.
+- **Measured 2026-10-26, nothing above runs.** `git.hanzo.ai/hanzoai/git` is a pull
+  mirror of GitHub (`mirror: true`, `has_actions: false`), so it neither takes a pushed
+  tag nor runs `cicd.yml`; github.com runs only `.github/workflows`, where this repo has
+  none; and there is no `hanzo.yml`, so the reusable would skip the image even if it ran
+  ("no images: in hanzo.yml"). A push to main builds nothing anywhere until a caller
+  sits under `.github/workflows` and `hanzo.yml` declares the image again.
 - Do **not** `crane copy` a `sha-` image onto a semver name. `v1.26.19` and
   `v1.26.20` were made that way while the tag lane was red, and both carry a
   binary that reports its commit instead of its version.
