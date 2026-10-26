@@ -6,6 +6,7 @@ import {mkdirSync} from 'node:fs';
 import {env} from 'node:process';
 import {test, expect} from '@playwright/test';
 import type {Page} from '@playwright/test';
+import {assertNavbarAt} from './utils.ts';
 
 const iam = env.GIT_TEST_E2E_IAM_URL;
 const shots = 'tests/e2e-output/login';
@@ -200,4 +201,30 @@ test('a failed sign-in comes back to the page with the reason, and the light the
   await page.waitForTimeout(300);
   expect((await calls()).filter((c) => c.path === '/v1/iam/login')).toHaveLength(0);
   await shoot(page, '9-expired-light');
+});
+
+// Here rather than in navbar.test.ts: a sign-in goes through the one IAM stub, whose
+// recorded calls the tests above count, so it runs in this file's serial order.
+test('signed in, the bar wears the mark alone and its menu covers nothing', async ({page}) => {
+  await page.goto('/user/login?redirect_to=%2Fexplore%2Frepos');
+  await page.getByLabel('Email', {exact: true}).fill(alice.email);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.getByLabel('Password', {exact: true}).fill(alice.password);
+  await page.getByRole('button', {name: 'Continue', exact: true}).click();
+  await page.waitForURL('**/explore/repos');
+
+  const logo = page.getByRole('link', {name: 'Hanzo Forge', exact: true});
+  await expect(logo.locator('img[src$="/img/logo.svg"]')).toBeVisible();
+  await expect(page.locator('#navbar a[href*="pricing"]')).toHaveCount(0);
+  for (const width of [320, 390, 488, 768, 1024, 1440]) await assertNavbarAt(page, width);
+
+  // the account's own menu unfolds in place, in rows of the same stack
+  await page.setViewportSize({width: 390, height: 900});
+  await page.locator('#navbar-expand-toggle').click();
+  await page.locator('#navbar .navbar-right > .ui.dropdown').last().click();
+  const signOut = page.locator('#navbar').getByRole('menuitem', {name: 'Sign Out'});
+  await expect(signOut).toBeVisible();
+  expect((await signOut.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const bar = (await page.locator('#navbar').boundingBox())!;
+  expect(bar.y + bar.height).toBeLessThanOrEqual((await page.locator('.page-content').first().boundingBox())!.y + 0.5);
 });

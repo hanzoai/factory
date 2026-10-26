@@ -299,6 +299,22 @@ Operator-managed in `hanzoai/universe` (DOKS `hanzo-k8s`, namespace `hanzo`):
   happens to share the path, not the runner surface described above.
   Architecture: `universe/docs/architecture/paas-in-cloud.md` §9.
 
+- **Templates in the image can be shadowed.** Universe's
+  `charts/app/values/hanzo/hanzo-git.yaml` mounts ConfigMap `hanzo-git-templates`
+  (`charts/app/files/hanzo/git/{home,head_navbar,footer_content}.tmpl`) and its
+  `oauth-sync` init copies them into `$GIT_CUSTOM/templates`, which wins over the
+  image. While that stands, a change to those three templates here does not reach
+  git.hanzo.ai; the pin bump that ships one has to drop the copies (or carry the new
+  files) in the same change. The same file sets `GIT__DEFAULT__APP_NAME` and
+  `GIT__ui.meta__*`, which beat this repo's defaults (`Hanzo Forge`).
+- **The navbar** (`templates/base/head_navbar.tmpl`, `web_src/css/modules/navbar.css`,
+  `initHeadNavbarContentToggle` in `web_src/js/features/common-page.ts`) stays in the
+  page flow at every width; below 768px its two lists fold into one stack of 44px rows
+  that pushes the page down and closes on a followed link, Escape, or a press outside.
+  Never give `#navbar` a fixed height: the open menu then paints over the page, which
+  is the bug `tests/e2e/navbar.test.ts` holds closed. The landing shows the wordmark
+  (`templates/base/wordmark.tmpl`), every other page the mark (`img/logo.svg`).
+
 The migration (fork becomes THE git server, replacing the raw upstream-image deploy
 and the cloud embedded git seam as the host) is STAGED — the coordinator flips it.
 

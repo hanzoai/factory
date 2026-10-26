@@ -16,10 +16,6 @@
 						<span>Explore Repositories</span>
 						{{svg "octicon-arrow-right" 14}}
 					</a>
-					<a class="portal-btn portal-btn-glass" href="#pricing">
-						<span>View Plans & Pricing</span>
-						{{svg "octicon-tag" 14}}
-					</a>
 					<a class="portal-btn portal-btn-glass" href="https://discord.gg/hanzo" target="_blank" rel="noopener noreferrer">
 						{{svg "hanzo-discord" 16}}
 						<span>Community</span>
@@ -231,12 +227,6 @@
 					<span class="platform-chip gl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 5.48 2a.43.43 0 0 1 .4.27l2.62 8.06h7l2.61-8.06A.43.43 0 0 1 18.51 2a.42.42 0 0 1 .77.16l2.44 7.51 1.23 3.78a.84.84 0 0 1-.3.94z"/></svg> GitLab Enterprise Mirror</span>
 					<span class="platform-chip forge">{{svg "octicon-zap" 14}} Hanzo Forge Sub-1ms Enclave</span>
 				</div>
-			</div>
-			<div class="multi-git-side-action">
-				<a href="#pricing" class="portal-btn portal-btn-white">
-					<span>Team Mirroring</span>
-					{{svg "octicon-arrow-right" 14}}
-				</a>
 			</div>
 		</div>
 
@@ -620,76 +610,6 @@
 							{{svg "octicon-chevron-right" 12}}
 						</a>
 					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- PRICING & HANZO TEAM SUBSCRIPTION SECTION -->
-		<div id="pricing" class="pricing-section tw-mt-20">
-			<div class="pricing-header">
-				<div class="pricing-kicker">SIMPLE, PREDICTABLE PRICING</div>
-				<h2 class="pricing-title">Plans that scale with your AI fleet.</h2>
-				<p class="pricing-subtitle">
-					Run your open source projects for free, or upgrade to <strong>Hanzo Team</strong> for sovereign private enclaves, third-party Git sync, and unified billing across all Hanzo AI models and cloud services.
-				</p>
-			</div>
-
-			<div class="pricing-grid">
-				<!-- Tier 1: Community -->
-				<div class="pricing-card">
-					<div class="pricing-plan-name">Community</div>
-					<div class="pricing-plan-desc">For open-source builders, contributors, and independent researchers.</div>
-					<div class="pricing-price">
-						<span class="price-val">$0</span>
-						<span class="price-term">/ forever</span>
-					</div>
-					<a href="{{AppSubUrl}}/explore/repos" class="pricing-cta portal-btn portal-btn-glass">Get Started</a>
-					<ul class="pricing-features">
-						<li>{{svg "octicon-check" 14}} Unlimited public repositories</li>
-						<li>{{svg "octicon-check" 14}} Multi-provider Git sync (GitHub, GitLab)</li>
-						<li>{{svg "octicon-check" 14}} Global OSS activity heatmap integration</li>
-						<li>{{svg "octicon-check" 14}} 2,000 CI/CD runner minutes/month</li>
-						<li>{{svg "octicon-check" 14}} Community Discord & Forum support</li>
-					</ul>
-				</div>
-
-				<!-- Tier 2: Hanzo Team (Featured) -->
-				<div class="pricing-card featured">
-					<div class="pricing-badge">MOST POPULAR</div>
-					<div class="pricing-plan-name">Hanzo Team</div>
-					<div class="pricing-plan-desc">Full AI engineering power for startups, scaleups, and engineering teams.</div>
-					<div class="pricing-price">
-						<span class="price-val">$20</span>
-						<span class="price-term">/ user / month</span>
-					</div>
-					<a href="https://hanzo.ai/pricing" class="pricing-cta portal-btn portal-btn-white">Upgrade to Team</a>
-					<ul class="pricing-features">
-						<li><strong>{{svg "octicon-check" 14}} Includes Hanzo.team + unified billing for Hanzo AI</strong></li>
-						<li>{{svg "octicon-check" 14}} Unlimited private repos in isolated enclaves (<code>hanzo-inc/*</code>)</li>
-						<li>{{svg "octicon-check" 14}} Sovereign bi-directional Git sync (GitHub Ent, GitLab)</li>
-						<li>{{svg "octicon-check" 14}} 50,000 fast parallel <code>act_runner</code> CI/CD minutes</li>
-						<li>{{svg "octicon-check" 14}} Autonomous AI Coding Agents (Enso, Kai, Claude, Cursor)</li>
-						<li>{{svg "octicon-check" 14}} Zero-Trust IAM roles, fine-grained access & passkeys</li>
-						<li>{{svg "octicon-check" 14}} Hash-chained tamper-evident audit logs</li>
-					</ul>
-				</div>
-
-				<!-- Tier 3: Enterprise -->
-				<div class="pricing-card">
-					<div class="pricing-plan-name">Enterprise Enclave</div>
-					<div class="pricing-plan-desc">For regulated enterprises requiring strict data sovereignty and VPC isolation.</div>
-					<div class="pricing-price">
-						<span class="price-val">Custom</span>
-						<span class="price-term">/ annual agreement</span>
-					</div>
-					<a href="https://hanzo.ai/contact" class="pricing-cta portal-btn portal-btn-glass">Contact Sales</a>
-					<ul class="pricing-features">
-						<li>{{svg "octicon-check" 14}} Dedicated Kubernetes tenant enclave with hardware KMS</li>
-						<li>{{svg "octicon-check" 14}} Air-gapped on-premise deployment (DGX Spark, bare-metal)</li>
-						<li>{{svg "octicon-check" 14}} Unlimited parallel runner minutes on private cluster hardware</li>
-						<li>{{svg "octicon-check" 14}} Custom SLA, dedicated solutions engineer, and migration concierge</li>
-						<li>{{svg "octicon-check" 14}} SOC2 Type II, HIPAA, and ISO 27001 compliance attestation</li>
-					</ul>
 				</div>
 			</div>
 		</div>
@@ -1681,147 +1601,6 @@ document.addEventListener('DOMContentLoaded', function() {
 .portal-sidebar-item-sub {
 	font-size: 11px;
 	color: #7b858a;
-}
-
-/* PRICING SECTION */
-.pricing-section {
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
-	padding-top: 64px;
-}
-.pricing-header {
-	text-align: center;
-	max-width: 680px;
-	margin: 0 auto 48px;
-}
-.pricing-kicker {
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	color: #10b981;
-	text-transform: uppercase;
-	margin-bottom: 8px;
-}
-.pricing-title {
-	font-size: 38px;
-	font-weight: 700;
-	letter-spacing: -0.03em;
-	color: #ffffff;
-	margin: 0 0 12px;
-}
-.pricing-subtitle {
-	font-size: 14px;
-	line-height: 1.6;
-	color: #8b949e;
-	margin: 0;
-}
-.pricing-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 24px;
-}
-@media (max-width: 900px) {
-	.pricing-grid {
-		grid-template-columns: 1fr;
-	}
-}
-.pricing-card {
-	background: #080a0c;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 14px;
-	padding: 32px 28px;
-	display: flex;
-	flex-direction: column;
-	position: relative;
-	transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pricing-card:hover {
-	border-color: rgba(255, 255, 255, 0.2);
-	transform: translateY(-2px);
-}
-.pricing-card.featured {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-	border-color: rgba(255, 255, 255, 0.25);
-	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-}
-.pricing-badge {
-	position: absolute;
-	top: -11px;
-	left: 50%;
-	transform: translateX(-50%);
-	font-size: 9px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	padding: 3px 10px;
-	border-radius: 9999px;
-	background: #ffffff;
-	color: #000000;
-}
-.pricing-plan-name {
-	font-size: 20px;
-	font-weight: 700;
-	color: #ffffff;
-	margin-bottom: 6px;
-}
-.pricing-plan-desc {
-	font-size: 12px;
-	line-height: 1.5;
-	color: #7b858a;
-	min-height: 36px;
-	margin-bottom: 20px;
-}
-.pricing-price {
-	display: flex;
-	align-items: baseline;
-	gap: 6px;
-	margin-bottom: 24px;
-}
-.price-val {
-	font-size: 36px;
-	font-weight: 800;
-	color: #ffffff;
-	letter-spacing: -0.03em;
-}
-.price-term {
-	font-size: 12px;
-	color: #7b858a;
-}
-.pricing-cta {
-	width: 100%;
-	justify-content: center;
-	margin-bottom: 28px;
-	font-weight: 600;
-}
-.pricing-features {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	font-size: 12px;
-	color: #8b949e;
-	flex: 1;
-}
-.pricing-features li {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
-	line-height: 1.5;
-}
-.pricing-features svg {
-	color: #10b981;
-	flex-shrink: 0;
-	margin-top: 2px;
-}
-.pricing-features strong {
-	color: #f5f6f5;
-}
-.pricing-features code {
-	font-family: var(--fonts-mono);
-	background: rgba(255, 255, 255, 0.06);
-	padding: 1px 4px;
-	border-radius: 3px;
-	font-size: 11px;
 }
 </style>
 {{template "base/footer" .}}

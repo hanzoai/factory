@@ -15,10 +15,25 @@ function initHeadNavbarContentToggle() {
   const btn = document.querySelector('#navbar-expand-toggle');
   if (!navbar || !btn) return;
 
-  btn.addEventListener('click', () => {
-    const isExpanded = btn.classList.contains('active');
-    navbar.classList.toggle('navbar-menu-open', !isExpanded);
-    btn.classList.toggle('active', !isExpanded);
+  const setOpen = (open: boolean) => {
+    navbar.classList.toggle('navbar-menu-open', open);
+    btn.classList.toggle('active', open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () => navbar.classList.contains('navbar-menu-open');
+
+  btn.addEventListener('click', () => setOpen(!isOpen()));
+  // a followed link, Escape, or a press outside the bar closes the menu
+  navbar.addEventListener('click', (e) => {
+    if (isOpen() && (e.target as Element).closest('a[href]')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    (btn as HTMLElement).focus();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (isOpen() && !navbar.contains(e.target as Node)) setOpen(false);
   });
 }
 

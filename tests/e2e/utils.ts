@@ -230,3 +230,51 @@ export async function logout(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('link', {name: 'Sign In'})).toBeVisible();
 }
+
+/** Every visible part of the navbar ends where the page begins, inside the viewport. */
+export async function assertNavbarAbovePage(page: Page) {
+  const bar = (await page.locator('#navbar').boundingBox())!;
+  const content = (await page.locator('.page-content').first().boundingBox())!;
+  expect(bar.y + bar.height).toBeLessThanOrEqual(content.y + 0.5);
+  for (const item of await page.locator('#navbar .item:visible, #navbar .navbar-signin:visible').all()) {
+    const box = (await item.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(content.y + 0.5);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width + 0.5);
+  }
+}
+
+/**
+ * At `width`, the navbar never covers the page. Below 768px its menu opens as one
+ * full-width stack of rows at least 44px tall, pushing the page down, and closes
+ * on Escape and on a press outside the bar.
+ */
+export async function assertNavbarAt(page: Page, width: number) {
+  await page.setViewportSize({width, height: 900});
+  await assertNavbarAbovePage(page);
+  const toggle = page.locator('#navbar-expand-toggle');
+  if (width >= 768) {
+    await expect(toggle).toBeHidden();
+    return;
+  }
+
+  const lists = page.locator('#navbar .navbar-list');
+  await expect(lists.first()).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const rows = page.locator('#navbar .navbar-list > .item:visible');
+  expect(await rows.count()).toBeGreaterThan(0);
+  for (const row of await rows.all()) {
+    const box = (await row.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThan(width - 40);
+  }
+  await assertNavbarAbovePage(page);
+
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(lists.first()).toBeHidden();
+
+  await toggle.click();
+  await page.locator('.page-content').first().click({position: {x: 2, y: 2}});
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+}
