@@ -56,44 +56,60 @@ func Sync(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	ownerName, repoName, ok := repoFromPayload(body)
+	ownerName, repoName, urls, ok := repoFromPayload(body)
 	if !ok {
-		// An event naming no repository: a ping, or one we do not act on.
 		_, _ = w.Write([]byte("ok"))
 		return
 	}
 
-	repo, err := repo_model.GetRepositoryByOwnerAndName(req.Context(), ownerName, repoName)
-	if err != nil {
+	// The mirror of this upstream: by the name the event gives it, and by its
+	// remote, since a mirror may be kept under another owner or name than its
+	// upstream's. Every match is queued once.
+	queued := map[int64]string{}
+	if repo, err := repo_model.GetRepositoryByOwnerAndName(req.Context(), ownerName, repoName); err == nil {
+		if _, err := repo_model.GetMirrorByRepoID(req.Context(), repo.ID); err == nil {
+			queued[repo.ID] = repo.FullName()
+		}
+	}
+	if repos, err := repo_model.GetMirrorReposByOriginalURL(req.Context(), urls...); err == nil {
+		for _, repo := range repos {
+			queued[repo.ID] = repo.FullName()
+		}
+	}
+	if len(queued) == 0 {
 		_, _ = w.Write([]byte("ok"))
 		return
 	}
-
-	// The mirror row is the single test for "has an upstream": a plain repo or
-	// a push-only repo has none and must never be queued for a fetch.
-	if _, err := repo_model.GetMirrorByRepoID(req.Context(), repo.ID); err != nil {
-		_, _ = w.Write([]byte("ok"))
-		return
+	for id, name := range queued {
+		mirror_service.AddPullMirrorToQueue(id)
+		log.Trace("sync: queued pull for %s", name)
 	}
-
-	mirror_service.AddPullMirrorToQueue(repo.ID)
-	log.Trace("sync: queued pull for %s", repo.FullName())
 	_, _ = w.Write([]byte("queued"))
 }
 
-// repoFromPayload reads the repository a push event names, a field every
-// platform whose events we accept spells the same way.
-func repoFromPayload(body []byte) (ownerName, repoName string, ok bool) {
+// repoFromPayload reads the repository an event names: its owner and name, and
+// the remotes a mirror of it may have been made from (clone_url and html_url).
+func repoFromPayload(body []byte) (ownerName, repoName string, urls []string, ok bool) {
 	var payload struct {
 		Repository struct {
 			FullName string `json:"full_name"`
+			CloneURL string `json:"clone_url"`
+			HTMLURL  string `json:"html_url"`
 		} `json:"repository"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return "", "", false
+		return "", "", nil, false
 	}
 	ownerName, repoName, ok = strings.Cut(payload.Repository.FullName, "/")
-	return ownerName, repoName, ok && ownerName != "" && repoName != ""
+	if !ok || ownerName == "" || repoName == "" {
+		return "", "", nil, false
+	}
+	for _, u := range []string{payload.Repository.CloneURL, payload.Repository.HTMLURL} {
+		if strings.HasPrefix(u, "https://") {
+			urls = append(urls, u, strings.TrimSuffix(u, ".git"), strings.TrimSuffix(u, ".git")+".git")
+		}
+	}
+	return ownerName, repoName, urls, true
 }
 
 // validSignature reports whether sigHeader is the "sha256=<hex>" HMAC of body

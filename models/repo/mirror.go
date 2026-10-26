@@ -76,6 +76,17 @@ func (m *Mirror) ScheduleNextUpdate() {
 }
 
 // GetMirrorByRepoID returns mirror information of a repository.
+// GetMirrorReposByOriginalURL returns the pull mirrors whose remote is one of
+// urls, so an event that names the upstream reaches a mirror kept under another
+// owner or name: github.com/hanzo-docs/docs is mirrored here as hanzoai/docs.
+func GetMirrorReposByOriginalURL(ctx context.Context, urls ...string) ([]*Repository, error) {
+	repos := make([]*Repository, 0, 1)
+	if len(urls) == 0 {
+		return repos, nil
+	}
+	return repos, db.GetEngine(ctx).Where(builder.In("original_url", urls)).And(builder.Eq{"is_mirror": true}).Find(&repos)
+}
+
 func GetMirrorByRepoID(ctx context.Context, repoID int64) (*Mirror, error) {
 	m, has, err := db.Get[Mirror](ctx, builder.Eq{"repo_id": repoID})
 	if err != nil {

@@ -39,10 +39,19 @@ func TestValidSignature(t *testing.T) {
 }
 
 func TestRepoFromPayload(t *testing.T) {
-	owner, repo, ok := repoFromPayload([]byte(payload))
+	owner, repo, urls, ok := repoFromPayload([]byte(payload))
 	assert.True(t, ok)
 	assert.Equal(t, "o", owner)
 	assert.Equal(t, "r", repo)
+	assert.Empty(t, urls)
+
+	// A mirror kept under another name is found by its remote, however the
+	// mirror spelled it.
+	const renamed = `{"repository":{"full_name":"hanzo-docs/docs","clone_url":"https://github.com/hanzo-docs/docs.git","html_url":"https://github.com/hanzo-docs/docs"}}`
+	_, _, urls, ok = repoFromPayload([]byte(renamed))
+	assert.True(t, ok)
+	assert.Contains(t, urls, "https://github.com/hanzo-docs/docs.git")
+	assert.Contains(t, urls, "https://github.com/hanzo-docs/docs")
 
 	for name, body := range map[string]string{
 		"ping":         `{"zen":"Design for failure."}`,
@@ -51,7 +60,7 @@ func TestRepoFromPayload(t *testing.T) {
 		"empty repo":   `{"repository":{"full_name":"o/"}}`,
 		"not an event": `not json`,
 	} {
-		_, _, ok := repoFromPayload([]byte(body))
+		_, _, _, ok := repoFromPayload([]byte(body))
 		assert.False(t, ok, name)
 	}
 }
