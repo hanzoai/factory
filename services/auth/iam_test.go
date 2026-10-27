@@ -18,6 +18,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	auth_model "github.com/hanzoai/git/models/auth"
 	"github.com/hanzoai/git/models/unittest"
 	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/setting"
@@ -305,4 +306,36 @@ func TestIAMTokenRefusedWhenTheLinkIsAmbiguous(t *testing.T) {
 	linkFrom(t, 7, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 4}))
 
 	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "sub-twice", time.Hour)))
+}
+
+func TestIAMMachineAuthorityIsExplicitAndBoundToTheVerifiedSubject(t *testing.T) {
+	before := setting.IAM.MachineSubject
+	t.Cleanup(func() { setting.IAM.MachineSubject = before })
+	admin := &user_model.User{IsAdmin: true}
+	ordinary := &user_model.User{}
+	for _, tc := range []struct {
+		configured, subject string
+		user                *user_model.User
+		want                auth_model.AccessTokenScope
+	}{
+		{"", "machine", admin, auth_model.AccessTokenScopeWriteRepository},
+		{"machine", "human", admin, auth_model.AccessTokenScopeWriteRepository},
+		{"machine", "Machine", admin, auth_model.AccessTokenScopeWriteRepository},
+		{"machine", "machine", ordinary, auth_model.AccessTokenScopeWriteRepository},
+		{"machine", "machine", admin, auth_model.AccessTokenScopeAll},
+	} {
+		setting.IAM.MachineSubject = tc.configured
+		assert.Equal(t, tc.want, iamScope(&iamIdentity{user: tc.user, subject: tc.subject}))
+	}
+}
+
+func TestIAMBuildReaderCannotWriteOrAdminister(t *testing.T) {
+	oldMachine, oldReader := setting.IAM.MachineSubject, setting.IAM.ReaderSubject
+	t.Cleanup(func() { setting.IAM.MachineSubject, setting.IAM.ReaderSubject = oldMachine, oldReader })
+	setting.IAM.MachineSubject, setting.IAM.ReaderSubject = "control", "build-reader"
+	reader := &iamIdentity{user: &user_model.User{IsAdmin: true}, subject: "build-reader"}
+	assert.Equal(t, "reader", iamRole(reader))
+	assert.Equal(t, auth_model.AccessTokenScopeReadRepository+","+auth_model.AccessTokenScopeReadPackage, iamScope(reader))
+	setting.IAM.MachineSubject = "build-reader"
+	assert.Equal(t, auth_model.AccessTokenScopeReadRepository, iamScope(reader), "colliding subject configuration never grants write or machine authority")
 }

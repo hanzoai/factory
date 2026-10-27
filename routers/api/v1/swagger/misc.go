@@ -69,3 +69,10 @@ type swaggerPublicActivity struct {
 	// in:body
 	Body api.PublicActivity `json:"body"`
 }
+
+// Native identity authority.
+// swagger:response IdentityAuthority
+type swaggerIdentityAuthority struct {
+	// in:body
+	Body api.IdentityAuthority
+}

@@ -27,6 +27,11 @@ var IAM = struct {
 	// Issuer is the OIDC issuer, e.g. https://hanzo.id. Discovery is derived from
 	// it, so a deployment states one URL rather than several that can disagree.
 	Issuer string `ini:"ISSUER"`
+	// MachineSubject is the immutable IAM subject allowed to administer the API.
+	// Its linked Forge account must also be an active administrator. Empty grants none.
+	MachineSubject string `ini:"MACHINE_SUBJECT"`
+	// ReaderSubject is the distinct IAM subject used by build contexts and package reads.
+	ReaderSubject string `ini:"READER_SUBJECT"`
 	// ClientID is this instance's own IAM application, e.g. hanzo-git. Applications
 	// are named <org>-<app>, so it also names the organization people sign in to.
 	ClientID string `ini:"CLIENT_ID"`

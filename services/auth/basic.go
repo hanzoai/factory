@@ -87,9 +87,10 @@ func (b *Basic) VerifyAuthToken(req *http.Request, w http.ResponseWriter, store 
 	// first going and making a second. Asked LAST, after every local lookup has
 	// declined, so a token this instance issued itself is never sent to a verifier
 	// that would only reject it. Repository scope: see iam.go.
-	if u := iamUser(req.Context(), authToken); u != nil {
+	if identity := iamPrincipal(req.Context(), authToken); identity != nil {
+		u := identity.user
 		log.Trace("Basic Authorization: Valid IAM token for user[%d]", u.ID)
-		setIAMTokenScope(store)
+		setIAMTokenScope(store, identity)
 		return u, nil
 	}
 	return nil, nil //nolint:nilnil // the auth method is not applicable
@@ -121,7 +122,6 @@ func (b *Basic) Verify(req *http.Request, w http.ResponseWriter, store DataStore
 	// else declines rather than falling back to a local credential.
 	return nil, nil //nolint:nilnil // the auth method is not applicable
 }
-
 
 func GetAccessScope(store DataStore) auth_model.AccessTokenScope {
 	if v, ok := store.GetData()["ApiTokenScope"]; ok {

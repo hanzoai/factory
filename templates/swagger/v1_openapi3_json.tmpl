@@ -637,6 +637,16 @@
         },
         "description": "HookList"
       },
+      "IdentityAuthority": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/IdentityAuthority"
+            }
+          }
+        },
+        "description": "Native identity authority."
+      },
       "Issue": {
         "content": {
           "application/json": {
@@ -6894,6 +6904,33 @@
         "type": "object",
         "x-go-package": "github.com/hanzoai/git/modules/structs"
       },
+      "IdentityAuthority": {
+        "properties": {
+          "authority": {
+            "type": "string",
+            "x-go-name": "Authority"
+          },
+          "credentialRole": {
+            "type": "string",
+            "x-go-name": "CredentialRole"
+          },
+          "issuer": {
+            "type": "string",
+            "x-go-name": "Issuer"
+          },
+          "machineAPI": {
+            "type": "boolean",
+            "x-go-name": "MachineAPI"
+          },
+          "readerAPI": {
+            "type": "boolean",
+            "x-go-name": "ReaderAPI"
+          }
+        },
+        "title": "IdentityAuthority is the instance's configured native identity authority.",
+        "type": "object",
+        "x-go-package": "github.com/hanzoai/git/modules/structs"
+      },
       "InternalTracker": {
         "description": "InternalTracker represents settings for internal tracker",
         "properties": {
@@ -12214,6 +12251,27 @@
           }
         },
         "summary": "Returns information about a gitignore template",
+        "tags": [
+          "miscellaneous"
+        ]
+      }
+    },
+    "/identity-authority": {
+      "get": {
+        "operationId": "getIdentityAuthority",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityAuthority"
+                }
+              }
+            },
+            "description": "Native identity authority"
+          }
+        },
+        "summary": "Discover the native identity authority and machine API readiness",
         "tags": [
           "miscellaneous"
         ]

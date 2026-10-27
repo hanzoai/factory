@@ -30,12 +30,17 @@ RUN apk --no-cache add \
     git
 
 WORKDIR ${GOPATH}/src/hanzo-git
-# All pinned modules, including act v1.0.0, are available through the public Go
-# module proxy. Do not force public releases through authenticated GitHub VCS:
-# the canonical delegated build intentionally carries no arbitrary GitHub token.
-# A future private-only dependency must use an explicitly scoped build grant.
+# The delegated build mounts a GitHub read credential only for this exact repo
+# at a trusted ref. The private module graph needs that same admitted credential.
+ENV GOPRIVATE=github.com/hanzoai/*,github.com/hanzo-inc/*
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=secret,id=GH_READ_TOKEN \
+    if [ -s /run/secrets/GH_READ_TOKEN ]; then \
+      export GIT_CONFIG_COUNT=1 \
+             GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/GH_READ_TOKEN)@github.com/.insteadOf" \
+             GIT_CONFIG_VALUE_0="https://github.com/"; \
+    fi; \
+    go mod download
 # Use COPY instead of bind mount as read-only one breaks makefile state tracking and read-write one needs binary to be moved as it's discarded.
 # ".git" directory is mounted separately later only for version data extraction.
 COPY --exclude=.git/ . .

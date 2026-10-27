@@ -476,3 +476,7 @@ places for a rule to live, and a rule that exists twice drifts.
 ## Public historical activity
 
 `GET /v1/activity?scope=hanzo|ecosystem` counts actual reachable commits across public, non-fork repositories (all refs, committer date, UTC past 365 days), deduplicating SHA across repositories. A bounded four-worker background scan refreshes the minute cache; pushes and mirror updates invalidate it. An incomplete scan never replaces a complete snapshot. Initial warming returns 503 + Retry-After. It never reads private repository history. The portal consumes this endpoint every 30 seconds and renders real commit links and calendar cells; no fabricated metric or calendar fallback remains. The generated Swagger documents carry the operation and schema. Sign-in and credentials remain native Hanzo IAM.
+
+## Native machine credential cutover
+
+`[iam] MACHINE_SUBJECT` explicitly names the immutable IAM subject of the deployment's confidential machine client. Only a verified credential for that exact subject, resolving to an active local administrator, receives the API scope needed for the control plane. Ordinary credentials remain repository-scoped, including human administrators. The configured subject is never derived from email or username. `GET /v1/identity-authority` advertises native machine readiness without exposing account bindings; cloud uses it for the staged KMS credential cutover. No local API token authority is restored.
