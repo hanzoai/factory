@@ -1362,6 +1362,23 @@
         }
       }
     },
+    "/identity-authority": {
+      "get": {
+        "tags": [
+          "miscellaneous"
+        ],
+        "summary": "Discover the native identity authority and machine API readiness",
+        "operationId": "getIdentityAuthority",
+        "responses": {
+          "200": {
+            "description": "Native identity authority",
+            "schema": {
+              "$ref": "#/definitions/IdentityAuthority"
+            }
+          }
+        }
+      }
+    },
     "/label/templates": {
       "get": {
         "produces": [
@@ -27243,6 +27260,33 @@
       },
       "x-go-package": "github.com/hanzoai/git/modules/structs"
     },
+    "IdentityAuthority": {
+      "type": "object",
+      "title": "IdentityAuthority is the instance's configured native identity authority.",
+      "properties": {
+        "authority": {
+          "type": "string",
+          "x-go-name": "Authority"
+        },
+        "credentialRole": {
+          "type": "string",
+          "x-go-name": "CredentialRole"
+        },
+        "issuer": {
+          "type": "string",
+          "x-go-name": "Issuer"
+        },
+        "machineAPI": {
+          "type": "boolean",
+          "x-go-name": "MachineAPI"
+        },
+        "readerAPI": {
+          "type": "boolean",
+          "x-go-name": "ReaderAPI"
+        }
+      },
+      "x-go-package": "github.com/hanzoai/git/modules/structs"
+    },
     "InternalTracker": {
       "description": "InternalTracker represents settings for internal tracker",
       "type": "object",
@@ -31492,6 +31536,12 @@
         "items": {
           "$ref": "#/definitions/Hook"
         }
+      }
+    },
+    "IdentityAuthority": {
+      "description": "Native identity authority.",
+      "schema": {
+        "$ref": "#/definitions/IdentityAuthority"
       }
     },
     "Issue": {

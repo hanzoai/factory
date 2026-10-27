@@ -105,7 +105,20 @@ type provider struct {
 // credential is not one — an empty string, a personal access token, anything this
 // instance's identity provider did not sign, or a subject no account here is
 // linked or provisioned for. Nil is "not applicable", never "authorized".
+type iamIdentity struct {
+	user    *user_model.User
+	subject string
+}
+
 func iamUser(ctx context.Context, token string) *user_model.User {
+	identity := iamPrincipal(ctx, token)
+	if identity == nil {
+		return nil
+	}
+	return identity.user
+}
+
+func iamPrincipal(ctx context.Context, token string) *iamIdentity {
 	// A JWT and nothing else. Personal access tokens and action tokens are hex, so
 	// this declines them without a lookup and without touching the network.
 	if strings.Count(token, ".") != 2 || !strings.HasPrefix(token, "ey") {
@@ -120,6 +133,10 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 		// Trace, not Error: a credential that is not ours reaching here is ordinary,
 		// and the auth chain has other methods left to try.
 		log.Trace("IAM Authorization: token not accepted: %v", err)
+		return nil
+	}
+	if setting.IAM.MachineSubject != "" && setting.IAM.MachineSubject == setting.IAM.ReaderSubject && claims.Subject == setting.IAM.MachineSubject {
+		log.Error("IAM machine and reader subjects must be distinct")
 		return nil
 	}
 	u, err := Account(ctx, claims.Subject)
@@ -141,7 +158,7 @@ func iamUser(ctx context.Context, token string) *user_model.User {
 		log.Trace("IAM Authorization: account may not sign in")
 		return nil
 	}
-	return u
+	return &iamIdentity{user: u, subject: claims.Subject}
 }
 
 // Account is the account an IAM subject names here, or nil when none does or the
@@ -297,22 +314,55 @@ func (*IAM) Verify(req *http.Request, _ http.ResponseWriter, store DataStore, _ 
 	if !ok {
 		return nil, nil //nolint:nilnil // the auth method is not applicable
 	}
-	u := iamUser(req.Context(), token)
-	if u == nil {
+	identity := iamPrincipal(req.Context(), token)
+	if identity == nil {
 		return nil, nil //nolint:nilnil // not an IAM token, or its subject names no account
 	}
-	log.Trace("IAM Authorization: Valid IAM token for user[%d]", u.ID)
-	setIAMTokenScope(store)
-	return u, nil
+	log.Trace("IAM Authorization: Valid IAM token for user[%d]", identity.user.ID)
+	setIAMTokenScope(store, identity)
+	return identity.user, nil
 }
 
 // setIAMTokenScope is the ONE place an IAM token's authority is stated, so the git
 // path (basic.go) and the API path above cannot drift into granting different
 // things for the same credential.
-func setIAMTokenScope(store DataStore) {
+func setIAMTokenScope(store DataStore, identity *iamIdentity) {
 	store.GetData()["LoginMethod"] = IAMTokenMethodName
 	store.GetData()["IsApiToken"] = true
-	store.GetData()["ApiTokenScope"] = auth_model.AccessTokenScopeWriteRepository
+	store.GetData()["ApiTokenScope"] = iamScope(identity)
+	store.GetData()["IAMCredentialRole"] = iamRole(identity)
+}
+
+// A deployment may explicitly grant its single IAM machine subject the API
+// authority its linked administrator already holds. Ordinary IAM credentials
+// remain repository-scoped, even when their holder is an administrator.
+func iamRole(identity *iamIdentity) string {
+	if identity == nil || identity.user == nil || !identity.user.IsAdmin {
+		return "repository"
+	}
+	if setting.IAM.MachineSubject != "" && setting.IAM.MachineSubject == setting.IAM.ReaderSubject {
+		return "invalid"
+	}
+	if setting.IAM.MachineSubject != "" && identity.subject == setting.IAM.MachineSubject {
+		return "machine"
+	}
+	if setting.IAM.ReaderSubject != "" && identity.subject == setting.IAM.ReaderSubject {
+		return "reader"
+	}
+	return "repository"
+}
+
+func iamScope(identity *iamIdentity) auth_model.AccessTokenScope {
+	switch iamRole(identity) {
+	case "invalid":
+		return auth_model.AccessTokenScopeReadRepository
+	case "machine":
+		return auth_model.AccessTokenScopeAll
+	case "reader":
+		return auth_model.AccessTokenScopeReadRepository + "," + auth_model.AccessTokenScopeReadPackage
+	default:
+		return auth_model.AccessTokenScopeWriteRepository
+	}
 }
 
 // parseToken pulls the presented bearer out of a request.
