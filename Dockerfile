@@ -34,6 +34,9 @@ WORKDIR ${GOPATH}/src/hanzo-git
 # at a trusted ref. The private module graph needs that same admitted credential.
 ENV GOPRIVATE=github.com/hanzoai/*,github.com/hanzo-inc/*
 COPY go.mod go.sum ./
+# The root module replaces the runner with this local nested module. Its
+# manifest must exist before resolving the graph, before the full source COPY.
+COPY modules/actions/runner/go.* ./modules/actions/runner/
 RUN --mount=type=secret,id=GH_READ_TOKEN \
     if [ -s /run/secrets/GH_READ_TOKEN ]; then \
       export GIT_CONFIG_COUNT=1 \
