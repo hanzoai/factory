@@ -62,3 +62,10 @@ type swaggerResponseLabelTemplateInfo struct {
 	// in:body
 	Body []api.LabelTemplate `json:"body"`
 }
+
+// Historical public activity.
+// swagger:response PublicActivity
+type swaggerPublicActivity struct {
+	// in:body
+	Body api.PublicActivity `json:"body"`
+}

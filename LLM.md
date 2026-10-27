@@ -472,3 +472,7 @@ places for a rule to live, and a rule that exists twice drifts.
 - Include authorship attribution in issue and pull request comments
 - Always add `Assisted-By` trailers to commit messages in format `Assisted-by: AGENT_NAME:MODEL_VERSION`
 - Never add `Co-Authored-By` `Signed-off-by` trailer to commit messages. Sign off must be done by a human.
+
+## Public historical activity
+
+`GET /v1/activity?scope=hanzo|ecosystem` counts actual reachable commits across public, non-fork repositories (all refs, committer date, UTC past 365 days), deduplicating SHA across repositories. A bounded four-worker background scan refreshes the minute cache; pushes and mirror updates invalidate it. An incomplete scan never replaces a complete snapshot. Initial warming returns 503 + Retry-After. It never reads private repository history. The portal consumes this endpoint every 30 seconds and renders real commit links and calendar cells; no fabricated metric or calendar fallback remains. The generated Swagger documents carry the operation and schema. Sign-in and credentials remain native Hanzo IAM.

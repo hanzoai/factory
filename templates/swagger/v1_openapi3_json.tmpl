@@ -970,6 +970,16 @@
         },
         "description": "PackageList"
       },
+      "PublicActivity": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublicActivity"
+            }
+          }
+        },
+        "description": "Historical public activity."
+      },
       "PublicKey": {
         "content": {
           "application/json": {
@@ -4012,7 +4022,7 @@
             "enum": [
               "dingtalk",
               "discord",
-              "native",
+              "gitea",
               "gogs",
               "msteams",
               "slack",
@@ -7600,7 +7610,7 @@
             "enum": [
               "git",
               "github",
-              "native",
+              "gitea",
               "gitlab",
               "gogs",
               "onedev",
@@ -8310,6 +8320,121 @@
             "x-go-name": "Updated"
           }
         },
+        "type": "object",
+        "x-go-package": "github.com/hanzoai/git/modules/structs"
+      },
+      "PublicActivity": {
+        "properties": {
+          "active": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object",
+            "x-go-name": "Active"
+          },
+          "active30": {
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "Active30"
+          },
+          "commits": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object",
+            "x-go-name": "Commits"
+          },
+          "complete": {
+            "type": "boolean",
+            "x-go-name": "Complete"
+          },
+          "daily": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object",
+            "x-go-name": "Daily"
+          },
+          "failed": {
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "Failed"
+          },
+          "from": {
+            "type": "string",
+            "x-go-name": "From"
+          },
+          "latest": {
+            "items": {
+              "$ref": "#/components/schemas/PublicCommit"
+            },
+            "type": "array",
+            "x-go-name": "Latest"
+          },
+          "orgs": {
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "Organizations"
+          },
+          "read": {
+            "type": "string",
+            "x-go-name": "Read"
+          },
+          "repos": {
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "Repositories"
+          },
+          "scope": {
+            "type": "string",
+            "x-go-name": "Scope"
+          },
+          "source": {
+            "type": "string",
+            "x-go-name": "Source"
+          },
+          "stars": {
+            "format": "int64",
+            "type": "integer",
+            "x-go-name": "Stars"
+          },
+          "to": {
+            "type": "string",
+            "x-go-name": "To"
+          }
+        },
+        "title": "PublicActivity is historical Git activity, not a count of push notifications.",
+        "type": "object",
+        "x-go-package": "github.com/hanzoai/git/modules/structs"
+      },
+      "PublicCommit": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "x-go-name": "At"
+          },
+          "message": {
+            "type": "string",
+            "x-go-name": "Message"
+          },
+          "repo": {
+            "type": "string",
+            "x-go-name": "Repo"
+          },
+          "sha": {
+            "type": "string",
+            "x-go-name": "SHA"
+          },
+          "url": {
+            "format": "uri",
+            "type": "string",
+            "x-go-name": "URL"
+          }
+        },
+        "title": "PublicCommit is one reachable commit in a public, non-fork repository.",
         "type": "object",
         "x-go-package": "github.com/hanzoai/git/modules/structs"
       },
@@ -10277,7 +10402,7 @@
             "x-go-name": "FullName"
           },
           "html_url": {
-            "description": "URL to the user's profile page",
+            "description": "URL to the user's forge page",
             "format": "uri",
             "type": "string",
             "x-go-name": "HTMLURL"
@@ -10717,6 +10842,43 @@
   },
   "openapi": "3.0.3",
   "paths": {
+    "/activity": {
+      "get": {
+        "operationId": "getPublicActivity",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "scope",
+            "schema": {
+              "enum": [
+                "hanzo",
+                "ecosystem"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicActivity"
+                }
+              }
+            },
+            "description": "Historical public activity"
+          },
+          "503": {
+            "description": "The initial historical scan is warming"
+          }
+        },
+        "summary": "Count reachable commits across public non-fork repositories",
+        "tags": [
+          "miscellaneous"
+        ]
+      }
+    },
     "/admin/actions/jobs": {
       "get": {
         "operationId": "listAdminWorkflowJobs",
@@ -14626,7 +14788,7 @@
         ]
       }
     },
-    "/packages/{owner}": {
+    "/owners/{owner}/packages": {
       "get": {
         "operationId": "listPackages",
         "parameters": [
@@ -14710,7 +14872,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}": {
+    "/owners/{owner}/packages/{type}/{name}": {
       "delete": {
         "operationId": "deletePackage",
         "parameters": [
@@ -14816,7 +14978,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}/-/latest": {
+    "/owners/{owner}/packages/{type}/{name}/-/latest": {
       "get": {
         "operationId": "getLatestPackageVersion",
         "parameters": [
@@ -14862,7 +15024,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}/-/link/{repo_name}": {
+    "/owners/{owner}/packages/{type}/{name}/-/link/{repo_name}": {
       "post": {
         "operationId": "linkPackage",
         "parameters": [
@@ -14917,7 +15079,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}/-/unlink": {
+    "/owners/{owner}/packages/{type}/{name}/-/unlink": {
       "post": {
         "operationId": "unlinkPackage",
         "parameters": [
@@ -14963,7 +15125,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}/{version}": {
+    "/owners/{owner}/packages/{type}/{name}/{version}": {
       "delete": {
         "operationId": "deletePackageVersion",
         "parameters": [
@@ -15071,7 +15233,7 @@
         ]
       }
     },
-    "/packages/{owner}/{type}/{name}/{version}/files": {
+    "/owners/{owner}/packages/{type}/{name}/{version}/files": {
       "get": {
         "operationId": "listPackageFiles",
         "parameters": [
@@ -26085,6 +26247,50 @@
         "summary": "Mark notification threads as read, pinned or unread on a specific repo",
         "tags": [
           "notification"
+        ]
+      }
+    },
+    "/repos/{owner}/{repo}/pull-mirror": {
+      "delete": {
+        "description": "Deletes the pull-mirror configuration, so the repository stops being\noverwritten from upstream and starts accepting pushes and running\nActions. This is the API form of the web settings action.\n\nPropagation from upstream STOPS the moment this returns. The mirror row\nis gone, so mirror-sync answers 400 and the settings button 404, while\nthe /sync webhook receiver still answers ok without queueing anything —\nnothing pulls from upstream again. A repository whose copy here is\nincomplete therefore becomes authoritative while incomplete, so compare\nit against upstream before converting.\n",
+        "operationId": "repoConvertPullMirror",
+        "parameters": [
+          {
+            "description": "owner of the repo",
+            "in": "path",
+            "name": "owner",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "name of the repo",
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/empty"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/validationError"
+          }
+        },
+        "summary": "Convert a pull mirror into a regular repository",
+        "tags": [
+          "repository"
         ]
       }
     },

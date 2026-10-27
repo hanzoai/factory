@@ -1,0 +1,13 @@
+# One image path, built natively for each architecture by the platform door.
+version: 1.26.59
+images:
+  - name: git
+    context: .
+    dockerfile: Dockerfile
+    repo: oci.hanzo.ai/hanzoai/git
+    platforms: [linux/amd64, linux/arm64]
+    args:
+      GIT_VERSION: ${VERSION}
+test:
+  - name: identity-and-history
+    run: GOWORK=off go test ./modules/setting/... ./services/auth ./services/repository ./routers/api/v1/misc -run 'TestIAM|TestSignIn|TestActivityOwner|TestPublicHistory|TestLoad' -count=1

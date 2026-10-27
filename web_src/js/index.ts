@@ -1,3 +1,4 @@
+import {initPublicActivity} from './features/public-activity.ts';
 import '../fomantic/build/fomantic.js';
 import '../css/index.css';
 
@@ -135,6 +136,7 @@ const initPerformanceTracer = callInitFunctions([
   initRepoPullRequestReview,
   initRepoReleaseNew,
   initRepoTopicBar,
+  initPublicActivity,
   initRepoViewFileTree,
   initRepoWikiForm,
   initRepository,
