@@ -34,27 +34,27 @@
 		<div class="portal-metrics-bar">
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-package" 18}}</span>
-				<span class="portal-metric-num">5,420+</span>
+				<span class="portal-metric-num" data-activity-repos>—</span>
 				<span class="portal-metric-label">Repositories</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-organization" 18}}</span>
-				<span class="portal-metric-num">214+</span>
+				<span class="portal-metric-num" data-activity-orgs>—</span>
 				<span class="portal-metric-label">Organizations</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-git-commit" 18}}</span>
-				<span class="portal-metric-num">263k+</span>
+				<span class="portal-metric-num" data-activity-year>—</span>
 				<span class="portal-metric-label">Commits This Year</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-people" 18}}</span>
-				<span class="portal-metric-num">2.4k+</span>
-				<span class="portal-metric-label">Contributors</span>
+				<span class="portal-metric-num" data-activity-active30>—</span>
+				<span class="portal-metric-label">Active public repos (30 days)</span>
 			</div>
 			<div class="portal-metric">
 				<span class="portal-metric-icon">{{svg "octicon-star" 18}}</span>
-				<span class="portal-metric-num">28k+</span>
+				<span class="portal-metric-num" data-activity-stars>—</span>
 				<span class="portal-metric-label">Stars</span>
 			</div>
 			<div class="portal-metric">
@@ -65,7 +65,7 @@
 		</div>
 
 		<!-- GLOBAL OSS VELOCITY & GREEN CONTRIBUTION HEATMAP -->
-		<div class="oss-pulse-section">
+		<div class="oss-pulse-section" data-public-activity>
 			<div class="oss-pulse-header">
 				<div>
 					<div class="oss-kicker">ECOSYSTEM VELOCITY</div>
@@ -73,7 +73,7 @@
 					<p class="oss-desc">Continuous contribution velocity across foundation models, runtimes, agents, and decentralized systems.</p>
 				</div>
 				<div class="oss-pulse-stats">
-					<span class="oss-pill-badge">430,762 Contributions in last year</span>
+					<span class="oss-pill-badge"><span data-activity-year>—</span> public commits in the last year</span>
 				</div>
 			</div>
 
@@ -84,7 +84,7 @@
 						<div class="contrib-avatar">ZK</div>
 						<div class="contrib-details">
 							<div class="contrib-name">Zach Kelling</div>
-							<div class="contrib-role">CTO · 192,482 commits</div>
+							<div class="contrib-role">CTO</div>
 						</div>
 					</a>
 					<button class="contrib-follow-btn js-follow-btn" data-username="zeekay" data-login-url="{{AppSubUrl}}/user/login?redirect_to={{AppSubUrl}}/zeekay" {{if .IsSigned}}data-signed="true" data-url="{{AppSubUrl}}/zeekay?action=follow"{{else}}data-signed="false"{{end}}>
@@ -98,7 +98,7 @@
 						<div class="contrib-avatar">AW</div>
 						<div class="contrib-details">
 							<div class="contrib-name">Antje Worring</div>
-							<div class="contrib-role">Co-Founder · 28,740 commits</div>
+							<div class="contrib-role">Co-Founder</div>
 						</div>
 					</a>
 					<button class="contrib-follow-btn js-follow-btn" data-username="zooqueen" data-login-url="{{AppSubUrl}}/user/login?redirect_to={{AppSubUrl}}/zooqueen" {{if .IsSigned}}data-signed="true" data-url="{{AppSubUrl}}/zooqueen?action=follow"{{else}}data-signed="false"{{end}}>
@@ -112,7 +112,7 @@
 						<div class="contrib-avatar">DH</div>
 						<div class="contrib-details">
 							<div class="contrib-name">Darkhorse 7 Stars</div>
-							<div class="contrib-role">Architect · 18,460 commits</div>
+							<div class="contrib-role">Architect</div>
 						</div>
 					</a>
 					<button class="contrib-follow-btn js-follow-btn" data-username="Darkhorse7stars" data-login-url="{{AppSubUrl}}/user/login?redirect_to={{AppSubUrl}}/Darkhorse7stars" {{if .IsSigned}}data-signed="true" data-url="{{AppSubUrl}}/Darkhorse7stars?action=follow"{{else}}data-signed="false"{{end}}>
@@ -126,7 +126,7 @@
 						<div class="contrib-avatar">AL</div>
 						<div class="contrib-details">
 							<div class="contrib-name">apelabz</div>
-							<div class="contrib-role">Core Systems · 12,340 commits</div>
+							<div class="contrib-role">Core Systems</div>
 						</div>
 					</a>
 					<button class="contrib-follow-btn js-follow-btn" data-username="apelabz" data-login-url="{{AppSubUrl}}/user/login?redirect_to={{AppSubUrl}}/apelabz" {{if .IsSigned}}data-signed="true" data-url="{{AppSubUrl}}/apelabz?action=follow"{{else}}data-signed="false"{{end}}>
@@ -140,7 +140,7 @@
 						<div class="contrib-avatar">HZ</div>
 						<div class="contrib-details">
 							<div class="contrib-name">Hanzo Agent Fleet</div>
-							<div class="contrib-role">Autonomous Fleet · 24,195 commits</div>
+							<div class="contrib-role">Autonomous Fleet</div>
 						</div>
 					</a>
 					<a href="{{AppSubUrl}}/hanzoai" class="contrib-follow-btn">
@@ -154,7 +154,7 @@
 			<div class="heatmap-card">
 				<div class="heatmap-toolbar">
 					<div class="heatmap-info">
-						<span class="heatmap-count">430,762 commits</span> across 52 weeks in public repositories
+						<span class="heatmap-count"><span data-activity-year>—</span> public commits</span> across 52 weeks in public repositories
 					</div>
 					<div class="heatmap-legend">
 						<span>Less</span>
@@ -169,25 +169,15 @@
 				</div>
 
 				<div class="heatmap-scroll-area">
-					<svg viewBox="0 0 782 126" class="heat-svg" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="31" class="heat-day">Mon</text>
-  <text x="0" y="59" class="heat-day">Wed</text>
-  <text x="0" y="87" class="heat-day">Fri</text>
-  <text x="60" y="12" class="heat-month">Nov</text><text x="116" y="12" class="heat-month">Dec</text><text x="186" y="12" class="heat-month">Jan</text><text x="242" y="12" class="heat-month">Feb</text><text x="298" y="12" class="heat-month">Mar</text><text x="368" y="12" class="heat-month">Apr</text><text x="424" y="12" class="heat-month">May</text><text x="480" y="12" class="heat-month">Jun</text><text x="550" y="12" class="heat-month">Jul</text><text x="606" y="12" class="heat-month">Aug</text><text x="676" y="12" class="heat-month">Sep</text><text x="732" y="12" class="heat-month">Oct</text>
-  <rect x="32" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,232 commits on Oct 20, 2025</title></rect><rect x="32" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,263 commits on Oct 21, 2025</title></rect><rect x="32" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,417 commits on Oct 22, 2025</title></rect><rect x="32" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Oct 23, 2025</title></rect><rect x="32" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Oct 24, 2025</title></rect><rect x="32" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>906 commits on Oct 25, 2025</title></rect><rect x="32" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,061 commits on Oct 26, 2025</title></rect><rect x="46" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on Oct 27, 2025</title></rect><rect x="46" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,173 commits on Oct 28, 2025</title></rect><rect x="46" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,204 commits on Oct 29, 2025</title></rect><rect x="46" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Oct 30, 2025</title></rect><rect x="46" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Oct 31, 2025</title></rect><rect x="46" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,030 commits on Nov 01, 2025</title></rect><rect x="46" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>784 commits on Nov 02, 2025</title></rect><rect x="60" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,142 commits on Nov 03, 2025</title></rect><rect x="60" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,297 commits on Nov 04, 2025</title></rect><rect x="60" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,328 commits on Nov 05, 2025</title></rect><rect x="60" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Nov 06, 2025</title></rect><rect x="60" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,113 commits on Nov 07, 2025</title></rect><rect x="60" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>817 commits on Nov 08, 2025</title></rect><rect x="60" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>971 commits on Nov 09, 2025</title></rect><rect x="74" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,330 commits on Nov 10, 2025</title></rect><rect x="74" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,084 commits on Nov 11, 2025</title></rect><rect x="74" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,115 commits on Nov 12, 2025</title></rect><rect x="74" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,270 commits on Nov 13, 2025</title></rect><rect x="74" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Nov 14, 2025</title></rect><rect x="74" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>728 commits on Nov 15, 2025</title></rect><rect x="74" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>758 commits on Nov 16, 2025</title></rect><rect x="88" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,241 commits on Nov 17, 2025</title></rect><rect x="88" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,272 commits on Nov 18, 2025</title></rect><rect x="88" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,026 commits on Nov 19, 2025</title></rect><rect x="88" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Nov 20, 2025</title></rect><rect x="88" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,212 commits on Nov 21, 2025</title></rect><rect x="88" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>915 commits on Nov 22, 2025</title></rect><rect x="88" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,070 commits on Nov 23, 2025</title></rect><rect x="102" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,028 commits on Nov 24, 2025</title></rect><rect x="102" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,183 commits on Nov 25, 2025</title></rect><rect x="102" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,213 commits on Nov 26, 2025</title></rect><rect x="102" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,368 commits on Nov 27, 2025</title></rect><rect x="102" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Nov 28, 2025</title></rect><rect x="102" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>826 commits on Nov 29, 2025</title></rect><rect x="102" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>857 commits on Nov 30, 2025</title></rect><rect x="116" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,306 commits on Dec 01, 2025</title></rect><rect x="116" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,337 commits on Dec 02, 2025</title></rect><rect x="116" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,092 commits on Dec 03, 2025</title></rect><rect x="116" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,122 commits on Dec 04, 2025</title></rect><rect x="116" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,277 commits on Dec 05, 2025</title></rect><rect x="116" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>980 commits on Dec 06, 2025</title></rect><rect x="116" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>735 commits on Dec 07, 2025</title></rect><rect x="130" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,093 commits on Dec 08, 2025</title></rect><rect x="130" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Dec 09, 2025</title></rect><rect x="130" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,279 commits on Dec 10, 2025</title></rect><rect x="130" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,033 commits on Dec 11, 2025</title></rect><rect x="130" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,064 commits on Dec 12, 2025</title></rect><rect x="130" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>891 commits on Dec 13, 2025</title></rect><rect x="130" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>922 commits on Dec 14, 2025</title></rect><rect x="144" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,281 commits on Dec 15, 2025</title></rect><rect x="144" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,035 commits on Dec 16, 2025</title></rect><rect x="144" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,066 commits on Dec 17, 2025</title></rect><rect x="144" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,221 commits on Dec 18, 2025</title></rect><rect x="144" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,252 commits on Dec 19, 2025</title></rect><rect x="144" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,079 commits on Dec 20, 2025</title></rect><rect x="144" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>709 commits on Dec 21, 2025</title></rect><rect x="158" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,192 commits on Dec 22, 2025</title></rect><rect x="158" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,223 commits on Dec 23, 2025</title></rect><rect x="158" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,377 commits on Dec 24, 2025</title></rect><rect x="158" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,408 commits on Dec 25, 2025</title></rect><rect x="158" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,162 commits on Dec 26, 2025</title></rect><rect x="158" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>866 commits on Dec 27, 2025</title></rect><rect x="158" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,021 commits on Dec 28, 2025</title></rect><rect x="172" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,379 commits on Dec 29, 2025</title></rect><rect x="172" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,133 commits on Dec 30, 2025</title></rect><rect x="172" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,164 commits on Dec 31, 2025</title></rect><rect x="172" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Jan 01, 2026</title></rect><rect x="172" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Jan 02, 2026</title></rect><rect x="172" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>706 commits on Jan 03, 2026</title></rect><rect x="172" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>860 commits on Jan 04, 2026</title></rect><rect x="186" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Jan 05, 2026</title></rect><rect x="186" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Jan 06, 2026</title></rect><rect x="186" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,405 commits on Jan 07, 2026</title></rect><rect x="186" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,159 commits on Jan 08, 2026</title></rect><rect x="186" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,190 commits on Jan 09, 2026</title></rect><rect x="186" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,017 commits on Jan 10, 2026</title></rect><rect x="186" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Jan 11, 2026</title></rect><rect x="200" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,130 commits on Jan 12, 2026</title></rect><rect x="200" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,161 commits on Jan 13, 2026</title></rect><rect x="200" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,315 commits on Jan 14, 2026</title></rect><rect x="200" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,346 commits on Jan 15, 2026</title></rect><rect x="200" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,101 commits on Jan 16, 2026</title></rect><rect x="200" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>804 commits on Jan 17, 2026</title></rect><rect x="200" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>959 commits on Jan 18, 2026</title></rect><rect x="214" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,317 commits on Jan 19, 2026</title></rect><rect x="214" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,071 commits on Jan 20, 2026</title></rect><rect x="214" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,102 commits on Jan 21, 2026</title></rect><rect x="214" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,133 commits on Jan 22, 2026</title></rect><rect x="214" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,288 commits on Jan 23, 2026</title></rect><rect x="214" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>991 commits on Jan 24, 2026</title></rect><rect x="214" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>746 commits on Jan 25, 2026</title></rect><rect x="228" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,104 commits on Jan 26, 2026</title></rect><rect x="228" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,259 commits on Jan 27, 2026</title></rect><rect x="228" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,290 commits on Jan 28, 2026</title></rect><rect x="228" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,044 commits on Jan 29, 2026</title></rect><rect x="228" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,075 commits on Jan 30, 2026</title></rect><rect x="228" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>902 commits on Jan 31, 2026</title></rect><rect x="228" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>869 commits on Feb 01, 2026</title></rect><rect x="242" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,228 commits on Feb 02, 2026</title></rect><rect x="242" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,383 commits on Feb 03, 2026</title></rect><rect x="242" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,414 commits on Feb 04, 2026</title></rect><rect x="242" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,168 commits on Feb 05, 2026</title></rect><rect x="242" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,199 commits on Feb 06, 2026</title></rect><rect x="242" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,026 commits on Feb 07, 2026</title></rect><rect x="242" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Feb 08, 2026</title></rect><rect x="256" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,139 commits on Feb 09, 2026</title></rect><rect x="256" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,170 commits on Feb 10, 2026</title></rect><rect x="256" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,324 commits on Feb 11, 2026</title></rect><rect x="256" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,355 commits on Feb 12, 2026</title></rect><rect x="256" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,110 commits on Feb 13, 2026</title></rect><rect x="256" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>813 commits on Feb 14, 2026</title></rect><rect x="256" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>968 commits on Feb 15, 2026</title></rect><rect x="270" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,326 commits on Feb 16, 2026</title></rect><rect x="270" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,081 commits on Feb 17, 2026</title></rect><rect x="270" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,112 commits on Feb 18, 2026</title></rect><rect x="270" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,266 commits on Feb 19, 2026</title></rect><rect x="270" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,297 commits on Feb 20, 2026</title></rect><rect x="270" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>724 commits on Feb 21, 2026</title></rect><rect x="270" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>755 commits on Feb 22, 2026</title></rect><rect x="284" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,237 commits on Feb 23, 2026</title></rect><rect x="284" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,268 commits on Feb 24, 2026</title></rect><rect x="284" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,022 commits on Feb 25, 2026</title></rect><rect x="284" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,053 commits on Feb 26, 2026</title></rect><rect x="284" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on Feb 27, 2026</title></rect><rect x="284" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>911 commits on Feb 28, 2026</title></rect><rect x="284" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>928 commits on Mar 01, 2026</title></rect><rect x="298" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,177 commits on Mar 02, 2026</title></rect><rect x="298" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on Mar 03, 2026</title></rect><rect x="298" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,363 commits on Mar 04, 2026</title></rect><rect x="298" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,394 commits on Mar 05, 2026</title></rect><rect x="298" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,148 commits on Mar 06, 2026</title></rect><rect x="298" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>851 commits on Mar 07, 2026</title></rect><rect x="298" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,006 commits on Mar 08, 2026</title></rect><rect x="312" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,365 commits on Mar 09, 2026</title></rect><rect x="312" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,119 commits on Mar 10, 2026</title></rect><rect x="312" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,150 commits on Mar 11, 2026</title></rect><rect x="312" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,304 commits on Mar 12, 2026</title></rect><rect x="312" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,335 commits on Mar 13, 2026</title></rect><rect x="312" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>762 commits on Mar 14, 2026</title></rect><rect x="312" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>793 commits on Mar 15, 2026</title></rect><rect x="326" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,275 commits on Mar 16, 2026</title></rect><rect x="326" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,306 commits on Mar 17, 2026</title></rect><rect x="326" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,061 commits on Mar 18, 2026</title></rect><rect x="326" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,092 commits on Mar 19, 2026</title></rect><rect x="326" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,246 commits on Mar 20, 2026</title></rect><rect x="326" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>950 commits on Mar 21, 2026</title></rect><rect x="326" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>731 commits on Mar 22, 2026</title></rect><rect x="340" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,062 commits on Mar 23, 2026</title></rect><rect x="340" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,217 commits on Mar 24, 2026</title></rect><rect x="340" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,248 commits on Mar 25, 2026</title></rect><rect x="340" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Mar 26, 2026</title></rect><rect x="340" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,033 commits on Mar 27, 2026</title></rect><rect x="340" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>860 commits on Mar 28, 2026</title></rect><rect x="340" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>891 commits on Mar 29, 2026</title></rect><rect x="354" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Mar 30, 2026</title></rect><rect x="354" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,405 commits on Mar 31, 2026</title></rect><rect x="354" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,372 commits on Apr 01, 2026</title></rect><rect x="354" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,126 commits on Apr 02, 2026</title></rect><rect x="354" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,157 commits on Apr 03, 2026</title></rect><rect x="354" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>984 commits on Apr 04, 2026</title></rect><rect x="354" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,015 commits on Apr 05, 2026</title></rect><rect x="368" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,097 commits on Apr 06, 2026</title></rect><rect x="368" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,128 commits on Apr 07, 2026</title></rect><rect x="368" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Apr 08, 2026</title></rect><rect x="368" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,314 commits on Apr 09, 2026</title></rect><rect x="368" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,344 commits on Apr 10, 2026</title></rect><rect x="368" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>771 commits on Apr 11, 2026</title></rect><rect x="368" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>802 commits on Apr 12, 2026</title></rect><rect x="382" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,284 commits on Apr 13, 2026</title></rect><rect x="382" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,315 commits on Apr 14, 2026</title></rect><rect x="382" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,070 commits on Apr 15, 2026</title></rect><rect x="382" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,101 commits on Apr 16, 2026</title></rect><rect x="382" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,255 commits on Apr 17, 2026</title></rect><rect x="382" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>959 commits on Apr 18, 2026</title></rect><rect x="382" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>713 commits on Apr 19, 2026</title></rect><rect x="396" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,071 commits on Apr 20, 2026</title></rect><rect x="396" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,226 commits on Apr 21, 2026</title></rect><rect x="396" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,257 commits on Apr 22, 2026</title></rect><rect x="396" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,412 commits on Apr 23, 2026</title></rect><rect x="396" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Apr 24, 2026</title></rect><rect x="396" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>869 commits on Apr 25, 2026</title></rect><rect x="396" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>900 commits on Apr 26, 2026</title></rect><rect x="410" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,383 commits on Apr 27, 2026</title></rect><rect x="410" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,414 commits on Apr 28, 2026</title></rect><rect x="410" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,168 commits on Apr 29, 2026</title></rect><rect x="410" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,199 commits on Apr 30, 2026</title></rect><rect x="410" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,321 commits on May 01, 2026</title></rect><rect x="410" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,024 commits on May 02, 2026</title></rect><rect x="410" y="104" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>778 commits on May 03, 2026</title></rect><rect x="424" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,137 commits on May 04, 2026</title></rect><rect x="424" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,292 commits on May 05, 2026</title></rect><rect x="424" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,323 commits on May 06, 2026</title></rect><rect x="424" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,077 commits on May 07, 2026</title></rect><rect x="424" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,108 commits on May 08, 2026</title></rect><rect x="424" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>935 commits on May 09, 2026</title></rect><rect x="424" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>966 commits on May 10, 2026</title></rect><rect x="438" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on May 11, 2026</title></rect><rect x="438" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,079 commits on May 12, 2026</title></rect><rect x="438" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,233 commits on May 13, 2026</title></rect><rect x="438" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,264 commits on May 14, 2026</title></rect><rect x="438" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on May 15, 2026</title></rect><rect x="438" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>729 commits on May 16, 2026</title></rect><rect x="438" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>877 commits on May 17, 2026</title></rect><rect x="452" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,235 commits on May 18, 2026</title></rect><rect x="452" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,266 commits on May 19, 2026</title></rect><rect x="452" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,021 commits on May 20, 2026</title></rect><rect x="452" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,051 commits on May 21, 2026</title></rect><rect x="452" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,206 commits on May 22, 2026</title></rect><rect x="452" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>910 commits on May 23, 2026</title></rect><rect x="452" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,064 commits on May 24, 2026</title></rect><rect x="466" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,022 commits on May 25, 2026</title></rect><rect x="466" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,177 commits on May 26, 2026</title></rect><rect x="466" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,208 commits on May 27, 2026</title></rect><rect x="466" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,363 commits on May 28, 2026</title></rect><rect x="466" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,394 commits on May 29, 2026</title></rect><rect x="466" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>820 commits on May 30, 2026</title></rect><rect x="466" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>851 commits on May 31, 2026</title></rect><rect x="480" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,146 commits on Jun 01, 2026</title></rect><rect x="480" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Jun 02, 2026</title></rect><rect x="480" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,332 commits on Jun 03, 2026</title></rect><rect x="480" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,086 commits on Jun 04, 2026</title></rect><rect x="480" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,117 commits on Jun 05, 2026</title></rect><rect x="480" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>944 commits on Jun 06, 2026</title></rect><rect x="480" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>975 commits on Jun 07, 2026</title></rect><rect x="494" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,057 commits on Jun 08, 2026</title></rect><rect x="494" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,088 commits on Jun 09, 2026</title></rect><rect x="494" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,243 commits on Jun 10, 2026</title></rect><rect x="494" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,274 commits on Jun 11, 2026</title></rect><rect x="494" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,028 commits on Jun 12, 2026</title></rect><rect x="494" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>731 commits on Jun 13, 2026</title></rect><rect x="494" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>886 commits on Jun 14, 2026</title></rect><rect x="508" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,244 commits on Jun 15, 2026</title></rect><rect x="508" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Jun 16, 2026</title></rect><rect x="508" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,030 commits on Jun 17, 2026</title></rect><rect x="508" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,184 commits on Jun 18, 2026</title></rect><rect x="508" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,215 commits on Jun 19, 2026</title></rect><rect x="508" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Jun 20, 2026</title></rect><rect x="508" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,073 commits on Jun 21, 2026</title></rect><rect x="522" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,155 commits on Jun 22, 2026</title></rect><rect x="522" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,186 commits on Jun 23, 2026</title></rect><rect x="522" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,341 commits on Jun 24, 2026</title></rect><rect x="522" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,372 commits on Jun 25, 2026</title></rect><rect x="522" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,126 commits on Jun 26, 2026</title></rect><rect x="522" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>951 commits on Jun 27, 2026</title></rect><rect x="522" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>986 commits on Jun 28, 2026</title></rect><rect x="536" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,343 commits on Jun 29, 2026</title></rect><rect x="536" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,374 commits on Jun 30, 2026</title></rect><rect x="536" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,294 commits on Jul 01, 2026</title></rect><rect x="536" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Jul 02, 2026</title></rect><rect x="536" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,474 commits on Jul 03, 2026</title></rect><rect x="536" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,328 commits on Jul 04, 2026</title></rect><rect x="536" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>920 commits on Jul 05, 2026</title></rect><rect x="550" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,097 commits on Jul 06, 2026</title></rect><rect x="550" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,252 commits on Jul 07, 2026</title></rect><rect x="550" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Jul 08, 2026</title></rect><rect x="550" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,121 commits on Jul 09, 2026</title></rect><rect x="550" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,002 commits on Jul 10, 2026</title></rect><rect x="550" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,108 commits on Jul 11, 2026</title></rect><rect x="550" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,181 commits on Jul 12, 2026</title></rect><rect x="564" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,408 commits on Jul 13, 2026</title></rect><rect x="564" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,423 commits on Jul 14, 2026</title></rect><rect x="564" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,428 commits on Jul 15, 2026</title></rect><rect x="564" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,585 commits on Jul 16, 2026</title></rect><rect x="564" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,381 commits on Jul 17, 2026</title></rect><rect x="564" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,605 commits on Jul 18, 2026</title></rect><rect x="564" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Jul 19, 2026</title></rect><rect x="578" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,195 commits on Jul 20, 2026</title></rect><rect x="578" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Jul 21, 2026</title></rect><rect x="578" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,799 commits on Jul 22, 2026</title></rect><rect x="578" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,135 commits on Jul 23, 2026</title></rect><rect x="578" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,166 commits on Jul 24, 2026</title></rect><rect x="578" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,403 commits on Jul 25, 2026</title></rect><rect x="578" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,947 commits on Jul 26, 2026</title></rect><rect x="592" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,209 commits on Jul 27, 2026</title></rect><rect x="592" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,100 commits on Jul 28, 2026</title></rect><rect x="592" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,292 commits on Jul 29, 2026</title></rect><rect x="592" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,597 commits on Jul 30, 2026</title></rect><rect x="592" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,283 commits on Jul 31, 2026</title></rect><rect x="592" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,779 commits on Aug 01, 2026</title></rect><rect x="592" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,243 commits on Aug 02, 2026</title></rect><rect x="606" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,406 commits on Aug 03, 2026</title></rect><rect x="606" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,123 commits on Aug 04, 2026</title></rect><rect x="606" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,774 commits on Aug 05, 2026</title></rect><rect x="606" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,204 commits on Aug 06, 2026</title></rect><rect x="606" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,319 commits on Aug 07, 2026</title></rect><rect x="606" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,547 commits on Aug 08, 2026</title></rect><rect x="606" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,195 commits on Aug 09, 2026</title></rect><rect x="620" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,417 commits on Aug 10, 2026</title></rect><rect x="620" y="34" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,048 commits on Aug 11, 2026</title></rect><rect x="620" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Aug 12, 2026</title></rect><rect x="620" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,732 commits on Aug 13, 2026</title></rect><rect x="620" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>2,009 commits on Aug 14, 2026</title></rect><rect x="620" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,386 commits on Aug 15, 2026</title></rect><rect x="620" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,599 commits on Aug 16, 2026</title></rect><rect x="634" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,204 commits on Aug 17, 2026</title></rect><rect x="634" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,359 commits on Aug 18, 2026</title></rect><rect x="634" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,390 commits on Aug 19, 2026</title></rect><rect x="634" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,838 commits on Aug 20, 2026</title></rect><rect x="634" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,688 commits on Aug 21, 2026</title></rect><rect x="634" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,144 commits on Aug 22, 2026</title></rect><rect x="634" y="104" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,268 commits on Aug 23, 2026</title></rect><rect x="648" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,226 commits on Aug 24, 2026</title></rect><rect x="648" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,146 commits on Aug 25, 2026</title></rect><rect x="648" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,301 commits on Aug 26, 2026</title></rect><rect x="648" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,332 commits on Aug 27, 2026</title></rect><rect x="648" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,350 commits on Aug 28, 2026</title></rect><rect x="648" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,164 commits on Aug 29, 2026</title></rect><rect x="648" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>990 commits on Aug 30, 2026</title></rect><rect x="662" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,303 commits on Aug 31, 2026</title></rect><rect x="662" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,270 commits on Sep 01, 2026</title></rect><rect x="662" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,024 commits on Sep 02, 2026</title></rect><rect x="662" y="62" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,055 commits on Sep 03, 2026</title></rect><rect x="662" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,210 commits on Sep 04, 2026</title></rect><rect x="662" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>913 commits on Sep 05, 2026</title></rect><rect x="662" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,068 commits on Sep 06, 2026</title></rect><rect x="676" y="20" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,068 commits on Sep 07, 2026</title></rect><rect x="676" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,437 commits on Sep 08, 2026</title></rect><rect x="676" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,212 commits on Sep 09, 2026</title></rect><rect x="676" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,366 commits on Sep 10, 2026</title></rect><rect x="676" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,397 commits on Sep 11, 2026</title></rect><rect x="676" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>824 commits on Sep 12, 2026</title></rect><rect x="676" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>855 commits on Sep 13, 2026</title></rect><rect x="690" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,337 commits on Sep 14, 2026</title></rect><rect x="690" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,368 commits on Sep 15, 2026</title></rect><rect x="690" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,399 commits on Sep 16, 2026</title></rect><rect x="690" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,153 commits on Sep 17, 2026</title></rect><rect x="690" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,184 commits on Sep 18, 2026</title></rect><rect x="690" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,011 commits on Sep 19, 2026</title></rect><rect x="690" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,042 commits on Sep 20, 2026</title></rect><rect x="704" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,124 commits on Sep 21, 2026</title></rect><rect x="704" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,155 commits on Sep 22, 2026</title></rect><rect x="704" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,830 commits on Sep 23, 2026</title></rect><rect x="704" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,341 commits on Sep 24, 2026</title></rect><rect x="704" y="76" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,095 commits on Sep 25, 2026</title></rect><rect x="704" y="90" width="11" height="11" rx="2" class="heat-cell lvl-3"><title>798 commits on Sep 26, 2026</title></rect><rect x="704" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,015 commits on Sep 27, 2026</title></rect><rect x="718" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,312 commits on Sep 28, 2026</title></rect><rect x="718" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,253 commits on Sep 29, 2026</title></rect><rect x="718" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,203 commits on Sep 30, 2026</title></rect><rect x="718" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,219 commits on Oct 01, 2026</title></rect><rect x="718" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,250 commits on Oct 02, 2026</title></rect><rect x="718" y="90" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,172 commits on Oct 03, 2026</title></rect><rect x="718" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>968 commits on Oct 04, 2026</title></rect><rect x="732" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,190 commits on Oct 05, 2026</title></rect><rect x="732" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,221 commits on Oct 06, 2026</title></rect><rect x="732" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,375 commits on Oct 07, 2026</title></rect><rect x="732" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,406 commits on Oct 08, 2026</title></rect><rect x="732" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,161 commits on Oct 09, 2026</title></rect><rect x="732" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>864 commits on Oct 10, 2026</title></rect><rect x="732" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,019 commits on Oct 11, 2026</title></rect><rect x="746" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,377 commits on Oct 12, 2026</title></rect><rect x="746" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,132 commits on Oct 13, 2026</title></rect><rect x="746" y="48" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,162 commits on Oct 14, 2026</title></rect><rect x="746" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,317 commits on Oct 15, 2026</title></rect><rect x="746" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,352 commits on Oct 16, 2026</title></rect><rect x="746" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>877 commits on Oct 17, 2026</title></rect><rect x="746" y="104" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,053 commits on Oct 18, 2026</title></rect><rect x="760" y="20" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,288 commits on Oct 19, 2026</title></rect><rect x="760" y="34" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,319 commits on Oct 20, 2026</title></rect><rect x="760" y="48" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>1,073 commits on Oct 21, 2026</title></rect><rect x="760" y="62" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,104 commits on Oct 22, 2026</title></rect><rect x="760" y="76" width="11" height="11" rx="2" class="heat-cell lvl-5"><title>1,259 commits on Oct 23, 2026</title></rect><rect x="760" y="90" width="11" height="11" rx="2" class="heat-cell lvl-4"><title>962 commits on Oct 24, 2026</title></rect><rect x="760" y="104" width="11" height="11" rx="2" class="heat-cell lvl-0"><title>0 commits on Oct 25, 2026</title></rect>
-</svg>
+					<svg viewBox="0 0 756 98" class="heat-svg" data-activity-heatmap role="img" aria-label="Public commits by day"></svg>
 				</div>
 
 				<div class="heatmap-footer-note">
 					<div class="privacy-note">
 						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-						<span>Enterprise and customer repositories (<code>hanzo-inc/*</code>) are isolated in private enclaves and never indexed publicly.</span>
+						<span>Only public, non-fork Git history is counted. Private repositories are excluded; repeated commit IDs are counted once.</span>
 					</div>
-					<div class="heatmap-stats-pill">
-						<span>Longest Streak: <strong>365 Days</strong></span>
-						<span class="sep">·</span>
-						<span>Velocity: <strong>1,180 commits/day avg</strong></span>
-					</div>
+					<div class="heatmap-stats-pill" data-activity-read>Loading public Git history…</div>
 				</div>
 			</div>
 		</div>
@@ -272,7 +262,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
-								<span class="portal-card-stat" title="2.8k GitHub + 412 Forge">{{svg "octicon-star" 12}} 3.2k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 412</span>
 							</div>
 						</div>
@@ -299,7 +289,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-python"></span> Python</span>
-								<span class="portal-card-stat" title="2.5k GitHub + 348 Forge">{{svg "octicon-star" 12}} 2.8k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 391</span>
 							</div>
 						</div>
@@ -327,7 +317,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
-								<span class="portal-card-stat" title="3.7k GitHub + 420 Forge">{{svg "octicon-star" 12}} 4.1k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 618</span>
 							</div>
 						</div>
@@ -353,7 +343,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-ts"></span> TypeScript</span>
-								<span class="portal-card-stat">{{svg "octicon-star" 12}} 4.1k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 803</span>
 							</div>
 						</div>
@@ -379,7 +369,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-go"></span> Go</span>
-								<span class="portal-card-stat">{{svg "octicon-star" 12}} 1.4k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 287</span>
 							</div>
 						</div>
@@ -405,7 +395,7 @@
 							</div>
 							<div class="portal-card-footer">
 								<span class="portal-card-lang"><span class="lang-dot lang-go"></span> Go</span>
-								<span class="portal-card-stat">{{svg "octicon-star" 12}} 1.9k Total</span>
+								<span class="portal-card-stat">View repository</span>
 								<span class="portal-card-stat">{{svg "octicon-repo-forked" 12}} 314</span>
 							</div>
 						</div>
@@ -436,7 +426,7 @@
 						<div class="portal-org-info">
 							<div class="portal-org-name"><a href="{{AppSubUrl}}/hanzoai">hanzoai</a></div>
 							<div class="portal-org-sub">Main core organization</div>
-							<div class="portal-org-meta">48 repos · 12k stars</div>
+							<div class="portal-org-meta">Explore public repositories</div>
 						</div>
 						<a href="{{AppSubUrl}}/hanzoai" class="portal-org-btn">View Org</a>
 					</div>
@@ -448,7 +438,7 @@
 						<div class="portal-org-info">
 							<div class="portal-org-name"><a href="{{AppSubUrl}}/hanzo-community">hanzo-community</a></div>
 							<div class="portal-org-sub">Community projects</div>
-							<div class="portal-org-meta">22 repos · 4.1k stars</div>
+							<div class="portal-org-meta">Explore public repositories</div>
 						</div>
 						<a href="{{AppSubUrl}}/hanzo-community" class="portal-org-btn">View Org</a>
 					</div>
@@ -460,7 +450,7 @@
 						<div class="portal-org-info">
 							<div class="portal-org-name"><a href="{{AppSubUrl}}/zooai">zooai</a></div>
 							<div class="portal-org-sub">Zoo foundation models</div>
-							<div class="portal-org-meta">19 repos · 5.2k stars</div>
+							<div class="portal-org-meta">Explore public repositories</div>
 						</div>
 						<a href="{{AppSubUrl}}/zooai" class="portal-org-btn">View Org</a>
 					</div>
@@ -472,7 +462,7 @@
 						<div class="portal-org-info">
 							<div class="portal-org-name"><a href="{{AppSubUrl}}/luxfi">luxfi</a></div>
 							<div class="portal-org-sub">Sovereign financial chains</div>
-							<div class="portal-org-meta">34 repos · 8.9k stars</div>
+							<div class="portal-org-meta">Explore public repositories</div>
 						</div>
 						<a href="{{AppSubUrl}}/luxfi" class="portal-org-btn">View Org</a>
 					</div>
@@ -490,85 +480,7 @@
 						<span class="pulse-meta-count">Recent Public Pushes</span>
 					</div>
 
-					<div class="pulse-stream">
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/enso" class="pulse-repo">hanzoai/enso</a>
-								<a href="{{AppSubUrl}}/hanzoai/enso/commit/9e81b2a" class="pulse-sha">9e81b2a</a>
-								<span class="pulse-time">4m ago</span>
-							</div>
-							<div class="pulse-msg">feat(runtime): optimize speculative execution latency on Strix Halo</div>
-							<div class="pulse-author">
-								<span class="author-tag">zeekay</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/kai" class="pulse-repo">hanzoai/kai</a>
-								<a href="{{AppSubUrl}}/hanzoai/kai/commit/f412c01" class="pulse-sha">f412c01</a>
-								<span class="pulse-time">18m ago</span>
-							</div>
-							<div class="pulse-msg">perf(models): quantize 27B weights for unified memory throughput</div>
-							<div class="pulse-author">
-								<span class="author-tag">zooqueen</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/zen" class="pulse-repo">hanzoai/zen</a>
-								<a href="{{AppSubUrl}}/hanzoai/zen/commit/d2301ef" class="pulse-sha">d2301ef</a>
-								<span class="pulse-time">42m ago</span>
-							</div>
-							<div class="pulse-msg">refactor(mesh): add zero-lag cluster consensus for agent telemetry</div>
-							<div class="pulse-author">
-								<span class="author-tag">Darkhorse7stars</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/kata" class="pulse-repo">hanzoai/kata</a>
-								<a href="{{AppSubUrl}}/hanzoai/kata/commit/b812aa4" class="pulse-sha">b812aa4</a>
-								<span class="pulse-time">1h ago</span>
-							</div>
-							<div class="pulse-msg">fix(microvm): reduce rootfs boot time to sub-15ms</div>
-							<div class="pulse-author">
-								<span class="author-tag">apelabz</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/cloud" class="pulse-repo">hanzoai/cloud</a>
-								<a href="{{AppSubUrl}}/hanzoai/cloud/commit/5c317aa" class="pulse-sha">5c317aa</a>
-								<span class="pulse-time">2h ago</span>
-							</div>
-							<div class="pulse-msg">feat(egress): implement post-quantum KMS key attestation</div>
-							<div class="pulse-author">
-								<span class="author-tag">zeekay</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-
-						<div class="pulse-item">
-							<div class="pulse-item-top">
-								<a href="{{AppSubUrl}}/hanzoai/iam" class="pulse-repo">hanzoai/iam</a>
-								<a href="{{AppSubUrl}}/hanzoai/iam/commit/1a29f8c" class="pulse-sha">1a29f8c</a>
-								<span class="pulse-time">3h ago</span>
-							</div>
-							<div class="pulse-msg">sec(tokens): tighten audience restriction for edge tunnels</div>
-							<div class="pulse-author">
-								<span class="author-tag">Darkhorse7stars</span>
-								<span class="verified-badge">✓ verified</span>
-							</div>
-						</div>
-					</div>
+					<div class="pulse-stream" data-activity-latest>Loading latest public commits…</div>
 				</div>
 
 				<!-- Quick Resources -->
