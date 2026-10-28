@@ -1,5 +1,5 @@
 # One image path, built natively for each architecture by the platform door.
-version: 1.26.61
+version: 1.26.62
 images:
   - name: git
     context: .
