@@ -980,16 +980,6 @@
         },
         "description": "PackageList"
       },
-      "PublicActivity": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/PublicActivity"
-            }
-          }
-        },
-        "description": "Historical public activity."
-      },
       "PublicKey": {
         "content": {
           "application/json": {
@@ -8360,121 +8350,6 @@
         "type": "object",
         "x-go-package": "github.com/hanzoai/git/modules/structs"
       },
-      "PublicActivity": {
-        "properties": {
-          "active": {
-            "additionalProperties": {
-              "format": "int64",
-              "type": "integer"
-            },
-            "type": "object",
-            "x-go-name": "Active"
-          },
-          "active30": {
-            "format": "int64",
-            "type": "integer",
-            "x-go-name": "Active30"
-          },
-          "commits": {
-            "additionalProperties": {
-              "format": "int64",
-              "type": "integer"
-            },
-            "type": "object",
-            "x-go-name": "Commits"
-          },
-          "complete": {
-            "type": "boolean",
-            "x-go-name": "Complete"
-          },
-          "daily": {
-            "additionalProperties": {
-              "format": "int64",
-              "type": "integer"
-            },
-            "type": "object",
-            "x-go-name": "Daily"
-          },
-          "failed": {
-            "format": "int64",
-            "type": "integer",
-            "x-go-name": "Failed"
-          },
-          "from": {
-            "type": "string",
-            "x-go-name": "From"
-          },
-          "latest": {
-            "items": {
-              "$ref": "#/components/schemas/PublicCommit"
-            },
-            "type": "array",
-            "x-go-name": "Latest"
-          },
-          "orgs": {
-            "format": "int64",
-            "type": "integer",
-            "x-go-name": "Organizations"
-          },
-          "read": {
-            "type": "string",
-            "x-go-name": "Read"
-          },
-          "repos": {
-            "format": "int64",
-            "type": "integer",
-            "x-go-name": "Repositories"
-          },
-          "scope": {
-            "type": "string",
-            "x-go-name": "Scope"
-          },
-          "source": {
-            "type": "string",
-            "x-go-name": "Source"
-          },
-          "stars": {
-            "format": "int64",
-            "type": "integer",
-            "x-go-name": "Stars"
-          },
-          "to": {
-            "type": "string",
-            "x-go-name": "To"
-          }
-        },
-        "title": "PublicActivity is historical Git activity, not a count of push notifications.",
-        "type": "object",
-        "x-go-package": "github.com/hanzoai/git/modules/structs"
-      },
-      "PublicCommit": {
-        "properties": {
-          "at": {
-            "type": "string",
-            "x-go-name": "At"
-          },
-          "message": {
-            "type": "string",
-            "x-go-name": "Message"
-          },
-          "repo": {
-            "type": "string",
-            "x-go-name": "Repo"
-          },
-          "sha": {
-            "type": "string",
-            "x-go-name": "SHA"
-          },
-          "url": {
-            "format": "uri",
-            "type": "string",
-            "x-go-name": "URL"
-          }
-        },
-        "title": "PublicCommit is one reachable commit in a public, non-fork repository.",
-        "type": "object",
-        "x-go-package": "github.com/hanzoai/git/modules/structs"
-      },
       "PublicKey": {
         "description": "PublicKey publickey is a user key to push code to repository",
         "properties": {
@@ -10879,43 +10754,6 @@
   },
   "openapi": "3.0.3",
   "paths": {
-    "/activity": {
-      "get": {
-        "operationId": "getPublicActivity",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "enum": [
-                "hanzo",
-                "ecosystem"
-              ],
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PublicActivity"
-                }
-              }
-            },
-            "description": "Historical public activity"
-          },
-          "503": {
-            "description": "The initial historical scan is warming"
-          }
-        },
-        "summary": "Count reachable commits across public non-fork repositories",
-        "tags": [
-          "miscellaneous"
-        ]
-      }
-    },
     "/admin/actions/jobs": {
       "get": {
         "operationId": "listAdminWorkflowJobs",

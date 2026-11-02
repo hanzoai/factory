@@ -9,5 +9,9 @@ images:
     args:
       GIT_VERSION: ${VERSION}
 test:
-  - name: identity-and-history
-    run: GOWORK=off go test ./modules/setting/... ./services/auth ./services/repository ./routers/api/v1/misc -run 'TestIAM|TestSignIn|TestActivityOwner|TestPublicHistory|TestLoad' -count=1
+  - name: identity
+    run: GOWORK=off go test ./modules/setting/... ./services/auth -run 'TestIAM|TestSignIn|TestLoad' -count=1
+  - name: sync
+    run: GOWORK=off go test ./routers/web/misc -run 'TestSync|TestValidSignature|TestRepoFromPayload' -count=1
+  - name: cron
+    run: GOWORK=off go test ./services/cron -count=1

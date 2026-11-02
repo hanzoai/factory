@@ -324,6 +324,68 @@ Operator-managed in `hanzoai/universe` (DOKS `hanzo-k8s`, namespace `hanzo`):
 The migration (fork becomes THE git server, replacing the raw upstream-image deploy
 and the cloud embedded git seam as the host) is STAGED — the coordinator flips it.
 
+## GitHub mirrors follow GitHub: `/v1/sync`
+
+Every estate repository on GitHub has a pull mirror here under the same
+owner/name, made the way the migrate API makes one: plain git from
+`https://github.com/<owner>/<name>.git`, `mirror_interval` 24h, no LFS,
+GitHub's visibility, and no credential in the remote (the forge's github.com
+credential helper supplies one at fetch time). GitHub org webhooks keep them
+current by posting to `/v1/sync` (`routers/web/misc/sync.go`), HMAC-SHA256 in
+`X-Hub-Signature-256` keyed by `[mirror] SYNC_SECRET`, refused while that is
+unset. The hooks must subscribe to Pushes AND Repositories.
+
+- **push** (or a sender naming no `X-GitHub-Event`): queue a pull of every
+  mirror of that repository, by name and by remote.
+- **repository**, `created` / `unarchived` / `transferred`: if the owner is an
+  organization here and the name is free, create the mirror (the row now,
+  `CreateRepositoryDirectly`; the first fetch in the background,
+  `migrations.MigrateRepository`) and answer 202 `migrating`. A failed first
+  fetch removes the empty row so the next event or the daily sweep tries
+  again. A fork is never created here: the payload cannot say whether it is
+  ahead of its parent, so the daily sweep decides forks.
+- `renamed`: the mirror of `<owner>/<from>` is renamed (redirect kept) and its
+  remote and `original_url` move to the new address; a taken name is left alone.
+- `publicized` / `privatized`: the mirror's private flag follows.
+- `deleted`: nothing is deleted, ever; it is logged.
+- Any other event: 200 `ok`, nothing done.
+
+Every change lands only on a repository this route owns: a pull mirror whose
+`original_url` is `https://github.com/<owner>/<name>(.git)`, case-insensitive.
+A same-named repository that is not a mirror, or mirrors something else, is
+never touched. An event about an org or repository the forge does not hold is
+200 `ok`, never 404. The forge acts as its first administrator
+(`GetAdminUser`), as the dump restore does.
+
+## Cron runs on Hanzo Tasks, and the forge keeps that connection
+
+Every periodic job (`RegisterTaskFatal` in `services/cron`: mirror sync, the
+runner reapers, cleanups) is a schedule in Hanzo Tasks, `git-cron-<name>`, firing
+workflow `GitCronJob` on queue `hanzo-git-cron`, which this server's worker
+serves (`services/cron/backend.go`). The address is `TASKS_ADDR` (the Tasks
+contract's name) or, when that is unset, `HANZO_TASKS_HOSTPORT` (the name the
+deployment sets in universe `hanzo-git.yaml`); the namespace `TASKS_NAMESPACE`,
+then `HANZO_TASKS_NAMESPACE`, then `hanzo`. Neither address set: jobs register
+and nothing fires them.
+
+**The connection is supervised here, not in the SDK, and that is a choice.**
+tasksd keeps a worker's subscriptions only while the connection that made them
+lives, and the SDK (hanzoai/tasks v1.52, also current main) neither redials a
+dropped peer nor subscribes again. Measured: the forge's peer connected at pod
+boot, dropped fourteen hours later, never came back, and no cron job ran until
+the pod restarted. The cause is that luxfi/zap reports no disconnect (tasks'
+own dispatcher says so in `pkg/tasks/dispatch.go`), so an SDK fix could only
+poll the node's peer table, which still lists a half-open connection; and the
+forge needed a retry anyway for a tasksd that is down at boot, which an SDK
+redial would not cover. So `backend.watch` probes `CheckHealth` every 30s (10s
+deadline); when it fails, it closes the client, stops the worker in the
+background, dials again, starts a new worker (which subscribes), and declares
+every enabled job again (`CreateSchedule` is idempotent by id), retrying from 1s,
+doubling to a minute. The clean fix for every SDK user is a disconnect hook in
+luxfi/zap and a redial plus re-subscribe in the SDK on it; until then each
+long-lived consumer needs this loop. Test: `go test ./services/cron -run
+TestBackend` (an in-memory tasksd behind the SDK's `Options.Transport`).
+
 ## Credentials over https: the token a user already holds
 
 Sign-in here is Hanzo IAM's (see Identity above), so a user has no password to
@@ -472,10 +534,6 @@ places for a rule to live, and a rule that exists twice drifts.
 - Include authorship attribution in issue and pull request comments
 - Always add `Assisted-By` trailers to commit messages in format `Assisted-by: AGENT_NAME:MODEL_VERSION`
 - Never add `Co-Authored-By` `Signed-off-by` trailer to commit messages. Sign off must be done by a human.
-
-## Public historical activity
-
-`GET /v1/activity?scope=hanzo|ecosystem` counts actual reachable commits across public, non-fork repositories (all refs, committer date, UTC past 365 days), deduplicating SHA across repositories. A bounded four-worker background scan refreshes the minute cache; pushes and mirror updates invalidate it. An incomplete scan never replaces a complete snapshot. Initial warming returns 503 + Retry-After. It never reads private repository history. The portal consumes this endpoint every 30 seconds and renders real commit links and calendar cells; no fabricated metric or calendar fallback remains. The generated Swagger documents carry the operation and schema. Sign-in and credentials remain native Hanzo IAM.
 
 ## Native machine credential cutover
 

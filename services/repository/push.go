@@ -43,7 +43,6 @@ func initPushQueue() error {
 
 // PushUpdates adds a push update to push queue, each call must pass the same repo updates
 func PushUpdates(opts ...*repo_module.PushUpdateOptions) error {
-	InvalidatePublicHistory()
 	if len(opts) == 0 {
 		return nil
 	}

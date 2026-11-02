@@ -30,50 +30,13 @@
 			</div>
 		</div>
 
-		<!-- Metrics Bar -->
-		<div class="portal-metrics-bar">
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-package" 18}}</span>
-				<span class="portal-metric-num" data-activity-repos>—</span>
-				<span class="portal-metric-label">Repositories</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-organization" 18}}</span>
-				<span class="portal-metric-num" data-activity-orgs>—</span>
-				<span class="portal-metric-label">Organizations</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-git-commit" 18}}</span>
-				<span class="portal-metric-num" data-activity-year>—</span>
-				<span class="portal-metric-label">Commits This Year</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-people" 18}}</span>
-				<span class="portal-metric-num" data-activity-active30>—</span>
-				<span class="portal-metric-label">Active public repos (30 days)</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-star" 18}}</span>
-				<span class="portal-metric-num" data-activity-stars>—</span>
-				<span class="portal-metric-label">Stars</span>
-			</div>
-			<div class="portal-metric">
-				<span class="portal-metric-icon">{{svg "octicon-globe" 18}}</span>
-				<span class="portal-metric-num">Global</span>
-				<span class="portal-metric-label">Community</span>
-			</div>
-		</div>
-
 		<!-- GLOBAL OSS VELOCITY & GREEN CONTRIBUTION HEATMAP -->
-		<div class="oss-pulse-section" data-public-activity>
+		<div class="oss-pulse-section">
 			<div class="oss-pulse-header">
 				<div>
 					<div class="oss-kicker">ECOSYSTEM VELOCITY</div>
 					<h2 class="oss-title">Global Open Source Activity</h2>
 					<p class="oss-desc">Continuous contribution velocity across foundation models, runtimes, agents, and decentralized systems.</p>
-				</div>
-				<div class="oss-pulse-stats">
-					<span class="oss-pill-badge"><span data-activity-year>—</span> public commits in the last year</span>
 				</div>
 			</div>
 
@@ -147,37 +110,6 @@
 						{{svg "octicon-link-external" 12}}
 						<span>View Org</span>
 					</a>
-				</div>
-			</div>
-
-			<!-- Heatmap Calendar Frame -->
-			<div class="heatmap-card">
-				<div class="heatmap-toolbar">
-					<div class="heatmap-info">
-						<span class="heatmap-count"><span data-activity-year>—</span> public commits</span> across 52 weeks in public repositories
-					</div>
-					<div class="heatmap-legend">
-						<span>Less</span>
-						<i class="heat-box lvl-0"></i>
-						<i class="heat-box lvl-1"></i>
-						<i class="heat-box lvl-2"></i>
-						<i class="heat-box lvl-3"></i>
-						<i class="heat-box lvl-4"></i>
-						<i class="heat-box lvl-5"></i>
-						<span>More</span>
-					</div>
-				</div>
-
-				<div class="heatmap-scroll-area">
-					<svg viewBox="0 0 756 98" class="heat-svg" data-activity-heatmap role="img" aria-label="Public commits by day"></svg>
-				</div>
-
-				<div class="heatmap-footer-note">
-					<div class="privacy-note">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-						<span>Only public, non-fork Git history is counted. Private repositories are excluded; repeated commit IDs are counted once.</span>
-					</div>
-					<div class="heatmap-stats-pill" data-activity-read>Loading public Git history…</div>
 				</div>
 			</div>
 		</div>
@@ -469,22 +401,10 @@
 				</div>
 			</div>
 
-			<!-- Right Column: Live Ecosystem Pulse & Quick Links -->
+			<!-- Right Column: Quick Links -->
 			<div class="portal-sidebar-col">
-				<div class="pulse-feed-card">
-					<div class="pulse-feed-header">
-						<div class="pulse-live-indicator">
-							<span class="live-dot"></span>
-							<span class="live-text">ECOSYSTEM PULSE</span>
-						</div>
-						<span class="pulse-meta-count">Recent Public Pushes</span>
-					</div>
-
-					<div class="pulse-stream" data-activity-latest>Loading latest public commits…</div>
-				</div>
-
 				<!-- Quick Resources -->
-				<div class="portal-sidebar-card tw-mt-6">
+				<div class="portal-sidebar-card">
 					<div class="portal-sidebar-header">
 						<span class="portal-sidebar-title">Getting Started</span>
 					</div>
@@ -685,40 +605,6 @@ document.addEventListener('DOMContentLoaded', function() {
 	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
 }
 
-/* Metrics Bar */
-.portal-metrics-bar {
-	display: grid;
-	grid-template-columns: repeat(6, 1fr);
-	gap: 16px;
-	padding: 18px 24px;
-	background: rgba(255, 255, 255, 0.02);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 12px;
-	margin-bottom: 40px;
-	backdrop-filter: blur(8px);
-}
-.portal-metric {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: center;
-	gap: 4px;
-}
-.portal-metric-icon {
-	color: #7b858a;
-	margin-bottom: 2px;
-}
-.portal-metric-num {
-	font-size: 18px;
-	font-weight: 700;
-	color: #ffffff;
-	letter-spacing: -0.02em;
-}
-.portal-metric-label {
-	font-size: 11px;
-	color: #7b858a;
-}
-
 /* OSS Heatmap & Velocity */
 .oss-pulse-section {
 	margin-bottom: 40px;
@@ -750,17 +636,6 @@ document.addEventListener('DOMContentLoaded', function() {
 	font-size: 13px;
 	color: #8b949e;
 	margin: 0;
-}
-.oss-pill-badge {
-	display: inline-flex;
-	align-items: center;
-	font-size: 12px;
-	font-weight: 600;
-	padding: 6px 14px;
-	border-radius: 9999px;
-	background: rgba(16, 185, 129, 0.1);
-	border: 1px solid rgba(16, 185, 129, 0.25);
-	color: #34d399;
 }
 
 /* Contributor Cards with Follow */
@@ -852,95 +727,6 @@ document.addEventListener('DOMContentLoaded', function() {
 	color: #34d399;
 	background: rgba(16, 185, 129, 0.1);
 	border-color: rgba(16, 185, 129, 0.3);
-}
-
-/* Heatmap Card */
-.heatmap-card {
-	background: #080a0c;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 12px;
-	padding: 20px 24px;
-}
-.heatmap-toolbar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 16px;
-	font-size: 12px;
-	color: #8b949e;
-}
-.heatmap-count {
-	font-weight: 700;
-	color: #ffffff;
-}
-.heatmap-legend {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	font-size: 11px;
-}
-.heat-box {
-	display: inline-block;
-	width: 10px;
-	height: 10px;
-	border-radius: 2px;
-}
-.lvl-0 { fill: #161b22; background: #161b22; }
-.lvl-1 { fill: #0e4429; background: #0e4429; }
-.lvl-2 { fill: #006d32; background: #006d32; }
-.lvl-3 { fill: #26a641; background: #26a641; }
-.lvl-4 { fill: #39d353; background: #39d353; }
-.lvl-5 { fill: #56e86b; background: #56e86b; }
-
-.heatmap-scroll-area {
-	overflow-x: auto;
-	padding-bottom: 6px;
-}
-.heat-svg {
-	width: 100%;
-	min-width: 800px;
-	height: auto;
-}
-.heat-month, .heat-day {
-	fill: #7b858a;
-	font-size: 9px;
-	font-family: var(--fonts-regular);
-}
-.heat-cell {
-	shape-rendering: geometricPrecision;
-	transition: opacity 0.1s ease;
-	cursor: pointer;
-}
-.heat-cell:hover {
-	opacity: 0.75;
-}
-.heatmap-footer-note {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-top: 16px;
-	padding-top: 14px;
-	border-top: 1px solid rgba(255, 255, 255, 0.05);
-	font-size: 11px;
-	color: #7b858a;
-	flex-wrap: wrap;
-	gap: 12px;
-}
-.privacy-note {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-.heatmap-stats-pill {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.heatmap-stats-pill strong {
-	color: #f5f6f5;
-}
-.sep {
-	color: rgba(255, 255, 255, 0.2);
 }
 
 /* SLEEK PILL SEARCH BAR (NO SQUARE RECTANGLE) */
@@ -1356,108 +1142,6 @@ document.addEventListener('DOMContentLoaded', function() {
 	background: #ffffff;
 	color: #000000 !important;
 	border-color: #ffffff;
-}
-
-/* Pulse Feed Card */
-.pulse-feed-card {
-	background: #080a0c;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 12px;
-	padding: 18px 20px;
-}
-.pulse-feed-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 16px;
-	padding-bottom: 12px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.pulse-live-indicator {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.live-dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: #10b981;
-	box-shadow: 0 0 8px #10b981;
-	animation: pulse-glow 2s infinite;
-}
-@keyframes pulse-glow {
-	0%, 100% { opacity: 1; transform: scale(1); }
-	50% { opacity: 0.4; transform: scale(0.9); }
-}
-.live-text {
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	color: #f5f6f5;
-}
-.pulse-meta-count {
-	font-size: 11px;
-	color: #7b858a;
-}
-.pulse-stream {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
-}
-.pulse-item {
-	padding-bottom: 12px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-.pulse-item:last-child {
-	padding-bottom: 0;
-	border-bottom: none;
-}
-.pulse-item-top {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin-bottom: 4px;
-	font-size: 12px;
-}
-.pulse-repo {
-	font-weight: 600;
-	color: #60a5fa !important;
-	text-decoration: none !important;
-}
-.pulse-sha {
-	font-family: var(--fonts-mono);
-	font-size: 10px;
-	color: #7b858a !important;
-	background: rgba(255, 255, 255, 0.04);
-	padding: 1px 4px;
-	border-radius: 3px;
-	text-decoration: none !important;
-}
-.pulse-time {
-	font-size: 10px;
-	color: #60676c;
-	margin-left: auto;
-}
-.pulse-msg {
-	font-size: 12px;
-	line-height: 1.4;
-	color: #c9d1d9;
-	margin-bottom: 6px;
-}
-.pulse-author {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 10px;
-}
-.author-tag {
-	color: #8b949e;
-	font-weight: 500;
-}
-.verified-badge {
-	color: #10b981;
-	font-size: 9px;
 }
 
 /* Sidebar Card */

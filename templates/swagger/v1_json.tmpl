@@ -21,37 +21,6 @@
   },
   "basePath": "{{.SwaggerAppSubUrl}}/v1",
   "paths": {
-    "/activity": {
-      "get": {
-        "tags": [
-          "miscellaneous"
-        ],
-        "summary": "Count reachable commits across public non-fork repositories",
-        "operationId": "getPublicActivity",
-        "parameters": [
-          {
-            "enum": [
-              "hanzo",
-              "ecosystem"
-            ],
-            "type": "string",
-            "name": "scope",
-            "in": "query"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Historical public activity",
-            "schema": {
-              "$ref": "#/definitions/PublicActivity"
-            }
-          },
-          "503": {
-            "description": "The initial historical scan is warming"
-          }
-        }
-      }
-    },
     "/admin/actions/jobs": {
       "get": {
         "produces": [
@@ -28704,120 +28673,6 @@
       },
       "x-go-package": "github.com/hanzoai/git/modules/structs"
     },
-    "PublicActivity": {
-      "type": "object",
-      "title": "PublicActivity is historical Git activity, not a count of push notifications.",
-      "properties": {
-        "active": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "x-go-name": "Active"
-        },
-        "active30": {
-          "type": "integer",
-          "format": "int64",
-          "x-go-name": "Active30"
-        },
-        "commits": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "x-go-name": "Commits"
-        },
-        "complete": {
-          "type": "boolean",
-          "x-go-name": "Complete"
-        },
-        "daily": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "x-go-name": "Daily"
-        },
-        "failed": {
-          "type": "integer",
-          "format": "int64",
-          "x-go-name": "Failed"
-        },
-        "from": {
-          "type": "string",
-          "x-go-name": "From"
-        },
-        "latest": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/PublicCommit"
-          },
-          "x-go-name": "Latest"
-        },
-        "orgs": {
-          "type": "integer",
-          "format": "int64",
-          "x-go-name": "Organizations"
-        },
-        "read": {
-          "type": "string",
-          "x-go-name": "Read"
-        },
-        "repos": {
-          "type": "integer",
-          "format": "int64",
-          "x-go-name": "Repositories"
-        },
-        "scope": {
-          "type": "string",
-          "x-go-name": "Scope"
-        },
-        "source": {
-          "type": "string",
-          "x-go-name": "Source"
-        },
-        "stars": {
-          "type": "integer",
-          "format": "int64",
-          "x-go-name": "Stars"
-        },
-        "to": {
-          "type": "string",
-          "x-go-name": "To"
-        }
-      },
-      "x-go-package": "github.com/hanzoai/git/modules/structs"
-    },
-    "PublicCommit": {
-      "type": "object",
-      "title": "PublicCommit is one reachable commit in a public, non-fork repository.",
-      "properties": {
-        "at": {
-          "type": "string",
-          "x-go-name": "At"
-        },
-        "message": {
-          "type": "string",
-          "x-go-name": "Message"
-        },
-        "repo": {
-          "type": "string",
-          "x-go-name": "Repo"
-        },
-        "sha": {
-          "type": "string",
-          "x-go-name": "SHA"
-        },
-        "url": {
-          "type": "string",
-          "x-go-name": "URL"
-        }
-      },
-      "x-go-package": "github.com/hanzoai/git/modules/structs"
-    },
     "PublicKey": {
       "description": "PublicKey publickey is a user key to push code to repository",
       "type": "object",
@@ -31759,12 +31614,6 @@
         "items": {
           "$ref": "#/definitions/Package"
         }
-      }
-    },
-    "PublicActivity": {
-      "description": "Historical public activity.",
-      "schema": {
-        "$ref": "#/definitions/PublicActivity"
       }
     },
     "PublicKey": {
