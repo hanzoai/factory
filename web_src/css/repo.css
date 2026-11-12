@@ -380,7 +380,6 @@ td .commit-summary {
   align-items: center !important;
   font-size: 14px !important;
   padding: 7px 10px !important;
-  border-radius: var(--border-radius-medium) !important;
   flex-shrink: 0;
 }
 
@@ -1439,7 +1438,6 @@ tbody.commit-list {
 #new-dependency-drop-list.ui.selection.dropdown {
   min-width: 0;
   width: 100%;
-  border-radius: var(--border-radius) 0 0 var(--border-radius);
   border-right: 0;
   white-space: nowrap;
 }

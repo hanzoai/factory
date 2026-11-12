@@ -749,3 +749,14 @@
 .small-menu-items .item.active {
   background: var(--color-active) !important;
 }
+
+/* the open/closed toggles are a group of buttons, so they are a pill too */
+.ui.compact.menu.small-menu-items {
+  border-radius: var(--border-radius-full);
+}
+.ui.compact.menu.small-menu-items > .item:first-child {
+  border-radius: var(--border-radius-full) 0 0 var(--border-radius-full);
+}
+.ui.compact.menu.small-menu-items > .item:last-child {
+  border-radius: 0 var(--border-radius-full) var(--border-radius-full) 0;
+}

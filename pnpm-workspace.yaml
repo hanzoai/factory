@@ -31,6 +31,7 @@ catalog:
   '@github/markdown-toolbar-element': '^2.2.3'
   '@github/paste-markdown': '^1.5.3'
   '@github/text-expander-element': '^2.9.4'
+  '@hanzo/design': '0.5.39'
   '@lezer/highlight': '^1.2.3'
   '@mcaptcha/vanilla-glue': '^0.1.0-alpha-3'
   '@mermaid-js/layout-elk': '^0.2.3'

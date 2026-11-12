@@ -36,7 +36,7 @@
   min-height: 36px;
   min-width: 36px;
   padding: 3px 13px;
-  border-radius: 4px;
+  border-radius: var(--border-radius-full);
 }
 
 #navbar .item.active {
@@ -62,7 +62,7 @@
   align-items: center;
   height: 32px;
   padding: 0 16px;
-  border-radius: 9999px;
+  border-radius: var(--border-radius-full);
   border: 1px solid var(--color-secondary-dark-2);
   background: var(--color-nav-hover-bg);
   color: var(--color-nav-text);
@@ -113,6 +113,7 @@
   #navbar > .navbar-list > .item {
     min-height: 44px;
     padding: 0 12px;
+    border-radius: var(--border-radius); /* rows of one stack, an unfolded menu among them, so not pills */
   }
   /* a dropdown in the open menu unfolds in place, as more rows of the same stack */
   #navbar > .navbar-list > .item.ui.dropdown {

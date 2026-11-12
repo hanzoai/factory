@@ -2,6 +2,7 @@
    is: one column, a card holding the providers and the address, ink on paper in
    the estate's one hue. Colours are the theme's tokens, so light and dark are the
    theme's to choose. */
+@import "@hanzo/design/tokens/radius.css";
 @import "./font.css";
 
 [hidden] {
@@ -145,7 +146,7 @@
   gap: 12px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--background);
   color: var(--foreground);
   font: inherit;
@@ -273,7 +274,7 @@
 .login-submit {
   height: 46px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--primary);
   color: var(--color-primary-contrast);
   font: inherit;

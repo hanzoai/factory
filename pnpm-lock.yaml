@@ -69,6 +69,9 @@ catalogs:
     '@github/text-expander-element':
       specifier: ^2.9.4
       version: 2.9.4
+    '@hanzo/design':
+      specifier: 0.5.39
+      version: 0.5.39
     '@lezer/highlight':
       specifier: ^1.2.3
       version: 1.2.3
@@ -489,6 +492,9 @@ importers:
       '@github/text-expander-element':
         specifier: 'catalog:'
         version: 2.9.4
+      '@hanzo/design':
+        specifier: 'catalog:'
+        version: 0.5.39
       '@lezer/highlight':
         specifier: 'catalog:'
         version: 1.2.3
@@ -1237,6 +1243,10 @@ packages:
 
   '@github/text-expander-element@2.9.4':
     resolution: {integrity: sha512-+zxSlek2r0NrbFmRfymVtYhES9YU033acc/mouXUkN2bs8DaYScPucvBhwg/5d0hsEb2rIykKnkA/2xxWSqCTw==}
+
+  '@hanzo/design@0.5.39':
+    resolution: {integrity: sha512-xuwm76nw7xahucWwWNM+qlW2VJoVfM8PQpyhO4p0eK81uzdLQIbzjAGq0k9CJ6+L4KGazd6bKCYfthSRsWA1ow==}
+    hasBin: true
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -5706,6 +5716,8 @@ snapshots:
     dependencies:
       '@github/combobox-nav': 2.3.1
       dom-input-range: 2.0.1
+
+  '@hanzo/design@0.5.39': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

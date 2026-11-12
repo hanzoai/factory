@@ -25,6 +25,7 @@
     "@github/markdown-toolbar-element": "catalog:",
     "@github/paste-markdown": "catalog:",
     "@github/text-expander-element": "catalog:",
+    "@hanzo/design": "catalog:",
     "@lezer/highlight": "catalog:",
     "@mcaptcha/vanilla-glue": "catalog:",
     "@mermaid-js/layout-elk": "catalog:",

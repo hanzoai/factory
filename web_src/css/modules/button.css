@@ -11,7 +11,7 @@
   text-align: center;
   text-decoration: none;
   line-height: 1;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-full);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   justify-content: center;
@@ -68,6 +68,7 @@
   display: flex;
   align-items: center;
   margin: 0 0 0 -1px !important;
+  padding-inline: 8px 11px; /* the count clears the pill's round end */
   font-size: 1em;
   border-color: var(--color-light-border);
   border-top-left-radius: 0;
@@ -163,12 +164,12 @@
 
 .ui.basic.buttons .button,
 .ui.basic.button {
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-full);
   background: none;
 }
 .ui.basic.buttons {
   border: 1px solid var(--color-secondary);
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-full);
 }
 .ui.basic.buttons .button {
   border-radius: 0;
@@ -369,12 +370,12 @@ It needs some tricks to tweak the left/right borders with active state */
 .ui.buttons .button:first-child {
   border-left: none;
   margin-left: 0;
-  border-top-left-radius: var(--border-radius);
-  border-bottom-left-radius: var(--border-radius);
+  border-top-left-radius: var(--border-radius-full);
+  border-bottom-left-radius: var(--border-radius-full);
 }
 .ui.buttons .button:last-child {
-  border-top-right-radius: var(--border-radius);
-  border-bottom-right-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius-full);
+  border-bottom-right-radius: var(--border-radius-full);
 }
 
 .ui.buttons .button:hover {

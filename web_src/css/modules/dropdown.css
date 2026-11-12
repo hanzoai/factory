@@ -185,7 +185,7 @@ select.ui.dropdown {
   color: var(--color-input-text);
   box-shadow: none;
   border: 1px solid var(--color-input-border);
-  border-radius: 0.28571429rem;
+  border-radius: var(--border-radius-full);
 }
 
 .ui.selection.dropdown.visible,
@@ -279,6 +279,12 @@ select.ui.dropdown {
   box-shadow: 0 6px 18px var(--color-shadow);
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
+}
+
+/* open, the pill's top takes the corners of the menu it meets; :where leaves an action input's joins in charge */
+.ui.selection.dropdown:where(.active) {
+  border-top-left-radius: 0.28571429rem;
+  border-top-right-radius: 0.28571429rem;
 }
 
 .ui.selection.active.dropdown .menu {
@@ -434,6 +440,7 @@ select.ui.dropdown {
 
 .ui.ui.multiple.dropdown {
   padding: 0.22619048em 3.2em 0.22619048em 0.35714286em;
+  border-radius: 0.28571429rem; /* its labels wrap onto more lines, so it keeps the box */
 }
 
 .ui.multiple.dropdown .menu {

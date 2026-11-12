@@ -1,3 +1,6 @@
+/* @hanzo/design's radius scale: the tokens @hanzo/ui and hanzo.app round with */
+@import "@hanzo/design/tokens/radius.css";
+
 @import "./modules/normalize.css";
 @import "./modules/animations.css";
 
