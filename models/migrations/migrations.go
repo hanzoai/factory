@@ -422,6 +422,7 @@ func prepareMigrationTasks() []*migration {
 		newMigration(343, "Rename gitea-* built-in themes to hanzo-*", v1_27.RenameBuiltinThemes),
 		newMigration(344, "Add Drops column to ActionRunJob", v1_27.AddDropsToActionRunJob),
 		newMigration(345, "Make push mirror last_update NOT NULL DEFAULT 0", v1_27.MakePushMirrorLastUpdateNotNull),
+		newMigration(346, "Delete login sources, which Hanzo IAM replaced", v1_27.DropLoginSources),
 	}
 	return preparedMigrations
 }
