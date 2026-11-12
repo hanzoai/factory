@@ -56,12 +56,6 @@
   padding: 3px 8px;
 }
 
-#navbar-logo .wordmark {
-  display: block;
-  height: 22px;
-  width: auto;
-}
-
 .navbar-signin {
   flex: 0 0 auto;
   display: inline-flex;
@@ -90,9 +84,6 @@
   }
   #navbar #navbar-logo {
     margin-right: auto;
-  }
-  #navbar-logo .wordmark {
-    height: 20px;
   }
   #navbar #navbar-expand-toggle {
     min-width: 44px;
@@ -195,6 +186,14 @@
 
 .secondary-nav {
   background: var(--color-secondary-nav-bg) !important; /* important because of .ui.secondary.menu */
+}
+
+/* the repository header and its tabs span the page, on the gutters the content below them keeps */
+.secondary-nav .ui.container {
+  width: auto;
+  max-width: none;
+  margin-left: var(--page-margin-x);
+  margin-right: var(--page-margin-x);
 }
 
 .issue-navbar {

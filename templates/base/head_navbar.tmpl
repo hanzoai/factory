@@ -1,11 +1,7 @@
 <nav id="navbar" aria-label="{{ctx.Locale.Tr "aria.navbar"}}">
-	{{/* The landing page carries the name; every other page carries the mark alone. */}}
+	{{/* The Hanzo mark alone, on every page. */}}
 	<a class="item" id="navbar-logo" href="{{AppSubUrl}}/" aria-label="Hanzo Forge">
-		{{if .PageIsHome}}
-			{{template "base/wordmark"}}
-		{{else}}
-			<img width="28" height="28" src="{{AssetUrlPrefix}}/img/logo.svg" alt="" aria-hidden="true">
-		{{end}}
+		<img width="28" height="28" src="{{AssetUrlPrefix}}/img/logo.svg" alt="" aria-hidden="true">
 	</a>
 
 	<div class="navbar-list navbar-left" id="navbar-list-left">
