@@ -3,19 +3,16 @@
 
 package auth
 
-// The sign-in page and its callback. IAM signs the person in; this file opens the
-// attempt, draws the form IAM's methods allow, and turns IAM's code into this
-// instance's session (services/auth/login.go is the protocol).
+// The sign-in and its callback. Hanzo IAM signs the person in: this file sends the
+// browser to IAM's authorize page with an attempt it opened, and turns IAM's code
+// into this instance's session (services/auth/login.go is the protocol).
 //
-//   GET  /user/login                   the page: the form, on this origin
-//   POST /user/login                   an attempt for the page's own call to IAM
-//   GET  /user/oauth2/hanzo            the same attempt through IAM's authorize
-//                                      page: a social provider, a second factor,
-//                                      a browser without script
-//   GET  /user/oauth2/hanzo/callback   every attempt ends here, either way
+//   GET  /user/login                   straight to IAM; a page with one button only
+//                                      when a sign-in failed or after a sign-out
+//   GET  /user/oauth2/hanzo            the same attempt, as a link
+//   GET  /user/oauth2/hanzo/callback   every attempt ends here
 
 import (
-	"cmp"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -48,98 +45,41 @@ const keyAttempts = "iam.attempts"
 // oldest goes first.
 const keep = 4
 
-// ranked is the order providers are offered in, as on hanzo.ai: Google, Apple,
-// GitHub, then any other.
-var ranked = []string{"google", "apple", "github"}
-
-// icons are the marks drawn beside a provider of a known kind.
-var icons = map[string]string{"google": "hanzo-google", "github": "octicon-mark-github"}
-
-// option is a social provider as the page draws it.
-type option struct {
-	auth_service.Provider
-	Icon string
-	Href string
-}
-
-// SignIn draws the sign-in: the methods IAM offers this application, on this page.
+// SignIn sends the browser to Hanzo IAM. It draws a page, with one button, only
+// when a sign-in ended without a session (the reason is in the flash) or the person
+// just signed out: sending them back at once would sign them in again.
 func SignIn(ctx *context.Context) {
 	to := destination(ctx, ctx.FormString("redirect_to"), middleware.GetRedirectToCookie(ctx.Req))
-	m := auth_service.SignInMethods(ctx)
 	flash, _ := ctx.Data["Flash"].(*middleware.Flash)
 	failed := flash != nil && flash.ErrorMsg != ""
-
-	ctx.Data["Title"] = ctx.Tr("auth.login.title")
-	ctx.Data["Failed"] = failed
-	ctx.Data["To"] = to
-	ctx.Data["Ready"] = auth_service.Configured()
-	ctx.Data["Methods"] = m
-	ctx.Data["Providers"] = providers(m, to)
-	ctx.Data["SignUp"] = setting.IAM.SignUp
-	ctx.Data["Issuer"] = host(setting.IAM.Issuer)
-	ctx.Data["Fallback"] = authorizePath(url.Values{"redirect_to": {to}})
-	ctx.Data["Config"] = map[string]any{
-		"begin":        setting.AppSubURL + "/user/login",
-		"fallback":     setting.AppSubURL + "/user/oauth2/hanzo",
-		"to":           to,
-		"client":       setting.IAM.ClientID,
-		"organization": setting.IAMOrganization(),
-		"redirect":     auth_service.RedirectURI(),
-		"scope":        auth_service.Scope,
-		"password":     m.Password,
-		"code":         m.Code,
-		"passkey":      m.WebAuthn,
-		// A returning person is recognised with nothing typed, once per tab, and not
-		// on the page a sign-out or a failed sign-in lands on.
-		"resume": auth_service.Configured() && !failed && ctx.FormString("from") != "logout",
-		"text":   messages(ctx),
+	if auth_service.Configured() && !failed && ctx.FormString("from") != "logout" {
+		middleware.DeleteRedirectToCookie(ctx.Resp)
+		authorize(ctx, to)
+		return
 	}
+	ctx.Data["Title"] = ctx.Tr("auth.login.title")
+	ctx.Data["Ready"] = auth_service.Configured()
+	ctx.Data["Href"] = authorizePath(url.Values{"redirect_to": {to}})
 	middleware.DeleteRedirectToCookie(ctx.Resp)
-	policy(ctx)
 	ctx.HTML(http.StatusOK, tplSignIn)
 }
 
-// Begin opens an attempt for the page's own call to IAM and answers what IAM
-// needs of it. The verifier stays here.
-func Begin(ctx *context.Context) {
-	if !auth_service.Configured() {
-		ctx.JSON(http.StatusServiceUnavailable, map[string]string{"error": "unconfigured"})
-		return
-	}
-	a, err := open(ctx, destination(ctx, ctx.FormString("redirect_to")))
-	if err != nil {
-		ctx.ServerError("open sign-in", err)
-		return
-	}
-	ctx.JSON(http.StatusOK, map[string]string{"state": a.State, "challenge": a.Challenge(), "nonce": a.Nonce})
+// Authorize sends the browser to IAM's authorize page with a new attempt.
+func Authorize(ctx *context.Context) {
+	authorize(ctx, destination(ctx, ctx.FormString("redirect_to")))
 }
 
-// Authorize sends the browser to IAM's authorize page with a new attempt: for a
-// social provider (`provider`, one IAM offers), or the issuer's own page with the
-// address filled in (`login_hint`).
-func Authorize(ctx *context.Context) {
-	to := destination(ctx, ctx.FormString("redirect_to"))
+func authorize(ctx *context.Context, to string) {
 	if !auth_service.Configured() {
 		fail(ctx, "auth.login.error.unconfigured", to)
 		return
-	}
-	extra := url.Values{}
-	if p := ctx.FormString("provider"); p != "" {
-		if !slices.ContainsFunc(auth_service.SignInMethods(ctx).OAuth, func(o auth_service.Provider) bool { return o.Name == p }) {
-			ctx.NotFound(nil)
-			return
-		}
-		extra.Set("provider", p)
-	}
-	if hint := strings.TrimSpace(ctx.FormString("login_hint")); hint != "" && len(hint) <= 320 {
-		extra.Set("login_hint", hint)
 	}
 	a, err := open(ctx, to)
 	if err != nil {
 		ctx.ServerError("open sign-in", err)
 		return
 	}
-	target, err := auth_service.AuthorizeURL(ctx, a, extra)
+	target, err := auth_service.AuthorizeURL(ctx, a, nil)
 	if err != nil {
 		fail(ctx, "auth.login.error.unavailable", to)
 		return
@@ -353,82 +293,4 @@ func query(q url.Values) string {
 		return ""
 	}
 	return "?" + q.Encode()
-}
-
-// providers are IAM's social providers in the order they are offered, each with its
-// mark and its link through IAM's authorize page.
-func providers(m auth_service.Methods, to string) []option {
-	rank := func(kind string) int {
-		if i := slices.Index(ranked, strings.ToLower(kind)); i >= 0 {
-			return i
-		}
-		return len(ranked)
-	}
-	out := make([]option, 0, len(m.OAuth))
-	for _, p := range m.OAuth {
-		out = append(out, option{
-			Provider: p,
-			Icon:     icons[strings.ToLower(p.Type)],
-			Href:     authorizePath(url.Values{"provider": {p.Name}, "redirect_to": {to}}),
-		})
-	}
-	slices.SortStableFunc(out, func(a, b option) int { return cmp.Compare(rank(a.Type), rank(b.Type)) })
-	return out
-}
-
-// messages are the page script's sentences, in the reader's language.
-func messages(ctx *context.Context) map[string]string {
-	out := map[string]string{}
-	for _, k := range []string{
-		"continue", "busy", "verify", "code_sent", "resent",
-		"error.email", "error.password", "error.code", "error.wrong", "error.locked",
-		"error.bad_code", "error.no_account", "error.unavailable", "error.send",
-		"error.passkey_email", "error.passkey_cancelled", "error.no_passkey",
-	} {
-		out[k] = ctx.Locale.TrString("auth.login." + k)
-	}
-	return out
-}
-
-// policy is the page's Content-Security-Policy. A password is typed here, so the
-// page runs its own script file and nothing inline, talks only to this origin
-// (IAM's calls are answered here by the edge), submits only here or to the issuer,
-// and is never framed.
-func policy(ctx *context.Context) {
-	static := "'self'"
-	if o := origin(setting.StaticURLPrefix); o != "" {
-		static += " " + o
-	}
-	form := "'self'"
-	if o := origin(setting.IAM.Issuer); o != "" {
-		form += " " + o
-	}
-	ctx.Resp.Header().Set("Content-Security-Policy", strings.Join([]string{
-		"default-src 'none'",
-		"script-src " + static,
-		"style-src " + static,
-		"img-src " + static,
-		"font-src " + static,
-		"connect-src 'self'",
-		"form-action " + form,
-		"frame-ancestors 'none'",
-		"base-uri 'none'",
-	}, "; "))
-}
-
-// origin is scheme://host of an absolute URL, or "".
-func origin(raw string) string {
-	u, err := url.Parse(raw)
-	if err != nil || u.Scheme == "" || u.Host == "" {
-		return ""
-	}
-	return u.Scheme + "://" + u.Host
-}
-
-func host(raw string) string {
-	u, err := url.Parse(raw)
-	if err != nil {
-		return ""
-	}
-	return u.Host
 }

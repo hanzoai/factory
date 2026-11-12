@@ -13,7 +13,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -51,9 +50,8 @@ type grant struct {
 }
 
 type iam struct {
-	url    string
-	key    *rsa.PrivateKey
-	offers map[string]any
+	url string
+	key *rsa.PrivateKey
 
 	mu       sync.Mutex
 	codes    map[string]grant
@@ -64,7 +62,7 @@ func newIAM(t *testing.T) *iam {
 	t.Helper()
 	key, err := rsa.GenerateKey(rand.Reader, 2048)
 	require.NoError(t, err)
-	s := &iam{key: key, codes: map[string]grant{}, offers: map[string]any{"password": true, "oauth": []any{}}}
+	s := &iam{key: key, codes: map[string]grant{}}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]string{
@@ -80,13 +78,6 @@ func newIAM(t *testing.T) *iam {
 			"n": base64.RawURLEncoding.EncodeToString(key.N.Bytes()),
 			"e": base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes()),
 		}}})
-	})
-	mux.HandleFunc("/v1/iam/auth/methods", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Query().Get("clientId") != client {
-			w.WriteHeader(http.StatusBadRequest)
-			return
-		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"status": "ok", "data": s.offers})
 	})
 	mux.HandleFunc("/v1/iam/oauth/token", func(w http.ResponseWriter, r *http.Request) {
 		_ = r.ParseForm()
@@ -156,111 +147,14 @@ func held(t *testing.T, store session.Store) []auth_service.Attempt {
 	return out
 }
 
-func TestSignInDrawsIAMsMethodsAndNoLocalCredential(t *testing.T) {
+func TestSignInGoesStraightToIAM(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
 	s := newIAM(t)
-	s.offers = map[string]any{"password": true, "code": true, "webauthn": false, "oauth": []any{
-		map[string]string{"name": "provider-github", "type": "GitHub"},
-		map[string]string{"name": "provider-google", "type": "Google"},
-	}}
-	signInAt(t, s)
-
-	ctx, resp := page(t, "/user/login?redirect_to=%2Fuser2%2Frepo1", session.NewMockMemStore("sid"))
-	SignIn(ctx)
-	require.Equal(t, http.StatusOK, resp.Code)
-	body := resp.Body.String()
-
-	// The form is the page's own: the address, then IAM's credential, never a forge password form.
-	assert.Contains(t, body, `id="login-form"`)
-	assert.Contains(t, body, `autocomplete="username"`)
-	assert.Contains(t, body, `autocomplete="current-password"`)
-	assert.Contains(t, body, `autocomplete="one-time-code"`)
-	assert.NotContains(t, body, `name="password"`, "a credential is never a form field")
-	assert.NotContains(t, body, `name="user_name"`)
-	assert.NotContains(t, body, `signin-passkey`, "the forge's own passkey is gone")
-	assert.NotContains(t, body, `data-passkey`, "no passkey when IAM offers none")
-	assert.Contains(t, body, `data-mail`, "a code instead, since IAM sends codes")
-	assert.Contains(t, body, `name="redirect_to" value="/user2/repo1"`)
-
-	// Providers come from IAM, Google first, each through IAM's authorize page.
-	google := strings.Index(body, "auth.login.provider:Google<")
-	github := strings.Index(body, "auth.login.provider:GitHub<")
-	require.Positive(t, google)
-	require.Positive(t, github)
-	assert.Less(t, google, github)
-	assert.Contains(t, body, `href="/user/oauth2/hanzo?provider=provider-google&amp;redirect_to=%2Fuser2%2Frepo1"`)
-
-	csp := resp.Header().Get("Content-Security-Policy")
-	assert.Contains(t, csp, "connect-src 'self'")
-	assert.Contains(t, csp, "frame-ancestors 'none'")
-	assert.Contains(t, csp, "form-action 'self' "+s.url)
-	assert.NotContains(t, csp, "unsafe-inline")
-}
-
-func TestSignInOffersAPasskeyOnlyWhenIAMDoes(t *testing.T) {
-	require.NoError(t, unittest.PrepareTestDatabase())
-	s := newIAM(t)
-	s.offers = map[string]any{"password": true, "webauthn": true, "oauth": []any{}}
-	signInAt(t, s)
-
-	ctx, resp := page(t, "/user/login", session.NewMockMemStore("sid"))
-	SignIn(ctx)
-	assert.Contains(t, resp.Body.String(), `data-passkey`)
-	assert.NotContains(t, resp.Body.String(), `data-mail`, "no code instead when IAM sends none")
-}
-
-func TestSignInWithoutAClientSaysSo(t *testing.T) {
-	require.NoError(t, unittest.PrepareTestDatabase())
-	t.Cleanup(test.MockVariableValue(&setting.IAM.Issuer, ""))
-	t.Cleanup(test.MockVariableValue(&setting.IAM.ClientID, ""))
-
-	ctx, resp := page(t, "/user/login", session.NewMockMemStore("sid"))
-	SignIn(ctx)
-	body := resp.Body.String()
-	assert.Contains(t, body, "auth.login.error.unconfigured")
-	assert.NotContains(t, body, `id="login-form"`)
-	assert.NotContains(t, body, `login.ts`, "no script for a form that is not there")
-}
-
-func TestBeginOpensAnAttemptThisSessionHolds(t *testing.T) {
-	require.NoError(t, unittest.PrepareTestDatabase())
-	signInAt(t, newIAM(t))
-	store := session.NewMockMemStore("sid")
-
-	ctx, resp := page(t, "POST /user/login?redirect_to=%2Fuser2%2Frepo1", store)
-	Begin(ctx)
-	require.Equal(t, http.StatusOK, resp.Code)
-	var out map[string]string
-	require.NoError(t, json.Unmarshal(resp.Body.Bytes(), &out))
-
-	open := held(t, store)
-	require.Len(t, open, 1)
-	a := open[0]
-	assert.Equal(t, a.State, out["state"])
-	assert.Equal(t, a.Challenge(), out["challenge"])
-	assert.Equal(t, a.Nonce, out["nonce"])
-	assert.NotContains(t, resp.Body.String(), a.Verifier, "the verifier never leaves the server")
-	assert.Equal(t, "/user2/repo1", a.To)
-
-	// A destination off this site is dropped, and the session holds a few attempts at most.
-	for range keep + 2 {
-		ctx, _ = page(t, "POST /user/login?redirect_to=https%3A%2F%2Fevil.example%2F", store)
-		Begin(ctx)
-	}
-	open = held(t, store)
-	assert.Len(t, open, keep)
-	assert.Empty(t, open[keep-1].To)
-}
-
-func TestAuthorizeSendsTheAttemptToIAM(t *testing.T) {
-	require.NoError(t, unittest.PrepareTestDatabase())
-	s := newIAM(t)
-	s.offers = map[string]any{"password": true, "oauth": []any{map[string]string{"name": "provider-github", "type": "GitHub"}}}
 	signInAt(t, s)
 	store := session.NewMockMemStore("sid")
 
-	ctx, resp := page(t, "/user/oauth2/hanzo?provider=provider-github&redirect_to=%2Fexplore", store)
-	Authorize(ctx)
+	ctx, resp := page(t, "/user/login?redirect_to=%2Fuser2%2Frepo1", store)
+	SignIn(ctx)
 	require.Equal(t, http.StatusSeeOther, resp.Code)
 	to, err := url.Parse(resp.Header().Get("Location"))
 	require.NoError(t, err)
@@ -275,21 +169,55 @@ func TestAuthorizeSendsTheAttemptToIAM(t *testing.T) {
 	assert.Equal(t, a.Nonce, q.Get("nonce"))
 	assert.Equal(t, a.Challenge(), q.Get("code_challenge"))
 	assert.Equal(t, "S256", q.Get("code_challenge_method"))
-	assert.Equal(t, "provider-github", q.Get("provider"))
-	assert.Equal(t, "/explore", a.To)
+	assert.Empty(t, q.Get("provider"), "Hanzo is the only provider")
+	assert.Equal(t, "/user2/repo1", a.To)
 
-	// A provider IAM does not offer is not passed on.
-	ctx, resp = page(t, "/user/oauth2/hanzo?provider=provider-evil", store)
-	Authorize(ctx)
-	assert.Equal(t, http.StatusNotFound, resp.Code)
+	// A destination off this site is dropped, and the session holds a few attempts at most.
+	for range keep + 2 {
+		ctx, _ = page(t, "/user/login?redirect_to=https%3A%2F%2Fevil.example%2F", store)
+		SignIn(ctx)
+	}
+	open := held(t, store)
+	assert.Len(t, open, keep)
+	assert.Empty(t, open[keep-1].To)
+}
+
+func TestSignInAfterASignOutDrawsOneButton(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	signInAt(t, newIAM(t))
+	store := session.NewMockMemStore("sid")
+
+	ctx, resp := page(t, "/user/login?from=logout", store)
+	SignIn(ctx)
+	require.Equal(t, http.StatusOK, resp.Code)
+	body := resp.Body.String()
+	assert.Contains(t, body, "auth.login.submit")
+	assert.Contains(t, body, `href="/user/oauth2/hanzo"`)
+	assert.Empty(t, held(t, store), "no attempt is opened for a page nobody followed")
+	for _, gone := range []string{"<form", "<input", `type="password"`, "<script", "signup", "provider"} {
+		assert.NotContains(t, body, gone, "no form, credential field or second way in")
+	}
+}
+
+func TestSignInWithoutAClientSaysSo(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	t.Cleanup(test.MockVariableValue(&setting.IAM.Issuer, ""))
+	t.Cleanup(test.MockVariableValue(&setting.IAM.ClientID, ""))
+
+	ctx, resp := page(t, "/user/login", session.NewMockMemStore("sid"))
+	SignIn(ctx)
+	require.Equal(t, http.StatusOK, resp.Code)
+	body := resp.Body.String()
+	assert.Contains(t, body, "auth.login.error.unconfigured")
+	assert.NotContains(t, body, "auth.login.submit")
 }
 
 // sessionOf opens an attempt the way the page does and returns it with its session.
 func sessionOf(t *testing.T, to string) (session.Store, auth_service.Attempt) {
 	t.Helper()
 	store := session.NewMockMemStore("sid")
-	ctx, _ := page(t, "POST /user/login?redirect_to="+url.QueryEscape(to), store)
-	Begin(ctx)
+	ctx, _ := page(t, "/user/oauth2/hanzo?redirect_to="+url.QueryEscape(to), store)
+	Authorize(ctx)
 	return store, held(t, store)[0]
 }
 

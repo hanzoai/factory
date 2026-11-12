@@ -1,13 +1,7 @@
-/* The sign-in page (templates/user/auth/signin.tmpl), drawn as hanzo.ai's /login
-   is: one column, a card holding the providers and the address, ink on paper in
-   the estate's one hue. Colours are the theme's tokens, so light and dark are the
+/* The sign-in page (templates/user/auth/signin.tmpl): one column and one card, ink on paper in the estate's one hue. Colours are the theme's tokens, so light and dark are the
    theme's to choose. */
 @import "@hanzo/design/tokens/radius.css";
 @import "./font.css";
-
-[hidden] {
-  display: none !important;
-}
 
 .login {
   margin: 0;
@@ -116,148 +110,6 @@
   }
 }
 
-.login-providers,
-.login-form,
-.login-field {
-  display: flex;
-  flex-direction: column;
-}
-
-.login-providers {
-  gap: 12px;
-}
-
-.login-form {
-  gap: 16px;
-  margin: 0;
-}
-
-.login-field {
-  gap: 8px;
-}
-
-.login-provider,
-.login-passkey {
-  box-sizing: border-box;
-  min-height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 0 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  background: var(--background);
-  color: var(--foreground);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-
-.login-provider:hover,
-.login-passkey:hover {
-  border-color: var(--border-strong);
-  background: var(--muted);
-}
-
-.login-or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--muted-foreground);
-}
-
-.login-or::before,
-.login-or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.login-field label {
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.login-field input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--muted);
-  color: var(--foreground);
-  font: inherit;
-  font-size: 15px;
-}
-
-.login-field input::placeholder {
-  color: var(--muted-foreground);
-}
-
-.login-field input:focus {
-  outline: none;
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
-}
-
-.login-field input[aria-invalid="true"] {
-  border-color: var(--foreground);
-}
-
-.login-field input[autocomplete="one-time-code"] {
-  text-align: center;
-  letter-spacing: 0.2em;
-}
-
-.login-who {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-.login-back {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: -10px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--foreground);
-  cursor: pointer;
-}
-
-.login-back:hover {
-  background: var(--muted);
-}
-
-.login-address {
-  overflow: hidden;
-  font-size: 14px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.login-note,
-.login-status {
-  margin: 0;
-  font-size: 14px;
-  text-align: center;
-  color: var(--muted-foreground);
-}
-
 .login-error {
   margin: 0;
   font-size: 14px;
@@ -266,12 +118,11 @@
   color: var(--foreground);
 }
 
-.login-error:empty,
-.login-status:empty {
-  display: none;
-}
-
 .login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   height: 46px;
   border: 0;
   border-radius: var(--radius-full);
@@ -287,55 +138,4 @@
 
 .login-submit:hover {
   opacity: 0.92;
-}
-
-.login-submit:disabled,
-.login-passkey:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.login-other {
-  align-self: center;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: none;
-  color: var(--muted-foreground);
-  font: inherit;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.login-other:hover {
-  color: var(--foreground);
-}
-
-.login-switch {
-  margin: 24px 0 0;
-}
-
-.login-switch a,
-.login-fallback a {
-  text-decoration: none;
-}
-
-.login-switch a:hover,
-.login-fallback a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.login-fallback {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--muted-foreground);
-}
-
-.login .svg {
-  flex: none;
-  fill: currentcolor;
-  vertical-align: middle;
 }

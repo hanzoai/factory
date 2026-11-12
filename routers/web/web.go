@@ -637,12 +637,11 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 		})
 	}, reqSignIn, user_setting.SettingsCtxData)
 
-	// Sign-in is Hanzo IAM's: the page, its attempt, IAM's authorize page, and the
+	// Sign-in is Hanzo IAM's: the way to its authorize page, and the
 	// callback IAM returns every attempt to (routers/web/auth/login.go).
 	reqSignOut := verifyAuthWithOptions(&common.VerifyOptions{SignOutRequired: true})
 	m.Group("/user", func() {
 		m.Get("/login", reqSignOut, auth.SignIn)
-		m.Post("/login", verifyAuthWithOptions(&common.VerifyOptions{}), auth.Begin)
 		m.Get("/oauth2/hanzo", reqSignOut, auth.Authorize)
 		m.Get("/oauth2/hanzo/callback", auth.Callback)
 		m.Get("/avatar/{username}/{size}", user.AvatarByUsernameSize)

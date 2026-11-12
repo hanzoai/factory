@@ -15,15 +15,8 @@ package auth
 // secret and verifier, then reads the subject off it. No password is seen, kept or
 // checked here, and no credential is minted.
 //
-// The browser obtains the code one of two ways, and both end at the same callback
-// with the same Attempt:
-//
-//   - EMBEDDED, the ordinary way: the sign-in page posts the credential to IAM's
-//     own /v1/iam/login, answered on this origin by the edge (as hanzo.ai's are),
-//     with the Attempt's state and S256 challenge. IAM answers with the code.
-//   - REDIRECTED, the fallback: AuthorizeURL sends the browser to IAM's authorize
-//     endpoint, for what cannot be typed here — a social provider's own page, a
-//     second factor, a browser without script.
+// The browser obtains the code at IAM's authorize endpoint (AuthorizeURL), and
+// returns to the callback with it and the Attempt's state.
 
 import (
 	"context"
@@ -36,9 +29,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/hanzoai/git/modules/log"
@@ -201,95 +192,4 @@ func payload(token string) (*Identity, error) {
 	}
 	var id Identity
 	return &id, json.Unmarshal(raw, &id)
-}
-
-// Methods is how IAM lets a person into this application, as
-// /v1/iam/auth/methods states it.
-type Methods struct {
-	Password bool       `json:"password"`
-	Code     bool       `json:"code"`
-	WebAuthn bool       `json:"webauthn"`
-	OAuth    []Provider `json:"oauth"`
-}
-
-// Provider is a social provider IAM runs for this application: the name its
-// authorize endpoint takes as `provider`, and its kind (Google, GitHub).
-type Provider struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
-}
-
-// first is what is offered while IAM has not answered: the password, which every
-// IAM application can be asked for.
-var first = Methods{Password: true}
-
-// methodsTTL is how long IAM's answer is drawn from when IAM does not say. A
-// method switched on or off in IAM reaches the page within it.
-const methodsTTL = time.Minute
-
-var methods struct {
-	sync.Mutex
-	asked string // the issuer and client the answer is for
-	until time.Time
-	got   Methods
-}
-
-// SignInMethods is IAM's answer for this application, kept as long as IAM's
-// Cache-Control says and a minute when it says nothing. A failed read is kept as
-// briefly, and answers first.
-func SignInMethods(ctx context.Context) Methods {
-	methods.Lock()
-	defer methods.Unlock()
-	asked := setting.IAM.Issuer + " " + setting.IAM.ClientID
-	if methods.asked == asked && time.Now().Before(methods.until) {
-		return methods.got
-	}
-	methods.asked, methods.until, methods.got = asked, time.Now().Add(methodsTTL), first
-	if setting.IAM.Issuer == "" || setting.IAM.ClientID == "" {
-		return first
-	}
-	c, cancel := context.WithTimeout(ctx, 3*time.Second)
-	defer cancel()
-	addr := setting.IAM.Issuer + "/v1/iam/auth/methods?clientId=" + url.QueryEscape(setting.IAM.ClientID)
-	req, err := http.NewRequestWithContext(c, http.MethodGet, addr, nil)
-	if err != nil {
-		return first
-	}
-	req.Header.Set("Accept", "application/json")
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		log.Warn("IAM sign-in methods unreachable: %v", err)
-		return first
-	}
-	defer func() { _ = resp.Body.Close() }()
-	var out struct {
-		Status string  `json:"status"`
-		Data   Methods `json:"data"`
-	}
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
-	if err := json.Unmarshal(body, &out); err != nil || resp.StatusCode != http.StatusOK || out.Status != "ok" {
-		log.Warn("IAM sign-in methods: status %d", resp.StatusCode)
-		return first
-	}
-	methods.until = time.Now().Add(fresh(resp.Header.Get("Cache-Control")))
-	methods.got = out.Data
-	return methods.got
-}
-
-// fresh is how long a response may be reused, as its Cache-Control states it
-// (RFC 9111 §5.2.2): not at all under no-store or no-cache, max-age seconds when
-// given, and methodsTTL when it says nothing.
-func fresh(cc string) time.Duration {
-	for _, d := range strings.Split(cc, ",") {
-		k, v, _ := strings.Cut(strings.TrimSpace(strings.ToLower(d)), "=")
-		switch k {
-		case "no-store", "no-cache":
-			return 0
-		case "max-age":
-			if n, err := strconv.Atoi(v); err == nil && n >= 0 {
-				return time.Duration(n) * time.Second
-			}
-		}
-	}
-	return methodsTTL
 }

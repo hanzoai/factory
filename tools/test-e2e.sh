@@ -90,7 +90,7 @@ fi
 WORK_DIR=$(mktemp -d)
 
 # Find random free ports: the forge, the IAM stub, and the edge in front of the
-# forge that answers IAM's credential paths on its origin (tests/e2e/iam.ts).
+# forge (tests/e2e/iam.ts).
 FREE_PORT=$(free_port)
 IAM_PORT=$(free_port)
 EDGE_PORT=$(free_port)
