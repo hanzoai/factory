@@ -4,7 +4,10 @@ images:
   - name: git
     context: .
     dockerfile: Dockerfile
-    repo: oci.hanzo.ai/hanzoai/git
+    # Publish to ghcr.io. oci.hanzo.ai is a pull-through cache of ghcr.io and
+    # refuses every push with 405; the fleet pulls this image back as
+    # oci.hanzo.ai/hanzoai/git.
+    repo: ghcr.io/hanzoai/git
     platforms: [linux/amd64, linux/arm64]
     args:
       GIT_VERSION: ${VERSION}
