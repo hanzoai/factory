@@ -1,0 +1,467 @@
+initContainers:
+  - command:
+      - /bin/sh
+      - -ec
+      - |
+        # The rootful image starts this init as root, and the Hanzo Git binary
+        # refuses root (mustNotRunAsRoot). The App CRD cannot model a
+        # securityContext, so drop to the image's git user via su-exec here
+        # — same mechanism the image's own s6 entrypoint uses. chown first:
+        # a FRESH DO volume is root-owned and fsGroup covers group only. Guard it:
+        # /data is 178GB of git objects, and an unconditional recursive chown
+        # re-walked every one of them on every boot — minutes of downtime per
+        # restart, on the one path that IS git.hanzo.ai being up.
+        [ $(stat -c %u /data) = $(id -u git) ] || chown -R git:git /data
+        # Our server binary is gitd. It must stay in lockstep with image.tag
+        # above: a tag predating the /app/git/gitd rename has no binary here,
+        # and at replicas 1 + strategy Recreate an init that cannot exec IS
+        # git.hanzo.ai being down. Failing loudly on the one true path beats
+        # silently booting some other binary.
+        gitd() { su-exec git:git /app/git/gitd "$@"; }
+        # First boot on a fresh volume: the admin CLI hard-requires an
+        # app.ini (MustInstalled) but only the SERVER creates one — and this
+        # init runs first. Seed the minimal config the CLI needs (db path +
+        # install lock); the image entrypoint merges the full GIT__* env
+        # config into this same file on every server start.
+        CONF=/data/git/conf/app.ini
+        if [ ! -f "$CONF" ]; then
+          mkdir -p /data/git/conf
+          printf '[database]\nDB_TYPE = sqlite3\nPATH = /data/git/git.db\n\n[security]\nINSTALL_LOCK = true\n' > "$CONF"
+          chown -R git:git /data/git
+        fi
+        # A fresh DB has no schema and the admin CLI does not migrate.
+        # `gitd migrate` creates/updates the schema — idempotent, and the
+        # same migrations the server would run on boot.
+        gitd migrate
+        SRC=hanzo
+        # OIDC stays HIDDEN until the real IAM client secret is seeded: on the
+        # PENDING- placeholder, delete any existing source and skip — no
+        # broken hanzo.id button on the sign-in page. (User-gated seed.)
+        case "$GIT_OIDC_CLIENT_SECRET" in PENDING-*)
+          id=$(gitd admin auth list | awk -v n="$SRC" 'NR>1 && $2==n {print $1; exit}')
+          if [ -n "$id" ]; then gitd admin auth delete --id "$id" && echo "oauth-sync: OIDC source removed (placeholder secret)"; fi
+          exit 0
+        ;; esac
+        id=$(gitd admin auth list | awk -v n="$SRC" 'NR>1 && $2==n {print $1; exit}')
+        set -- \
+          --provider openidConnect \
+          --key "$OIDC_KEY" \
+          --secret "$GIT_OIDC_CLIENT_SECRET" \
+          --auto-discover-url https://hanzo.id/.well-known/openid-configuration \
+          --scopes "openid profile email" \
+          --skip-local-2fa \
+          --group-claim-name groups \
+          --admin-group admin \
+          --group-team-map "$(cat /etc/hanzo-git/group-team-map.json)" \
+          --group-team-map-removal
+        if [ -n "$id" ]; then
+          gitd admin auth update-oauth --id "$id" "$@"
+          echo "oauth-sync: updated OIDC source '$SRC' (id=$id)"
+        else
+          gitd admin auth add-oauth --name "$SRC" "$@"
+          echo "oauth-sync: added OIDC source '$SRC'"
+        fi
+        # git.hanzo.ai is a HANZO surface, so hanzo.id is the only identity on it.
+        # A second provider had been added by hand (lux, 0 linked users) and sat on
+        # the sign-in page of a Hanzo forge — the white-label rule broken in the one
+        # place every engineer looks. The sync OWNS the source list: anything that is
+        # not $SRC is removed here, so the page cannot drift from this file again.
+        gitd admin auth list | while read -r oid oname orest; do
+          case "$oid" in ID|"") continue;; esac
+          if [ "$oname" != "$SRC" ]; then
+            gitd admin auth delete --id "$oid"
+            echo "oauth-sync: removed foreign source $oname (id=$oid)"
+          fi
+        done
+
+        # Seed creator profiles so https://forge.hanzo.ai/<username> resolves to their accounts.
+        seed_creator() {
+          u="$1"; e="$2"; f="$3"; is_adm="$4"
+          if ! gitd admin user list | awk '{print $2}' | grep -qi "^${u}$"; then
+            echo "creator-seed: creating user $u..."
+            adm_flag=""
+            [ "$is_adm" = "true" ] && adm_flag="--admin"
+            gitd admin user create --username "$u" --email "$e" --fullname "$f" --random-password --must-change-password=false $adm_flag || \
+            gitd admin user create --username "$u" --email "${u}@hanzo.ai" --fullname "$f" --random-password --must-change-password=false $adm_flag || true
+          else
+            echo "creator-seed: user $u already exists"
+          fi
+        }
+        seed_creator zeekay z@zeekay.io "Zach Kelling" true
+        seed_creator zooqueen zooqueen@hanzo.ai "Antje Worring" false
+        seed_creator Darkhorse7stars darkhorse7stars@hanzo.ai "Darkhorse 7 Stars" false
+        seed_creator alexandreayedzi alexandre@hanzo.ai "Alexandre Ayedzi" false
+
+        # Mint admin token for organization seeder sidecar
+        TOKEN=$(gitd admin user generate-access-token --username zeekay --token-name "seeder-$(date +%s)" --scopes all --raw 2>/dev/null | tail -1 || true)
+        if [ -n "$TOKEN" ]; then
+          echo "$TOKEN" > /data/git/seeder.token
+          chmod 600 /data/git/seeder.token
+          chown git:git /data/git/seeder.token
+        fi
+
+        # Ensure @hanzo/font (Zen and Zen Mono) is active across Forge & Git UI.
+        mkdir -p /data/git/templates/custom /data/git/templates/user/auth /data/git/public/assets/fonts
+        cat << 'EOF' > /data/git/templates/custom/header.tmpl
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/zen.css">
+        <style>
+        @font-face {
+          font-family: 'Zen';
+          src: url('/assets/fonts/Zen-Variable.woff2') format('woff2'),
+               url('https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/fonts/zen-sans/Zen-Variable.woff2') format('woff2');
+          font-weight: 100 900;
+          font-style: normal;
+          font-display: block;
+        }
+        @font-face {
+          font-family: 'Zen';
+          src: url('/assets/fonts/Zen-Italic-Variable.woff2') format('woff2'),
+               url('https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/fonts/zen-sans/Zen-Italic-Variable.woff2') format('woff2');
+          font-weight: 100 900;
+          font-style: italic;
+          font-display: block;
+        }
+        @font-face {
+          font-family: 'Zen Mono';
+          src: url('/assets/fonts/ZenMono-Variable.woff2') format('woff2'),
+               url('https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/fonts/zen-mono/ZenMono-Variable.woff2') format('woff2');
+          font-weight: 100 900;
+          font-style: normal;
+          font-display: block;
+        }
+        @font-face {
+          font-family: 'Zen Mono';
+          src: url('/assets/fonts/ZenMono-Italic-Variable.woff2') format('woff2'),
+               url('https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/fonts/zen-mono/ZenMono-Italic-Variable.woff2') format('woff2');
+          font-weight: 100 900;
+          font-style: italic;
+          font-display: block;
+        }
+
+        :root {
+          --fonts-proportional: 'Zen', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+          --fonts-regular: 'Zen', var(--fonts-proportional) !important;
+          --fonts-monospace: 'Zen Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+          --font-sans: 'Zen', sans-serif !important;
+          --font-mono: 'Zen Mono', monospace !important;
+          --font-zen-sans: 'Zen' !important;
+          --font-zen-mono: 'Zen Mono' !important;
+          --font-feature-settings: "ss01" !important;
+          font-feature-settings: "ss01" !important;
+        }
+
+        html {
+          font-feature-settings: "ss01" !important;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+          font-family: 'Zen', var(--fonts-proportional) !important;
+          font-feature-settings: "ss01";
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Form controls, UI menus, and typography */
+        input, textarea, select, button,
+        .ui.input, .ui.button, .ui.header, .ui.menu, .ui.dropdown,
+        .ui.table, .ui.form, .ui.modal, .ui.message,
+        .text, .header, .item, .tabular.menu .item,
+        p, h1, h2, h3, h4, h5, h6, label {
+          font-family: 'Zen', var(--fonts-proportional) !important;
+          font-feature-settings: "ss01";
+        }
+
+        /* Form input smoothing and pill controls */
+        .portal-search-input-wrap,
+        .portal-search-input-wrap input {
+          border-radius: 9999px !important;
+          outline: none !important;
+        }
+        .portal-search-input-wrap input {
+          border: 0 !important;
+          box-shadow: none !important;
+          -webkit-appearance: none !important;
+          appearance: none !important;
+        }
+
+        /* Monospace & Code surfaces */
+        code, pre, kbd, samp,
+        .mono, [data-mono],
+        .lines-num, .lines-code,
+        .commit-id, .sha, .shortsha,
+        .branch-name, .tag-name,
+        .diff-file-box pre, .diff-file-body,
+        .file-view .lines-code, .file-view .lines-num,
+        .ui.label.mono,
+        .markup pre, .markup code,
+        .markup pre code,
+        .markup .hljs,
+        .editor-toolbar, .monaco-editor, .cm-editor,
+        .repo-path, .repo-icon,
+        .git-monospace {
+          font-family: 'Zen Mono', var(--fonts-monospace) !important;
+          font-feature-settings: normal !important;
+        }
+        </style>
+        <script>
+        (function() {
+          function fixLoginLinks() {
+            var links = document.querySelectorAll('a[href="/user/login"]');
+            for (var i = 0; i < links.length; i++) {
+              links[i].href = '/user/oauth2/hanzo' + (window.location.search || '');
+            }
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', fixLoginLinks);
+          } else {
+            fixLoginLinks();
+          }
+        })();
+        </script>
+        EOF
+
+        # Native IAM embedded login page (bypasses upstream intermediate box, matching hanzo.team)
+        cat << 'EOF' > /data/git/templates/user/auth/signin.tmpl
+        <!DOCTYPE html>
+        <html lang="en" data-theme="hanzo-dark">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Sign In - Hanzo Git</title>
+          <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/zen.css">
+          <style>
+            :root {
+              --background: #000000;
+              --card: #0a0a0a;
+              --foreground: #ffffff;
+              --muted-foreground: #888888;
+              --border: rgba(255, 255, 255, 0.12);
+              --primary: #ffffff;
+              --primary-foreground: #000000;
+            }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+              background: var(--background);
+              color: var(--foreground);
+              font-family: 'Zen', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+              min-height: 100vh;
+              min-height: 100dvh;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              padding: 24px;
+              -webkit-font-smoothing: antialiased;
+            }
+            .login-container {
+              width: 100%;
+              max-width: 420px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 32px;
+            }
+            .brand-mark {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              text-decoration: none;
+              color: var(--foreground);
+              font-weight: 600;
+              font-size: 20px;
+              letter-spacing: -0.02em;
+            }
+            .brand-mark img {
+              width: 32px;
+              height: 32px;
+            }
+            .card {
+              width: 100%;
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 16px;
+              padding: 36px 32px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 24px;
+              box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+              text-align: center;
+            }
+            .card h1 {
+              font-size: 22px;
+              font-weight: 600;
+              letter-spacing: -0.02em;
+            }
+            .card p {
+              color: var(--muted-foreground);
+              font-size: 14px;
+              line-height: 1.5;
+            }
+            .spinner {
+              width: 32px;
+              height: 32px;
+              border: 2px solid rgba(255, 255, 255, 0.15);
+              border-top-color: #ffffff;
+              border-radius: 50%;
+              animation: spin 0.8s linear infinite;
+            }
+            @keyframes spin {
+              to { transform: rotate(360deg); }
+            }
+            .btn-login {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+              height: 48px;
+              background: var(--primary);
+              color: var(--primary-foreground);
+              font-family: inherit;
+              font-size: 15px;
+              font-weight: 600;
+              border-radius: 9999px;
+              text-decoration: none;
+              transition: opacity 0.15s ease;
+              cursor: pointer;
+              border: none;
+            }
+            .btn-login:hover {
+              opacity: 0.9;
+            }
+            .subtext {
+              font-size: 13px;
+              color: var(--muted-foreground);
+            }
+            .subtext a {
+              color: var(--foreground);
+              text-decoration: underline;
+              text-underline-offset: 3px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="login-container">
+            <a href="/" class="brand-mark">
+              <img src="/assets/img/logo.svg" alt="Hanzo" width="32" height="32">
+              <span>Hanzo Forge</span>
+            </a>
+            <div class="card">
+              <div class="spinner"></div>
+              <div>
+                <h1>Authenticating with Hanzo IAM</h1>
+                <p>Connecting securely to your sovereign identity...</p>
+              </div>
+              <a id="auth-link" href="/user/oauth2/hanzo" class="btn-login">Sign in with Hanzo IAM</a>
+            </div>
+            <div class="subtext">
+              Protected by Hanzo Sovereign Cloud. <a href="https://hanzo.ai">Learn more</a>
+            </div>
+          </div>
+          <script>
+            (function() {
+              var query = window.location.search || '';
+              var dest = '/user/oauth2/hanzo' + query;
+              var link = document.getElementById('auth-link');
+              if (link) link.href = dest;
+              try {
+                window.location.replace(dest);
+              } catch (e) {
+                window.location.href = dest;
+              }
+            })();
+          </script>
+        </body>
+        </html>
+        EOF
+
+        for font_file in zen-sans/Zen-Variable.woff2 zen-sans/Zen-Italic-Variable.woff2 zen-mono/ZenMono-Variable.woff2 zen-mono/ZenMono-Italic-Variable.woff2; do
+          target="/data/git/public/assets/fonts/$(basename "$font_file")"
+          if [ ! -s "$target" ]; then
+            wget -q -T 5 -O "$target" "https://cdn.jsdelivr.net/npm/@hanzo/font@1.9.5/dist/fonts/$font_file" || true
+          fi
+        done
+
+        # Deploy custom templates for Forge landing page and WordMark navbar
+        mkdir -p /data/git/templates/base
+        cp /etc/hanzo-git-templates/home.tmpl /data/git/templates/home.tmpl
+        cp /etc/hanzo-git-templates/head_navbar.tmpl /data/git/templates/base/head_navbar.tmpl
+        cp /etc/hanzo-git-templates/footer_content.tmpl /data/git/templates/base/footer_content.tmpl
+
+        # robots.txt for the crawlers that read it (Googlebot, ClaudeBot, Meta,
+        # Bing, ...): repository pages and the sitemap are open; the per-commit,
+        # raw, blame, compare and archive views, which are unbounded in number
+        # and answered 403 or heavy, and the sign-in pages are not fetched. The
+        # forge serves custom/public/robots.txt at /robots.txt.
+        cat << 'EOF' > /data/git/public/robots.txt
+        User-agent: *
+        Allow: /$
+        Allow: /explore/
+        Disallow: /user/
+        Disallow: /api/
+        Disallow: /v1/
+        Disallow: /*/*/commit/
+        Disallow: /*/*/commits/
+        Disallow: /*/*/src/commit/
+        Disallow: /*/*/src/tag/
+        Disallow: /*/*/raw/
+        Disallow: /*/*/blame/
+        Disallow: /*/*/compare/
+        Disallow: /*/*/archive/
+        Disallow: /*/archive/
+        Disallow: /*/*/actions/
+        Disallow: /*/*/releases/download/
+        Disallow: /*/*/media/
+        Disallow: /*/*/graph
+        Disallow: /*/*/activity
+        Disallow: /*/*/find/
+        Disallow: /*/*/search
+        Disallow: /*?*
+        Content-Signal: search=yes, ai-input=yes, ai-train=yes
+        Sitemap: https://git.hanzo.ai/sitemap.xml
+        EOF
+
+        chown -R git:git /data/git/templates /data/git/public
+    env:
+      - name: GIT_WORK_DIR
+        value: /data
+      - name: GIT_CUSTOM
+        value: /data/git
+      - name: OIDC_KEY
+        value: hanzo-git
+      - name: GIT_OIDC_CLIENT_SECRET
+        valueFrom:
+          secretKeyRef:
+            key: oidc-client-secret
+            name: hanzo-git-secrets
+      - name: GIT_ADMIN_TOKEN
+        valueFrom:
+          secretKeyRef:
+            key: admin-token
+            name: hanzo-git-secrets
+      - name: GIT__database__DB_TYPE
+        value: postgres
+      - name: GIT__database__HOST
+        value: sql.hanzo.svc.cluster.local:5432
+      - name: GIT__database__NAME
+        value: git
+      - name: GIT__database__USER
+        value: hanzo
+      - name: GIT__database__PASSWD
+        valueFrom:
+          secretKeyRef:
+            name: postgres-credentials
+            key: password
+    name: oauth-sync
+    volumeMounts:
+      - mountPath: /data
+        name: data
+      - mountPath: /etc/hanzo-git
+        name: oauth-map
+        readOnly: true
+      - mountPath: /etc/hanzo-git-templates
+        name: custom-templates
+        readOnly: true
