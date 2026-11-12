@@ -1873,6 +1873,18 @@
             "type": "array",
             "x-go-name": "Labels"
           },
+          "last_active": {
+            "description": "LastActive is the last time the runner was executing a task; zero if never",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "LastActive"
+          },
+          "last_online": {
+            "description": "LastOnline is the last time the runner contacted the forge; zero if never",
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "LastOnline"
+          },
           "name": {
             "type": "string",
             "x-go-name": "Name"

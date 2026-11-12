@@ -230,6 +230,12 @@ type ActionRunner struct {
 	Disabled  bool                 `json:"disabled"`
 	Ephemeral bool                 `json:"ephemeral"`
 	Labels    []*ActionRunnerLabel `json:"labels"`
+	// LastOnline is the last time the runner contacted the forge; zero if never
+	// swagger:strfmt date-time
+	LastOnline time.Time `json:"last_online"`
+	// LastActive is the last time the runner was executing a task; zero if never
+	// swagger:strfmt date-time
+	LastActive time.Time `json:"last_active"`
 }
 
 // EditActionRunnerOption represents the editable fields for a runner.

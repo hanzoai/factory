@@ -33,6 +33,7 @@ import (
 	"github.com/hanzoai/git/modules/log"
 	"github.com/hanzoai/git/modules/setting"
 	api "github.com/hanzoai/git/modules/structs"
+	"github.com/hanzoai/git/modules/timeutil"
 	"github.com/hanzoai/git/modules/util"
 	webhook_module "github.com/hanzoai/git/modules/webhook"
 	asymkey_service "github.com/hanzoai/git/services/asymkey"
@@ -735,14 +736,24 @@ func ToActionRunner(ctx context.Context, runner *actions_model.ActionRunner) *ap
 		}
 	}
 	return &api.ActionRunner{
-		ID:        runner.ID,
-		Name:      runner.Name,
-		Status:    apiStatus,
-		Busy:      runner.StatusName() == actions_model.RunnerActive,
-		Disabled:  runner.IsDisabled,
-		Ephemeral: runner.Ephemeral,
-		Labels:    labels,
+		ID:         runner.ID,
+		Name:       runner.Name,
+		Status:     apiStatus,
+		Busy:       runner.StatusName() == actions_model.RunnerActive,
+		Disabled:   runner.IsDisabled,
+		Ephemeral:  runner.Ephemeral,
+		Labels:     labels,
+		LastOnline: timeOrZero(runner.LastOnline),
+		LastActive: timeOrZero(runner.LastActive),
 	}
+}
+
+// timeOrZero converts ts to time.Time, mapping an unset timestamp to the zero time.Time instead of the Unix epoch.
+func timeOrZero(ts timeutil.TimeStamp) time.Time {
+	if ts.IsZero() {
+		return time.Time{}
+	}
+	return ts.AsLocalTime()
 }
 
 // ToVerification convert a git.Commit.Signature to an api.PayloadCommitVerification
