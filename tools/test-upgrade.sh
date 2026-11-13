@@ -167,7 +167,12 @@ fi
 apply_env "$NEW_GITD"
 run_env "$(envlist "$NEW_VALUES" '.initContainers[0].env')" sh -ec "$(script "$NEW_VALUES" "$NEW_GITD")" > "$W/new-init.log" 2>&1 || { cat "$W/new-init.log" >&2; fail "the new init failed"; }
 [ "$(sql git -c 'SELECT count(*) FROM login_source')" = 0 ] || fail "login sources survived the migration"
-[ "$(sql git -c 'SELECT count(*) FROM "user"')" = "$USERS" ] || fail "the new init changed the users"
+# The new init adds the two accounts the native workload subjects resolve to, and
+# nothing else; a second run of it is a no-op and does not fail.
+[ "$(sql git -c 'SELECT count(*) FROM "user"')" = "$((USERS + 2))" ] || fail "the new init changed the users beyond the two workload accounts"
+[ "$(sql git -c "SELECT count(*) FROM \"user\" WHERE is_admin AND type=0 AND login_name IN ('admin/hanzo-cloud','admin/hanzo-forge-reader')")" = 2 ] || fail "the workload accounts are not admin individuals linked by login_name"
+run_env "$(envlist "$NEW_VALUES" '.initContainers[0].env')" sh -ec "$(script "$NEW_VALUES" "$NEW_GITD")" > "$W/new-init-again.log" 2>&1 || { cat "$W/new-init-again.log" >&2; fail "the new init is not idempotent"; }
+[ "$(sql git -c 'SELECT count(*) FROM "user"')" = "$((USERS + 2))" ] || fail "a second run of the new init changed the users"
 [ "$(sql git -c "SELECT count(*) FROM external_login_user WHERE external_id = 'iam-alice'")" = 1 ] || fail "the IAM link was lost"
 for t in home.tmpl base/head_navbar.tmpl base/footer_content.tmpl custom/header.tmpl user/auth/signin.tmpl; do
   [ ! -e "$DATA/git/templates/$t" ] || fail "the new init left $t on the volume"
