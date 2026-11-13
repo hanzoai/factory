@@ -93,6 +93,10 @@ func microcmdUserCreate() *cli.Command {
 				Usage: "Make a restricted user account",
 			},
 			&cli.StringFlag{
+				Name:  "login-name",
+				Usage: "The external identity the account answers to: an IAM subject, matched exactly by a bearer's `sub`",
+			},
+			&cli.StringFlag{
 				Name:  "fullname",
 				Usage: `The full, human-readable name of the user`,
 			},
@@ -196,6 +200,7 @@ func runCreateUser(ctx context.Context, c *cli.Command) error {
 		MustChangePassword: mustChangePassword,
 		Visibility:         visibility,
 		FullName:           c.String("fullname"),
+		LoginName:          c.String("login-name"),
 	}
 
 	overwriteDefault := &user_model.CreateUserOverwriteOptions{

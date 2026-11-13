@@ -66,6 +66,14 @@ func TestAdminUserCreate(t *testing.T) {
 		assert.False(t, u.MustChangePassword, "bot users should not be forced to change password")
 	})
 
+	t.Run("LoginName", func(t *testing.T) {
+		reset()
+		assert.NoError(t, createUser("machine", "--random-password", "--admin", "--login-name", "admin/hanzo-cloud"))
+		u := unittest.AssertExistsAndLoadBean(t, &user_model.User{LowerName: "machine"})
+		assert.Equal(t, "admin/hanzo-cloud", u.LoginName)
+		assert.True(t, u.IsAdmin)
+	})
+
 	t.Run("AccessToken", func(t *testing.T) {
 		// no generated access token
 		reset()
