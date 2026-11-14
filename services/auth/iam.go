@@ -49,6 +49,8 @@ import (
 	"sync"
 	"time"
 
+	actions_model "github.com/hanzoai/git/models/actions"
+
 	"github.com/hanzoai/authz/edge"
 	"github.com/hanzoai/builder"
 
@@ -313,6 +315,15 @@ func (*IAM) Verify(req *http.Request, _ http.ResponseWriter, store DataStore, _ 
 	token, ok := parseToken(req)
 	if !ok {
 		return nil, nil //nolint:nilnil // the auth method is not applicable
+	}
+	// An Actions task token in the header is the run's own credential, asked before
+	// IAM as basic.go asks it. Without this a workflow's `Authorization: token
+	// ${{ github.token }}` reached IAM alone, which does not know it, and the run was
+	// anonymous on its own repository: a private repository answered 404.
+	if task, err := actions_model.GetRunningTaskByToken(req.Context(), token); err == nil && task != nil {
+		log.Trace("IAM Authorization: Valid Actions task token for task[%d]", task.ID)
+		store.GetData()["LoginMethod"] = ActionTokenMethodName
+		return user_model.NewActionsUserWithTaskID(task.ID), nil
 	}
 	identity := iamPrincipal(req.Context(), token)
 	if identity == nil {
