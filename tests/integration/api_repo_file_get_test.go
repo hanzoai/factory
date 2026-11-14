@@ -31,7 +31,7 @@ func TestAPIGetRawFileOrLFS(t *testing.T) {
 			dstPath := t.TempDir()
 
 			u.Path = httpContext.GitPath()
-			u.User = url.UserPassword("user2", userPassword)
+			u.User = url.UserPassword("user2", iamToken("user2"))
 
 			t.Run("Clone", doGitClone(dstPath, u))
 

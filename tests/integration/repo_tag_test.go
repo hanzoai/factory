@@ -51,7 +51,7 @@ func TestCreateNewTagProtected(t *testing.T) {
 			dstPath := t.TempDir()
 
 			u.Path = httpContext.GitPath()
-			u.User = url.UserPassword(owner.Name, userPassword)
+			u.User = url.UserPassword(owner.Name, iamToken(owner.Name))
 
 			doGitClone(dstPath, u)(t)
 
@@ -71,7 +71,7 @@ func TestCreateNewTagProtected(t *testing.T) {
 			dstPath := t.TempDir()
 
 			u.Path = httpContext.GitPath()
-			u.User = url.UserPassword(owner.Name, userPassword)
+			u.User = url.UserPassword(owner.Name, iamToken(owner.Name))
 
 			doGitClone(dstPath, u)(t)
 
@@ -134,7 +134,7 @@ func TestRepushTag(t *testing.T) {
 		dstPath := t.TempDir()
 
 		u.Path = httpContext.GitPath()
-		u.User = url.UserPassword(owner.Name, userPassword)
+		u.User = url.UserPassword(owner.Name, iamToken(owner.Name))
 
 		doGitClone(dstPath, u)(t)
 

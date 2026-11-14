@@ -127,7 +127,7 @@ jobs:
 			// merge and push
 			dstPath := t.TempDir()
 			u.Path = repo.FullName() + ".git"
-			u.User = url.UserPassword(repo.OwnerName, userPassword)
+			u.User = url.UserPassword(repo.OwnerName, iamToken(repo.OwnerName))
 			doGitClone(dstPath, u)(t)
 			doGitMerge(dstPath, "origin/"+newBranchName)(t)
 			doGitPushTestRepository(dstPath, "origin", repo.DefaultBranch)(t)
@@ -292,7 +292,7 @@ jobs:
 
 	dstPath := t.TempDir()
 	u.Path = repo.FullName() + ".git"
-	u.User = url.UserPassword(repo.OwnerName, userPassword)
+	u.User = url.UserPassword(repo.OwnerName, iamToken(repo.OwnerName))
 	doGitClone(dstPath, u)(t)
 	doGitCheckoutWriteFileCommit(localGitAddCommitOptions{
 		LocalRepoPath:   dstPath,

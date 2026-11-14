@@ -71,7 +71,7 @@ func testGitGeneral(t *testing.T, u *url.URL) {
 		t.Run("ForkFromDifferentUser", doAPIForkRepository(httpContext, forkedUserCtx.Username))
 
 		u.Path = httpContext.GitPath()
-		u.User = url.UserPassword(username, userPassword)
+		u.User = url.UserPassword(username, iamToken(username))
 
 		t.Run("Clone", doGitClone(dstPath, u))
 

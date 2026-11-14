@@ -31,19 +31,6 @@ func assertUserDeleted(t *testing.T, userID int64) {
 	unittest.AssertNotExistsBean(t, &repo_model.Star{UID: userID})
 }
 
-func TestUserDeleteAccount(t *testing.T) {
-	defer tests.PrepareTestEnv(t)()
-
-	session := loginUser(t, "user8")
-	urlStr := "/user/settings/account/delete?password=" + userPassword
-	req := NewRequest(t, "POST", urlStr)
-	resp := session.MakeRequest(t, req, http.StatusOK)
-	assert.NotEmpty(t, test.ParseJSONRedirect(resp.Body.Bytes()).Redirect)
-
-	assertUserDeleted(t, 8)
-	unittest.CheckConsistencyFor(t, &user_model.User{})
-}
-
 func TestUserDeleteAccountStillOwnRepos(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 

@@ -65,7 +65,7 @@ func TestManualMergeAutodetect(t *testing.T) {
 		dstPath := t.TempDir()
 		u, _ := url.Parse(gitURL.String())
 		u.Path = fmt.Sprintf("%s/%s.git", user2.Name, repoName)
-		u.User = url.UserPassword(user1.Name, userPassword)
+		u.User = url.UserPassword(user1.Name, iamToken(user1.Name))
 
 		doGitClone(dstPath, u)(t)
 

@@ -77,7 +77,7 @@ func testGitSmartHTTP(t *testing.T, u *url.URL) {
 		t.Run(kase.path, func(t *testing.T) {
 			req, err := http.NewRequest(util.IfZero(kase.method, "GET"), u.String()+kase.path, nil)
 			require.NoError(t, err)
-			req.SetBasicAuth("user2", userPassword)
+			req.SetBasicAuth("user2", iamToken("user2"))
 			resp, err := http.DefaultClient.Do(req)
 			require.NoError(t, err)
 			defer resp.Body.Close()

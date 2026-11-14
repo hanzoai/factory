@@ -16,8 +16,9 @@ import (
 	"github.com/hanzoai/git/routers"
 	"github.com/hanzoai/git/tests"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	session "github.com/hanzoai/git/modules/session/chi"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func getSessionID(t *testing.T, resp *httptest.ResponseRecorder) string {
@@ -86,19 +87,10 @@ func TestSessionFileCreation(t *testing.T) {
 	t.Run("CreateSessionOnLogin", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", "/user/login")
-		resp := MakeRequest(t, req, http.StatusOK)
-		sessionID := getSessionID(t, resp)
-
-		// We're not logged in so there should be no session
-		assert.False(t, sessionFileExist(t, tmpDir, sessionID))
-
-		req = NewRequestWithValues(t, "POST", "/user/login", map[string]string{
-			"user_name": "user2",
-			"password":  userPassword,
-		})
-		resp = MakeRequest(t, req, http.StatusSeeOther)
-		sessionID = getSessionID(t, resp)
+		// Signing in at the issuer makes the session: the callback sets it.
+		session := loginUser(t, "user2")
+		sessionID := session.GetSiteCookie(setting.SessionConfig.CookieName)
+		require.NotEmpty(t, sessionID)
 
 		assert.FileExists(t, sessionFile(tmpDir, sessionID))
 	})

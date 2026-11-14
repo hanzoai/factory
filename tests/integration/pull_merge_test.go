@@ -950,7 +950,7 @@ func TestPullAutoMergeAfterCommitStatusSucceedAndApprovalForAgitFlow(t *testing.
 		dstPath := t.TempDir()
 
 		u.Path = baseAPITestContext.GitPath()
-		u.User = url.UserPassword("user2", userPassword)
+		u.User = url.UserPassword("user2", iamToken("user2"))
 
 		t.Run("Clone", doGitClone(dstPath, u))
 
@@ -1172,7 +1172,7 @@ func TestPullSquashMergeEmpty(t *testing.T) {
 		dstPath := t.TempDir()
 
 		u.Path = httpContext.GitPath()
-		u.User = url.UserPassword("user2", userPassword)
+		u.User = url.UserPassword("user2", iamToken("user2"))
 
 		t.Run("Clone", doGitClone(dstPath, u))
 		doGitCheckoutBranch(dstPath, "-b", "pr-squash-empty", "remotes/origin/pr-squash-empty")(t)

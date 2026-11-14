@@ -17,20 +17,23 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/hanzoai/git/models/auth"
 	"github.com/hanzoai/git/models/unittest"
+	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/graceful"
 	"github.com/hanzoai/git/modules/json"
 	"github.com/hanzoai/git/modules/log"
 	"github.com/hanzoai/git/modules/setting"
+	"github.com/hanzoai/git/modules/test/iamtest"
 	"github.com/hanzoai/git/modules/testlogger"
 	"github.com/hanzoai/git/modules/util"
 	"github.com/hanzoai/git/modules/web"
 	"github.com/hanzoai/git/modules/web/middleware"
 	"github.com/hanzoai/git/routers"
+	auth_service "github.com/hanzoai/git/services/auth"
 	git_context "github.com/hanzoai/git/services/context"
 	"github.com/hanzoai/git/tests"
 
@@ -51,6 +54,9 @@ func testMain(m *testing.M) int {
 	if err != nil {
 		return testlogger.MainErrorf("InitTest error: %v", err)
 	}
+	idp, closeIDP := startIDP()
+	defer closeIDP()
+	testIDP = idp
 	testWebRoutes = routers.NormalRoutes()
 
 	err = unittest.InitFixtures(
@@ -85,7 +91,8 @@ func TestMain(m *testing.M) {
 }
 
 type TestSession struct {
-	jar http.CookieJar
+	jar      http.CookieJar
+	userName string
 }
 
 func (s *TestSession) GetRawCookie(name string) *http.Cookie {
@@ -146,64 +153,93 @@ func emptyTestSession(t testing.TB) *TestSession {
 	return &TestSession{jar: jar}
 }
 
-func getUserToken(t testing.TB, userName string, scope ...auth.AccessTokenScope) string {
-	return getTokenForLoggedInUser(t, loginUser(t, userName), scope...)
+// The harness signs people in the way production does: through an issuer. A stub
+// IAM (iamtest) stands in for Hanzo IAM, and the server's own sign-in and token
+// verification run unchanged against it.
+
+// testIDP is the stand-in issuer every test signs in at.
+var testIDP *iamtest.IDP
+
+// iamSubject is the IAM subject of a test user. The fixtures' accounts are
+// provisioned for their own names (login_name), as an administrator provisions
+// them; accounts a test creates are linked at sign-in.
+func iamSubject(userName string) string { return strings.ToLower(userName) }
+
+// iamToken is an access token testIDP signed for userName.
+func iamToken(userName string) string {
+	tok, err := testIDP.Mint(testIDP.URL, iamSubject(userName), 24*time.Hour)
+	if err != nil {
+		panic(err)
+	}
+	return tok
 }
 
+// getUserToken returns the credential IAM issues userName. Its authority is what
+// the server grants an IAM token (services/auth iamScope), not what a caller asks
+// for: a token cannot be minted wider than that.
+func getUserToken(t testing.TB, userName string, _ ...auth.AccessTokenScope) string {
+	t.Helper()
+	ensureLinked(t, userName)
+	return iamToken(userName)
+}
+
+// ensureLinked makes userName's IAM subject name that account, as a first sign-in
+// would, unless it already does.
+func ensureLinked(t testing.TB, userName string) *user_model.User {
+	t.Helper()
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{LowerName: strings.ToLower(userName)})
+	if got, err := auth_service.Account(t.Context(), iamSubject(userName)); err != nil || got == nil || got.ID != u.ID {
+		iamtest.Link(t, iamSubject(userName), u)
+	}
+	return u
+}
+
+// loginUser signs userName in by the browser flow: the server sends the browser to
+// the issuer, the issuer returns it with a code, and the callback makes the session.
 func loginUser(t testing.TB, userName string) *TestSession {
 	t.Helper()
-
-	return loginUserWithPassword(t, userName, userPassword)
-}
-
-func loginUserWithPassword(t testing.TB, userName, password string) *TestSession {
-	t.Helper()
-	req := NewRequestWithValues(t, "POST", "/user/login", map[string]string{
-		"user_name": userName,
-		"password":  password,
-	})
-	resp := MakeRequest(t, req, http.StatusSeeOther)
-
-	ch := http.Header{}
-	ch.Add("Cookie", strings.Join(resp.Header()["Set-Cookie"], ";"))
-	cr := http.Request{Header: ch}
-
-	session := emptyTestSession(t)
-
-	baseURL, err := url.Parse(setting.AppURL)
-	assert.NoError(t, err)
-	session.jar.SetCookies(baseURL, cr.Cookies())
-
+	session, _ := loginUserTo(t, userName, "")
 	return session
 }
 
-// token has to be unique this counter take care of
-var tokenCounter atomic.Int64
+// loginUserTo is loginUser for a sign-in that began at /user/login?redirect_to=to.
+// It also returns the callback's answer, which redirects to where the sign-in goes
+// on to.
+func loginUserTo(t testing.TB, userName, to string) (*TestSession, *httptest.ResponseRecorder) {
+	t.Helper()
+	u := ensureLinked(t, userName)
+	session := emptyTestSession(t)
+	session.userName = userName
 
-// getTokenForLoggedInUser returns a token for a logged-in user.
+	start := "/user/login"
+	if to != "" {
+		start += "?redirect_to=" + url.QueryEscape(to)
+	}
+	resp := session.MakeRequest(t, NewRequest(t, "GET", start), http.StatusSeeOther)
+	back := testIDP.Approve(t, resp.Header().Get("Location"), iamSubject(userName), u.Email, u.FullName)
+	cb, err := url.Parse(back)
+	assert.NoError(t, err)
+	return session, session.MakeRequest(t, NewRequest(t, "GET", cb.RequestURI()), http.StatusSeeOther)
+}
+
+// getTokenForLoggedInUser returns the IAM token of the user a session belongs to.
 func getTokenForLoggedInUser(t testing.TB, session *TestSession, scopes ...auth.AccessTokenScope) string {
 	t.Helper()
-	urlValues := url.Values{}
-	urlValues.Add("name", fmt.Sprintf("api-testing-token-%d", tokenCounter.Add(1)))
-	for _, scope := range scopes {
-		urlValues.Add("scope-dummy", string(scope)) // it only needs to start with "scope-" to be accepted
-	}
-	req := NewRequestWithURLValues(t, "POST", "/user/settings/applications", urlValues)
-	session.MakeRequest(t, req, http.StatusSeeOther)
-	flashes := session.GetCookieFlashMessage()
-	assert.NotNil(t, flashes)
-	if flashes != nil {
-		return flashes.InfoMsg
-	}
-	return ""
+	return getUserToken(t, session.userName, scopes...)
 }
 
 type RequestWrapper struct {
 	*http.Request
 }
 
+// AddBasicAuth presents the way git does: the user's IAM token as the password.
+// A password a test names is sent as given, and is refused.
 func (req *RequestWrapper) AddBasicAuth(username string, password ...string) *RequestWrapper {
-	req.Request.SetBasicAuth(username, util.OptionalArg(password, userPassword))
+	pass := util.OptionalArg(password, userPassword)
+	if pass == userPassword {
+		pass = iamToken(username)
+	}
+	req.Request.SetBasicAuth(username, pass)
 	return req
 }
 
@@ -335,4 +371,17 @@ func DecodeJSON[T any](t testing.TB, resp *httptest.ResponseRecorder, v T) (ret 
 	// don't use "require" which exits the test case and makes "wait group" wait forever
 	assert.NoError(t, decoder.Decode(&v))
 	return v
+}
+
+// startIDP starts the stand-in issuer and configures the server to sign people in
+// at it, as a deployment configures Hanzo IAM. user1, the fixtures' administrator,
+// is the deployment's machine subject, so its token carries the API authority
+// that role is granted; every other token is what any IAM token is.
+func startIDP() (*iamtest.IDP, func()) {
+	idp := iamtest.Serve()
+	setting.IAM.Issuer = idp.URL
+	setting.IAM.ClientID = iamtest.ClientID
+	setting.IAM.ClientSecret = iamtest.ClientSecret
+	setting.IAM.MachineSubject = iamSubject("user1")
+	return idp, idp.Close
 }

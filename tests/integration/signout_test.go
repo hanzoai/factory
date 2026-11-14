@@ -7,8 +7,6 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
@@ -22,21 +20,7 @@ func TestSignOut(t *testing.T) {
 
 		req := NewRequest(t, "GET", "/user/logout")
 		resp := session.MakeRequest(t, req, http.StatusSeeOther)
-		assert.Equal(t, "/", resp.Header().Get("Location"))
-
-		// logged out, try to view a private repo, should fail
-		req = NewRequest(t, "GET", "/user2/repo2")
-		session.MakeRequest(t, req, http.StatusNotFound)
-	})
-
-	t.Run("ReverseProxyLogoutRedirect", func(t *testing.T) {
-		defer test.MockVariableValue(&setting.Service.EnableReverseProxyAuth, true)()
-		defer test.MockVariableValue(&setting.ReverseProxyLogoutRedirect, "/my-sso/logout?return_to=/my-sso/home")()
-
-		session := loginUser(t, "user2")
-		req := NewRequest(t, "GET", "/user/logout")
-		resp := session.MakeRequest(t, req, http.StatusSeeOther)
-		assert.Equal(t, "/my-sso/logout?return_to=/my-sso/home", resp.Header().Get("Location"))
+		assert.Equal(t, "/user/login?from=logout", resp.Header().Get("Location"))
 
 		// logged out, try to view a private repo, should fail
 		req = NewRequest(t, "GET", "/user2/repo2")

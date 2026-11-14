@@ -51,7 +51,7 @@ func testRepoWikiCloneHTTP(t *testing.T, u *url.URL) {
 	dstLocalPath := t.TempDir()
 
 	// reader can clone
-	wikiURL.User = url.UserPassword("user20", userPassword)
+	wikiURL.User = url.UserPassword("user20", iamToken("user20"))
 	require.NoError(t, git.Clone(t.Context(), wikiURL.String(), dstLocalPath, git.CloneRepoOptions{}))
 	_, _, runErr := gitcmd.NewCommand("fast-import").WithDir(dstLocalPath).WithStdinBytes([]byte(`commit refs/heads/master
 committer unauthorized-user <user20@example.com> 1714310400 +0000
@@ -78,7 +78,7 @@ EOF
 	assert.Contains(t, resp.Body.String(), "This is the home page!")
 
 	// owner can push
-	wikiURL.User = url.UserPassword("user2", userPassword)
+	wikiURL.User = url.UserPassword("user2", iamToken("user2"))
 	_, _, runErr = gitcmd.NewCommand("remote", "add", "origin-owner").AddDynamicArguments(wikiURL.String()).WithDir(dstLocalPath).RunStdString(t.Context())
 	require.NoError(t, runErr)
 	_, _, runErr = gitcmd.NewCommand("push", "origin-owner", "refs/heads/master").WithDir(dstLocalPath).RunStdString(t.Context())

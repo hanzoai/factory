@@ -385,7 +385,7 @@ func TestCreateAgitPullWithReadPermission(t *testing.T) {
 		dstPath := t.TempDir()
 
 		u.Path = "user2/repo1.git"
-		u.User = url.UserPassword("user4", userPassword)
+		u.User = url.UserPassword("user4", iamToken("user4"))
 
 		doGitClone(dstPath, u)(t)
 		doGitCheckoutWriteFileCommit(localGitAddCommitOptions{

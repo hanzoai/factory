@@ -22,9 +22,9 @@ import (
 	pull_service "github.com/hanzoai/git/services/pull"
 	"github.com/hanzoai/git/tests"
 
+	"github.com/hanzoai/builder"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/hanzoai/builder"
 )
 
 func TestAPIPullReview(t *testing.T) {

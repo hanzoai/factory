@@ -5,95 +5,16 @@ package integration
 
 import (
 	"net/http"
-	"net/url"
-	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/setting"
 	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/translation"
 	"github.com/hanzoai/git/routers"
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
-
-func testLoginFailed(t *testing.T, username, password, message string) {
-	session := emptyTestSession(t)
-	req := NewRequestWithValues(t, "POST", "/user/login", map[string]string{
-		"user_name": username,
-		"password":  password,
-	})
-	resp := session.MakeRequest(t, req, http.StatusOK)
-
-	htmlDoc := NewHTMLParser(t, resp.Body)
-	resultMsg := strings.TrimSpace(htmlDoc.doc.Find(".ui.message.flash-message").Text())
-	assert.Equal(t, message, resultMsg)
-}
-
-func TestSignin(t *testing.T) {
-	defer tests.PrepareTestEnv(t)()
-
-	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-
-	// add new user with user2's email
-	user.Name = "testuser"
-	user.LowerName = strings.ToLower(user.Name)
-	user.ID = 0
-	require.NoError(t, db.Insert(t.Context(), user))
-
-	samples := []struct {
-		username string
-		password string
-		message  string
-	}{
-		{username: "wrongUsername", password: "wrongPassword", message: translation.NewLocale("en-US").TrString("form.username_password_incorrect")},
-		{username: "wrongUsername", password: "password", message: translation.NewLocale("en-US").TrString("form.username_password_incorrect")},
-		{username: "user15", password: "wrongPassword", message: translation.NewLocale("en-US").TrString("form.username_password_incorrect")},
-		{username: "user1@example.com", password: "wrongPassword", message: translation.NewLocale("en-US").TrString("form.username_password_incorrect")},
-	}
-
-	for _, s := range samples {
-		testLoginFailed(t, s.username, s.password, s.message)
-	}
-}
-
-func TestSigninWithRememberMe(t *testing.T) {
-	defer tests.PrepareTestEnv(t)()
-
-	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	baseURL, _ := url.Parse(setting.AppURL)
-
-	session := emptyTestSession(t)
-	req := NewRequestWithValues(t, "POST", "/user/login", map[string]string{
-		"user_name": user.Name,
-		"password":  userPassword,
-		"remember":  "on",
-	})
-	session.MakeRequest(t, req, http.StatusSeeOther)
-
-	c := session.GetRawCookie(setting.CookieRememberName)
-	assert.NotNil(t, c)
-
-	session = emptyTestSession(t)
-
-	// Without session the settings page should not be reachable
-	req = NewRequest(t, "GET", "/user/settings")
-	session.MakeRequest(t, req, http.StatusSeeOther)
-
-	req = NewRequest(t, "GET", "/user/login")
-	// Set the remember me cookie for the login GET request
-	session.jar.SetCookies(baseURL, []*http.Cookie{c})
-	session.MakeRequest(t, req, http.StatusSeeOther)
-
-	// With session the settings page should be reachable
-	req = NewRequest(t, "GET", "/user/settings")
-	session.MakeRequest(t, req, http.StatusOK)
-}
 
 func TestRequireSignInView(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()

@@ -4,17 +4,12 @@
 package auth
 
 import (
-	"crypto/rand"
-	"crypto/rsa"
-	"encoding/base64"
 	"encoding/json"
-	"math/big"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
 
-	"github.com/golang-jwt/jwt/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -22,6 +17,7 @@ import (
 	"github.com/hanzoai/git/models/unittest"
 	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/setting"
+	"github.com/hanzoai/git/modules/test/iamtest"
 )
 
 // A signed-in user's IAM token is a git credential, and the properties that make
@@ -29,52 +25,6 @@ import (
 // only a subject a sign-in linked or an administrator provisioned resolves, an
 // expired token resolves to nobody, and a credential that is not a JWT is
 // declined without a lookup.
-
-// idp stands up an identity provider: a discovery document, a key set, and the
-// key to sign tokens the verifier will accept.
-type idp struct {
-	url string
-	key *rsa.PrivateKey
-	kid string
-}
-
-func newIDP(t *testing.T) *idp {
-	t.Helper()
-	key, err := rsa.GenerateKey(rand.Reader, 2048)
-	require.NoError(t, err)
-	p := &idp{key: key, kid: "test-key"}
-	mux := http.NewServeMux()
-	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]string{"issuer": p.url, "jwks_uri": p.url + "/jwks"})
-	})
-	mux.HandleFunc("/jwks", func(w http.ResponseWriter, _ *http.Request) {
-		n := base64.RawURLEncoding.EncodeToString(key.N.Bytes())
-		e := base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())
-		_ = json.NewEncoder(w).Encode(map[string]any{"keys": []map[string]string{
-			{"kty": "RSA", "use": "sig", "alg": "RS256", "kid": p.kid, "n": n, "e": e},
-		}})
-	})
-	srv := httptest.NewServer(mux)
-	t.Cleanup(srv.Close)
-	p.url = srv.URL
-	return p
-}
-
-// sign mints an access token for sub, as issuer iss, living for life.
-func (p *idp) sign(t *testing.T, iss, sub string, life time.Duration) string {
-	t.Helper()
-	tok := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{
-		Issuer:    iss,
-		Subject:   sub,
-		Audience:  jwt.ClaimStrings{"hanzo-cli"},
-		IssuedAt:  jwt.NewNumericDate(time.Now()),
-		ExpiresAt: jwt.NewNumericDate(time.Now().Add(life)),
-	})
-	tok.Header["kid"] = p.kid
-	s, err := tok.SignedString(p.key)
-	require.NoError(t, err)
-	return s
-}
 
 // issuedBy names p as this instance's issuer and clears the verifier the previous
 // case built, so each case reads its own provider.
@@ -88,68 +38,49 @@ func issuedBy(t *testing.T, url string) {
 	reader.Unlock()
 }
 
-// link records what a sign-in through the source would have recorded: this IAM
-// subject is this account.
-func link(t *testing.T, sub string, u *user_model.User) {
-	t.Helper()
-	linkFrom(t, 0, sub, u)
-}
-
-// linkFrom records the link as a sign-in through login source `source` wrote it.
-func linkFrom(t *testing.T, source int64, sub string, u *user_model.User) {
-	t.Helper()
-	require.NoError(t, user_model.LinkExternalToUser(t.Context(), u, &user_model.ExternalLoginUser{
-		ExternalID:    sub,
-		UserID:        u.ID,
-		LoginSourceID: source,
-		Provider:      "openidConnect",
-		Email:         u.Email,
-	}))
-}
-
 func TestIAMTokenResolvesTheLinkedAccount(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	link(t, "sub-of-user-2", u)
+	iamtest.Link(t, "sub-of-user-2", u)
 
-	got := iamUser(t.Context(), p.sign(t, p.url, "sub-of-user-2", time.Hour))
+	got := iamUser(t.Context(), p.Sign(t, p.URL, "sub-of-user-2", time.Hour))
 	require.NotNil(t, got, "a token for a linked subject resolves")
 	assert.Equal(t, u.ID, got.ID)
 }
 
 func TestIAMTokenRefusedWhenTheSubjectIsNotLinked(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 
 	// A perfectly valid token for somebody who has never signed in here. There is
 	// no account to act as, and nothing is created from a credential.
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "a-stranger", time.Hour)))
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "a-stranger", time.Hour)))
 }
 
 func TestIAMTokenRefusedFromAnotherIssuer(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	link(t, "sub-of-user-2", u)
+	iamtest.Link(t, "sub-of-user-2", u)
 
 	// Signed with the right key, for a linked subject, naming a DIFFERENT issuer.
 	// The issuer is who signed it, so an unrecognised one is refused outright.
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, "https://elsewhere.example", "sub-of-user-2", time.Hour)))
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, "https://elsewhere.example", "sub-of-user-2", time.Hour)))
 }
 
 func TestIAMTokenRefusedWhenExpired(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	link(t, "sub-of-user-2", u)
+	iamtest.Link(t, "sub-of-user-2", u)
 
 	// Beyond the verifier's clock-skew allowance, so this is expiry and not skew.
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "sub-of-user-2", -10*time.Minute)))
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "sub-of-user-2", -10*time.Minute)))
 }
 
 func TestIAMDeclinesCredentialsThatAreNotTokens(t *testing.T) {
@@ -195,11 +126,11 @@ func TestAnUnreachableProviderIsLeftAlone(t *testing.T) {
 // would be the one way back in.
 func TestIAMTokenRefusedWhenTheAccountMayNotSignIn(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	link(t, "sub-of-user-2", u)
-	token := p.sign(t, p.url, "sub-of-user-2", time.Hour)
+	iamtest.Link(t, "sub-of-user-2", u)
+	token := p.Sign(t, p.URL, "sub-of-user-2", time.Hour)
 	require.NotNil(t, iamUser(t.Context(), token), "the account resolves while it may sign in")
 
 	u.IsActive = false
@@ -225,28 +156,28 @@ func provision(t *testing.T, sub string, id int64) *user_model.User {
 // identity's token without a sign-in having linked it: login_name is the subject.
 func TestIAMTokenResolvesTheProvisionedAccount(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := provision(t, "iam-subject-4", 4)
 
-	got := iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour))
+	got := iamUser(t.Context(), p.Sign(t, p.URL, "iam-subject-4", time.Hour))
 	require.NotNil(t, got, "a token for a provisioned subject resolves")
 	assert.Equal(t, u.ID, got.ID)
 
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "iam-subject-5", time.Hour)), "a subject no account names resolves to nobody")
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "IAM-Subject-4", time.Hour)), "the match is exact")
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "iam-subject-5", time.Hour)), "a subject no account names resolves to nobody")
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "IAM-Subject-4", time.Hour)), "the match is exact")
 }
 
 // The link a sign-in wrote outranks a login_name naming the same subject.
 func TestIAMTokenLinkOutranksLoginName(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	provision(t, "iam-subject-4", 4)
 	linked := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	link(t, "iam-subject-4", linked)
+	iamtest.Link(t, "iam-subject-4", linked)
 
-	got := iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour))
+	got := iamUser(t.Context(), p.Sign(t, p.URL, "iam-subject-4", time.Hour))
 	require.NotNil(t, got)
 	assert.Equal(t, linked.ID, got.ID, "the linked account, not the provisioned one")
 }
@@ -255,22 +186,22 @@ func TestIAMTokenLinkOutranksLoginName(t *testing.T) {
 // behalf, so the subject resolves to nobody.
 func TestIAMTokenRefusedWhenTheLoginNameIsAmbiguous(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	provision(t, "iam-subject-4", 4)
 	provision(t, "iam-subject-4", 5)
 
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "iam-subject-4", time.Hour)))
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "iam-subject-4", time.Hour)))
 }
 
 // A provisioned account that may not sign in may not sign in with its IAM token
 // either, exactly as for a linked one.
 func TestIAMTokenRefusedWhenTheProvisionedAccountMayNotSignIn(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := provision(t, "iam-subject-4", 4)
-	token := p.sign(t, p.url, "iam-subject-4", time.Hour)
+	token := p.Sign(t, p.URL, "iam-subject-4", time.Hour)
 	require.NotNil(t, iamUser(t.Context(), token), "the account resolves while it may sign in")
 
 	u.IsActive = false
@@ -287,12 +218,12 @@ func TestIAMTokenRefusedWhenTheProvisionedAccountMayNotSignIn(t *testing.T) {
 // before the forge stopped keeping sources still signs in and still pushes.
 func TestIAMTokenResolvesALinkFromAnyEarlierSource(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
-	linkFrom(t, 7, "sub-from-the-old-source", u)
+	iamtest.LinkFrom(t, 7, "sub-from-the-old-source", u)
 
-	got := iamUser(t.Context(), p.sign(t, p.url, "sub-from-the-old-source", time.Hour))
+	got := iamUser(t.Context(), p.Sign(t, p.URL, "sub-from-the-old-source", time.Hour))
 	require.NotNil(t, got)
 	assert.Equal(t, u.ID, got.ID)
 }
@@ -300,12 +231,12 @@ func TestIAMTokenResolvesALinkFromAnyEarlierSource(t *testing.T) {
 // One subject linked to two accounts names neither.
 func TestIAMTokenRefusedWhenTheLinkIsAmbiguous(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
-	p := newIDP(t)
-	issuedBy(t, p.url)
-	linkFrom(t, 0, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}))
-	linkFrom(t, 7, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 4}))
+	p := iamtest.New(t)
+	issuedBy(t, p.URL)
+	iamtest.LinkFrom(t, 0, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}))
+	iamtest.LinkFrom(t, 7, "sub-twice", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 4}))
 
-	assert.Nil(t, iamUser(t.Context(), p.sign(t, p.url, "sub-twice", time.Hour)))
+	assert.Nil(t, iamUser(t.Context(), p.Sign(t, p.URL, "sub-twice", time.Hour)))
 }
 
 func TestIAMMachineAuthorityIsExplicitAndBoundToTheVerifiedSubject(t *testing.T) {

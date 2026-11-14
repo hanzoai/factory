@@ -285,7 +285,11 @@ func IsSSPIEnabled(ctx context.Context) bool {
 func GetSourceByID(ctx context.Context, id int64) (*Source, error) {
 	source := new(Source)
 	if id == 0 {
-		source.Cfg = registeredConfigs[NoType]()
+		// The local source has no config once the password form is gone, so
+		// nothing registers one for it; its absence is not an error.
+		if newCfg, ok := registeredConfigs[NoType]; ok {
+			source.Cfg = newCfg()
+		}
 		// Set this source to active
 		// FIXME: allow disabling of db based password authentication in future
 		source.IsActive = true
