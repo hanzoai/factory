@@ -34,7 +34,7 @@ func TestAPIRepoTags(t *testing.T) {
 
 	tags := DecodeJSON(t, resp, []*api.Tag{})
 
-	assert.Len(t, tags, 1)
+	require.Len(t, tags, 1)
 	assert.Equal(t, "v1.1", tags[0].Name)
 	assert.Equal(t, "Initial commit\n", tags[0].Message)
 	assert.Equal(t, "65f1bf27bc3bf70f64657658635e66094edbcb4d", tags[0].Commit.SHA)

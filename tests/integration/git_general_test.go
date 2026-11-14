@@ -186,6 +186,7 @@ func standardCommitAndPushTest(t *testing.T, dstPath string, sizes ...int) (push
 		defer tests.PrintCurrentTest(t)()
 		pushedFiles = commitAndPushTest(t, dstPath, "data-file-", sizes...)
 	})
+	require.Len(t, pushedFiles, len(sizes), "the files were not pushed")
 	return pushedFiles
 }
 
@@ -222,6 +223,7 @@ func lfsCommitAndPushTest(t *testing.T, dstPath string, sizes ...int) (pushedFil
 			lockTest(t, dstPath)
 		})
 	})
+	require.Len(t, pushedFiles, len(sizes), "the files were not pushed")
 	return pushedFiles
 }
 
@@ -324,9 +326,9 @@ func lockFileTest(t *testing.T, filename, repoPath string) {
 
 func doCommitAndPush(t *testing.T, size int, repoPath, prefix string) string {
 	name, err := generateCommitWithNewData(t.Context(), size, repoPath, "user2@example.com", "User Two", prefix)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	_, _, err = gitcmd.NewCommand("push", "origin", "master").WithDir(repoPath).RunStdString(t.Context())
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	return name
 }
 
@@ -450,8 +452,9 @@ func doBranchProtectPRMerge(baseCtx *APITestContext, dstPath string) func(t *tes
 		var err error
 		t.Run("CreatePullRequest", func(t *testing.T) {
 			pr, err = doAPICreatePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, "protected", "unprotected")(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 		})
+		require.NotNil(t, pr, "the pull request was not created")
 		t.Run("GenerateCommit", func(t *testing.T) {
 			_, err := generateCommitWithNewData(t.Context(), testFileSizeSmall, dstPath, "user2@example.com", "User Two", "branch-data-file-")
 			assert.NoError(t, err)
@@ -460,7 +463,7 @@ func doBranchProtectPRMerge(baseCtx *APITestContext, dstPath string) func(t *tes
 		var pr2 api.PullRequest
 		t.Run("CreatePullRequest", func(t *testing.T) {
 			pr2, err = doAPICreatePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, "unprotected", "unprotected-2")(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 		})
 		t.Run("MergePR2", doAPIMergePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, pr2.Index))
 		t.Run("MergePR", doAPIMergePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, pr.Index))
@@ -514,7 +517,7 @@ func doProtectBranchExt(ctx APITestContext, ruleName string, opts doProtectBranc
 
 		if opts.UserToWhitelistPush != "" {
 			user, err := user_model.GetUserByName(t.Context(), opts.UserToWhitelistPush)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			formData["whitelist_users"] = strconv.FormatInt(user.ID, 10)
 			formData["enable_push"] = "whitelist"
 			formData["enable_whitelist"] = "on"
@@ -522,7 +525,7 @@ func doProtectBranchExt(ctx APITestContext, ruleName string, opts doProtectBranc
 
 		if opts.UserToWhitelistForcePush != "" {
 			user, err := user_model.GetUserByName(t.Context(), opts.UserToWhitelistForcePush)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			formData["force_push_allowlist_users"] = strconv.FormatInt(user.ID, 10)
 			formData["enable_force_push"] = "whitelist"
 			formData["enable_force_push_allowlist"] = "on"
@@ -539,6 +542,7 @@ func doProtectBranchExt(ctx APITestContext, ruleName string, opts doProtectBranc
 
 		// Check if the "master" branch has been locked successfully
 		flashMsg := ctx.Session.GetCookieFlashMessage()
+		require.NotNil(t, flashMsg, "the branch protection was not saved")
 		assert.Equal(t, `Branch protection for rule "`+ruleName+`" has been updated.`, flashMsg.SuccessMsg)
 	}
 }
@@ -552,8 +556,9 @@ func doMergeFork(ctx, baseCtx APITestContext, baseBranch, headBranch string) fun
 		// Create a test pullrequest
 		t.Run("CreatePullRequest", func(t *testing.T) {
 			pr, err = doAPICreatePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, baseBranch, headBranch)(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 		})
+		require.NotNil(t, pr, "the pull request was not created")
 
 		// Ensure the PR page works
 		t.Run("EnsureCanSeePull", doEnsureCanSeePull(baseCtx, pr))
@@ -572,7 +577,7 @@ func doMergeFork(ctx, baseCtx APITestContext, baseBranch, headBranch string) fun
 		t.Run("CheckPR", func(t *testing.T) {
 			oldMergeBase := pr.MergeBase
 			pr2, err := doAPIGetPullRequest(baseCtx, baseCtx.Username, baseCtx.Reponame, pr.Index)(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, oldMergeBase, pr2.MergeBase)
 		})
 		t.Run("EnsurDiffNoChange", doEnsureDiffNoChange(baseCtx, pr, diffContent))
@@ -611,8 +616,9 @@ func doCreatePRAndSetManuallyMerged(ctx, baseCtx APITestContext, dstPath, baseBr
 		t.Run("PushToHeadBranch", doGitPushTestRepository(dstPath, "origin", headBranch))
 		t.Run("CreateEmptyPullRequest", func(t *testing.T) {
 			pr, err = doAPICreatePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, baseBranch, headBranch)(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 		})
+		require.NotNil(t, pr, "the pull request was not created")
 		lastCommitID = pr.Base.Sha
 		t.Run("ManuallyMergePR", doAPIManuallyMergePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, lastCommitID, pr.Index))
 	}
@@ -668,7 +674,7 @@ func doPushCreate(ctx APITestContext, u *url.URL) func(t *testing.T) {
 
 		// Finally, fetch repo from database and ensure the correct repository has been created
 		repo, err := repo_model.GetRepositoryByOwnerAndName(t.Context(), ctx.Username, ctx.Reponame)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.False(t, repo.IsEmpty)
 		assert.True(t, repo.IsPrivate)
 
@@ -716,8 +722,9 @@ func doAutoPRMerge(baseCtx *APITestContext, dstPath string) func(t *testing.T) {
 		var err error
 		t.Run("CreatePullRequest", func(t *testing.T) {
 			pr, err = doAPICreatePullRequest(ctx, baseCtx.Username, baseCtx.Reponame, "protected", "unprotected3")(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 		})
+		require.NotNil(t, pr, "the pull request was not created")
 
 		// Request repository commits page
 		req := NewRequest(t, "GET", fmt.Sprintf("/%s/%s/pulls/%d/commits", baseCtx.Username, baseCtx.Reponame, pr.Index))
@@ -779,7 +786,7 @@ func doAutoPRMerge(baseCtx *APITestContext, dstPath string) func(t *testing.T) {
 		// Check pr status
 		ctx.ExpectedCode = 0
 		pr, err = doAPIGetPullRequest(ctx, baseCtx.Username, baseCtx.Reponame, pr.Index)(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.False(t, pr.HasMerged)
 
 		// Call API to add Failure status for commit
@@ -787,7 +794,7 @@ func doAutoPRMerge(baseCtx *APITestContext, dstPath string) func(t *testing.T) {
 
 		// Check pr status
 		pr, err = doAPIGetPullRequest(ctx, baseCtx.Username, baseCtx.Reponame, pr.Index)(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.False(t, pr.HasMerged)
 
 		// Call API to add Success status for commit
@@ -797,7 +804,7 @@ func doAutoPRMerge(baseCtx *APITestContext, dstPath string) func(t *testing.T) {
 
 		// test pr status
 		pr, err = doAPIGetPullRequest(ctx, baseCtx.Username, baseCtx.Reponame, pr.Index)(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, pr.HasMerged)
 	}
 }

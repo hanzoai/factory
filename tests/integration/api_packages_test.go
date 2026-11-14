@@ -27,6 +27,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageAPI(t *testing.T) {
@@ -49,13 +50,13 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("ListPackages", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", "/v1/packages/"+user.Name).
+		req := NewRequest(t, "GET", "/v1/owners/"+user.Name+"/packages").
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		apiPackages := DecodeJSON(t, resp, []*api.Package{})
 
-		assert.Len(t, apiPackages, 1)
+		require.Len(t, apiPackages, 1)
 		assert.Equal(t, string(packages_model.TypeGeneric), apiPackages[0].Type)
 		assert.Equal(t, packageName, apiPackages[0].Name)
 		assert.Equal(t, packageVersion, apiPackages[0].Version)
@@ -66,11 +67,11 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("GetPackage", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/dummy/%s/%s", user.Name, packageName, packageVersion)).
+		req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/dummy/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		MakeRequest(t, req, http.StatusNotFound)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
@@ -79,7 +80,7 @@ func TestPackageAPI(t *testing.T) {
 		assert.Equal(t, string(packages_model.TypeGeneric), p.Type)
 		assert.Equal(t, packageName, p.Name)
 		assert.Equal(t, packageVersion, p.Version)
-		assert.NotNil(t, p.Creator)
+		require.NotNil(t, p.Creator)
 		assert.Equal(t, user.Name, p.Creator.UserName)
 	})
 
@@ -94,11 +95,11 @@ func TestPackageAPI(t *testing.T) {
 			MakeRequest(t, req, http.StatusCreated)
 		}
 
-		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/packages/%s/generic/%s", user.Name, packageName)).
+		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/owners/%s/packages/generic/%s", user.Name, packageName)).
 			AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNoContent)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s", user.Name, packageName)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s", user.Name, packageName)).
 			AddTokenAuth(tokenReadPackage)
 		MakeRequest(t, req, http.StatusNotFound)
 	})
@@ -114,15 +115,15 @@ func TestPackageAPI(t *testing.T) {
 			MakeRequest(t, req, http.StatusCreated)
 		}
 
-		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/packages/%s/generic/%s/1.0.1", user.Name, packageName)).
+		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/1.0.1", user.Name, packageName)).
 			AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNoContent)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/1.0.1", user.Name, packageName)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/1.0.1", user.Name, packageName)).
 			AddTokenAuth(tokenReadPackage)
 		MakeRequest(t, req, http.StatusNotFound)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/1.0.2", user.Name, packageName)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/1.0.2", user.Name, packageName)).
 			AddTokenAuth(tokenReadPackage)
 		MakeRequest(t, req, http.StatusOK)
 	})
@@ -130,13 +131,13 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("ListPackageVersions", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s", user.Name, packageName)).
+		req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s", user.Name, packageName)).
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		apiPackages := DecodeJSON(t, resp, []*api.Package{})
 
-		assert.Len(t, apiPackages, 1)
+		require.Len(t, apiPackages, 1)
 		assert.Equal(t, string(packages_model.TypeGeneric), apiPackages[0].Type)
 		assert.Equal(t, packageName, apiPackages[0].Name)
 		assert.Equal(t, packageVersion, apiPackages[0].Version)
@@ -145,7 +146,7 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("LatestPackageVersion", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/-/latest", user.Name, packageName)).
+		req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/-/latest", user.Name, packageName)).
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
@@ -163,7 +164,7 @@ func TestPackageAPI(t *testing.T) {
 		assert.NoError(t, err)
 
 		// no repository link
-		req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).
+		req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
@@ -174,29 +175,29 @@ func TestPackageAPI(t *testing.T) {
 		newRepo, err := repo_service.CreateRepository(t.Context(), user, user, repo_service.CreateRepoOptions{
 			Name: "repo4",
 		})
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		// link to public repository
-		req = NewRequest(t, "POST", fmt.Sprintf("/v1/packages/%s/generic/%s/-/link/%s", user.Name, packageName, newRepo.Name)).AddTokenAuth(tokenWritePackage)
+		req = NewRequest(t, "POST", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/-/link/%s", user.Name, packageName, newRepo.Name)).AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusCreated)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		resp = MakeRequest(t, req, http.StatusOK)
 
 		ap2 := DecodeJSON(t, resp, &api.Package{})
-		assert.NotNil(t, ap2.Repository)
+		require.NotNil(t, ap2.Repository)
 		assert.Equal(t, newRepo.ID, ap2.Repository.ID)
 
 		// link to repository without write access, should fail
-		req = NewRequest(t, "POST", fmt.Sprintf("/v1/packages/%s/generic/%s/-/link/%s", user.Name, packageName, "repo3")).AddTokenAuth(tokenWritePackage)
+		req = NewRequest(t, "POST", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/-/link/%s", user.Name, packageName, "repo3")).AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNotFound)
 
 		// remove link
-		req = NewRequest(t, "POST", fmt.Sprintf("/v1/packages/%s/generic/%s/-/unlink", user.Name, packageName)).AddTokenAuth(tokenWritePackage)
+		req = NewRequest(t, "POST", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/-/unlink", user.Name, packageName)).AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNoContent)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		resp = MakeRequest(t, req, http.StatusOK)
 
@@ -207,7 +208,7 @@ func TestPackageAPI(t *testing.T) {
 		privateRepoID := int64(6)
 		assert.NoError(t, packages_model.SetRepositoryLink(t.Context(), ap1.ID, privateRepoID))
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).AddTokenAuth(tokenReadPackage)
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).AddTokenAuth(tokenReadPackage)
 		resp = MakeRequest(t, req, http.StatusOK)
 
 		ap4 := DecodeJSON(t, resp, &api.Package{})
@@ -219,17 +220,17 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("ListPackageFiles", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/dummy/%s/%s/files", user.Name, packageName, packageVersion)).
+		req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/dummy/%s/%s/files", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		MakeRequest(t, req, http.StatusNotFound)
 
-		req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/%s/%s/files", user.Name, packageName, packageVersion)).
+		req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s/files", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenReadPackage)
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		files := DecodeJSON(t, resp, []*api.PackageFile{})
 
-		assert.Len(t, files, 1)
+		require.Len(t, files, 1)
 		assert.Equal(t, int64(0), files[0].Size)
 		assert.Equal(t, filename, files[0].Name)
 		assert.Equal(t, "d41d8cd98f00b204e9800998ecf8427e", files[0].HashMD5)
@@ -241,11 +242,11 @@ func TestPackageAPI(t *testing.T) {
 	t.Run("DeletePackage", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/packages/%s/dummy/%s/%s", user.Name, packageName, packageVersion)).
+		req := NewRequest(t, "DELETE", fmt.Sprintf("/v1/owners/%s/packages/dummy/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNotFound)
 
-		req = NewRequest(t, "DELETE", fmt.Sprintf("/v1/packages/%s/generic/%s/%s", user.Name, packageName, packageVersion)).
+		req = NewRequest(t, "DELETE", fmt.Sprintf("/v1/owners/%s/packages/generic/%s/%s", user.Name, packageName, packageVersion)).
 			AddTokenAuth(tokenWritePackage)
 		MakeRequest(t, req, http.StatusNoContent)
 	})
@@ -414,20 +415,20 @@ func TestPackageAccess(t *testing.T) {
 					{publicOrgNoMember, http.StatusOK},
 				},
 			},
-			{ // Inactive users have no access
+			{ // Inactive users have no access of their own: their credential is read as no credential
 				Doer: inactive,
 				Targets: []Target{
-					{admin, http.StatusUnauthorized},
-					{inactive, http.StatusUnauthorized},
-					{user, http.StatusUnauthorized},
+					{admin, http.StatusOK},
+					{inactive, http.StatusOK},
+					{user, http.StatusOK},
 					{limitedUser, http.StatusUnauthorized},
 					{privateUser, http.StatusUnauthorized},
 					{privateOrgMember, http.StatusUnauthorized},
 					{limitedOrgMember, http.StatusUnauthorized},
-					{publicOrgMember, http.StatusUnauthorized},
+					{publicOrgMember, http.StatusOK},
 					{privateOrgNoMember, http.StatusUnauthorized},
 					{limitedOrgNoMember, http.StatusUnauthorized},
-					{publicOrgNoMember, http.StatusUnauthorized},
+					{publicOrgNoMember, http.StatusOK},
 				},
 			},
 			{ // Normal users can access self, public or limited users/orgs and private orgs in which they are members
@@ -474,7 +475,7 @@ func TestPackageAccess(t *testing.T) {
 			{limitedOrgNoMember, http.StatusOK},
 			{publicOrgNoMember, http.StatusOK},
 		} {
-			req := NewRequest(t, "GET", "/v1/packages/"+target.Owner.Name).
+			req := NewRequest(t, "GET", "/v1/owners/"+target.Owner.Name+"/packages").
 				AddTokenAuth(tokenReadPackage)
 			MakeRequest(t, req, target.ExpectedStatus)
 		}
@@ -570,7 +571,7 @@ func TestPackageCleanup(t *testing.T) {
 		MakeRequest(t, req, http.StatusCreated)
 
 		pbs, err := packages_model.FindExpiredUnreferencedBlobs(t.Context(), duration)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotEmpty(t, pbs)
 
 		_, err = packages_model.GetInternalVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, "cleanup-test", container_module.UploadVersion)
@@ -580,7 +581,7 @@ func TestPackageCleanup(t *testing.T) {
 		assert.NoError(t, err)
 
 		pbs, err = packages_model.FindExpiredUnreferencedBlobs(t.Context(), duration)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Empty(t, pbs)
 
 		_, err = packages_model.GetInternalVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, "cleanup-test", container_module.UploadVersion)
@@ -703,7 +704,7 @@ func TestPackageCleanup(t *testing.T) {
 
 					if v.Created != 0 {
 						pv, err := packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeGeneric, "package", v.Version)
-						assert.NoError(t, err)
+						require.NoError(t, err)
 						_, err = db.GetEngine(t.Context()).Exec("UPDATE package_version SET created_unix = ? WHERE id = ?", v.Created, pv.ID)
 						assert.NoError(t, err)
 					}
@@ -721,7 +722,7 @@ func TestPackageCleanup(t *testing.T) {
 				for _, v := range c.Versions {
 					pv, err := packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeGeneric, "package", v.Version)
 					if v.ShouldExist {
-						assert.NoError(t, err)
+						require.NoError(t, err)
 						err = packages_service.DeletePackageVersionAndReferences(t.Context(), pv)
 						assert.NoError(t, err)
 					} else {
@@ -733,4 +734,11 @@ func TestPackageCleanup(t *testing.T) {
 			})
 		}
 	})
+}
+
+// memberAllScope is what "all" narrows to for a holder who is not a site
+// administrator: every write scope but write:admin, the role's ceiling, as the
+// package token spells it.
+func memberAllScope(testing.TB) auth_model.AccessTokenScope {
+	return "write:activitypub,write:issue,write:misc,write:notification,write:organization,write:package,write:repository,write:user"
 }

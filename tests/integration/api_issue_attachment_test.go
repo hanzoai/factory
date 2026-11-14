@@ -19,6 +19,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIGetIssueAttachment(t *testing.T) {
@@ -55,6 +56,7 @@ func TestAPIListIssueAttachments(t *testing.T) {
 		AddTokenAuth(token)
 	resp := session.MakeRequest(t, req, http.StatusOK)
 	apiAttachment := DecodeJSON(t, resp, []api.Attachment{})
+	require.NotEmpty(t, apiAttachment)
 
 	unittest.AssertExistsAndLoadBean(t, &repo_model.Attachment{ID: apiAttachment[0].ID, IssueID: issue.ID})
 }
@@ -74,7 +76,7 @@ func TestAPICreateIssueAttachment(t *testing.T) {
 	// Setup multi-part
 	writer := multipart.NewWriter(body)
 	part, err := writer.CreateFormFile("attachment", "image.png")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	_, err = part.Write(testGeneratePngBytes())
 	assert.NoError(t, err)
 	err = writer.Close()

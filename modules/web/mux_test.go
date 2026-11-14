@@ -153,3 +153,38 @@ func TestSplitPatternNestedBraces(t *testing.T) {
 func TestSplitPathIsNotPatternAware(t *testing.T) {
 	assert.Equal(t, []string{"objects", "info", "{file:[^", "]*}"}, splitPath("/objects/info/{file:[^/]*}"))
 }
+
+// "/{index}" registered before "/{index}.diff" must not take "5.diff" whole: a
+// segment with a literal part is tried before a bare parameter, whatever the
+// registration order. This is how a pull request's diff is served.
+func TestMuxAffixedSegmentBeatsBareParam(t *testing.T) {
+	m := NewMux()
+	hit := func(name string) http.Handler {
+		return http.HandlerFunc(func(resp http.ResponseWriter, _ *http.Request) { resp.Header().Set("X-Hit", name) })
+	}
+	m.Method("GET", "/pulls/{index}", hit("view"))
+	m.Method("GET", "/pulls/{index}.diff", hit("diff"))
+	m.Method("GET", "/commits/{sha}", hit("commit"))
+	m.Method("GET", "/commits/{sha}.{type:diff|patch}", hit("raw"))
+
+	for _, tc := range []struct{ path, hit, p1, p2 string }{
+		{"/pulls/5", "view", "5", ""},
+		{"/pulls/5.diff", "diff", "5", ""},
+		{"/commits/abc", "commit", "abc", ""},
+		{"/commits/abc.patch", "raw", "abc", "patch"},
+		{"/commits/a.b.diff", "raw", "a.b", "diff"},
+		{"/commits/abc.zip", "commit", "abc.zip", ""},
+	} {
+		rc := NewRouteContext()
+		req := WithRouteContext(httptest.NewRequest("GET", tc.path, nil), rc)
+		resp := httptest.NewRecorder()
+		m.ServeHTTP(resp, req)
+		assert.Equal(t, tc.hit, resp.Header().Get("X-Hit"), tc.path)
+		if tc.p2 == "" {
+			assert.Equal(t, tc.p1, rc.Param("index")+rc.Param("sha"), tc.path)
+		} else {
+			assert.Equal(t, tc.p1, rc.Param("sha"), tc.path)
+			assert.Equal(t, tc.p2, rc.Param("type"), tc.path)
+		}
+	}
+}

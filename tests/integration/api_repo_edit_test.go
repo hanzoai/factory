@@ -220,7 +220,7 @@ func TestAPIRepoEdit(t *testing.T) {
 			AddTokenAuth(token2)
 		resp := MakeRequest(t, req, http.StatusOK)
 		repo := DecodeJSON(t, resp, &api.Repository{})
-		assert.NotNil(t, repo)
+		require.NotNil(t, repo)
 		// check response
 		assert.Equal(t, *repoEditOption.Name, repo.Name)
 		assert.Equal(t, *repoEditOption.Description, repo.Description)

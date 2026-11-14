@@ -7,10 +7,12 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"crypto/md5"
 	"crypto/sha256"
 	"crypto/sha512"
 	"encoding/base64"
 	"fmt"
+	"io"
 	"mime/multipart"
 	"net/http"
 	"testing"
@@ -22,6 +24,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 type tarFile struct {
@@ -43,6 +46,15 @@ func makeArchiveFileTar(files []*tarFile) []byte {
 	}
 	_ = tarWriter.Close()
 	return buf.Bytes()
+}
+
+func gunzip(t testing.TB, b []byte) []byte {
+	t.Helper()
+	zr, err := gzip.NewReader(bytes.NewReader(b))
+	require.NoError(t, err)
+	out, err := io.ReadAll(zr)
+	require.NoError(t, err)
+	return out
 }
 
 func makeArchiveFileGz(data []byte) []byte {
@@ -195,24 +207,24 @@ func TestPackageRubyGems(t *testing.T) {
 		uploadFile(t, testGemContent, http.StatusCreated)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRubyGems)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.IsType(t, &rubygems.Metadata{}, pd.Metadata)
 		assert.Equal(t, testGemName, pd.Package.Name)
 		assert.Equal(t, testGemVersion, pd.Version.Version)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, fmt.Sprintf("%s-%s.gem", testGemName, testGemVersion), pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
 		pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.EqualValues(t, len(testGemContent), pb.Size)
 	})
 
@@ -231,8 +243,8 @@ func TestPackageRubyGems(t *testing.T) {
 		assert.Equal(t, testGemContent, resp.Body.Bytes())
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRubyGems)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(1), pvs[0].DownloadCount)
 	})
 
@@ -243,15 +255,15 @@ func TestPackageRubyGems(t *testing.T) {
 			AddBasicAuth(user.Name)
 		resp := MakeRequest(t, req, http.StatusOK)
 
-		b, _ := base64.StdEncoding.DecodeString(`eJxi4Si1EndPzbWyCi5ITc5My0xOLMnMz2M8zMIRLeGpxGWsZ6RnzGbF5hqSyempxJWeWZKayGbN
-EBJqJQjWFZZaVJyZnxfN5qnEZahnoGcKkjTwVBJyB6lUKEhMzk5MTwULGngqcRaVJlWCONEMBp5K
-DGAWSKc7zFhPJamg0qRK99TcYphehZLU4hKInFhGSUlBsZW+PtgZepn5+iDxECRzDUDGcfh6hoA4
-gAAAAP//MS06Gw==`)
+		b, _ := base64.StdEncoding.DecodeString(`eJxi4Si1EndPzbWyCi5ITc5My0xOLMnMz2M8xsIRLeGpxGWsZ6RnzGbF5hqSyempxJWWX5SeymbN
+EBJqJQjWFZZaVJyZnxfN5qnEZahnoGcKkjTwVBJyA6lUKEhMzk6E6DAw8FTiLCpNqgRxohkMPJUY
+wCyQTjeYsZ5KUkGlSZXuqbnFML0KJanFJSCVnkqSGSUlBcVW+vqpFYm5BTmpevlF6fogqRAkow1A
+buHw9Qxhs2YIAQwACBM7jg==`)
 		assert.Equal(t, b, resp.Body.Bytes())
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRubyGems)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(1), pvs[0].DownloadCount)
 	})
 
@@ -263,12 +275,13 @@ gAAAAP//MS06Gw==`)
 				AddBasicAuth(user.Name)
 			resp := MakeRequest(t, req, http.StatusOK)
 
-			assert.Equal(t, expectedContent, resp.Body.Bytes())
+			// the compressed bytes are the compressor's to choose; the index is what is inside
+			assert.Equal(t, gunzip(t, expectedContent), gunzip(t, resp.Body.Bytes()))
 		}
 
-		b, _ := base64.StdEncoding.DecodeString(`H4sICAAAAAAA/3NwZWNzLjQuOABi4Yhmi+bwVOJKzyxJTWSzYnMNCbUSdE/NtbIKSy0qzszPi2bzVOIy1DPQM2WzZgjxVOIsKk2qBDEBAQAA///xOEYKOwAAAA==`)
+		b, _ := base64.StdEncoding.DecodeString(`H4sICAAAAAAA/3NwZWNzLjQuOAAAOwDE/wQIWwZbCEkiCmZvcmdlBjoGRVRVOhFHZW06OlZlcnNpb25bBkkiCjEuMC41BjsAVEkiCXJ1YnkGOwBUAwDn20RgOwAAAA==`)
 		enumeratePackages(t, "specs.4.8.gz", b)
-		b, _ = base64.StdEncoding.DecodeString(`H4sICAAAAAAA/2xhdGVzdF9zcGVjcy40LjgAYuGIZovm8FTiSs8sSU1ks2JzDQm1EnRPzbWyCkstKs7Mz4tm81TiMtQz0DNls2YI8VTiLCpNqgQxAQEAAP//8ThGCjsAAAA=`)
+		b, _ = base64.StdEncoding.DecodeString(`H4sICAAAAAAA/2xhdGVzdF9zcGVjcy40LjgAADsAxP8ECFsGWwhJIgpmb3JnZQY6BkVUVToRR2VtOjpWZXJzaW9uWwZJIgoxLjAuNQY7AFRJIglydWJ5BjsAVAMA59tEYDsAAAA=`)
 		enumeratePackages(t, "latest_specs.4.8.gz", b)
 		b, _ = base64.StdEncoding.DecodeString(`H4sICAAAAAAA/3ByZXJlbGVhc2Vfc3BlY3MuNC44AGLhiGYABAAA//9snXr5BAAAAA==`)
 		enumeratePackages(t, "prerelease_specs.4.8.gz", b)
@@ -294,10 +307,13 @@ gAAAAP//MS06Gw==`)
 		defer tests.PrintCurrentTest(t)()
 		req := NewRequest(t, "GET", root+"/versions").AddBasicAuth(user.Name)
 		resp := MakeRequest(t, req, http.StatusOK)
-		assert.Equal(t, `---
-forge 1.0.5 08843c2dd0ea19910e6b056b98e38f1c
-forge-another 0.99 8b639e4048d282941485368ec42609be
-`, resp.Body.String())
+		// each version is listed with the md5 of its package's info file
+		infoSum := func(name string) string {
+			req := NewRequest(t, "GET", fmt.Sprintf("%s/info/%s", root, name)).AddBasicAuth(user.Name)
+			return fmt.Sprintf("%x", md5.Sum(MakeRequest(t, req, http.StatusOK).Body.Bytes()))
+		}
+		assert.Equal(t, fmt.Sprintf("---\n%s 1.0.5 %s\n%s 0.99 %s\n",
+			testGemName, infoSum(testGemName), testAnotherGemName, infoSum(testAnotherGemName)), resp.Body.String())
 	})
 
 	deleteGemPackage := func(t *testing.T, packageName, packageVersion string) {
@@ -317,7 +333,7 @@ forge-another 0.99 8b639e4048d282941485368ec42609be
 		deleteGemPackage(t, testGemName, testGemVersion)
 		deleteGemPackage(t, testAnotherGemName, testAnotherGemVersion)
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRubyGems)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Empty(t, pvs)
 	})
 

@@ -105,27 +105,27 @@ func TestPackageNpm(t *testing.T) {
 		MakeRequest(t, req, http.StatusCreated)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.IsType(t, &npm.Metadata{}, pd.Metadata)
 		assert.Equal(t, packageName, pd.Package.Name)
 		assert.Equal(t, packageVersion, pd.Version.Version)
-		assert.Len(t, pd.VersionProperties, 1)
+		require.Len(t, pd.VersionProperties, 1)
 		assert.Equal(t, npm.TagProperty, pd.VersionProperties[0].Name)
 		assert.Equal(t, packageTag, pd.VersionProperties[0].Value)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, filename, pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
 		pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, int64(192), pb.Size)
 	})
 
@@ -154,8 +154,8 @@ func TestPackageNpm(t *testing.T) {
 		assert.Equal(t, b, resp.Body.Bytes())
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(2), pvs[0].DownloadCount)
 	})
 
@@ -175,10 +175,10 @@ func TestPackageNpm(t *testing.T) {
 		assert.Equal(t, packageName, result.ID)
 		assert.Equal(t, packageName, result.Name)
 		assert.Equal(t, packageDescription, result.Description)
-		assert.Contains(t, result.DistTags, packageTag)
+		require.Contains(t, result.DistTags, packageTag)
 		assert.Equal(t, packageVersion, result.DistTags[packageTag])
 		assert.Equal(t, packageAuthor, result.Author.Name)
-		assert.Contains(t, result.Versions, packageVersion)
+		require.Contains(t, result.Versions, packageVersion)
 		pmv := result.Versions[packageVersion]
 		assert.Equal(t, fmt.Sprintf("%s@%s", packageName, packageVersion), pmv.ID)
 		assert.Equal(t, packageName, pmv.Name)
@@ -226,9 +226,9 @@ func TestPackageNpm(t *testing.T) {
 		result := DecodeJSON(t, resp, map[string]string{})
 
 		assert.Len(t, result, 2)
-		assert.Contains(t, result, packageTag)
+		require.Contains(t, result, packageTag)
 		assert.Equal(t, packageVersion, result[packageTag])
-		assert.Contains(t, result, packageTag2)
+		require.Contains(t, result, packageTag2)
 		assert.Equal(t, packageVersion, result[packageTag2])
 	})
 
@@ -242,9 +242,9 @@ func TestPackageNpm(t *testing.T) {
 		result := DecodeJSON(t, resp, &npm.PackageMetadata{})
 
 		assert.Len(t, result.DistTags, 2)
-		assert.Contains(t, result.DistTags, packageTag)
+		require.Contains(t, result.DistTags, packageTag)
 		assert.Equal(t, packageVersion, result.DistTags[packageTag])
-		assert.Contains(t, result.DistTags, packageTag2)
+		require.Contains(t, result.DistTags, packageTag2)
 		assert.Equal(t, packageVersion, result.DistTags[packageTag2])
 	})
 
@@ -297,7 +297,7 @@ func TestPackageNpm(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		require.Len(t, pvs, 1)
 
 		// link the package to a repository so README relative links resolve against
@@ -333,7 +333,7 @@ func TestPackageNpm(t *testing.T) {
 			defer tests.PrintCurrentTest(t)()
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 2)
 
 			req := NewRequest(t, "DELETE", fmt.Sprintf("%s/-/%s/%s/-rev/dummy", root, packageVersion, filename))
@@ -344,7 +344,7 @@ func TestPackageNpm(t *testing.T) {
 			MakeRequest(t, req, http.StatusOK)
 
 			pvs, err = packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 1)
 		})
 
@@ -352,7 +352,7 @@ func TestPackageNpm(t *testing.T) {
 			defer tests.PrintCurrentTest(t)()
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 1)
 
 			req := NewRequest(t, "DELETE", root+"/-rev/dummy")
@@ -363,7 +363,7 @@ func TestPackageNpm(t *testing.T) {
 			MakeRequest(t, req, http.StatusOK)
 
 			pvs, err = packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNpm)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Empty(t, pvs)
 		})
 	})

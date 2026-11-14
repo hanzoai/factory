@@ -137,7 +137,7 @@ jobs:
     with:
       str_input: 'from_caller_job2'
       num_input: ${{ 2.3e2 }}
-      bool_input: ${{ forge.event_name == 'push' }}
+      bool_input: ${{ github.event_name == 'push' }}
       parent_var: ${{ vars.myvar }}
       needs_out: ${{ needs.caller_job1.outputs.prepared }}
     secrets:
@@ -211,8 +211,8 @@ jobs:
 					assert.Equal(t, "prepared_data", payload.Inputs["needs_out"])
 				}
 				if assert.Len(t, r1Job1Task.Secrets, 3) {
-					assert.Contains(t, r1Job1Task.Secrets, "GIT_TOKEN")
-					assert.Contains(t, r1Job1Task.Secrets, "GITHUB_TOKEN")
+					assert.NotEmpty(t, valueOf(r1Job1Task.Secrets, "GIT_TOKEN"))
+					assert.NotEmpty(t, valueOf(r1Job1Task.Secrets, "GITHUB_TOKEN"))
 					assert.Equal(t, "secRET-t0Ken", valueOf(r1Job1Task.Secrets, "PARENT_TOKEN"))
 				}
 				customRunner.fetchNoTask(t)
@@ -232,7 +232,7 @@ jobs:
 				r1Job2ID = r1Job2.ID
 				r1Job2AttemptJobID = r1Job2.AttemptJobID
 				if assert.Len(t, r1Job2Task.Needs, 1) {
-					assert.Contains(t, r1Job2Task.Needs, "reusable1_job1")
+					assert.Equal(t, "reusable1_job1", needOf(r1Job2Task.Needs, "reusable1_job1").Job)
 					assert.Equal(t, runner_module.Success, needOf(r1Job2Task.Needs, "reusable1_job1").Result)
 				}
 				customRunner.execTask(t, r1Job2Task, &mockTaskOutcome{
@@ -272,7 +272,7 @@ jobs:
 				_, callerJob3, _ := getTaskAndJobAndRunByTaskID(t, callerJob3Task.ID)
 				assert.Equal(t, "caller_job3", callerJob3.JobID)
 				if assert.Len(t, callerJob3Task.Needs, 1) {
-					assert.Contains(t, callerJob3Task.Needs, "caller_job2")
+					assert.Equal(t, "caller_job2", needOf(callerJob3Task.Needs, "caller_job2").Job)
 					assert.Equal(t, runner_module.Success, needOf(callerJob3Task.Needs, "caller_job2").Result)
 					if assert.Len(t, needOf(callerJob3Task.Needs, "caller_job2").Outputs, 1) {
 						assert.Equal(t, "r1j2_out_data", needOutput(callerJob3Task.Needs, "caller_job2", "r1_out"))
@@ -342,7 +342,7 @@ jobs:
 				_, callerJob3, _ = getTaskAndJobAndRunByTaskID(t, callerJob3Task.ID)
 				assert.Equal(t, "caller_job3", callerJob3.JobID)
 				if assert.Len(t, callerJob3Task.Needs, 1) {
-					assert.Contains(t, callerJob3Task.Needs, "caller_job2")
+					assert.Equal(t, "caller_job2", needOf(callerJob3Task.Needs, "caller_job2").Job)
 					assert.Equal(t, runner_module.Success, needOf(callerJob3Task.Needs, "caller_job2").Result)
 					if assert.Len(t, needOf(callerJob3Task.Needs, "caller_job2").Outputs, 1) {
 						assert.Equal(t, "r1j2_out_data_updated", needOutput(callerJob3Task.Needs, "caller_job2", "r1_out"))
@@ -648,9 +648,9 @@ jobs:
 			assert.Equal(t, forkRun.ID, taskRun.ID)
 
 			// Only the auto-issued tokens should be present. The user-defined `leaked_secret` must not appear.
-			assert.Contains(t, task.Secrets, "GIT_TOKEN")
-			assert.Contains(t, task.Secrets, "GITHUB_TOKEN")
-			assert.NotContains(t, task.Secrets, "leaked_secret")
+			assert.NotEmpty(t, valueOf(task.Secrets, "GIT_TOKEN"))
+			assert.NotEmpty(t, valueOf(task.Secrets, "GITHUB_TOKEN"))
+			assert.Empty(t, valueOf(task.Secrets, "leaked_secret"))
 			for name, value := range task.Secrets {
 				assert.NotEqual(t, "MUST-NOT-LEAK", value, "secret %q leaked the base repo's secret value into a fork PR task", name)
 			}
@@ -774,9 +774,8 @@ func createRepoWorkflowFile(t *testing.T, u *user_model.User, token string, repo
 }
 
 func getWorkflowCallPayloadFromTask(t *testing.T, runnerTask *runner_module.Task) *api.WorkflowCallPayload {
-	eventJSON, err := json.Marshal(runnerTask.Context.Event)
-	assert.NoError(t, err)
+	// the event is carried as the JSON it is
 	var payload api.WorkflowCallPayload
-	assert.NoError(t, json.Unmarshal(eventJSON, &payload))
+	require.NoError(t, json.Unmarshal(runnerTask.Context.Event, &payload))
 	return &payload
 }

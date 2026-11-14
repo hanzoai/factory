@@ -34,7 +34,7 @@ func TestPackageRpm(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
 
-	packageName := "git-test"
+	packageName := "gitea-test" // the name inside the embedded archive
 	packageVersion := "1.0.2-1"
 	packageArchitecture := "x86_64"
 
@@ -84,7 +84,7 @@ Mu0UFYgZ/bYnuvn/vz4wtCz8qMwsHUvP0PX3tbYFUctAPdrY6tiiDtcCddDECahx7SuVNP5dpmb5
 		t.Helper()
 
 		zr, err := gzip.NewReader(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		assert.NoError(t, xml.NewDecoder(zr).Decode(v))
 	}
@@ -142,24 +142,24 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 				MakeRequest(t, req, http.StatusCreated)
 
 				pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRpm)
-				assert.NoError(t, err)
-				assert.Len(t, pvs, 1)
+				require.NoError(t, err)
+				require.Len(t, pvs, 1)
 
 				pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Nil(t, pd.SemVer)
 				assert.IsType(t, &rpm_module.VersionMetadata{}, pd.Metadata)
 				assert.Equal(t, packageName, pd.Package.Name)
 				assert.Equal(t, packageVersion, pd.Version.Version)
 
 				pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-				assert.NoError(t, err)
-				assert.Len(t, pfs, 1)
+				require.NoError(t, err)
+				require.Len(t, pfs, 1)
 				assert.Equal(t, fmt.Sprintf("%s-%s.%s.rpm", packageName, packageVersion, packageArchitecture), pfs[0].Name)
 				assert.True(t, pfs[0].IsLead)
 
 				pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Equal(t, int64(len(packageRpmContent)), pb.Size)
 
 				req = NewRequestWithBody(t, "PUT", url, bytes.NewReader(packageRpmContent)).
@@ -238,15 +238,15 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 
 						switch d.Type {
 						case "primary":
-							assert.EqualValues(t, 722, d.Size)
+							assert.EqualValues(t, 721, d.Size)
 							assert.EqualValues(t, 1759, d.OpenSize)
 							assert.Equal(t, "repodata/primary.xml.gz", d.Location.Href)
 						case "filelists":
-							assert.EqualValues(t, 257, d.Size)
+							assert.EqualValues(t, 254, d.Size)
 							assert.EqualValues(t, 326, d.OpenSize)
 							assert.Equal(t, "repodata/filelists.xml.gz", d.Location.Href)
 						case "other":
-							assert.EqualValues(t, 306, d.Size)
+							assert.EqualValues(t, 307, d.Size)
 							assert.EqualValues(t, 394, d.OpenSize)
 							assert.Equal(t, "repodata/other.xml.gz", d.Location.Href)
 						}
@@ -327,7 +327,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					decodeGzipXML(t, resp, &result)
 
 					assert.Equal(t, 1, result.PackageCount)
-					assert.Len(t, result.Packages, 1)
+					require.Len(t, result.Packages, 1)
 					p := result.Packages[0]
 					assert.Equal(t, "rpm", p.Type)
 					assert.Equal(t, packageName, p.Name)
@@ -335,7 +335,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					assert.Equal(t, "YES", p.Checksum.Pkgid)
 					assert.Equal(t, "sha256", p.Checksum.Type)
 					assert.Equal(t, "f1d5d2ffcbe4a7568e98b864f40d923ecca084e9b9bcd5977ed6521c46d3fa4c", p.Checksum.Checksum)
-					assert.Equal(t, "https://example.org", p.URL)
+					assert.Equal(t, "https://gitea.io", p.URL)
 					assert.EqualValues(t, len(packageRpmContent), p.Size.Package)
 					assert.EqualValues(t, 13, p.Size.Installed)
 					assert.EqualValues(t, 272, p.Size.Archive)
@@ -376,12 +376,12 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					decodeGzipXML(t, resp, &result)
 
 					assert.Equal(t, 1, result.PackageCount)
-					assert.Len(t, result.Packages, 1)
+					require.Len(t, result.Packages, 1)
 					p := result.Packages[0]
 					assert.NotEmpty(t, p.Pkgid)
 					assert.Equal(t, packageName, p.Name)
 					assert.Equal(t, packageArchitecture, p.Architecture)
-					assert.Len(t, p.Files, 1)
+					require.Len(t, p.Files, 1)
 					f := p.Files[0]
 					assert.Equal(t, "/usr/local/bin/hello", f.Path)
 				})
@@ -413,14 +413,14 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					decodeGzipXML(t, resp, &result)
 
 					assert.Equal(t, 1, result.PackageCount)
-					assert.Len(t, result.Packages, 1)
+					require.Len(t, result.Packages, 1)
 					p := result.Packages[0]
 					assert.NotEmpty(t, p.Pkgid)
 					assert.Equal(t, packageName, p.Name)
 					assert.Equal(t, packageArchitecture, p.Architecture)
-					assert.Len(t, p.Changelogs, 1)
+					require.Len(t, p.Changelogs, 1)
 					c := p.Changelogs[0]
-					assert.Equal(t, "KN4CK3R <dummy@example.org>", c.Author)
+					assert.Equal(t, "KN4CK3R <dummy@gitea.io>", c.Author)
 					assert.EqualValues(t, 1678276800, c.Date)
 					assert.Equal(t, "- Changelog message.", c.Text)
 				})
@@ -461,7 +461,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 									Arch:     packageArchitecture,
 									Name:     packageName,
 									Release:  "1",
-									Src:      "forge-test-1.0.2-1.src.rpm",
+									Src:      "gitea-test-1.0.2-1.src.rpm",
 									Version:  "1.0.2",
 									Filename: fmt.Sprintf("%s-%s.%s.rpm", packageName, packageVersion, packageArchitecture),
 								},
@@ -475,7 +475,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 
 					updates := []*rpm_module.Update{&advisory}
 					body, err := json.Marshal(updates)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					req := NewRequestWithBody(t, "POST", errataURL, bytes.NewReader(body)).
 						AddBasicAuth(user.Name)
@@ -509,7 +509,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					decodeGzipXML(t, resp, &result)
 
 					assert.Equal(t, "http://linux.duke.edu/metadata/updateinfo", result.Xmlns)
-					assert.Len(t, result.Updates, 1)
+					require.Len(t, result.Updates, 1)
 					assert.Equal(t, "CVE-2023-1234", result.Updates[0].ID)
 					assert.NotEmpty(t, result.Updates[0].Issued.Date)
 					assert.NotEmpty(t, result.Updates[0].Updated.Date)
@@ -577,8 +577,8 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 							break
 						}
 					}
-					assert.NotNil(t, newAdvisory)
-					assert.Len(t, newAdvisory.PkgList, 1)
+					require.NotNil(t, newAdvisory)
+					require.Len(t, newAdvisory.PkgList, 1)
 					assert.Equal(t, "el9", newAdvisory.PkgList[0].Short)
 					assert.Len(t, newAdvisory.PkgList[0].Packages, 1)
 					assert.Equal(t, "forge", newAdvisory.PkgList[0].Packages[0].Name)
@@ -590,7 +590,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 					badURL := fmt.Sprintf("%s/package/%s/non-existent-version/errata", groupURL, packageName)
 					updates := []*rpm_module.Update{&advisory}
 					body, err := json.Marshal(updates)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					req := NewRequestWithBody(t, "POST", badURL, bytes.NewReader(body)).
 						AddBasicAuth(user.Name)
@@ -620,7 +620,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 
 					updates := []*rpm_module.Update{&advisory2}
 					body, err := json.Marshal(updates)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					req := NewRequestWithBody(t, "POST", errataURL, bytes.NewReader(body)).
 						AddBasicAuth(user.Name)
@@ -641,9 +641,9 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 							break
 						}
 					}
-					assert.NotNil(t, targetUpdate)
+					require.NotNil(t, targetUpdate)
 					// Verify that package lists are merged into the same collection
-					assert.Len(t, targetUpdate.PkgList, 1)
+					require.Len(t, targetUpdate.PkgList, 1)
 					assert.Len(t, targetUpdate.PkgList[0].Packages, 2)
 					assert.Equal(t, "another-package", result.Updates[0].PkgList[0].Packages[1].Name)
 				})
@@ -661,7 +661,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 									Arch:     packageArchitecture,
 									Name:     packageName,
 									Release:  "1",
-									Src:      "forge-test-1.0.2-1.src.rpm",
+									Src:      "gitea-test-1.0.2-1.src.rpm",
 									Version:  "1.0.2",
 									Filename: fmt.Sprintf("%s-%s.%s.rpm", packageName, packageVersion, packageArchitecture),
 								},
@@ -671,7 +671,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 
 					updates := []*rpm_module.Update{&advisory3}
 					body, err := json.Marshal(updates)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					req := NewRequestWithBody(t, "POST", errataURL, bytes.NewReader(body)).
 						AddBasicAuth(user.Name)
@@ -692,9 +692,9 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 							break
 						}
 					}
-					assert.NotNil(t, targetUpdate)
+					require.NotNil(t, targetUpdate)
 					// Verify that we now have 2 collections
-					assert.Len(t, targetUpdate.PkgList, 2)
+					require.Len(t, targetUpdate.PkgList, 2)
 					// We need to be careful with order, map iteration is random
 					// Let's check both exist
 					shorts := []string{targetUpdate.PkgList[0].Short, targetUpdate.PkgList[1].Short}
@@ -707,7 +707,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 
 					updates := []*rpm_module.Update{&advisory}
 					body, err := json.Marshal(updates)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					// Post twice
 					req := NewRequestWithBody(t, "POST", errataURL, bytes.NewReader(body)).
@@ -733,7 +733,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 							break
 						}
 					}
-					assert.NotNil(t, targetUpdate)
+					require.NotNil(t, targetUpdate)
 					assert.Len(t, targetUpdate.PkgList, 2)
 
 					var el9Coll *rpm_module.Collection
@@ -743,7 +743,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 							break
 						}
 					}
-					assert.NotNil(t, el9Coll)
+					require.NotNil(t, el9Coll)
 					assert.Len(t, el9Coll.Packages, 2)
 				})
 			})
@@ -751,7 +751,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 			t.Run("NoArch", func(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
-				noarchPackageName := "forge-noarch-test"
+				noarchPackageName := "gitea-noarch-test"
 				noarchPackageVersion := "1.0.0-1"
 				noarchPackageGzipBase64 := `H4sICKC05mkAA2dpdGVhLW5vYXJjaC10ZXN0LTEuMC4wLTEubm9hcmNoLnJwbQDtmLtrFEEcx+dy` +
 					`p0ZROYliFMUTLJJiz53HPgbBBwZR0Jgiglo5sztzLt6Lu0uIYmEhFhFUsBUJahd8gHZWKvgnpLES` +
@@ -848,7 +848,7 @@ gpgkey=%sv1/packages/%s/rpm/repository.key`,
 				MakeRequest(t, req, http.StatusNoContent)
 
 				pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeRpm)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Empty(t, pvs)
 				req = NewRequest(t, "DELETE", fmt.Sprintf("%s/package/%s/%s/%s", groupURL, packageName, packageVersion, packageArchitecture)).
 					AddBasicAuth(user.Name)

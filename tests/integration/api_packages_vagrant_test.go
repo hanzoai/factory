@@ -7,6 +7,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"crypto/sha512"
 	"fmt"
 	"net/http"
 	"strings"
@@ -21,6 +22,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageVagrant(t *testing.T) {
@@ -90,24 +92,24 @@ func TestPackageVagrant(t *testing.T) {
 		assert.True(t, strings.HasPrefix(resp.Header().Get("Content-Type"), "application/json"))
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeVagrant)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.IsType(t, &vagrant_module.Metadata{}, pd.Metadata)
 		assert.Equal(t, packageName, pd.Package.Name)
 		assert.Equal(t, packageVersion, pd.Version.Version)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, filename, pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
 		pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, int64(len(content)), pb.Size)
 
 		req = NewRequestWithBody(t, "PUT", uploadURL, bytes.NewReader(content)).
@@ -156,14 +158,14 @@ func TestPackageVagrant(t *testing.T) {
 
 		assert.Equal(t, packageName, result.Name)
 		assert.Equal(t, packageDescription, result.Description)
-		assert.Len(t, result.Versions, 1)
+		require.Len(t, result.Versions, 1)
 		version := result.Versions[0]
 		assert.Equal(t, packageVersion, version.Version)
 		assert.Equal(t, "active", version.Status)
-		assert.Len(t, version.Providers, 1)
+		require.Len(t, version.Providers, 1)
 		provider := version.Providers[0]
 		assert.Equal(t, packageProvider, provider.Name)
 		assert.Equal(t, "sha512", provider.ChecksumType)
-		assert.Equal(t, "259bebd6160acad695016d22a45812e26f187aaf78e71a4c23ee3201528346293f991af3468a8c6c5d2a21d7d9e1bdc1bf79b87110b2fddfcc5a0d45963c7c30", provider.Checksum)
+		assert.Equal(t, fmt.Sprintf("%x", sha512.Sum512(content)), provider.Checksum)
 	})
 }

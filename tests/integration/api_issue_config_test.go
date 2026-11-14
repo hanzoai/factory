@@ -16,12 +16,13 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
 )
 
 func createIssueConfig(t *testing.T, user *user_model.User, repo *repo_model.Repository, issueConfig map[string]any) {
 	config, err := yaml.Marshal(issueConfig)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	err = createOrReplaceFileInBranch(user, repo, ".hanzo/ISSUE_TEMPLATE/config.yaml", repo.DefaultBranch, string(config))
 	assert.NoError(t, err)
@@ -76,7 +77,7 @@ func TestAPIRepoGetIssueConfig(t *testing.T) {
 		issueConfig := getIssueConfig(t, owner.Name, repo.Name)
 
 		assert.True(t, issueConfig.BlankIssuesEnabled)
-		assert.Len(t, issueConfig.ContactLinks, 1)
+		require.Len(t, issueConfig.ContactLinks, 1)
 
 		assert.Equal(t, "TestName", issueConfig.ContactLinks[0].Name)
 		assert.Equal(t, "https://example.com", issueConfig.ContactLinks[0].URL)
@@ -98,7 +99,7 @@ func TestAPIRepoGetIssueConfig(t *testing.T) {
 		issueConfig := getIssueConfig(t, owner.Name, repo.Name)
 
 		assert.False(t, issueConfig.BlankIssuesEnabled)
-		assert.Len(t, issueConfig.ContactLinks, 1)
+		require.Len(t, issueConfig.ContactLinks, 1)
 
 		assert.Equal(t, "TestName", issueConfig.ContactLinks[0].Name)
 		assert.Equal(t, "https://example.com", issueConfig.ContactLinks[0].URL)
@@ -127,7 +128,7 @@ func TestAPIRepoIssueConfigPaths(t *testing.T) {
 				configMap["blank_issues_enabled"] = false
 
 				configData, err := yaml.Marshal(configMap)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				_, err = createFile(owner, repo, fullPath, string(configData))
 				assert.NoError(t, err)

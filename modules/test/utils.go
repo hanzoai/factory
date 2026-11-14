@@ -62,7 +62,7 @@ func ParseJSONRedirect(buf []byte) (ret struct {
 }
 
 func IsNormalPageCompleted(s string) bool {
-	return strings.Contains(s, `<footer class="page-footer"`) && strings.Contains(s, `</html>`)
+	return (strings.Contains(s, `<footer class="hanzo-footer"`) || strings.Contains(s, `<footer class="page-footer"`)) && strings.Contains(s, `</html>`)
 }
 
 func MockVariableValue[T any](p *T, v ...T) (reset func()) {

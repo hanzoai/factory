@@ -15,6 +15,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestOrgTeamEmailInvite(t *testing.T) {
@@ -25,7 +26,7 @@ func TestOrgTeamEmailInvite(t *testing.T) {
 	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 5})
 
 	isMember, err := organization.IsTeamMember(t.Context(), team.OrgID, team.ID, user.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.False(t, isMember)
 
 	session := loginUser(t, "user1")
@@ -41,8 +42,8 @@ func TestOrgTeamEmailInvite(t *testing.T) {
 
 	// get the invite token
 	invites, err := organization.GetInvitesByTeamID(t.Context(), team.ID)
-	assert.NoError(t, err)
-	assert.Len(t, invites, 1)
+	require.NoError(t, err)
+	require.Len(t, invites, 1)
 
 	session = loginUser(t, user.Name)
 
@@ -54,7 +55,7 @@ func TestOrgTeamEmailInvite(t *testing.T) {
 	session.MakeRequest(t, req, http.StatusOK)
 
 	isMember, err = organization.IsTeamMember(t.Context(), team.OrgID, team.ID, user.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.True(t, isMember)
 }
 
@@ -67,7 +68,7 @@ func TestOrgTeamEmailInviteRedirectsExistingUser(t *testing.T) {
 	user := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 5})
 
 	isMember, err := organization.IsTeamMember(t.Context(), team.OrgID, team.ID, user.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.False(t, isMember)
 
 	// create the invite
@@ -84,8 +85,8 @@ func TestOrgTeamEmailInviteRedirectsExistingUser(t *testing.T) {
 
 	// get the invite token
 	invites, err := organization.GetInvitesByTeamID(t.Context(), team.ID)
-	assert.NoError(t, err)
-	assert.Len(t, invites, 1)
+	require.NoError(t, err)
+	require.Len(t, invites, 1)
 
 	// accept the invite: sign in at the issuer, which returns to the invite
 	inviteURL := "/org/invite/" + invites[0].Token
@@ -99,6 +100,6 @@ func TestOrgTeamEmailInviteRedirectsExistingUser(t *testing.T) {
 	session.MakeRequest(t, req, http.StatusOK)
 
 	isMember, err = organization.IsTeamMember(t.Context(), team.OrgID, team.ID, user.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.True(t, isMember)
 }

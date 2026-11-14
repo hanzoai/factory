@@ -16,6 +16,7 @@ import (
 	api "github.com/hanzoai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func getDeleteFileOptions() *api.DeleteFileOptions {
@@ -68,7 +69,7 @@ func TestAPIDeleteFile(t *testing.T) {
 				AddTokenAuth(token2)
 			resp := MakeRequest(t, req, http.StatusOK)
 			fileResponse := DecodeJSON(t, resp, &api.FileResponse{})
-			assert.NotNil(t, fileResponse)
+			require.NotNil(t, fileResponse)
 			assert.Nil(t, fileResponse.Content)
 		}
 
@@ -83,7 +84,7 @@ func TestAPIDeleteFile(t *testing.T) {
 			AddTokenAuth(token2)
 		resp := MakeRequest(t, req, http.StatusOK)
 		fileResponse := DecodeJSON(t, resp, &api.FileResponse{})
-		assert.NotNil(t, fileResponse)
+		require.NotNil(t, fileResponse)
 		assert.Nil(t, fileResponse.Content)
 		assert.Equal(t, deleteFileOptions.Message+"\n", fileResponse.Commit.Message)
 

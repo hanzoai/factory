@@ -51,7 +51,7 @@ func TestAdminConfig(t *testing.T) {
 			config.GetDynGetter().InvalidateCache()
 
 			editorApps := cfg.Value(t.Context())
-			assert.Len(t, editorApps, 1)
+			require.Len(t, editorApps, 1)
 			assert.True(t, cfg.HasValue(t.Context()))
 		})
 
@@ -62,7 +62,7 @@ func TestAdminConfig(t *testing.T) {
 			})
 			session.MakeRequest(t, req, http.StatusOK)
 			editorApps := cfg.Value(t.Context())
-			assert.Len(t, editorApps, 1)
+			require.Len(t, editorApps, 1)
 			assert.Equal(t, "app-name", editorApps[0].DisplayName)
 			assert.Equal(t, "my-app:?u={url}", editorApps[0].OpenURL)
 			assert.True(t, cfg.HasValue(t.Context()))

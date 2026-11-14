@@ -43,7 +43,7 @@ func testScheduleUpdatePush(t *testing.T) {
 		newCron := "30 5 * * 1,3"
 		pushScheduleChange(t, u, repo, newCron)
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		return branch.CommitID, newCron
 	})
 }
@@ -89,7 +89,7 @@ jobs:
 
 				// create pull request
 				apiPull, err := doAPICreatePullRequest(testContext, repo.OwnerName, repo.Name, repo.DefaultBranch, newBranchName)(t)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				// merge pull request
 				testPullMerge(t, testContext.Session, repo.OwnerName, repo.Name, strconv.FormatInt(apiPull.Index, 10), MergeOptions{
@@ -134,7 +134,7 @@ jobs:
 
 			// create pull request
 			apiPull, err := doAPICreatePullRequest(testContext, repo.OwnerName, repo.Name, repo.DefaultBranch, newBranchName)(t)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 
 			// merge pull request manually
 			doAPIManuallyMergePullRequest(testContext, repo.OwnerName, repo.Name, fileResp.Commit.SHA, apiPull.Index)(t)
@@ -172,7 +172,7 @@ func testScheduleUpdateMirrorSync(t *testing.T) {
 		assert.NoError(t, err)
 		assert.True(t, mirrorRepo.IsMirror)
 		mirrorRepo, err = repo_service.MigrateRepositoryGitData(t.Context(), user, mirrorRepo, opts, nil)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		mirrorContext := NewAPITestContext(t, user.Name, mirrorRepo.Name, auth_model.AccessTokenScopeWriteRepository)
 
 		// enable actions unit for mirror repo
@@ -194,7 +194,7 @@ func testScheduleUpdateMirrorSync(t *testing.T) {
 		ok := mirror_service.SyncPullMirror(t.Context(), mirrorRepo.ID)
 		assert.True(t, ok)
 		mirrorRepoDefaultBranch, err := git_model.GetBranch(t.Context(), mirrorRepo.ID, mirrorRepo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, repoDefaultBranch.CommitID, mirrorRepoDefaultBranch.CommitID)
 
 		// check updated schedule
@@ -216,7 +216,7 @@ func testScheduleUpdateArchiveAndUnarchive(t *testing.T) {
 			Archived: new(false),
 		})(t)
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		return branch.CommitID, "@every 1m"
 	})
 }
@@ -231,7 +231,7 @@ func testScheduleUpdateDisableAndEnableActionsUnit(t *testing.T) {
 			HasActions: new(true),
 		})(t)
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		return branch.CommitID, "@every 1m"
 	})
 }

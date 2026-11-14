@@ -57,7 +57,7 @@ func TestAPIUserVariables(t *testing.T) {
 			},
 			{
 				Name:           "test_var",
-				ExpectedStatus: http.StatusBadRequest,
+				ExpectedStatus: http.StatusConflict,
 			},
 		}
 

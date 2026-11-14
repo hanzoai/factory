@@ -23,6 +23,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestIncomingEmail(t *testing.T) {
@@ -47,12 +48,12 @@ func TestIncomingEmail(t *testing.T) {
 			assert.Error(t, err)
 
 			ref, err := incoming_payload.GetReferenceFromPayload(t.Context(), issuePayload)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.IsType(t, ref, new(issues_model.Issue))
 			assert.Equal(t, issue.ID, ref.(*issues_model.Issue).ID)
 
 			ref, err = incoming_payload.GetReferenceFromPayload(t.Context(), commentPayload)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.IsType(t, ref, new(issues_model.Comment))
 			assert.Equal(t, comment.ID, ref.(*issues_model.Comment).ID)
 		})
@@ -63,7 +64,7 @@ func TestIncomingEmail(t *testing.T) {
 			payload := []byte{1, 2, 3, 4, 5}
 
 			token, err := token_service.CreateToken(token_service.ReplyHandlerType, user, payload)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotEmpty(t, token)
 
 			ht, u, p, err := token_service.DecodeToken(t.Context(), token)
@@ -88,7 +89,7 @@ func TestIncomingEmail(t *testing.T) {
 					handler := &incoming.ReplyHandler{}
 
 					payload, err := incoming_payload.CreateReferencePayload(issue)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					assert.Error(t, handler.Handle(t.Context(), &incoming.MailContent{}, nil, payload))
 					assert.NoError(t, handler.Handle(t.Context(), &incoming.MailContent{}, user, payload))
@@ -115,7 +116,7 @@ func TestIncomingEmail(t *testing.T) {
 					assert.Equal(t, user.ID, comment.PosterID)
 					assert.Equal(t, content.Content, comment.Content)
 					assert.NoError(t, comment.LoadAttachments(t.Context()))
-					assert.Len(t, comment.Attachments, 1)
+					require.Len(t, comment.Attachments, 1)
 					attachment := comment.Attachments[0]
 					assert.Equal(t, content.Attachments[0].Name, attachment.Name)
 					assert.EqualValues(t, 4, attachment.Size)
@@ -139,7 +140,7 @@ func TestIncomingEmail(t *testing.T) {
 					}
 
 					payload, err := incoming_payload.CreateReferencePayload(comment)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					assert.NoError(t, handler.Handle(t.Context(), content, user, payload))
 
@@ -153,7 +154,7 @@ func TestIncomingEmail(t *testing.T) {
 					assert.Equal(t, user.ID, comment.PosterID)
 					assert.Equal(t, content.Content, comment.Content)
 					assert.NoError(t, comment.LoadAttachments(t.Context()))
-					assert.Len(t, comment.Attachments, 1)
+					require.Len(t, comment.Attachments, 1)
 					attachment := comment.Attachments[0]
 					assert.Equal(t, content.Attachments[0].Name, attachment.Name)
 					assert.EqualValues(t, 4, attachment.Size)
@@ -164,7 +165,7 @@ func TestIncomingEmail(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
 				watching, err := issues_model.CheckIssueWatch(t.Context(), user, issue)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.True(t, watching)
 
 				handler := &incoming.UnsubscribeHandler{}
@@ -174,12 +175,12 @@ func TestIncomingEmail(t *testing.T) {
 				}
 
 				payload, err := incoming_payload.CreateReferencePayload(issue)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				assert.NoError(t, handler.Handle(t.Context(), content, user, payload))
 
 				watching, err = issues_model.CheckIssueWatch(t.Context(), user, issue)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.False(t, watching)
 			})
 		})
@@ -191,9 +192,9 @@ func TestIncomingEmail(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
 				payload, err := incoming_payload.CreateReferencePayload(issue)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				token, err := token_service.CreateToken(token_service.ReplyHandlerType, user, payload)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				msg := sender_service.NewMessageFrom(
 					strings.Replace(setting.IncomingEmail.ReplyToAddress, setting.IncomingEmailTokenPlaceholder, token, 1),

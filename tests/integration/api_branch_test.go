@@ -18,6 +18,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func testAPIGetBranch(t *testing.T, branchName string, exists bool) {
@@ -293,6 +294,7 @@ func TestAPIUpdateBranchReference(t *testing.T) {
 
 		var featureInitialCommit string
 		t.Run("LoadFeatureBranch", doAPIGetBranch(ctx, "feature", func(t *testing.T, branch api.Branch) {
+			require.NotNil(t, branch.Commit, "the feature branch was not returned")
 			featureInitialCommit = branch.Commit.ID
 			assert.NotEmpty(t, featureInitialCommit)
 		}))
@@ -307,6 +309,7 @@ func TestAPIUpdateBranchReference(t *testing.T) {
 			},
 			ContentBase64: content,
 		}, func(t *testing.T, resp api.FileResponse) {
+			require.NotNil(t, resp.Commit, "the file was not changed")
 			newCommit = resp.Commit.SHA
 			assert.NotEmpty(t, newCommit)
 		})(t)
@@ -445,7 +448,7 @@ func TestAPICreateBranchWithSyncBranches(t *testing.T) {
 	branches, err := db.Find[git_model.Branch](t.Context(), git_model.FindBranchOptions{
 		RepoID: 1,
 	})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, branches, 8)
 
 	// make a broke repository with no branch on database
@@ -462,7 +465,7 @@ func TestAPICreateBranchWithSyncBranches(t *testing.T) {
 	branches, err = db.Find[git_model.Branch](t.Context(), git_model.FindBranchOptions{
 		RepoID: 1,
 	})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, branches, 9)
 
 	branches, err = db.Find[git_model.Branch](t.Context(), git_model.FindBranchOptions{

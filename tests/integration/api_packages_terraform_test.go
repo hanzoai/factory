@@ -124,7 +124,7 @@ func TestPackageTerraform(t *testing.T) {
 
 				// Verify version created
 				pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeTerraformState, packageName, "1")
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.NotNil(t, pv)
 
 				// 3. Unlock the state

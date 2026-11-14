@@ -54,7 +54,7 @@ func TestNewWebHookLink(t *testing.T) {
 	webhooksBaseHref := "/user2/repo1/settings/hooks"
 	cases := []string{
 		webhooksBaseHref,
-		webhooksBaseHref + "/forge/new",
+		webhooksBaseHref + "/native/new",
 		webhooksBaseHref + "/" + strconv.FormatInt(hook.ID, 10), // edit webhook
 	}
 	for _, reqHref := range cases {
@@ -163,7 +163,7 @@ func Test_WebhookCreate(t *testing.T) {
 		testAPICreateBranch(t, session, "user2", "repo1", "master", "master2", http.StatusCreated)
 
 		// 3. validate the webhook is triggered
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, string(webhook_module.HookEventCreate), triggeredEvent)
 		assert.Equal(t, "repo1", payloads[0].Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repo.FullName)
@@ -197,7 +197,7 @@ func Test_WebhookDelete(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "delete", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "repo1", payloads[0].Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repo.FullName)
 		assert.Equal(t, "master2", payloads[0].Ref)
@@ -229,7 +229,7 @@ func Test_WebhookFork(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "fork", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "repo1-fork", payloads[0].Repo.Name)
 		assert.Equal(t, "user1/repo1-fork", payloads[0].Repo.FullName)
 		assert.Equal(t, "repo1", payloads[0].Forkee.Name)
@@ -263,7 +263,7 @@ func Test_WebhookIssueComment(t *testing.T) {
 
 			// 3. validate the webhook is triggered
 			assert.Equal(t, "issue_comment", triggeredEvent)
-			assert.Len(t, payloads, 1)
+			require.Len(t, payloads, 1)
 			assert.EqualValues(t, "created", payloads[0].Action)
 			assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 			assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -287,7 +287,7 @@ func Test_WebhookIssueComment(t *testing.T) {
 
 			// 3. validate the webhook is triggered
 			assert.Equal(t, "issue_comment", triggeredEvent)
-			assert.Len(t, payloads, 2)
+			require.Len(t, payloads, 2)
 			assert.EqualValues(t, "edited", payloads[1].Action)
 			assert.Equal(t, "repo1", payloads[1].Issue.Repo.Name)
 			assert.Equal(t, "user2/repo1", payloads[1].Issue.Repo.FullName)
@@ -343,7 +343,7 @@ func Test_WebhookRelease(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "release", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "repo1", payloads[0].Repository.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repository.FullName)
 		assert.Equal(t, "v0.0.99", payloads[0].Release.TagName)
@@ -376,7 +376,7 @@ func Test_WebhookPush(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "push", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "repo1", payloads[0].Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repo.FullName)
 		assert.Len(t, payloads[0].Commits, 1)
@@ -411,7 +411,7 @@ func Test_WebhookPushDevBranch(t *testing.T) {
 
 		repo1 := unittest.AssertExistsAndLoadBean(t, &repo.Repository{ID: 1})
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo1)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		beforeCommitID, err := gitRepo.GetBranchCommitID("develop")
@@ -425,7 +425,7 @@ func Test_WebhookPushDevBranch(t *testing.T) {
 
 		// 4. validate the webhook is triggered
 		assert.Equal(t, "push", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "refs/heads/develop", payloads[0].Ref)
 		assert.Equal(t, beforeCommitID, payloads[0].Before)
 		assert.Equal(t, afterCommitID, payloads[0].After)
@@ -462,7 +462,7 @@ func Test_WebhookPushToNewBranch(t *testing.T) {
 
 		repo1 := unittest.AssertExistsAndLoadBean(t, &repo.Repository{ID: 1})
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo1)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		beforeCommitID, err := gitRepo.GetBranchCommitID("master")
@@ -477,7 +477,7 @@ func Test_WebhookPushToNewBranch(t *testing.T) {
 
 		// 4. validate the webhook is triggered
 		assert.Equal(t, "push", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, "refs/heads/new_branch", payloads[0].Ref)
 		assert.Equal(t, emptyCommitID, payloads[0].Before)
 		assert.Equal(t, afterCommitID, payloads[0].After)
@@ -516,7 +516,7 @@ func Test_WebhookIssue(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "issues", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "opened", payloads[0].Action)
 		assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -587,7 +587,7 @@ func Test_WebhookIssueAssign(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "pull_request_assign", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "assigned", payloads[0].Action)
 		assert.Equal(t, "repo1", payloads[0].PullRequest.Base.Repository.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].PullRequest.Base.Repository.FullName)
@@ -622,7 +622,7 @@ func Test_WebhookIssueMilestone(t *testing.T) {
 
 			// validate the webhook is triggered
 			assert.Equal(t, "issues", triggeredEvent)
-			assert.Len(t, payloads, 1)
+			require.Len(t, payloads, 1)
 			assert.Equal(t, "milestoned", string(payloads[0].Action))
 			assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 			assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -640,7 +640,7 @@ func Test_WebhookIssueMilestone(t *testing.T) {
 
 			// validate the webhook is triggered
 			assert.Equal(t, "issues", triggeredEvent)
-			assert.Len(t, payloads, 1)
+			require.Len(t, payloads, 1)
 			assert.Equal(t, "milestoned", string(payloads[0].Action))
 			assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 			assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -658,7 +658,7 @@ func Test_WebhookIssueMilestone(t *testing.T) {
 
 			// validate the webhook is triggered
 			assert.Equal(t, "issues", triggeredEvent)
-			assert.Len(t, payloads, 1)
+			require.Len(t, payloads, 1)
 			assert.Equal(t, "demilestoned", string(payloads[0].Action))
 			assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 			assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -789,7 +789,7 @@ func Test_WebhookPullRequestComment(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "pull_request_comment", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "created", payloads[0].Action)
 		assert.Equal(t, "repo1", payloads[0].Issue.Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Issue.Repo.FullName)
@@ -823,7 +823,7 @@ func Test_WebhookWiki(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "wiki", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "created", payloads[0].Action)
 		assert.Equal(t, "repo1", payloads[0].Repository.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repository.FullName)
@@ -855,7 +855,7 @@ func Test_WebhookRepository(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "repository", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "created", payloads[0].Action)
 		assert.Equal(t, "org3", payloads[0].Organization.UserName)
 		assert.Equal(t, "repo_new", payloads[0].Repository.Name)
@@ -883,15 +883,14 @@ func Test_WebhookPackage(t *testing.T) {
 		testAPICreateWebhookForOrg(t, session, "org3", provider.URL(), "package")
 
 		// 2. trigger the webhook
-		token := getTokenForLoggedInUser(t, session, auth_model.AccessTokenScopeAll)
 		url := fmt.Sprintf("/v1/packages/%s/generic/%s/%s", "org3", "forge", "v1.24.0")
 		req := NewRequestWithBody(t, "PUT", url+"/forge", strings.NewReader("This is a dummy file")).
-			AddTokenAuth(token)
+			AddBasicAuth("user1")
 		MakeRequest(t, req, http.StatusCreated)
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "package", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.EqualValues(t, "created", payloads[0].Action)
 		assert.Equal(t, "forge", payloads[0].Package.Name)
 		assert.Equal(t, "generic", payloads[0].Package.Type)
@@ -927,7 +926,7 @@ func Test_WebhookStatus(t *testing.T) {
 		repo1 := unittest.AssertExistsAndLoadBean(t, &repo.Repository{ID: 1})
 
 		gitRepo1, err := gitrepo.OpenRepository(t.Context(), repo1)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		commitID, err := gitRepo1.GetBranchCommitID(repo1.DefaultBranch)
 		assert.NoError(t, err)
 
@@ -939,7 +938,7 @@ func Test_WebhookStatus(t *testing.T) {
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "status", triggeredEvent)
-		assert.Len(t, payloads, 1)
+		require.Len(t, payloads, 1)
 		assert.Equal(t, commitID, payloads[0].Commit.ID)
 		assert.Equal(t, "repo1", payloads[0].Repo.Name)
 		assert.Equal(t, "user2/repo1", payloads[0].Repo.FullName)
@@ -963,7 +962,7 @@ func Test_WebhookStatus_NoWrongTrigger(t *testing.T) {
 		session := loginUser(t, "user2")
 
 		// create a push_only webhook from web UI
-		testCreateWebhookForRepo(t, session, "forge", "user2", "repo1", provider.URL(), "push_only")
+		testCreateWebhookForRepo(t, session, "native", "user2", "repo1", provider.URL(), "push_only")
 
 		// 2. trigger the webhook with a push action
 		testCreateFile(t, session, "user2", "repo1", "master", "", "test_webhook_push.md", "# a test file for webhook push")
@@ -1032,7 +1031,7 @@ jobs:
 
 		// 3. validate the webhook is triggered
 		assert.Equal(t, "workflow_job", triggeredEvent)
-		assert.Len(t, payloads, 2)
+		require.Len(t, payloads, 2)
 		assert.Equal(t, "queued", payloads[0].Action)
 		assert.Equal(t, "queued", payloads[0].WorkflowJob.Status)
 		assert.Equal(t, []string{"ubuntu-latest"}, payloads[0].WorkflowJob.Labels)
@@ -1055,7 +1054,7 @@ jobs:
 
 		// 5. validate the webhook is triggered
 		assert.Equal(t, "workflow_job", triggeredEvent)
-		assert.Len(t, payloads, 5)
+		require.Len(t, payloads, 5)
 		assert.Equal(t, "in_progress", payloads[2].Action)
 		assert.Equal(t, "in_progress", payloads[2].WorkflowJob.Status)
 		assert.Equal(t, "mock-runner", payloads[2].WorkflowJob.RunnerName)
@@ -1090,7 +1089,7 @@ jobs:
 
 		// 7. validate the webhook is triggered
 		assert.Equal(t, "workflow_job", triggeredEvent)
-		assert.Len(t, payloads, 7)
+		require.Len(t, payloads, 7)
 		assert.Equal(t, "in_progress", payloads[5].Action)
 		assert.Equal(t, "in_progress", payloads[5].WorkflowJob.Status)
 		assert.Equal(t, "mock-runner", payloads[5].WorkflowJob.RunnerName)
@@ -1273,7 +1272,7 @@ jobs:
 
 	// 3. validate the webhook is triggered
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
-	assert.Len(t, webhookData.payloads, 1)
+	require.Len(t, webhookData.payloads, 1)
 	assert.Equal(t, "requested", webhookData.payloads[0].Action)
 	assert.Equal(t, "queued", webhookData.payloads[0].WorkflowRun.Status)
 	assert.Equal(t, repo1.DefaultBranch, webhookData.payloads[0].WorkflowRun.HeadBranch)
@@ -1287,7 +1286,7 @@ jobs:
 	req := NewRequest(t, "POST", cancelURL)
 	session.MakeRequest(t, req, http.StatusOK)
 
-	assert.Len(t, webhookData.payloads, 2)
+	require.Len(t, webhookData.payloads, 2)
 
 	// 4. Validate the second webhook payload
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
@@ -1398,7 +1397,7 @@ jobs:
 
 	// 3. validate the webhook is triggered
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
-	assert.Len(t, webhookData.payloads, 1)
+	require.Len(t, webhookData.payloads, 1)
 	assert.Equal(t, "requested", webhookData.payloads[0].Action)
 	assert.Equal(t, "queued", webhookData.payloads[0].WorkflowRun.Status)
 	assert.Equal(t, repo1.DefaultBranch, webhookData.payloads[0].WorkflowRun.HeadBranch)
@@ -1422,7 +1421,7 @@ jobs:
 	req := NewRequest(t, "POST", cancelURL)
 	session.MakeRequest(t, req, http.StatusOK)
 
-	assert.Len(t, webhookData.payloads, 3)
+	require.Len(t, webhookData.payloads, 3)
 
 	// 4. Validate the second webhook payload (in_progress, fired when the first runner picked up a job)
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
@@ -1452,7 +1451,7 @@ jobs:
 	req = NewRequest(t, "POST", rerunURL)
 	session.MakeRequest(t, req, http.StatusOK)
 
-	assert.Len(t, webhookData.payloads, 4)
+	require.Len(t, webhookData.payloads, 4)
 
 	// 6. Validate the fourth webhook payload (requested, fired after rerun)
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
@@ -1570,7 +1569,7 @@ jobs:
 
 	// 3. validate the webhook is triggered
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
-	assert.Len(t, webhookData.payloads, 1)
+	require.Len(t, webhookData.payloads, 1)
 	assert.Equal(t, "requested", webhookData.payloads[0].Action)
 	assert.Equal(t, "queued", webhookData.payloads[0].WorkflowRun.Status)
 	assert.Equal(t, testRepo.DefaultBranch, webhookData.payloads[0].WorkflowRun.HeadBranch)
@@ -1595,7 +1594,7 @@ jobs:
 
 	if allJobsAbandoned {
 		// No runner picked up any task, so no in_progress event was fired.
-		assert.Len(t, webhookData.payloads, 2)
+		require.Len(t, webhookData.payloads, 2)
 		assert.Equal(t, "completed", webhookData.payloads[1].Action)
 		assert.Equal(t, "completed", webhookData.payloads[1].WorkflowRun.Status)
 		assert.Equal(t, testRepo.DefaultBranch, webhookData.payloads[1].WorkflowRun.HeadBranch)
@@ -1604,7 +1603,7 @@ jobs:
 		assert.Equal(t, "user2/"+repoName, webhookData.payloads[1].Repo.FullName)
 	} else {
 		// The first runner pick-up fired in_progress before the run was abandoned.
-		assert.Len(t, webhookData.payloads, 3)
+		require.Len(t, webhookData.payloads, 3)
 		assert.Equal(t, "in_progress", webhookData.payloads[1].Action)
 		assert.Equal(t, "in_progress", webhookData.payloads[1].WorkflowRun.Status)
 		assert.Equal(t, "completed", webhookData.payloads[2].Action)
@@ -1753,7 +1752,7 @@ jobs:
 
 	// 3. validate the webhook is triggered
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
-	assert.Len(t, webhookData.payloads, 1)
+	require.Len(t, webhookData.payloads, 1)
 	assert.Equal(t, "requested", webhookData.payloads[0].Action)
 	assert.Equal(t, "queued", webhookData.payloads[0].WorkflowRun.Status)
 	assert.Equal(t, repo1.DefaultBranch, webhookData.payloads[0].WorkflowRun.HeadBranch)
@@ -1776,7 +1775,7 @@ jobs:
 
 	// 7. validate the webhook is triggered
 	assert.Equal(t, "workflow_run", webhookData.triggeredEvent)
-	assert.Len(t, webhookData.payloads, 4)
+	require.Len(t, webhookData.payloads, 4)
 	// payloads[1] is the in_progress event fired when the runner picked up wf1-job
 	assert.Equal(t, "in_progress", webhookData.payloads[1].Action)
 	assert.Equal(t, "in_progress", webhookData.payloads[1].WorkflowRun.Status)
@@ -1785,7 +1784,7 @@ jobs:
 	assert.Equal(t, "push", webhookData.payloads[2].WorkflowRun.Event)
 
 	// 8. validate the webhook is triggered (requested, wf2 triggered by wf1 completion)
-	assert.Len(t, webhookData.payloads, 4)
+	require.Len(t, webhookData.payloads, 4)
 	assert.Equal(t, "requested", webhookData.payloads[3].Action)
 	assert.Equal(t, "queued", webhookData.payloads[3].WorkflowRun.Status)
 	assert.Equal(t, "workflow_run", webhookData.payloads[3].WorkflowRun.Event)

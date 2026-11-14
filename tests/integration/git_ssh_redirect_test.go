@@ -13,6 +13,7 @@ import (
 	"github.com/hanzoai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGitSSHRedirect(t *testing.T) {
@@ -61,7 +62,7 @@ func testGitSSHRedirect(t *testing.T, u *url.URL) {
 		dstDir := t.TempDir()
 		t.Run("Clone", doGitClone(dstDir, cloneURL))
 		readMEContent, err := os.ReadFile(dstDir + "/README.md")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "This is olduser2's repo1\n", string(readMEContent))
 
 		apiTestContext2 := NewAPITestContext(t, "user2", "oldrepo1", auth_model.AccessTokenScopeWriteRepository, auth_model.AccessTokenScopeWriteUser, auth_model.AccessTokenScopeWriteOrganization)
@@ -72,7 +73,7 @@ func testGitSSHRedirect(t *testing.T, u *url.URL) {
 		cloneURL = createSSHUrl("user2/oldrepo1.git", u)
 		t.Run("Clone", doGitClone(dstDir, cloneURL))
 		readMEContent, err = os.ReadFile(dstDir + "/README.md")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "This is user2's oldrepo1\n", string(readMEContent))
 
 		cloneURL = createSSHUrl("olduser2/oldrepo1.git", u)

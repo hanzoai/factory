@@ -20,13 +20,14 @@ func TestAPIAuth(t *testing.T) {
 
 	req = NewRequestf(t, "GET", "/v1/user").AddBasicAuth("user2", "wrong-password")
 	resp := MakeRequest(t, req, http.StatusUnauthorized)
-	assert.Contains(t, resp.Body.String(), `{"message":"invalid username, password or token"`)
+	assert.Contains(t, resp.Body.String(), `{"message":"token is required"`)
 
 	req = NewRequestf(t, "GET", "/v1/user").AddBasicAuth("user-not-exist")
 	resp = MakeRequest(t, req, http.StatusUnauthorized)
-	assert.Contains(t, resp.Body.String(), `{"message":"invalid username, password or token"`)
+	assert.Contains(t, resp.Body.String(), `{"message":"token is required"`)
 
-	req = NewRequestf(t, "GET", "/v1/users/user2/repos").AddTokenAuth("Bearer wrong_token")
+	// a token IAM did not issue is no credential: where one is required, there is none
+	req = NewRequestf(t, "GET", "/v1/user").AddTokenAuth("Bearer wrong_token")
 	resp = MakeRequest(t, req, http.StatusUnauthorized)
-	assert.Contains(t, resp.Body.String(), `{"message":"invalid username, password or token"`)
+	assert.Contains(t, resp.Body.String(), `{"message":"token is required"`)
 }

@@ -103,15 +103,15 @@ func TestRemovePackage(t *testing.T) {
 
 	// Check P2
 	p2After, err := packages_model.GetPackageByID(t.Context(), p2.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotNil(t, p2After)
 
 	pv2After, err := packages_model.GetVersionByID(t.Context(), pv2.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotNil(t, pv2After)
 
 	pf2After, err := packages_model.GetFileForVersionByID(t.Context(), pv2.ID, pf2.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NotNil(t, pf2After)
 
 	checkProps(p2, pv2, pf2, true)

@@ -114,7 +114,7 @@ func TestCreateNewTagProtected(t *testing.T) {
 	}
 
 	protectedTags, err := git_model.GetProtectedTags(t.Context(), repo.ID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	for _, protectedTag := range protectedTags {
 		err = git_model.DeleteProtectedTag(t.Context(), protectedTag)

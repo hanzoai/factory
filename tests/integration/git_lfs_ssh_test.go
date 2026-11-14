@@ -57,7 +57,7 @@ func TestGitLFSSSH(t *testing.T) {
 
 			t.Run("CloneLFS", doGitClone(localRepoForDownload, cloneURL))
 			content, err := os.ReadFile(filepath.Join(localRepoForDownload, pushedFiles[0]))
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, content, 10)
 		})
 
@@ -72,7 +72,7 @@ func TestGitLFSSSH(t *testing.T) {
 		})
 		nonAPIRequests := slices.ContainsFunc(routerCalls, func(s string) bool {
 			fields := strings.Fields(s)
-			return !strings.HasPrefix(fields[1], "/api/")
+			return !strings.HasPrefix(fields[1], "/v1/")
 		})
 		assert.NotZero(t, countBatch)
 		assert.NotZero(t, countUpload)

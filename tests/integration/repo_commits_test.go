@@ -156,7 +156,7 @@ func TestRepoCommitsWithStatus(t *testing.T) {
 			assert.Empty(t, statuses[0].Description)
 			assert.Equal(t, "testci", statuses[0].Context)
 
-			assert.Len(t, status.Statuses, 1)
+			require.Len(t, status.Statuses, 1)
 			assert.Equal(t, statuses[0], status.Statuses[0])
 			assert.Equal(t, commitID, status.SHA)
 		}
@@ -172,9 +172,9 @@ func TestRepoCommitsWithStatus(t *testing.T) {
 
 	t.Run("pending", func(t *testing.T) { testRefMaster(t, "pending", "octicon-dot-fill", "tw-text-yellow") })
 	t.Run("success", func(t *testing.T) { testRefMaster(t, "success", "octicon-check", "tw-text-green") })
-	t.Run("error", func(t *testing.T) { testRefMaster(t, "error", "git-exclamation", "tw-text-red") })
+	t.Run("error", func(t *testing.T) { testRefMaster(t, "error", "hanzo-exclamation", "tw-text-red") })
 	t.Run("failure", func(t *testing.T) { testRefMaster(t, "failure", "octicon-x", "tw-text-red") })
-	t.Run("warning", func(t *testing.T) { testRefMaster(t, "warning", "git-exclamation", "tw-text-yellow") })
+	t.Run("warning", func(t *testing.T) { testRefMaster(t, "warning", "hanzo-exclamation", "tw-text-yellow") })
 	t.Run("BranchWithSlash", func(t *testing.T) {
 		_ = db.TruncateBeans(t.Context(), &git_model.CommitStatus{})
 

@@ -12,6 +12,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestFeedRepo(t *testing.T) {
@@ -29,7 +30,7 @@ func TestFeedRepo(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Contains(t, rss.Channel.Link, "/user2/repo1")
 		assert.NotEmpty(t, rss.Channel.PubDate)
-		assert.Len(t, rss.Channel.Items, 1)
+		require.Len(t, rss.Channel.Items, 1)
 		assert.Equal(t, "issue5", rss.Channel.Items[0].Description)
 		assert.NotEmpty(t, rss.Channel.Items[0].PubDate)
 	})

@@ -15,6 +15,7 @@ import (
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func resultFilenames(doc *HTMLDoc) []string {
@@ -30,7 +31,7 @@ func TestSearchRepo(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
 
 	repo, err := repo_model.GetRepositoryByOwnerAndName(t.Context(), "user2", "repo1")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	code_indexer.UpdateRepoIndexer(repo)
 
@@ -40,7 +41,7 @@ func TestSearchRepo(t *testing.T) {
 	defer test.MockVariableValue(&setting.Indexer.ExcludePatterns, setting.IndexerGlobFromString("**/y/**"))()
 
 	repo, err = repo_model.GetRepositoryByOwnerAndName(t.Context(), "user2", "glob")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	code_indexer.UpdateRepoIndexer(repo)
 

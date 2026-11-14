@@ -16,6 +16,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIIssueTemplateList(t *testing.T) {
@@ -46,7 +47,7 @@ about: bar
 		req = NewRequest(t, "GET", "/v1/repos/user2/repo1/issue_templates")
 		resp = MakeRequest(t, req, http.StatusOK)
 		issueTemplates = DecodeJSON(t, resp, []*api.IssueTemplate{})
-		assert.Len(t, issueTemplates, 1)
+		require.Len(t, issueTemplates, 1)
 		assert.Equal(t, "foo", issueTemplates[0].Name)
 		assert.Equal(t, "error occurs when parsing issue template: count=2", resp.Header().Get("X-Gitea-Warning"))
 	})

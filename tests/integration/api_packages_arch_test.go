@@ -22,6 +22,7 @@ import (
 
 	"github.com/klauspost/compress/zstd"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"github.com/ulikunitz/xz"
 )
 
@@ -119,18 +120,18 @@ license = MIT`)
 					MakeRequest(t, req, http.StatusCreated)
 
 					pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeArch)
-					assert.NoError(t, err)
-					assert.Len(t, pvs, 1)
+					require.NoError(t, err)
+					require.Len(t, pvs, 1)
 
 					pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Nil(t, pd.SemVer)
 					assert.IsType(t, &arch_module.VersionMetadata{}, pd.Metadata)
 					assert.Equal(t, packageName, pd.Package.Name)
 					assert.Equal(t, packageVersion, pd.Version.Version)
 
 					pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.NotEmpty(t, pfs)
 					assert.Condition(t, func() bool {
 						seen := false
@@ -146,7 +147,7 @@ license = MIT`)
 								assert.True(t, pf.IsLead)
 
 								pfps, err := packages.GetProperties(t.Context(), packages.PropertyTypeFile, pf.ID)
-								assert.NoError(t, err)
+								require.NoError(t, err)
 
 								for _, pfp := range pfps {
 									switch pfp.Name {
@@ -178,7 +179,7 @@ license = MIT`)
 					resp := MakeRequest(t, req, http.StatusOK)
 
 					content, err := test.ReadAllTarGzContent(resp.Body)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					desc, has := content[fmt.Sprintf("%s-%s/desc", packageName, packageVersion)]
 					assert.True(t, has)
@@ -230,7 +231,7 @@ license = MIT`)
 					resp := MakeRequest(t, req, http.StatusOK)
 
 					content, err := test.ReadAllTarGzContent(resp.Body)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 
 					desc, has := content[fmt.Sprintf("%s-%s/desc", packageName, packageVersion)]
 					assert.True(t, has)
@@ -272,8 +273,8 @@ license = MIT`)
 	}
 	t.Run("KeepLastVersion", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
-		pkgVer1 := createPackage("gz", "git-test", "1.0.0", "aarch64")
-		pkgVer2 := createPackage("gz", "git-test", "1.0.1", "aarch64")
+		pkgVer1 := createPackage("gz", "forge-test", "1.0.0", "aarch64")
+		pkgVer2 := createPackage("gz", "forge-test", "1.0.1", "aarch64")
 		req := NewRequestWithBody(t, "PUT", rootURL, bytes.NewReader(pkgVer1)).
 			AddBasicAuth(user.Name)
 		MakeRequest(t, req, http.StatusCreated)
@@ -285,7 +286,7 @@ license = MIT`)
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		content, err := test.ReadAllTarGzContent(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Len(t, content, 2)
 
 		_, has := content["forge-test-1.0.0/desc"]
@@ -300,7 +301,7 @@ license = MIT`)
 		req = NewRequest(t, "GET", fmt.Sprintf("%s/aarch64/%s", rootURL, arch_service.IndexArchiveFilename))
 		resp = MakeRequest(t, req, http.StatusOK)
 		content, err = test.ReadAllTarGzContent(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Len(t, content, 2)
 		_, has = content["forge-test-1.0.0/desc"]
 		assert.True(t, has)

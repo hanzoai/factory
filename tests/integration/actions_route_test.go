@@ -103,7 +103,7 @@ jobs:
 	req = NewRequest(t, "POST", fmt.Sprintf("/%s/%s/actions/runs/%d/jobs/%d", user2.Name, repo1.Name, run1.ID, job1.ID))
 	resp = user2Session.MakeRequest(t, req, http.StatusOK)
 	viewResp = DecodeJSON(t, resp, &actions_web.ViewResponse{})
-	assert.Len(t, viewResp.State.Run.Jobs, 1)
+	require.Len(t, viewResp.State.Run.Jobs, 1)
 	assert.Equal(t, job1.ID, viewResp.State.Run.Jobs[0].ID)
 	require.Len(t, viewResp.State.Run.JobSummaries, 1)
 	assertJob1Summary(t, findSummary(viewResp, job1.ID))

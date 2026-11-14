@@ -17,6 +17,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIFork(t *testing.T) {
@@ -37,7 +38,7 @@ func testCreateForkOrgNoCreatePermission(t *testing.T) {
 	org := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 3})
 
 	canCreate, err := org_model.OrgFromUser(org).CanCreateOrgRepo(t.Context(), 4)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.False(t, canCreate)
 
 	user4Token := getTokenForLoggedInUser(t, user4Sess, auth_model.AccessTokenScopeWriteRepository, auth_model.AccessTokenScopeWriteOrganization)
@@ -56,7 +57,7 @@ func testAPIForkListLimitedAndPrivateRepos(t *testing.T) {
 	assert.Equal(t, api.VisibleTypeLimited, limitedOrg.Visibility)
 
 	ownerTeam1, err := org_model.OrgFromUser(limitedOrg).GetOwnerTeam(t.Context())
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, org_service.AddTeamMember(t.Context(), ownerTeam1, user1))
 	user1Token := getTokenForLoggedInUser(t, user1Sess, auth_model.AccessTokenScopeWriteRepository, auth_model.AccessTokenScopeWriteOrganization)
 	req := NewRequestWithJSON(t, "POST", "/v1/repos/user2/repo1/forks", &api.CreateForkOption{
@@ -71,7 +72,7 @@ func testAPIForkListLimitedAndPrivateRepos(t *testing.T) {
 	assert.Equal(t, api.VisibleTypePrivate, privateOrg.Visibility)
 
 	ownerTeam2, err := org_model.OrgFromUser(privateOrg).GetOwnerTeam(t.Context())
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, org_service.AddTeamMember(t.Context(), ownerTeam2, user4))
 	user4Token := getTokenForLoggedInUser(t, user4Sess, auth_model.AccessTokenScopeWriteRepository, auth_model.AccessTokenScopeWriteOrganization)
 	req = NewRequestWithJSON(t, "POST", "/v1/repos/user2/repo1/forks", &api.CreateForkOption{
@@ -157,7 +158,7 @@ func testGetPrivateReposForks(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 
 	forks := DecodeJSON(t, resp, []*api.Repository{})
-	assert.Len(t, forks, 1)
+	require.Len(t, forks, 1)
 	assert.Equal(t, "1", resp.Header().Get("X-Total-Count"))
 	assert.Equal(t, "forked-repo", forks[0].Name)
 	assert.Equal(t, privateOrg.Name, forks[0].Owner.UserName)

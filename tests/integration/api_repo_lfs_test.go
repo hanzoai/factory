@@ -122,7 +122,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 		resp := session.MakeRequest(t, req, http.StatusOK)
 		br := decodeResponse(t, resp.Body)
-		assert.Len(t, br.Objects, 2)
+		require.Len(t, br.Objects, 2)
 		assert.Equal(t, "dummy", br.Objects[0].Oid)
 		assert.Equal(t, oid, br.Objects[1].Oid)
 		assert.Equal(t, int64(0), br.Objects[0].Size)
@@ -147,7 +147,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 		resp := session.MakeRequest(t, req, http.StatusOK)
 		br := decodeResponse(t, resp.Body)
-		assert.Len(t, br.Objects, 1)
+		require.Len(t, br.Objects, 1)
 		assert.NotNil(t, br.Objects[0].Error)
 		assert.Equal(t, http.StatusUnprocessableEntity, br.Objects[0].Error.Code)
 		assert.Equal(t, "Object "+oid+" is not 1 bytes", br.Objects[0].Error.Message)
@@ -168,7 +168,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.NotNil(t, br.Objects[0].Error)
 			assert.Equal(t, http.StatusNotFound, br.Objects[0].Error.Code)
 		})
@@ -180,7 +180,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			contentStore := lfs.NewContentStore()
 			exist, err := contentStore.Exists(p)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.False(t, exist)
 			err = contentStore.Put(p, bytes.NewReader([]byte("dummy0")))
 			assert.NoError(t, err)
@@ -192,7 +192,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.NotNil(t, br.Objects[0].Error)
 			assert.Equal(t, http.StatusNotFound, br.Objects[0].Error.Code)
 		})
@@ -209,11 +209,11 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.Nil(t, br.Objects[0].Error)
 			assert.Contains(t, br.Objects[0].Actions, "download")
 			l := br.Objects[0].Actions["download"]
-			assert.NotNil(t, l)
+			require.NotNil(t, l)
 			assert.NotEmpty(t, l.Href)
 		})
 	})
@@ -234,7 +234,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.NotNil(t, br.Objects[0].Error)
 			assert.Equal(t, http.StatusUnprocessableEntity, br.Objects[0].Error.Code)
 			assert.Equal(t, "Size must be less than or equal to 2", br.Objects[0].Error.Message)
@@ -252,7 +252,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			contentStore := lfs.NewContentStore()
 			exist, err := contentStore.Exists(p)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.True(t, exist)
 
 			// The object is linked to another repo owned by the same user.
@@ -270,7 +270,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.Nil(t, br.Objects[0].Error)
 			// The client is told to upload instead of the object being linked.
 			assert.Contains(t, br.Objects[0].Actions, "upload")
@@ -297,7 +297,7 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.Nil(t, br.Objects[0].Error)
 			assert.Empty(t, br.Objects[0].Actions)
 		})
@@ -314,16 +314,16 @@ func TestAPILFSBatch(t *testing.T) {
 
 			resp := session.MakeRequest(t, req, http.StatusOK)
 			br := decodeResponse(t, resp.Body)
-			assert.Len(t, br.Objects, 1)
+			require.Len(t, br.Objects, 1)
 			assert.Nil(t, br.Objects[0].Error)
 			assert.Contains(t, br.Objects[0].Actions, "upload")
 			ul := br.Objects[0].Actions["upload"]
-			assert.NotNil(t, ul)
+			require.NotNil(t, ul)
 			assert.NotEmpty(t, ul.Href)
 			assert.Equal(t, "chunked", ul.Header["Transfer-Encoding"], "git-lfs client needs Transfer-Encoding to do chunked transfer")
 			assert.Contains(t, br.Objects[0].Actions, "verify")
 			vl := br.Objects[0].Actions["verify"]
-			assert.NotNil(t, vl)
+			require.NotNil(t, vl)
 			assert.NotEmpty(t, vl.Href)
 		})
 	})
@@ -358,7 +358,7 @@ func TestAPILFSUpload(t *testing.T) {
 
 		contentStore := lfs.NewContentStore()
 		exist, err := contentStore.Exists(p)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.False(t, exist)
 		err = contentStore.Put(p, bytes.NewReader([]byte("dummy5")))
 		assert.NoError(t, err)
@@ -377,7 +377,7 @@ func TestAPILFSUpload(t *testing.T) {
 
 			session.MakeRequest(t, req, http.StatusOK)
 			meta, err = git_model.GetLFSMetaObjectByOid(t.Context(), repo.ID, p.Oid)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, meta)
 		})
 
@@ -413,7 +413,7 @@ func TestAPILFSUpload(t *testing.T) {
 	t.Run("Success", func(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
-		p := lfs.Pointer{Oid: "6ccce4863b70f258d691f59609d31b4502e1ba5199942d3bc5d35d17a4ce771d", Size: 5}
+		p := lfs.Pointer{Oid: "71b41d6dd48dc58eba8f5cf9edf30fef6597fdf285a521bb8fcbad4b3d50887d", Size: 5}
 
 		req := newRequest(t, p, "forge")
 
@@ -421,11 +421,11 @@ func TestAPILFSUpload(t *testing.T) {
 
 		contentStore := lfs.NewContentStore()
 		exist, err := contentStore.Exists(p)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, exist)
 
 		meta, err := git_model.GetLFSMetaObjectByOid(t.Context(), repo.ID, p.Oid)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, meta)
 	})
 }

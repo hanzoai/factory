@@ -15,6 +15,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIFollow(t *testing.T) {
@@ -51,7 +52,7 @@ func TestAPIFollow(t *testing.T) {
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		users := DecodeJSON(t, resp, []api.User{})
-		assert.Len(t, users, 1)
+		require.Len(t, users, 1)
 		assert.Equal(t, user1, users[0].UserName)
 	})
 
@@ -63,7 +64,7 @@ func TestAPIFollow(t *testing.T) {
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		users := DecodeJSON(t, resp, []api.User{})
-		assert.Len(t, users, 1)
+		require.Len(t, users, 1)
 		assert.Equal(t, user1, users[0].UserName)
 	})
 
@@ -75,7 +76,7 @@ func TestAPIFollow(t *testing.T) {
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		users := DecodeJSON(t, resp, []api.User{})
-		assert.Len(t, users, 1)
+		require.Len(t, users, 1)
 		assert.Equal(t, user2, users[0].UserName)
 	})
 
@@ -87,7 +88,7 @@ func TestAPIFollow(t *testing.T) {
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		users := DecodeJSON(t, resp, []api.User{})
-		assert.Len(t, users, 1)
+		require.Len(t, users, 1)
 		assert.Equal(t, user2, users[0].UserName)
 	})
 

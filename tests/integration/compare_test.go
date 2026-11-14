@@ -189,7 +189,7 @@ func TestResolveRefWithSuffixContract(t *testing.T) {
 	// a nil error guarantees a usable RefName
 	ref, err := common.ResolveRefWithSuffix(gitRepo, "add-csv", "^")
 	require.NoError(t, err)
-	assert.NotEmpty(t, ref)
+	require.NotEmpty(t, ref)
 	// a ref resolved with a suffix must be a commit SHA, not a branch ref
 	// (branch refs would break "New Pull Request" logic)
 	assert.False(t, ref.IsBranch(), "ref with suffix must not resolve to a branch")

@@ -21,6 +21,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIRepoBranchesPlain(t *testing.T) {
@@ -37,11 +38,11 @@ func TestAPIRepoBranchesPlain(t *testing.T) {
 		token := getTokenForLoggedInUser(t, session, auth_model.AccessTokenScopeWriteRepository)
 		resp := MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 		bs, err := io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		var branches []*api.Branch
 		assert.NoError(t, json.Unmarshal(bs, &branches))
-		assert.Len(t, branches, 2)
+		require.Len(t, branches, 2)
 		assert.Equal(t, "test_branch", branches[0].Name)
 		assert.Equal(t, "master", branches[1].Name)
 
@@ -50,7 +51,7 @@ func TestAPIRepoBranchesPlain(t *testing.T) {
 
 		resp = MakeRequest(t, NewRequest(t, "GET", link2.String()).AddTokenAuth(token), http.StatusOK)
 		bs, err = io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		var branch api.Branch
 		assert.NoError(t, json.Unmarshal(bs, &branch))
 		assert.Equal(t, "test_branch", branch.Name)
@@ -62,7 +63,7 @@ func TestAPIRepoBranchesPlain(t *testing.T) {
 		req.Body = io.NopCloser(strings.NewReader(`{"new_branch_name":"test_branch2", "old_branch_name": "test_branch", "old_ref_name":"refs/heads/test_branch"}`))
 		resp = MakeRequest(t, req, http.StatusCreated)
 		bs, err = io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		var branch2 api.Branch
 		assert.NoError(t, json.Unmarshal(bs, &branch2))
 		assert.Equal(t, "test_branch2", branch2.Name)
@@ -70,11 +71,11 @@ func TestAPIRepoBranchesPlain(t *testing.T) {
 
 		resp = MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 		bs, err = io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		branches = []*api.Branch{}
 		assert.NoError(t, json.Unmarshal(bs, &branches))
-		assert.Len(t, branches, 3)
+		require.Len(t, branches, 3)
 		assert.Equal(t, "test_branch", branches[0].Name)
 		assert.Equal(t, "test_branch2", branches[1].Name)
 		assert.Equal(t, "master", branches[2].Name)
@@ -99,18 +100,18 @@ func TestAPIRepoBranchesMirror(t *testing.T) {
 	link, _ := url.Parse(fmt.Sprintf("/v1/repos/org3/%s/branches", repo5.Name)) // a mirror repo
 	resp := MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err := io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	var branches []*api.Branch
 	assert.NoError(t, json.Unmarshal(bs, &branches))
-	assert.Len(t, branches, 2)
+	require.Len(t, branches, 2)
 	assert.Equal(t, "test_branch", branches[0].Name)
 	assert.Equal(t, "master", branches[1].Name)
 
 	link2, _ := url.Parse(fmt.Sprintf("/v1/repos/org3/%s/branches/test_branch", repo5.Name))
 	resp = MakeRequest(t, NewRequest(t, "GET", link2.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	var branch api.Branch
 	assert.NoError(t, json.Unmarshal(bs, &branch))
 	assert.Equal(t, "test_branch", branch.Name)
@@ -120,12 +121,12 @@ func TestAPIRepoBranchesMirror(t *testing.T) {
 	req.Body = io.NopCloser(strings.NewReader(`{"new_branch_name":"test_branch2", "old_branch_name": "test_branch", "old_ref_name":"refs/heads/test_branch"}`))
 	resp = MakeRequest(t, req, http.StatusForbidden)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.JSONEq(t, "{\"message\":\"Git Repository is a mirror.\",\"url\":\""+setting.AppURL+"swagger\"}", string(bs))
 
 	resp = MakeRequest(t, NewRequest(t, "DELETE", link2.String()).AddTokenAuth(token), http.StatusForbidden)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.JSONEq(t, "{\"message\":\"Git Repository is a mirror.\",\"url\":\""+setting.AppURL+"swagger\"}", string(bs))
 }
 
@@ -137,7 +138,7 @@ func TestAPIRepoBranchesSearch(t *testing.T) {
 	// "test" matches "test_branch" but not "master"
 	resp := MakeRequest(t, NewRequestf(t, "GET", "/v1/repos/org3/repo3/branches?q=test").AddTokenAuth(token), http.StatusOK)
 	branches := DecodeJSON(t, resp, []api.Branch{})
-	assert.Len(t, branches, 1)
+	require.Len(t, branches, 1)
 	assert.Equal(t, "test_branch", branches[0].Name)
 
 	// no match returns empty list

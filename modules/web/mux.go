@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -40,9 +41,10 @@ type Mux struct {
 type muxNode struct {
 	static map[string]*muxNode
 
-	// patterned children, in registration order. Order is preserved rather than
-	// sorted because two patterns can both match and the earlier registration is
-	// the one the author meant to win.
+	// patterned children. A segment with a constraint or a literal part
+	// ("{type:pulls}", "{index}.diff") is tried before a bare "{name}", which
+	// matches anything and would otherwise take "5.diff" whole; within each kind
+	// the earlier registration is the one the author meant to win.
 	patterned []*muxPatternChild
 
 	wildcard *muxNode // trailing "*"
@@ -60,8 +62,8 @@ type muxNode struct {
 type muxPatternChild struct {
 	node *muxNode
 
-	// name is the parameter this segment captures.
-	name string
+	// names are the parameters this segment captures, in order.
+	names []string
 
 	// re is nil for a plain "{name}" segment, which matches a whole segment and
 	// needs no regexp — the common case by far (577 of them), so it does not pay
@@ -134,48 +136,59 @@ func (m *Mux) addRoute(pattern string) *muxNode {
 
 // childForPattern finds or creates the patterned child for one segment.
 func (n *muxNode) childForPattern(seg string) *muxNode {
-	name, re := compileSegment(seg)
+	names, re := compileSegment(seg)
 	for _, c := range n.patterned {
 		sameRe := (c.re == nil) == (re == nil) && (re == nil || c.re.String() == re.String())
-		if c.name == name && sameRe {
+		if slices.Equal(c.names, names) && sameRe {
 			return c.node
 		}
 	}
-	child := &muxPatternChild{node: newMuxNode(), name: name, re: re}
-	n.patterned = append(n.patterned, child)
+	child := &muxPatternChild{node: newMuxNode(), names: names, re: re}
+	at := len(n.patterned)
+	if re != nil {
+		// ahead of the first bare parameter
+		at = slices.IndexFunc(n.patterned, func(c *muxPatternChild) bool { return c.re == nil })
+		if at < 0 {
+			at = len(n.patterned)
+		}
+	}
+	n.patterned = slices.Insert(n.patterned, at, child)
 	return child.node
 }
 
 var segmentParamRe = regexp.MustCompile(`\{([a-zA-Z_][a-zA-Z0-9_]*)(?::([^{}]*(?:\{[0-9,]*\}[^{}]*)*))?\}`)
 
-// compileSegment turns one pattern segment into a parameter name and, when the
-// segment is more than a bare "{name}", a regexp anchored to the whole segment.
-func compileSegment(seg string) (name string, re *regexp.Regexp) {
-	loc := segmentParamRe.FindStringSubmatchIndex(seg)
-	if loc == nil {
+// compileSegment turns one pattern segment into its parameter names and, when the
+// segment is more than a bare "{name}", a regexp anchored to the whole segment
+// with one group per parameter.
+func compileSegment(seg string) (names []string, re *regexp.Regexp) {
+	locs := segmentParamRe.FindAllStringSubmatchIndex(seg, -1)
+	if locs == nil {
 		// A brace that is not a parameter would silently become a static segment
 		// that can never match, so refuse it at registration instead.
 		panic("web: not a valid route segment: " + seg)
 	}
-	sub := segmentParamRe.FindStringSubmatch(seg)
-	name, constraint := sub[1], sub[2]
 
-	whole := loc[0] == 0 && loc[1] == len(seg)
-	if whole && constraint == "" {
-		return name, nil // plain {name}: no regexp needed
+	if len(locs) == 1 && locs[0][0] == 0 && locs[0][1] == len(seg) && locs[0][4] < 0 {
+		return []string{seg[locs[0][2]:locs[0][3]]}, nil // plain {name}: no regexp needed
 	}
 
 	var b strings.Builder
 	b.WriteString("^")
-	b.WriteString(regexp.QuoteMeta(seg[:loc[0]]))
-	if constraint == "" {
-		b.WriteString("(.+)")
-	} else {
-		b.WriteString("(" + constraint + ")")
+	last := 0
+	for _, loc := range locs {
+		b.WriteString(regexp.QuoteMeta(seg[last:loc[0]]))
+		names = append(names, seg[loc[2]:loc[3]])
+		if loc[4] < 0 {
+			b.WriteString("(.+)")
+		} else {
+			b.WriteString("(" + seg[loc[4]:loc[5]] + ")")
+		}
+		last = loc[1]
 	}
-	b.WriteString(regexp.QuoteMeta(seg[loc[1]:]))
+	b.WriteString(regexp.QuoteMeta(seg[last:]))
 	b.WriteString("$")
-	return name, regexp.MustCompile(b.String())
+	return names, regexp.MustCompile(b.String())
 }
 
 func splitPath(p string) []string {
@@ -300,23 +313,32 @@ func (n *muxNode) match(segs []string, method string, rc *RouteContext) (http.Ha
 	}
 
 	for _, c := range n.patterned {
-		value := seg
+		values := []string{seg}
 		if c.re != nil {
 			sub := c.re.FindStringSubmatch(seg)
 			if sub == nil {
 				continue
 			}
-			value = sub[1]
+			values = sub[1:]
 		}
-		saved, had := rc.params[c.name]
-		rc.SetParam(c.name, value)
+		type previous struct {
+			value string
+			had   bool
+		}
+		saved := make([]previous, len(c.names))
+		for i, name := range c.names {
+			saved[i].value, saved[i].had = rc.params[name]
+			rc.SetParam(name, values[i])
+		}
 		if h, p := c.node.match(rest, method, rc); h != nil {
 			return h, p
 		}
-		if had {
-			rc.params[c.name] = saved
-		} else {
-			rc.deleteParam(c.name)
+		for i, name := range c.names {
+			if saved[i].had {
+				rc.params[name] = saved[i].value
+			} else {
+				rc.deleteParam(name)
+			}
 		}
 	}
 

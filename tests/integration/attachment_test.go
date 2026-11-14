@@ -57,7 +57,7 @@ func testCreateAttachment(t *testing.T, session *TestSession, repoURL, issueOrRe
 	// Setup multi-part
 	writer := multipart.NewWriter(body)
 	part, err := writer.CreateFormFile("file", filename)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	_, err = part.Write(content)
 	assert.NoError(t, err)
 	err = writer.Close()

@@ -12,7 +12,6 @@ cf406a96e416d7de5c4c1bbfffdd672300c822bf refs/heads/fallbacks7
 744d2441e55bc0010d6b340d303f0106a627ad29 refs/heads/master
 3c492566170b057e962c025515ab38bbd7444077 refs/heads/plain
 3882d6373a0882a6739b3cd9b24d21c630621234 refs/heads/sp-ace
-bf5ed898252eaa50dcc01108ed4417c3ea98a294 refs/heads/special-subdir-.gitea
 c03543573ab088ce1cf7090a387d2be621426234 refs/heads/special-subdir-.github
 e75957ad9b7e6ed16dda183529ec283db0bbc5fe refs/heads/special-subdir-docs
 46f5d5ab33d701642e08c713fab42af89fdd4fea refs/heads/special-subdir-nested

@@ -15,6 +15,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIWatch(t *testing.T) {
@@ -51,7 +52,7 @@ func TestAPIWatch(t *testing.T) {
 		assert.Equal(t, "1", resp.Header().Get("X-Total-Count"))
 
 		repos := DecodeJSON(t, resp, []api.Repository{})
-		assert.Len(t, repos, 1)
+		require.Len(t, repos, 1)
 		assert.Equal(t, repo, repos[0].FullName)
 	})
 
@@ -65,7 +66,7 @@ func TestAPIWatch(t *testing.T) {
 		assert.Equal(t, "1", resp.Header().Get("X-Total-Count"))
 
 		repos := DecodeJSON(t, resp, []api.Repository{})
-		assert.Len(t, repos, 1)
+		require.Len(t, repos, 1)
 		assert.Equal(t, repo, repos[0].FullName)
 	})
 

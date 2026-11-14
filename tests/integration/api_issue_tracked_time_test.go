@@ -21,6 +21,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIGetTrackedTimes(t *testing.T) {
@@ -38,8 +39,8 @@ func TestAPIGetTrackedTimes(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 	apiTimes := DecodeJSON(t, resp, api.TrackedTimeList{})
 	expect, err := issues_model.GetTrackedTimes(t.Context(), &issues_model.FindTrackedTimesOptions{IssueID: issue2.ID})
-	assert.NoError(t, err)
-	assert.Len(t, apiTimes, 3)
+	require.NoError(t, err)
+	require.Len(t, apiTimes, 3)
 
 	for i, time := range expect {
 		assert.Equal(t, time.ID, apiTimes[i].ID)
@@ -48,7 +49,7 @@ func TestAPIGetTrackedTimes(t *testing.T) {
 		assert.Equal(t, time.Created.Unix(), apiTimes[i].Created.Unix())
 		assert.Equal(t, time.Time, apiTimes[i].Time)
 		user, err := user_model.GetUserByID(t.Context(), time.UserID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, user.Name, apiTimes[i].UserName)
 	}
 
@@ -60,7 +61,7 @@ func TestAPIGetTrackedTimes(t *testing.T) {
 		AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusOK)
 	filterAPITimes := DecodeJSON(t, resp, api.TrackedTimeList{})
-	assert.Len(t, filterAPITimes, 2)
+	require.Len(t, filterAPITimes, 2)
 	assert.Equal(t, int64(3), filterAPITimes[0].ID)
 	assert.Equal(t, int64(6), filterAPITimes[1].ID)
 }
@@ -158,7 +159,7 @@ func TestAPIDeleteTrackedTime(t *testing.T) {
 
 	// Reset time of user 2 on issue 2
 	trackedSeconds, err := issues_model.GetTrackedSeconds(t.Context(), issues_model.FindTrackedTimesOptions{IssueID: 2, UserID: 2})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, int64(3661), trackedSeconds)
 
 	req = NewRequestf(t, "DELETE", "/v1/repos/%s/%s/issues/%d/times", user2.Name, issue2.Repo.Name, issue2.Index).
@@ -167,7 +168,7 @@ func TestAPIDeleteTrackedTime(t *testing.T) {
 	MakeRequest(t, req, http.StatusNotFound)
 
 	trackedSeconds, err = issues_model.GetTrackedSeconds(t.Context(), issues_model.FindTrackedTimesOptions{IssueID: 2, UserID: 2})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, int64(0), trackedSeconds)
 }
 

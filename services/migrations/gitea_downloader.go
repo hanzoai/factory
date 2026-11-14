@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
+	gitea_sdk "gitea.dev/sdk"
 	"github.com/hanzoai/git/modules/log"
 	base "github.com/hanzoai/git/modules/migration"
 	"github.com/hanzoai/git/modules/structs"
-	gitea_sdk "gitea.dev/sdk"
 )
 
 var (
@@ -79,7 +79,16 @@ type GiteaDownloader struct {
 //
 //	Use either a username/password or personal token. token is preferred
 //	Note: Public access only allows very basic access
-func NewGiteaDownloader(ctx context.Context, baseURL, repoPath, username, password, token string) (*GiteaDownloader, error) {
+func NewGiteaDownloader(ctx context.Context, baseURL, repoPath, username, password, token string) (downloader *GiteaDownloader, err error) {
+	// The SDK dereferences a server version it never loaded when the server does
+	// not answer its /api/v1/version, which is what any server that is not a Gitea
+	// does. That is a refusal to migrate from it, not a crash.
+	defer func() {
+		if r := recover(); r != nil {
+			downloader, err = nil, fmt.Errorf("%s did not answer as a Gitea server: %v", baseURL, r)
+		}
+	}()
+
 	giteaClient, err := gitea_sdk.NewClient(
 		baseURL,
 		gitea_sdk.SetToken(token),

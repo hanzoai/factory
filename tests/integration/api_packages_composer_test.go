@@ -5,6 +5,7 @@ package integration
 
 import (
 	"bytes"
+	"crypto/sha1"
 	"fmt"
 	"net/http"
 	neturl "net/url"
@@ -21,6 +22,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageComposer(t *testing.T) {
@@ -92,24 +94,24 @@ func TestPackageComposer(t *testing.T) {
 			MakeRequest(t, req, http.StatusCreated)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeComposer)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, pd.SemVer)
 			assert.IsType(t, &composer_module.Metadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
 			assert.Equal(t, packageVersion, pd.Version.Version)
 
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
-			assert.Len(t, pfs, 1)
+			require.NoError(t, err)
+			require.Len(t, pfs, 1)
 			assert.Equal(t, fmt.Sprintf("%s-%s.%s.zip", vendorName, projectName, packageVersion), pfs[0].Name)
 			assert.True(t, pfs[0].IsLead)
 
 			pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, int64(len(content)), pb.Size)
 
 			req = NewRequestWithBody(t, "PUT", uploadURL, bytes.NewReader(content)).
@@ -122,13 +124,13 @@ func TestPackageComposer(t *testing.T) {
 		defer tests.PrintCurrentTest(t)()
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeComposer)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(0), pvs[0].DownloadCount)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 
 		req := NewRequest(t, "GET", fmt.Sprintf("%s/files/%s/%s/%s", url, neturl.PathEscape(packageName), neturl.PathEscape(pvs[0].LowerVersion), neturl.PathEscape(pfs[0].LowerName))).
 			AddBasicAuth(user.Name)
@@ -137,8 +139,8 @@ func TestPackageComposer(t *testing.T) {
 		assert.Equal(t, content, resp.Body.Bytes())
 
 		pvs, err = packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeComposer)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(1), pvs[0].DownloadCount)
 	})
 
@@ -184,9 +186,9 @@ func TestPackageComposer(t *testing.T) {
 
 		result := DecodeJSON(t, resp, map[string][]string{})
 
-		assert.Contains(t, result, "packageNames")
+		require.Contains(t, result, "packageNames")
 		names := result["packageNames"]
-		assert.Len(t, names, 1)
+		require.Len(t, names, 1)
 		assert.Equal(t, packageName, names[0])
 	})
 
@@ -199,9 +201,9 @@ func TestPackageComposer(t *testing.T) {
 
 		result := DecodeJSON(t, resp, &composer.PackageMetadataResponse{})
 
-		assert.Contains(t, result.Packages, packageName)
+		require.Contains(t, result.Packages, packageName)
 		pkgs := result.Packages[packageName]
-		assert.Len(t, pkgs, 1)
+		require.Len(t, pkgs, 1)
 		assert.Equal(t, packageName, pkgs[0].Name)
 		assert.Equal(t, packageVersion, pkgs[0].Version)
 		assert.Equal(t, packageType, pkgs[0].Type)
@@ -209,15 +211,15 @@ func TestPackageComposer(t *testing.T) {
 		assert.Len(t, pkgs[0].Authors, 1)
 		assert.Equal(t, packageAuthor, pkgs[0].Authors[0].Name)
 		assert.Equal(t, "zip", pkgs[0].Dist.Type)
-		assert.Equal(t, "4f5fa464c3cb808a1df191dbf6cb75363f8b7072", pkgs[0].Dist.Checksum)
+		assert.Equal(t, fmt.Sprintf("%x", sha1.Sum(content)), pkgs[0].Dist.Checksum)
 		assert.Len(t, pkgs[0].Bin, 1)
 		assert.Equal(t, packageBin, pkgs[0].Bin[0])
 
 		// Test package linked to repository
 		repo1 := unittest.AssertExistsAndLoadBean(t, &repo_model.Repository{ID: 1})
 		userPkgs, err := packages.GetPackagesByType(t.Context(), user.ID, packages.TypeComposer)
-		assert.NoError(t, err)
-		assert.Len(t, userPkgs, 1)
+		require.NoError(t, err)
+		require.Len(t, userPkgs, 1)
 		assert.EqualValues(t, 0, userPkgs[0].RepoID)
 
 		err = packages.SetRepositoryLink(t.Context(), userPkgs[0].ID, repo1.ID)
@@ -229,9 +231,9 @@ func TestPackageComposer(t *testing.T) {
 
 		result = DecodeJSON(t, resp, &composer.PackageMetadataResponse{})
 
-		assert.Contains(t, result.Packages, packageName)
+		require.Contains(t, result.Packages, packageName)
 		pkgs = result.Packages[packageName]
-		assert.Len(t, pkgs, 1)
+		require.Len(t, pkgs, 1)
 		assert.Equal(t, packageName, pkgs[0].Name)
 		assert.Equal(t, packageVersion, pkgs[0].Version)
 		assert.Equal(t, packageType, pkgs[0].Type)
@@ -239,7 +241,7 @@ func TestPackageComposer(t *testing.T) {
 		assert.Len(t, pkgs[0].Authors, 1)
 		assert.Equal(t, packageAuthor, pkgs[0].Authors[0].Name)
 		assert.Equal(t, "zip", pkgs[0].Dist.Type)
-		assert.Equal(t, "4f5fa464c3cb808a1df191dbf6cb75363f8b7072", pkgs[0].Dist.Checksum)
+		assert.Equal(t, fmt.Sprintf("%x", sha1.Sum(content)), pkgs[0].Dist.Checksum)
 		assert.Len(t, pkgs[0].Bin, 1)
 		assert.Equal(t, packageBin, pkgs[0].Bin[0])
 		assert.Equal(t, repo1.HTMLURL(), pkgs[0].Source.URL)
@@ -257,7 +259,7 @@ func TestPackageComposer(t *testing.T) {
 
 		result = DecodeJSON(t, resp, &composer.PackageMetadataResponse{})
 		pkgs = result.Packages[packageName]
-		assert.Len(t, pkgs, 1)
+		require.Len(t, pkgs, 1)
 		assert.Equal(t, repo2.HTMLURL(), pkgs[0].Source.URL)
 		assert.Equal(t, "git", pkgs[0].Source.Type)
 		assert.Equal(t, packageVersion, pkgs[0].Source.Reference)
@@ -269,7 +271,7 @@ func TestPackageComposer(t *testing.T) {
 
 		result = DecodeJSON(t, resp, &composer.PackageMetadataResponse{})
 		pkgs = result.Packages[packageName]
-		assert.Len(t, pkgs, 1)
+		require.Len(t, pkgs, 1)
 		assert.Empty(t, pkgs[0].Source.URL)
 		assert.Empty(t, pkgs[0].Source.Type)
 		assert.Empty(t, pkgs[0].Source.Reference)

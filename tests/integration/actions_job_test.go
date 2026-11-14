@@ -604,7 +604,7 @@ jobs:
 		assert.NoError(t, err)
 
 		out, err := runner.task(t, &runner_module.TaskIn{Queue: 0})
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Nil(t, out.Task)
 
 		// verify CleanupEphemeralRunners does not remove this runner
@@ -691,6 +691,7 @@ func createWorkflowFile(t *testing.T, authToken, ownerName, repoName, treePath s
 		AddTokenAuth(authToken)
 	resp := MakeRequest(t, req, http.StatusCreated)
 	fileResponse := DecodeJSON(t, resp, &api.FileResponse{})
+	require.NotNil(t, fileResponse.Content, "the file was not created")
 	return fileResponse
 }
 

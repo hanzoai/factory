@@ -20,6 +20,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIDownloadArchive(t *testing.T) {
@@ -33,13 +34,13 @@ func TestAPIDownloadArchive(t *testing.T) {
 	link, _ := url.Parse(fmt.Sprintf("/v1/repos/%s/%s/archive/master.zip", user2.Name, repo.Name))
 	resp := MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err := io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 320)
 
 	link, _ = url.Parse(fmt.Sprintf("/v1/repos/%s/%s/archive/master.tar.gz", user2.Name, repo.Name))
 	resp = MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 266)
 
 	// Must return a link to a commit ID as the "immutable" archive link
@@ -48,14 +49,14 @@ func TestAPIDownloadArchive(t *testing.T) {
 	assert.NotEmpty(t, m[1])
 	resp = MakeRequest(t, NewRequest(t, "GET", m[1]).AddTokenAuth(token), http.StatusOK)
 	bs2, err := io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	// The locked URL should give the same bytes as the non-locked one
 	assert.Equal(t, bs, bs2)
 
 	link, _ = url.Parse(fmt.Sprintf("/v1/repos/%s/%s/archive/master.bundle", user2.Name, repo.Name))
 	resp = MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 382)
 
 	link, _ = url.Parse(fmt.Sprintf("/v1/repos/%s/%s/archive/master", user2.Name, repo.Name))
@@ -76,13 +77,13 @@ func testAPIDownloadArchiveGitHubStyle(t *testing.T) {
 	link, _ := url.Parse(fmt.Sprintf("/v1/repos/%s/%s/zipball/master", user2.Name, repo.Name))
 	resp := MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err := io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 320)
 
 	link, _ = url.Parse(fmt.Sprintf("/v1/repos/%s/%s/tarball/master", user2.Name, repo.Name))
 	resp = MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 266)
 
 	// Must return a link to a commit ID as the "immutable" archive link
@@ -91,14 +92,14 @@ func testAPIDownloadArchiveGitHubStyle(t *testing.T) {
 	assert.NotEmpty(t, m[1])
 	resp = MakeRequest(t, NewRequest(t, "GET", m[1]).AddTokenAuth(token), http.StatusOK)
 	bs2, err := io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	// The locked URL should give the same bytes as the non-locked one
 	assert.Equal(t, bs, bs2)
 
 	link, _ = url.Parse(fmt.Sprintf("/v1/repos/%s/%s/bundle/master", user2.Name, repo.Name))
 	resp = MakeRequest(t, NewRequest(t, "GET", link.String()).AddTokenAuth(token), http.StatusOK)
 	bs, err = io.ReadAll(resp.Body)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Len(t, bs, 382)
 }
 

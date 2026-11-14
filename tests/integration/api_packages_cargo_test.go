@@ -25,6 +25,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageCargo(t *testing.T) {
@@ -73,21 +74,21 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 
 	repo, err := repo_model.GetRepositoryByOwnerAndName(t.Context(), user.Name, cargo_service.IndexRepositoryName)
 	assert.NotNil(t, repo)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	readGitContent := func(t *testing.T, path string) string {
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		commit, err := gitRepo.GetBranchCommit(repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		blob, err := commit.GetBlobByPath(t.Context(), gitRepo, path)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		content, err := blob.GetBlobContent(1024)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		return content
 	}
@@ -177,24 +178,24 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 			assert.True(t, status.OK)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeCargo)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, pd.SemVer)
 			assert.IsType(t, &cargo_module.Metadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
 			assert.Equal(t, packageVersion, pd.Version.Version)
 
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
-			assert.Len(t, pfs, 1)
+			require.NoError(t, err)
+			require.Len(t, pfs, 1)
 			assert.Equal(t, fmt.Sprintf("%s-%s.crate", packageName, packageVersion), pfs[0].Name)
 			assert.True(t, pfs[0].IsLead)
 
 			pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.EqualValues(t, 4, pb.Size)
 
 			req = NewRequestWithBody(t, "PUT", url+"/new", createPackage(packageName, packageVersion)).
@@ -216,7 +217,7 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 						assert.Equal(t, packageVersion, entry.Version)
 						assert.Equal(t, pb.HashSHA256, entry.FileChecksum)
 						assert.False(t, entry.Yanked)
-						assert.Len(t, entry.Dependencies, 1)
+						require.Len(t, entry.Dependencies, 1)
 						dep := entry.Dependencies[0]
 						assert.Equal(t, "dep", dep.Name)
 						assert.Equal(t, "1.0", dep.Req)
@@ -255,7 +256,7 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 						assert.Equal(t, packageVersion, entry.Version)
 						assert.Equal(t, pb.HashSHA256, entry.FileChecksum)
 						assert.False(t, entry.Yanked)
-						assert.Len(t, entry.Dependencies, 1)
+						require.Len(t, entry.Dependencies, 1)
 						dep := entry.Dependencies[0]
 						assert.Equal(t, "dep", dep.Name)
 						assert.Equal(t, "1.0", dep.Req)
@@ -277,11 +278,11 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 		defer tests.PrintCurrentTest(t)()
 
 		pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeCargo, packageName, packageVersion)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.EqualValues(t, 0, pv.DownloadCount)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pv.ID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Len(t, pfs, 1)
 
 		req := NewRequest(t, "GET", fmt.Sprintf("%s/%s/%s/download", url, neturl.PathEscape(packageName), neturl.PathEscape(pv.Version))).
@@ -291,7 +292,7 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 		assert.Equal(t, "test", resp.Body.String())
 
 		pv, err = packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeCargo, packageName, packageVersion)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.EqualValues(t, 1, pv.DownloadCount)
 	})
 
@@ -371,7 +372,7 @@ func testPackageCargo(t *testing.T, _ *neturl.URL) {
 
 		owners := DecodeJSON(t, resp, &cargo_router.Owners{})
 
-		assert.Len(t, owners.Users, 1)
+		require.Len(t, owners.Users, 1)
 		assert.Equal(t, user.ID, owners.Users[0].ID)
 		assert.Equal(t, user.Name, owners.Users[0].Login)
 		assert.Equal(t, user.DisplayName(), owners.Users[0].Name)

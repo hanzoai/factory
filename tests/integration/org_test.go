@@ -211,8 +211,8 @@ func testTeamSearch(t *testing.T) {
 	req := NewRequestf(t, "GET", "/org/%s/teams/-/search?q=%s", org.Name, "_team")
 	resp := session.MakeRequest(t, req, http.StatusOK)
 	results := DecodeJSON(t, resp, &TeamSearchResults{})
-	assert.NotEmpty(t, results.Data)
-	assert.Len(t, results.Data, 2)
+	require.NotEmpty(t, results.Data)
+	require.Len(t, results.Data, 2)
 	assert.Equal(t, "review_team", results.Data[0].Name)
 	assert.Equal(t, "test_team", results.Data[1].Name)
 

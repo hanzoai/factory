@@ -17,6 +17,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIPinIssue(t *testing.T) {
@@ -147,7 +148,7 @@ func TestAPIListPinnedIssues(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 	issueList := DecodeJSON(t, resp, []api.Issue{})
 
-	assert.Len(t, issueList, 1)
+	require.Len(t, issueList, 1)
 	assert.Equal(t, issue.ID, issueList[0].ID)
 }
 

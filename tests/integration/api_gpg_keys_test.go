@@ -14,6 +14,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 type makeRequestFunc func(testing.TB, *RequestWrapper, int) *httptest.ResponseRecorder
@@ -81,11 +82,11 @@ func TestGPGKeys(t *testing.T) {
 									AddTokenAuth(tokenWithGPGKeyScope)
 		resp := MakeRequest(t, req, http.StatusOK)
 		keys := DecodeJSON(t, resp, []*api.GPGKey{})
-		assert.Len(t, keys, 1)
+		require.Len(t, keys, 1)
 
 		primaryKey1 := keys[0] // Primary key 1
 		assert.Equal(t, "38EA3BCED732982C", primaryKey1.KeyID)
-		assert.Len(t, primaryKey1.Emails, 1)
+		require.Len(t, primaryKey1.Emails, 1)
 		assert.Equal(t, "user2@example.com", primaryKey1.Emails[0].Email)
 		assert.True(t, primaryKey1.Emails[0].Verified)
 
@@ -98,7 +99,7 @@ func TestGPGKeys(t *testing.T) {
 		resp = MakeRequest(t, req, http.StatusOK)
 		key := DecodeJSON(t, resp, &api.GPGKey{})
 		assert.Equal(t, "38EA3BCED732982C", key.KeyID)
-		assert.Len(t, key.Emails, 1)
+		require.Len(t, key.Emails, 1)
 		assert.Equal(t, "user2@example.com", key.Emails[0].Email)
 		assert.True(t, key.Emails[0].Verified)
 

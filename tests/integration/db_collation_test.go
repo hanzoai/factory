@@ -12,6 +12,7 @@ import (
 	"github.com/hanzoai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 type TestCollationTbl struct {
@@ -30,7 +31,7 @@ func TestDatabaseCollation(t *testing.T) {
 	_, _ = x.Exec("INSERT INTO test_collation_tbl (txt) VALUES ('Main')") // case-sensitive, so it inserts a new row
 	_, _ = x.Exec("INSERT INTO test_collation_tbl (txt) VALUES ('main')") // duplicate, so it doesn't insert
 	cnt, err := x.Count(&TestCollationTbl{})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.EqualValues(t, 2, cnt)
 	_, _ = x.Exec("DROP TABLE IF EXISTS test_collation_tbl")
 
@@ -43,7 +44,7 @@ func TestDatabaseCollation(t *testing.T) {
 
 	t.Run("Default startup makes database collation case-sensitive", func(t *testing.T) {
 		r, err := db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, r.IsCollationCaseSensitive(r.DatabaseCollation))
 		assert.True(t, r.CollationEquals(r.ExpectedCollation, r.DatabaseCollation))
 		assert.NotEmpty(t, r.AvailableCollation)
@@ -74,11 +75,11 @@ func TestDatabaseCollation(t *testing.T) {
 	t.Run("Convert tables to utf8mb4_bin", func(t *testing.T) {
 		defer test.MockVariableValue(&setting.Database.CharsetCollation, "utf8mb4_bin")()
 		r, err := db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "utf8mb4_bin", r.ExpectedCollation)
 		assert.NoError(t, db.ConvertDatabaseTable())
 		r, err = db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "utf8mb4_bin", r.DatabaseCollation)
 		assert.True(t, r.CollationEquals(r.ExpectedCollation, r.DatabaseCollation))
 		assert.Empty(t, r.InconsistentCollationColumns)
@@ -87,7 +88,7 @@ func TestDatabaseCollation(t *testing.T) {
 		_, err = x.Exec("CREATE TABLE test_tbl (txt varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL)")
 		assert.NoError(t, err)
 		r, err = db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Contains(t, r.InconsistentCollationColumns, "test_tbl.txt")
 	})
 
@@ -95,7 +96,7 @@ func TestDatabaseCollation(t *testing.T) {
 		defer test.MockVariableValue(&setting.Database.CharsetCollation, "utf8mb4_general_ci")()
 		assert.NoError(t, db.ConvertDatabaseTable())
 		r, err := db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "utf8mb4_general_ci", r.DatabaseCollation)
 		assert.True(t, r.CollationEquals(r.ExpectedCollation, r.DatabaseCollation))
 		assert.Empty(t, r.InconsistentCollationColumns)
@@ -104,7 +105,7 @@ func TestDatabaseCollation(t *testing.T) {
 		_, err = x.Exec("CREATE TABLE test_tbl (txt varchar(10) COLLATE utf8mb4_bin NOT NULL)")
 		assert.NoError(t, err)
 		r, err = db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Contains(t, r.InconsistentCollationColumns, "test_tbl.txt")
 	})
 
@@ -112,7 +113,7 @@ func TestDatabaseCollation(t *testing.T) {
 		defer test.MockVariableValue(&setting.Database.CharsetCollation, "")()
 		assert.NoError(t, db.ConvertDatabaseTable())
 		r, err := db.CheckCollations(x)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, r.IsCollationCaseSensitive(r.DatabaseCollation))
 		assert.True(t, r.CollationEquals(r.ExpectedCollation, r.DatabaseCollation))
 		assert.Empty(t, r.InconsistentCollationColumns)

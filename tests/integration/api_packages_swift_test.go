@@ -156,11 +156,11 @@ func TestPackageSwift(t *testing.T) {
 		)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeSwift)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.Equal(t, packageID, pd.Package.Name)
 		assert.Equal(t, packageVersion, pd.Version.Version)
@@ -174,8 +174,8 @@ func TestPackageSwift(t *testing.T) {
 		assert.Equal(t, packageRepositoryURL1, pd.VersionProperties.GetByName(swift_module.PropertyRepositoryURL))
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, fmt.Sprintf("%s-%s.zip", packageName, packageVersion), pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
@@ -199,7 +199,7 @@ func TestPackageSwift(t *testing.T) {
 
 			// Read the source archive content
 			sourceContent, err := io.ReadAll(sr)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			mpw.WriteField("source-archive", string(sourceContent))
 
 			if metadata != "" {
@@ -233,11 +233,11 @@ func TestPackageSwift(t *testing.T) {
 		)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeSwift)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		require.Len(t, pvs, 2) // ATTENTION: many subtests are unable to run separately, they depend on the results of previous tests
 		thisPackageVersion := pvs[0]
 		pd, err := packages.GetPackageDescriptor(t.Context(), thisPackageVersion)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.Equal(t, packageID, pd.Package.Name)
 		assert.Equal(t, packageVersion2, pd.Version.Version)
@@ -251,8 +251,8 @@ func TestPackageSwift(t *testing.T) {
 		assert.Equal(t, packageRepositoryURL1, pd.VersionProperties.GetByName(swift_module.PropertyRepositoryURL))
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), thisPackageVersion.ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, fmt.Sprintf("%s-%s.zip", packageName, packageVersion2), pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
@@ -279,11 +279,11 @@ func TestPackageSwift(t *testing.T) {
 		assert.Equal(t, "application/zip", resp.Header().Get("Content-Type"))
 
 		pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeSwift, packageID, packageVersion)
-		assert.NotNil(t, pv)
-		assert.NoError(t, err)
+		require.NotNil(t, pv)
+		require.NoError(t, err)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pv)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "sha256="+pd.Files[0].Blob.HashSHA256, resp.Header().Get("Digest"))
 	})
 
@@ -305,7 +305,7 @@ func TestPackageSwift(t *testing.T) {
 		result := DecodeJSON(t, resp, &swift_router.EnumeratePackageVersionsResponse{})
 
 		assert.Len(t, result.Releases, 2)
-		assert.Contains(t, result.Releases, packageVersion2)
+		require.Contains(t, result.Releases, packageVersion2)
 		assert.Equal(t, versionURL, result.Releases[packageVersion2].URL)
 
 		req = NewRequest(t, "GET", fmt.Sprintf("%s/%s/%s.json", url, packageScope, packageName)).
@@ -328,17 +328,18 @@ func TestPackageSwift(t *testing.T) {
 		body := resp.Body.String()
 
 		result := DecodeJSON(t, resp, &swift_router.PackageVersionMetadataResponse{})
+		require.NotNil(t, result.Metadata)
 
 		pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeSwift, packageID, packageVersion)
 		assert.NotNil(t, pv)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pv)
 		assert.NoError(t, err)
 
 		assert.Equal(t, packageID, result.ID)
 		assert.Equal(t, packageVersion, result.Version)
-		assert.Len(t, result.Resources, 1)
+		require.Len(t, result.Resources, 1)
 		assert.Equal(t, "source-archive", result.Resources[0].Name)
 		assert.Equal(t, "application/zip", result.Resources[0].Type)
 		assert.Equal(t, pd.Files[0].Blob.HashSHA256, result.Resources[0].Checksum)
@@ -388,6 +389,7 @@ func TestPackageSwift(t *testing.T) {
 			SetHeader("Accept", swift_router.AcceptJSON)
 		resp := MakeRequest(t, req, http.StatusOK)
 		result := DecodeJSON(t, resp, &swift_router.PackageVersionMetadataResponse{})
+		require.NotNil(t, result.Metadata)
 
 		assert.Nil(t, result.Metadata.Author)
 		assert.Empty(t, result.Metadata.RepositoryURLs)
@@ -458,7 +460,7 @@ func TestPackageSwift(t *testing.T) {
 
 		result := DecodeJSON(t, resp, &swift_router.LookupPackageIdentifiersResponse{})
 
-		assert.Len(t, result.Identifiers, 1)
+		require.Len(t, result.Identifiers, 1)
 		assert.Equal(t, packageID, result.Identifiers[0])
 	})
 }

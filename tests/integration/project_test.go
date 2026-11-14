@@ -63,8 +63,8 @@ func TestMoveRepoProjectColumns(t *testing.T) {
 	}
 
 	columns, err := project1.GetColumns(t.Context())
-	assert.NoError(t, err)
-	assert.Len(t, columns, 3)
+	require.NoError(t, err)
+	require.Len(t, columns, 3)
 	assert.EqualValues(t, 0, columns[0].Sorting)
 	assert.EqualValues(t, 1, columns[1].Sorting)
 	assert.EqualValues(t, 2, columns[2].Sorting)
@@ -83,8 +83,8 @@ func TestMoveRepoProjectColumns(t *testing.T) {
 	sess.MakeRequest(t, req, http.StatusOK)
 
 	columnsAfter, err := project1.GetColumns(t.Context())
-	assert.NoError(t, err)
-	assert.Len(t, columnsAfter, 3)
+	require.NoError(t, err)
+	require.Len(t, columnsAfter, 3)
 	assert.Equal(t, columns[1].ID, columnsAfter[0].ID)
 	assert.Equal(t, columns[2].ID, columnsAfter[1].ID)
 	assert.Equal(t, columns[0].ID, columnsAfter[2].ID)

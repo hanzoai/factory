@@ -87,9 +87,9 @@ func testTimesByRepos(t *testing.T) {
 	for _, kase := range kases {
 		t.Run(kase.name, func(t *testing.T) {
 			org, err := organization.GetOrgByID(t.Context(), kase.orgname)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			results, err := organization.GetWorktimeByRepos(t.Context(), org, kase.unixfrom, kase.unixto)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, kase.expected, results)
 		})
 	}
@@ -275,9 +275,9 @@ func testTimesByMembers(t *testing.T) {
 	for _, kase := range kases {
 		t.Run(kase.name, func(t *testing.T) {
 			org, err := organization.GetOrgByID(t.Context(), kase.orgname)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			results, err := organization.GetWorktimeByMembers(t.Context(), org, kase.unixfrom, kase.unixto)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, kase.expected, results)
 		})
 	}

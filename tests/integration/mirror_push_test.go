@@ -25,6 +25,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMirrorPush(t *testing.T) {
@@ -54,25 +55,25 @@ func testMirrorPush(t *testing.T, u *url.URL) {
 	testCreatePushMirror(t, session, user.Name, srcRepo.Name, pushMirrorURL, user.LowerName, iamToken(user.LowerName), "0")
 
 	mirrors, _, err := repo_model.GetPushMirrorsByRepoID(t.Context(), srcRepo.ID, db.ListOptions{})
-	assert.NoError(t, err)
-	assert.Len(t, mirrors, 1)
+	require.NoError(t, err)
+	require.Len(t, mirrors, 1)
 
 	ok := mirror_service.SyncPushMirror(t.Context(), mirrors[0].ID)
 	assert.True(t, ok)
 
 	srcGitRepo, err := gitrepo.OpenRepository(t.Context(), srcRepo)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	defer srcGitRepo.Close()
 
 	srcCommit, err := srcGitRepo.GetBranchCommit("master")
 	assert.NoError(t, err)
 
 	mirrorGitRepo, err := gitrepo.OpenRepository(t.Context(), mirrorRepo)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	defer mirrorGitRepo.Close()
 
 	mirrorCommit, err := mirrorGitRepo.GetBranchCommit("master")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	assert.Equal(t, srcCommit.ID, mirrorCommit.ID)
 
@@ -94,7 +95,7 @@ func testMirrorPushWikiDefaultBranchMismatch(t *testing.T, u *url.URL) {
 	mirrorRepo, err := repo_service.CreateRepositoryDirectly(t.Context(), user, user, repo_service.CreateRepoOptions{
 		Name: "test-push-mirror-wiki",
 	}, true)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	assert.NoError(t, wiki_service.AddWikiPage(t.Context(), user, mirrorRepo, wiki_service.WebPath("Home"), "Mirror wiki content", "init wiki"))
 
@@ -102,7 +103,7 @@ func testMirrorPushWikiDefaultBranchMismatch(t *testing.T, u *url.URL) {
 	assert.NoError(t, repo_model.UpdateRepositoryColsNoAutoTime(t.Context(), mirrorRepo, "default_branch"))
 
 	wikiCommitID, err := gitrepo.GetBranchCommitID(t.Context(), mirrorRepo.WikiStorageRepo(), mirrorRepo.DefaultWikiBranch)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, gitrepo.CreateBranch(t.Context(), mirrorRepo.WikiStorageRepo(), "mirror-head", wikiCommitID))
 
 	session := loginUser(t, user.Name)
@@ -112,10 +113,16 @@ func testMirrorPushWikiDefaultBranchMismatch(t *testing.T, u *url.URL) {
 
 	mirrors, _, err := repo_model.GetPushMirrorsByRepoID(t.Context(), srcRepo.ID, db.ListOptions{})
 	assert.NoError(t, err)
-	assert.Len(t, mirrors, 1)
+	require.Len(t, mirrors, 1)
 
+	// The push is additive: the target's wiki has a history of its own, so the
+	// source's diverged master is rejected, reported, and never overwritten.
 	ok := mirror_service.SyncPushMirror(t.Context(), mirrors[0].ID)
-	assert.True(t, ok)
+	assert.False(t, ok)
+
+	afterCommitID, err := gitrepo.GetBranchCommitID(t.Context(), mirrorRepo.WikiStorageRepo(), mirrorRepo.DefaultWikiBranch)
+	require.NoError(t, err)
+	assert.Equal(t, wikiCommitID, afterCommitID, "the target's wiki must be left as it was")
 }
 
 func testCreatePushMirror(t *testing.T, session *TestSession, owner, repo, address, username, password, interval string) {
@@ -163,7 +170,7 @@ func TestRepoSettingPushMirrorUpdate(t *testing.T) {
 	testCreatePushMirror(t, session, "user2", "repo2", "https://127.0.0.1/user1/repo1.git", "", "", "24h")
 
 	pushMirrors, cnt, err := repo_model.GetPushMirrorsByRepoID(t.Context(), repo2.ID, db.ListOptions{})
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.EqualValues(t, 1, cnt)
 	assert.Equal(t, 24*time.Hour, pushMirrors[0].Interval)
 	repo2PushMirrorID := pushMirrors[0].ID

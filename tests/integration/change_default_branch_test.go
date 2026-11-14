@@ -16,6 +16,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestChangeDefaultBranch(t *testing.T) {
@@ -64,14 +65,14 @@ func checkDivergence(t *testing.T, session *TestSession, branchesURL, expectedDe
 
 	for i := range expectBranchCount {
 		branchName := branchNames[i+1]
-		assert.Contains(t, expectedBranchToDivergence, branchName)
+		require.Contains(t, expectedBranchToDivergence, branchName)
 
 		expectedCountAhead := expectedBranchToDivergence[branchName].Ahead
 		expectedCountBehind := expectedBranchToDivergence[branchName].Behind
 		countAhead, err := strconv.Atoi(allCountAheadNodes[i].FirstChild.Data)
 		assert.NoError(t, err)
 		countBehind, err := strconv.Atoi(allCountBehindNodes[i].FirstChild.Data)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		assert.Equal(t, expectedCountAhead, countAhead)
 		assert.Equal(t, expectedCountBehind, countBehind)

@@ -1848,7 +1848,7 @@ func getLatestAttemptJobByTemplateJobID(t *testing.T, runID, templateJobID int64
 	templateJob := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRunJob{ID: templateJobID, RunID: runID})
 	run := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{ID: runID})
 	job, err := actions_model.GetRunJobByAttemptJobID(t.Context(), run.ID, run.LatestAttemptID, templateJob.AttemptJobID)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	return job
 }

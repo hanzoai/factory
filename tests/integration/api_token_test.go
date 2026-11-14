@@ -6,6 +6,7 @@ package integration
 import (
 	"fmt"
 	"net/http"
+	"slices"
 	"testing"
 
 	auth_model "github.com/hanzoai/git/models/auth"
@@ -55,12 +56,13 @@ func TestAPICreateTokenScopeEscalation(t *testing.T) {
 	req.Request.SetBasicAuth(user.Name, writeUserToken)
 	MakeRequest(t, req, http.StatusCreated)
 
-	// password (non-token) auth may still create a token with any scope
+	// there is no password to mint with: the credential that signs in holds the
+	// role's grant, and "all" is more than a member's role holds
 	req = NewRequestWithJSON(t, "POST", "/v1/users/"+user.LoginName+"/tokens", map[string]any{
-		"name":   "by-password",
+		"name":   "by-sign-in",
 		"scopes": []string{"all"},
 	}).AddBasicAuth(user.Name)
-	MakeRequest(t, req, http.StatusCreated)
+	MakeRequest(t, req, http.StatusForbidden)
 
 	// a public-only token must not mint a token that drops the public-only restriction
 	publicOnlyToken := getUserToken(t, user.Name, auth_model.AccessTokenScopeWriteUser, auth_model.AccessTokenScopePublicOnly)
@@ -590,6 +592,15 @@ func runTestCase(t *testing.T, testCase *requiredScopeTestCase, user *user_model
 // createAPIAccessTokenWithoutCleanUp Create an API access token and assert that
 // creation succeeded.  The caller is responsible for deleting the token.
 func createAPIAccessTokenWithoutCleanUp(t *testing.T, tokenName string, user *user_model.User, scopes []auth_model.AccessTokenScope) api.AccessToken {
+	// "all" is more than a member's role holds, and a token mints no more than it holds
+	if !user.IsAdmin {
+		scopes = slices.Clone(scopes)
+		for i, scope := range scopes {
+			if scope == auth_model.AccessTokenScopeAll {
+				scopes[i] = memberAllScope(t)
+			}
+		}
+	}
 	payload := map[string]any{
 		"name":   tokenName,
 		"scopes": scopes,

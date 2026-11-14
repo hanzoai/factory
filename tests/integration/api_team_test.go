@@ -24,6 +24,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPITeam(t *testing.T) {
@@ -251,7 +252,7 @@ func checkTeamBean(t *testing.T, id int64, name, description string, includesAll
 	team := unittest.AssertExistsAndLoadBean(t, &organization.Team{ID: id})
 	assert.NoError(t, team.LoadUnits(t.Context()), "LoadUnits")
 	apiTeam, err := convert.ToTeam(t.Context(), team)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	checkTeamResponse(t, fmt.Sprintf("checkTeamBean/%s_%s", name, description), apiTeam, name, description, includesAllRepositories, permission, units, unitsMap)
 }
 
@@ -271,8 +272,8 @@ func TestAPITeamSearch(t *testing.T) {
 		AddTokenAuth(token)
 	resp := MakeRequest(t, req, http.StatusOK)
 	results := DecodeJSON(t, resp, &TeamSearchResults{})
-	assert.NotEmpty(t, results.Data)
-	assert.Len(t, results.Data, 1)
+	require.NotEmpty(t, results.Data)
+	require.Len(t, results.Data, 1)
 	assert.Equal(t, "test_team", results.Data[0].Name)
 
 	// no access if not organization member

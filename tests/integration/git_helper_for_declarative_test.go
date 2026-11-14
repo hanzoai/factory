@@ -112,7 +112,7 @@ func onGitRun[T testing.TB](t T, callback func(T, *url.URL)) {
 	}
 
 	u, err := url.Parse(setting.AppURL)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	listener, err := net.Listen("tcp", u.Host)
 	i := 0
 	for err != nil && i <= 10 {
@@ -120,7 +120,7 @@ func onGitRun[T testing.TB](t T, callback func(T, *url.URL)) {
 		listener, err = net.Listen("tcp", u.Host)
 		i++
 	}
-	assert.NoError(t, err)
+	require.NoError(t, err, "listen on %s", u.Host)
 	u.Host = listener.Addr().String()
 
 	defer func() {
@@ -139,7 +139,7 @@ func doGitClone(dstLocalPath string, u *url.URL) func(*testing.T) {
 	return func(t *testing.T) {
 		assert.NoError(t, git.Clone(t.Context(), u.String(), dstLocalPath, git.CloneRepoOptions{}))
 		exist, err := util.IsExist(filepath.Join(dstLocalPath, "README.md"))
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, exist)
 	}
 }
@@ -150,7 +150,7 @@ func doPartialGitClone(dstLocalPath string, u *url.URL) func(*testing.T) {
 			Filter: "blob:none",
 		}))
 		exist, err := util.IsExist(filepath.Join(dstLocalPath, "README.md"))
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, exist)
 	}
 }
@@ -160,7 +160,7 @@ func doGitCloneFail(u *url.URL) func(*testing.T) {
 		tmpDir := t.TempDir()
 		assert.Error(t, git.Clone(t.Context(), u.String(), tmpDir, git.CloneRepoOptions{}))
 		exist, err := util.IsExist(filepath.Join(tmpDir, "README.md"))
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.False(t, exist)
 	}
 }

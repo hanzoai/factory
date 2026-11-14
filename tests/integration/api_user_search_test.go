@@ -14,6 +14,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 type SearchResults struct {
@@ -78,7 +79,7 @@ func TestAPIUserSearchSystemUsers(t *testing.T) {
 			resp := MakeRequest(t, req, http.StatusOK)
 
 			results := DecodeJSON(t, resp, &SearchResults{})
-			assert.NotEmpty(t, results.Data)
+			require.NotEmpty(t, results.Data)
 			if assert.Len(t, results.Data, 1) {
 				user := results.Data[0]
 				assert.Equal(t, user.UserName, systemUser.Name)
@@ -130,7 +131,7 @@ func TestAPIUserSearchByEmail(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 
 	results := DecodeJSON(t, resp, &SearchResults{})
-	assert.Len(t, results.Data, 1)
+	require.Len(t, results.Data, 1)
 	assert.Equal(t, query, results.Data[0].Email)
 
 	// no login user can not search user with private email
@@ -148,6 +149,6 @@ func TestAPIUserSearchByEmail(t *testing.T) {
 	resp = MakeRequest(t, req, http.StatusOK)
 
 	results = DecodeJSON(t, resp, &SearchResults{})
-	assert.Len(t, results.Data, 1)
+	require.Len(t, results.Data, 1)
 	assert.Equal(t, query, results.Data[0].Email)
 }

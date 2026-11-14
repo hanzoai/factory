@@ -114,8 +114,10 @@ func TestInstance(t *testing.T) {
 			resp = sess.MakeRequest(t, req, http.StatusServiceUnavailable)
 			assert.Contains(t, resp.Body.String(), "MaintenanceModeBanner")
 
+			// signed in already, the sign-in page sends the person home: the place the
+			// first sign-in was going is not kept in a cookie once IAM has returned them
 			resp = sess.MakeRequest(t, NewRequest(t, "GET", "/user/login"), http.StatusSeeOther)
-			assert.Equal(t, "/-/admin", resp.Header().Get("Location"))
+			assert.Equal(t, "/", resp.Header().Get("Location"))
 
 			sess.MakeRequest(t, NewRequest(t, "GET", "/-/admin"), http.StatusOK)
 		})

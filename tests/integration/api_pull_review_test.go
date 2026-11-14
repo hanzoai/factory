@@ -83,7 +83,7 @@ func testAPIPullReviewGeneral(t *testing.T) {
 		AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusOK)
 	reviewComments := DecodeJSON(t, resp, []*api.PullReviewComment{})
-	assert.Len(t, reviewComments, 1)
+	require.Len(t, reviewComments, 1)
 	assert.Equal(t, "Ghost", reviewComments[0].Poster.UserName)
 	assert.Equal(t, "a review from a deleted user", reviewComments[0].Body)
 	assert.Equal(t, comment.ID, reviewComments[0].ID)
@@ -499,7 +499,7 @@ func TestAPIPullReviewStayDismissed(t *testing.T) {
 
 	// user8 dismiss review
 	permUser8, err := access_model.GetIndividualUserRepoPermission(t.Context(), pullIssue.Repo, user8)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	_, err = issue_service.ReviewRequest(t.Context(), pullIssue, user8, &permUser8, user8, false)
 	assert.NoError(t, err)
 

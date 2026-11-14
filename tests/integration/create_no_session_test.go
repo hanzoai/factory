@@ -68,7 +68,7 @@ func TestSessionFileCreation(t *testing.T) {
 	config.ProviderConfig = tmpDir
 
 	newConfigBytes, err := json.Marshal(config)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	setting.SessionConfig.ProviderConfig = string(newConfigBytes)
 

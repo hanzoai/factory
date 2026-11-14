@@ -58,7 +58,7 @@ func TestPullRequestTargetEvent(t *testing.T) {
 			IsPrivate:     false,
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, baseRepo)
+		require.NotEmpty(t, baseRepo)
 
 		// add user4 as the collaborator
 		ctx := NewAPITestContext(t, baseRepo.OwnerName, baseRepo.Name, auth_model.AccessTokenScopeWriteRepository)
@@ -478,10 +478,10 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		// create a branch
 		err = repo_service.CreateNewBranchFromCommit(t.Context(), user2, repo, branch.CommitID, "test-create-branch")
@@ -524,7 +524,7 @@ jobs:
 
 		// delete the tag
 		tag, err := repo_model.GetRelease(t.Context(), repo.ID, "test-create-tag")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		err = release_service.DeleteReleaseByID(t.Context(), repo, tag, user2, true)
 		assert.NoError(t, err)
 		run = unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{
@@ -556,7 +556,7 @@ func TestPullRequestCommitStatusEvent(t *testing.T) {
 			IsPrivate:     false,
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, repo)
+		require.NotEmpty(t, repo)
 
 		// add user4 as the collaborator
 		ctx := NewAPITestContext(t, repo.OwnerName, repo.Name, auth_model.AccessTokenScopeWriteRepository)
@@ -597,7 +597,7 @@ jobs:
 			},
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, addWorkflow)
+		require.NotEmpty(t, addWorkflow)
 		sha := addWorkflow.Commit.SHA
 
 		// create a new branch
@@ -701,11 +701,11 @@ jobs:
 			},
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, addFileResp)
+		require.NotEmpty(t, addFileResp)
 		sha = addFileResp.Commit.SHA
 		assert.Eventually(t, func() bool {
 			latestCommitStatuses, err := git_model.GetLatestCommitStatus(t.Context(), repo.ID, sha, db.ListOptionsAll)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			if len(latestCommitStatuses) == 0 {
 				return false
 			}
@@ -748,8 +748,8 @@ jobs:
 
 func checkCommitStatusAndInsertFakeStatus(t *testing.T, repo *repo_model.Repository, sha string) {
 	latestCommitStatuses, err := git_model.GetLatestCommitStatus(t.Context(), repo.ID, sha, db.ListOptionsAll)
-	assert.NoError(t, err)
-	assert.Len(t, latestCommitStatuses, 1)
+	require.NoError(t, err)
+	require.Len(t, latestCommitStatuses, 1)
 	assert.Equal(t, commitstatus.CommitStatusPending, latestCommitStatuses[0].State)
 
 	insertFakeStatus(t, repo, sha, latestCommitStatuses[0])
@@ -785,7 +785,7 @@ func TestPullRequestReviewCommitStatusEvent(t *testing.T) {
 			IsPrivate:     false,
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, repo)
+		require.NotEmpty(t, repo)
 
 		// add user4 as collaborator so they can review
 		ctx := NewAPITestContext(t, repo.OwnerName, repo.Name, auth_model.AccessTokenScopeWriteRepository)
@@ -859,7 +859,7 @@ jobs:
 			},
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, addFileResp)
+		require.NotEmpty(t, addFileResp)
 		sha := addFileResp.Commit.SHA
 
 		pullIssue := &issues_model.Issue{
@@ -884,7 +884,7 @@ jobs:
 
 		// submit an approval review as user4
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		_, _, err = pull_service.SubmitReview(t.Context(), user4, gitRepo, pullIssue, issues_model.ReviewTypeApprove, "lgtm", sha, nil)
@@ -893,7 +893,7 @@ jobs:
 		// verify that a commit status was created for the review event
 		assert.Eventually(t, func() bool {
 			latestCommitStatuses, err := git_model.GetLatestCommitStatus(t.Context(), repo.ID, sha, db.ListOptionsAll)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			if len(latestCommitStatuses) == 0 {
 				return false
 			}
@@ -964,7 +964,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
 		assert.NoError(t, err)
@@ -1135,7 +1135,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
 		assert.NoError(t, err)
@@ -1155,13 +1155,13 @@ jobs:
 			WorkflowID: "dispatch.yml",
 			CommitSHA:  branch.CommitID,
 		})
-		assert.NotNil(t, run)
+		require.NotNil(t, run)
 		dispatchPayload := &api.WorkflowDispatchPayload{}
 		err = json.Unmarshal([]byte(run.EventPayload), dispatchPayload)
 		assert.NoError(t, err)
 		assert.Contains(t, dispatchPayload.Inputs, "myinput")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput2")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput3")
+		require.Contains(t, dispatchPayload.Inputs, "myinput2")
+		require.Contains(t, dispatchPayload.Inputs, "myinput3")
 		assert.Equal(t, "val0", dispatchPayload.Inputs["myinput"])
 		assert.Equal(t, "def2", dispatchPayload.Inputs["myinput2"])
 		assert.Equal(t, "true", dispatchPayload.Inputs["myinput3"])
@@ -1226,7 +1226,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
 		assert.NoError(t, err)
@@ -1312,7 +1312,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
 		assert.NoError(t, err)
@@ -1335,13 +1335,13 @@ jobs:
 			WorkflowID: "dispatch.yml",
 			CommitSHA:  branch.CommitID,
 		})
-		assert.NotNil(t, run)
+		require.NotNil(t, run)
 		dispatchPayload := &api.WorkflowDispatchPayload{}
 		err = json.Unmarshal([]byte(run.EventPayload), dispatchPayload)
 		assert.NoError(t, err)
 		assert.Contains(t, dispatchPayload.Inputs, "myinput")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput2")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput3")
+		require.Contains(t, dispatchPayload.Inputs, "myinput2")
+		require.Contains(t, dispatchPayload.Inputs, "myinput3")
 		assert.Equal(t, "val0", dispatchPayload.Inputs["myinput"])
 		assert.Equal(t, "def2", dispatchPayload.Inputs["myinput2"])
 		assert.Equal(t, "true", dispatchPayload.Inputs["myinput3"])
@@ -1442,7 +1442,7 @@ jobs:
 
 		// Get the commit ID of the dispatch branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		commit, err := gitRepo.GetBranchCommit("dispatch")
 		assert.NoError(t, err)
@@ -1466,13 +1466,13 @@ jobs:
 			WorkflowID: "dispatch.yml",
 			CommitSHA:  commit.ID.String(),
 		})
-		assert.NotNil(t, run)
+		require.NotNil(t, run)
 		dispatchPayload := &api.WorkflowDispatchPayload{}
 		err = json.Unmarshal([]byte(run.EventPayload), dispatchPayload)
 		assert.NoError(t, err)
 		assert.Contains(t, dispatchPayload.Inputs, "myinput")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput2")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput3")
+		require.Contains(t, dispatchPayload.Inputs, "myinput2")
+		require.Contains(t, dispatchPayload.Inputs, "myinput3")
 		assert.Equal(t, "val0", dispatchPayload.Inputs["myinput"])
 		assert.Equal(t, "def2", dispatchPayload.Inputs["myinput2"])
 		assert.Equal(t, "true", dispatchPayload.Inputs["myinput3"])
@@ -1497,7 +1497,7 @@ func TestWorkflowApi(t *testing.T) {
 			IsPrivate:     false,
 		})
 		assert.NoError(t, err)
-		assert.NotEmpty(t, repo)
+		require.NotEmpty(t, repo)
 
 		req := NewRequest(t, "GET", fmt.Sprintf("/v1/repos/%s/actions/workflows", repo.FullName())).
 			AddTokenAuth(token)
@@ -1546,7 +1546,7 @@ jobs:
 			AddTokenAuth(token)
 		resp = MakeRequest(t, req, http.StatusOK)
 		json.NewDecoder(resp.Body).Decode(workflows)
-		assert.Len(t, workflows.Workflows, 1)
+		require.Len(t, workflows.Workflows, 1)
 		assert.Equal(t, "dispatch.yml", workflows.Workflows[0].Name)
 		assert.Equal(t, ".hanzo/workflows/dispatch.yml", workflows.Workflows[0].Path)
 		assert.Equal(t, ".hanzo/workflows/dispatch.yml", workflows.Workflows[0].Path)
@@ -1640,7 +1640,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
 		assert.NoError(t, err)
@@ -1663,13 +1663,13 @@ jobs:
 			WorkflowID: "dispatch.yml",
 			CommitSHA:  branch.CommitID,
 		})
-		assert.NotNil(t, run)
+		require.NotNil(t, run)
 		dispatchPayload := &api.WorkflowDispatchPayload{}
 		err = json.Unmarshal([]byte(run.EventPayload), dispatchPayload)
 		assert.NoError(t, err)
 		assert.Contains(t, dispatchPayload.Inputs, "myinput")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput2")
-		assert.Contains(t, dispatchPayload.Inputs, "myinput3")
+		require.Contains(t, dispatchPayload.Inputs, "myinput2")
+		require.Contains(t, dispatchPayload.Inputs, "myinput3")
 		assert.Equal(t, "val0", dispatchPayload.Inputs["myinput"])
 		assert.Equal(t, "def2", dispatchPayload.Inputs["myinput2"])
 		assert.Equal(t, "true", dispatchPayload.Inputs["myinput3"])
@@ -1739,7 +1739,7 @@ jobs:
 			ContentBase64: base64.StdEncoding.EncodeToString([]byte("// main.go")),
 		})(t)
 		apiPull, err := doAPICreatePullRequest(user4APICtx, baseRepo.OwnerName, baseRepo.Name, baseRepo.DefaultBranch, user4.Name+":user4/add-main")(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		doAPIMergePullRequest(user2APICtx, baseRepo.OwnerName, baseRepo.Name, apiPull.Index)(t)
 
@@ -1780,7 +1780,7 @@ func TestActionRunNameWithContextVariables(t *testing.T) {
 					ContentReader: strings.NewReader(`name: test
 on:
   [create,delete]
-run-name: ${{ forge.actor }} is running this workflow
+run-name: ${{ github.actor }} is running this workflow
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -1810,7 +1810,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		// create a branch
 		err = repo_service.CreateNewBranchFromCommit(t.Context(), user2, repo, branch.CommitID, "test-action-run-name-with-variables")
@@ -1884,7 +1884,7 @@ jobs:
 
 		// Get the commit ID of the default branch
 		branch, err := git_model.GetBranch(t.Context(), repo.ID, repo.DefaultBranch)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		// create a branch
 		err = repo_service.CreateNewBranchFromCommit(t.Context(), user2, repo, branch.CommitID, "test-action-run-name")

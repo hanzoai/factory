@@ -28,6 +28,9 @@ func testRepoCommitsSearch(t *testing.T, query, commit string) {
 
 func TestRepoCommitsSearch(t *testing.T) {
 	defer tests.PrepareTestEnv(t)()
+	// the after: and before: dates are read by git in the local zone, and the
+	// fixture's commits are dated in UTC
+	t.Setenv("TZ", "UTC")
 	testRepoCommitsSearch(t, "e8eabd", "")
 	testRepoCommitsSearch(t, "38a9cb", "")
 	testRepoCommitsSearch(t, "6e8e", "6e8eabd9a7")

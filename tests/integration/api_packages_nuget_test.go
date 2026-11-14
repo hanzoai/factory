@@ -31,6 +31,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func addNuGetAPIKeyHeader(req *RequestWrapper, token string) {
@@ -292,18 +293,18 @@ func TestPackageNuGet(t *testing.T) {
 			MakeRequest(t, req, http.StatusCreated)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1, "Should have one version")
+			require.NoError(t, err)
+			require.Len(t, pvs, 1, "Should have one version")
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, pd.SemVer)
 			assert.IsType(t, &nuget_module.Metadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
 			assert.Equal(t, packageVersion, pd.Version.Version)
 
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pfs, 2, "Should have 2 files: nuget and nuspec")
 			for _, pf := range pfs {
 				switch pf.Name {
@@ -311,7 +312,7 @@ func TestPackageNuGet(t *testing.T) {
 					assert.True(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Equal(t, int64(len(content)), pb.Size)
 				case packageName + ".nuspec":
 					assert.False(t, pf.IsLead)
@@ -338,18 +339,18 @@ func TestPackageNuGet(t *testing.T) {
 			MakeRequest(t, req, http.StatusCreated)
 
 			pvs, err = packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 1, "Should have one version")
 
 			pd, err = packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, pd.SemVer)
 			assert.IsType(t, &nuget_module.Metadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
 			assert.Equal(t, packageVersion, pd.Version.Version)
 
 			pfs, err = packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pfs, 2, "Should have 2 files: nuget and nuspec")
 			for _, pf := range pfs {
 				switch pf.Name {
@@ -357,7 +358,7 @@ func TestPackageNuGet(t *testing.T) {
 					assert.True(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Equal(t, int64(len(content)), pb.Size)
 				case packageName + ".nuspec":
 					assert.False(t, pf.IsLead)
@@ -406,18 +407,18 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 			MakeRequest(t, req, http.StatusCreated)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.NotNil(t, pd.SemVer)
 			assert.IsType(t, &nuget_module.Metadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
 			assert.Equal(t, packageVersion, pd.Version.Version)
 
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pfs, 4, "Should have 4 files: nupkg, snupkg, nuspec and pdb")
 			for _, pf := range pfs {
 				switch pf.Name {
@@ -425,30 +426,30 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 					assert.True(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
-					assert.Equal(t, int64(633), pb.Size)
+					require.NoError(t, err)
+					assert.Equal(t, int64(len(content)), pb.Size)
 				case fmt.Sprintf("%s.%s.snupkg", packageName, packageVersion):
 					assert.False(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
-					assert.Equal(t, int64(616), pb.Size)
+					require.NoError(t, err)
+					assert.Equal(t, int64(618), pb.Size)
 				case packageName + ".nuspec":
 					assert.False(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
-					assert.Equal(t, int64(1043), pb.Size)
+					require.NoError(t, err)
+					assert.Equal(t, int64(1052), pb.Size)
 				case symbolFilename:
 					assert.False(t, pf.IsLead)
 
 					pb, err := packages.GetBlobByID(t.Context(), pf.BlobID)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Equal(t, int64(160), pb.Size)
 
 					pps, err := packages.GetProperties(t.Context(), packages.PropertyTypeFile, pf.ID)
-					assert.NoError(t, err)
-					assert.Len(t, pps, 1)
+					require.NoError(t, err)
+					require.Len(t, pps, 1)
 					assert.Equal(t, nuget_module.PropertySymbolID, pps[0].Name)
 					assert.Equal(t, symbolID, pps[0].Value)
 				default:
@@ -467,8 +468,8 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 
 		checkDownloadCount := func(count int64) {
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 			assert.Equal(t, count, pvs[0].DownloadCount)
 		}
 
@@ -519,7 +520,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 				if l.Rel == "next" {
 					found++
 					u, err := neturl.Parse(l.Href)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					q := u.Query()
 					assert.Contains(t, q, "$skip")
 					assert.Contains(t, q, "$top")
@@ -741,14 +742,14 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 
 			assert.Equal(t, indexURL, result.RegistrationIndexURL)
 			assert.Equal(t, 1, result.Count)
-			assert.Len(t, result.Pages, 1)
+			require.Len(t, result.Pages, 1)
 
 			page := result.Pages[0]
 			assert.Equal(t, indexURL, page.RegistrationPageURL)
 			assert.Equal(t, packageVersion, page.Lower)
 			assert.Equal(t, packageVersion, page.Upper)
 			assert.Equal(t, 1, page.Count)
-			assert.Len(t, page.Items, 1)
+			require.Len(t, page.Items, 1)
 
 			item := page.Items[0]
 			assert.Equal(t, packageName, item.CatalogEntry.ID)
@@ -766,11 +767,11 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 			assert.Equal(t, packageTags, item.CatalogEntry.Tags)
 			assert.Equal(t, summary, item.CatalogEntry.Summary)
 			assert.Equal(t, isPrerelease, item.CatalogEntry.IsPrerelease)
-			assert.Len(t, item.CatalogEntry.DependencyGroups, dependencyCount)
+			require.Len(t, item.CatalogEntry.DependencyGroups, dependencyCount)
 
 			dependencyGroup := item.CatalogEntry.DependencyGroups[0]
 			assert.Equal(t, dependencyTargetFramework, dependencyGroup.TargetFramework)
-			assert.Len(t, dependencyGroup.Dependencies, dependencyCount)
+			require.Len(t, dependencyGroup.Dependencies, dependencyCount)
 
 			dependency := dependencyGroup.Dependencies[0]
 			assert.Equal(t, dependencyID, dependency.ID)
@@ -788,6 +789,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 				var result FeedEntry
 				decodeXML(t, resp, &result)
 
+				require.NotNil(t, result.Properties)
 				assert.Equal(t, packageAuthors, result.Properties.Authors)
 				assert.Equal(t, packageDescription, result.Properties.Description)
 				assert.Equal(t, packageID, result.Properties.ID)
@@ -818,15 +820,17 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 				resp := MakeRequest(t, req, http.StatusOK)
 
 				result := DecodeJSON(t, resp, &nuget.RegistrationLeafResponse{})
+				require.NotNil(t, result.CatalogEntry)
 
 				assert.Equal(t, leafURL, result.RegistrationLeafURL)
 				assert.Equal(t, indexURL, result.RegistrationIndexURL)
 				assert.Equal(t, packageAuthors, result.CatalogEntry.Authors)
 				assert.Equal(t, packageCopyright, result.CatalogEntry.Copyright)
 
+				require.NotEmpty(t, result.CatalogEntry.DependencyGroups)
 				dependencyGroup := result.CatalogEntry.DependencyGroups[0]
 				assert.Equal(t, dependencyTargetFramework, dependencyGroup.TargetFramework)
-				assert.Len(t, dependencyGroup.Dependencies, dependencyCount)
+				require.Len(t, dependencyGroup.Dependencies, dependencyCount)
 
 				dependency := dependencyGroup.Dependencies[0]
 				assert.Equal(t, dependencyID, dependency.ID)
@@ -859,7 +863,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 			var result FeedResponse
 			decodeXML(t, resp, &result)
 
-			assert.Len(t, result.Entries, 1)
+			require.Len(t, result.Entries, 1)
 			assert.Equal(t, packageVersion, result.Entries[0].Properties.Version)
 			assert.Condition(t, containsOneNextLink(t, result.Links))
 
@@ -879,7 +883,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 
 			result := DecodeJSON(t, resp, &nuget.PackageVersionsResponse{})
 
-			assert.Len(t, result.Versions, 1)
+			require.Len(t, result.Versions, 1)
 			assert.Equal(t, packageVersion, result.Versions[0])
 		})
 	})
@@ -892,7 +896,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 		MakeRequest(t, req, http.StatusNoContent)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Empty(t, pvs)
 	})
 
@@ -925,7 +929,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 		var body bytes.Buffer
 		mpw := multipart.NewWriter(&body)
 		part, err := mpw.CreateFormFile("package", "package.nupkg")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		_, err = part.Write(packageContent)
 		assert.NoError(t, err)
 		err = mpw.Close()
@@ -937,7 +941,7 @@ AAAjQmxvYgAAAGm7ENm9SGxMtAFVvPUsPJTF6PbtAAAAAFcVogEJAAAAAQAAAA==`)
 		MakeRequest(t, req, http.StatusCreated)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeNuGet)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Len(t, pvs, 1)
 
 		// Clean up

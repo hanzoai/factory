@@ -42,7 +42,7 @@ func TestAPICompareBranches(t *testing.T) {
 			resp := MakeRequest(t, req, http.StatusOK)
 			apiResp := DecodeJSON(t, resp, &api.Compare{})
 			assert.Equal(t, 1, apiResp.TotalCommits)
-			assert.Len(t, apiResp.Commits, 1)
+			require.Len(t, apiResp.Commits, 1)
 		})
 
 		t.Run("CompareWithRefSuffix", func(t *testing.T) {
@@ -54,7 +54,7 @@ func TestAPICompareBranches(t *testing.T) {
 			resp := MakeRequest(t, req, http.StatusOK)
 			apiResp := DecodeJSON(t, resp, &api.Compare{})
 			assert.Equal(t, 1, apiResp.TotalCommits)
-			assert.Len(t, apiResp.Commits, 1)
+			require.Len(t, apiResp.Commits, 1)
 			assert.Equal(t, parentSHA, apiResp.Commits[0].SHA)
 
 			// the same suffix on the direct ".." comparison resolves to the same commit

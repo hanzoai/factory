@@ -20,6 +20,7 @@ import (
 	"github.com/hanzoai/git/routers/web/repo/actions"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestActionsDeleteRun(t *testing.T) {
@@ -130,13 +131,13 @@ jobs:
 			runner.execTask(t, task, outcome)
 			runIndex := task.Context.RunNumber
 			parsedRunIndex, err := strconv.ParseInt(runIndex, 10, 64)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			run := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{RepoID: apiRepo.ID, Index: parsedRunIndex})
 			runID = run.ID
 		}
 
 		jobs, err := actions_model.GetLatestAttemptJobsByRepoAndRunID(t.Context(), apiRepo.ID, runID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		for i := 0; i < len(testCase.outcomes); i++ {
 			jobID := jobs[i].ID

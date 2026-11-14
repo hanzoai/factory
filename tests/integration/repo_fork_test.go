@@ -19,6 +19,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func testRepoFork(t *testing.T, session *TestSession, ownerName, repoName, forkOwnerName, forkRepoName, forkBranch string) *httptest.ResponseRecorder {
@@ -91,7 +92,7 @@ func TestForkListLimitedAndPrivateRepos(t *testing.T) {
 	limitedOrg := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 22})
 	assert.Equal(t, structs.VisibleTypeLimited, limitedOrg.Visibility)
 	ownerTeam1, err := org_model.OrgFromUser(limitedOrg).GetOwnerTeam(t.Context())
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, org_service.AddTeamMember(t.Context(), ownerTeam1, user1))
 	testRepoFork(t, user1Sess, "user2", "repo1", limitedOrg.Name, "repo1", "")
 
@@ -101,7 +102,7 @@ func TestForkListLimitedAndPrivateRepos(t *testing.T) {
 	privateOrg := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 23})
 	assert.Equal(t, structs.VisibleTypePrivate, privateOrg.Visibility)
 	ownerTeam2, err := org_model.OrgFromUser(privateOrg).GetOwnerTeam(t.Context())
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, org_service.AddTeamMember(t.Context(), ownerTeam2, user4))
 	testRepoFork(t, user4Sess, "user2", "repo1", privateOrg.Name, "repo1", "")
 

@@ -17,6 +17,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIIssuesMilestone(t *testing.T) {
@@ -63,7 +64,7 @@ func TestAPIIssuesMilestone(t *testing.T) {
 		AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiMilestones := DecodeJSON(t, resp, []structs.Milestone{})
-	assert.Len(t, apiMilestones, 4)
+	require.Len(t, apiMilestones, 4)
 	assert.Nil(t, apiMilestones[0].Deadline)
 
 	req = NewRequest(t, "GET", fmt.Sprintf("/v1/repos/%s/%s/milestones/%s", owner.Name, repo.Name, apiMilestones[2].Title)).
@@ -76,7 +77,7 @@ func TestAPIIssuesMilestone(t *testing.T) {
 		AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiMilestones = DecodeJSON(t, resp, []structs.Milestone{})
-	assert.Len(t, apiMilestones, 1)
+	require.Len(t, apiMilestones, 1)
 	assert.Equal(t, int64(2), apiMilestones[0].ID)
 
 	req = NewRequest(t, "DELETE", fmt.Sprintf("/v1/repos/%s/%s/milestones/%d", owner.Name, repo.Name, apiMilestone.ID)).

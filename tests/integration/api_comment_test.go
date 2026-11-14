@@ -19,6 +19,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIListRepoComments(t *testing.T) {
@@ -52,7 +53,7 @@ func TestAPIListRepoComments(t *testing.T) {
 	req = NewRequest(t, "GET", link.String())
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiComments = DecodeJSON(t, resp, []*api.Comment{})
-	assert.Len(t, apiComments, 1)
+	require.Len(t, apiComments, 1)
 	assert.EqualValues(t, 2, apiComments[0].ID)
 
 	query.Del("before")
@@ -61,7 +62,7 @@ func TestAPIListRepoComments(t *testing.T) {
 	req = NewRequest(t, "GET", link.String())
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiComments = DecodeJSON(t, resp, []*api.Comment{})
-	assert.Len(t, apiComments, 1)
+	require.Len(t, apiComments, 1)
 	assert.EqualValues(t, 3, apiComments[0].ID)
 }
 
@@ -148,6 +149,7 @@ func TestAPIGetComment(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 
 	apiComment := DecodeJSON(t, resp, &api.Comment{})
+	require.NotNil(t, apiComment.Poster, "the comment was not returned")
 
 	assert.NoError(t, comment.LoadPoster(t.Context()))
 	expect := convert.ToAPIComment(t.Context(), repo, comment)

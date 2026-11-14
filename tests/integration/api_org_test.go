@@ -92,7 +92,7 @@ func testAPIOrgCreateRename(t *testing.T) {
 
 		// user1 on this org is public
 		users := DecodeJSON(t, resp, []*api.User{})
-		assert.Len(t, users, 1)
+		require.Len(t, users, 1)
 		assert.Equal(t, "user1", users[0].UserName)
 	})
 
@@ -126,7 +126,7 @@ func testAPIOrgGeneral(t *testing.T) {
 		resp := MakeRequest(t, req, http.StatusOK)
 
 		apiOrgList := DecodeJSON(t, resp, []*api.Organization{})
-		assert.Len(t, apiOrgList, 13)
+		require.Len(t, apiOrgList, 13)
 		assert.Equal(t, "Limited Org 36", apiOrgList[1].FullName)
 		assert.Equal(t, api.UserVisibilityLimited, apiOrgList[1].Visibility)
 
@@ -135,7 +135,7 @@ func testAPIOrgGeneral(t *testing.T) {
 		resp = MakeRequest(t, req, http.StatusOK)
 
 		apiOrgList = DecodeJSON(t, resp, []*api.Organization{})
-		assert.Len(t, apiOrgList, 9)
+		require.Len(t, apiOrgList, 9)
 		assert.Equal(t, "org 17", apiOrgList[0].FullName)
 		assert.Equal(t, api.UserVisibilityPublic, apiOrgList[0].Visibility)
 	})

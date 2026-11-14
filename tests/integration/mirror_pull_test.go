@@ -58,7 +58,7 @@ func TestMirrorPull(t *testing.T) {
 	assert.True(t, mirrorRepo.IsMirror, "expected pull-mirror repo to be marked as a mirror immediately after its creation")
 
 	mirrorRepo, err = repo_service.MigrateRepositoryGitData(ctx, user, mirrorRepo, opts, nil)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 
 	// these units should have been enabled
 	mirrorRepo.Units = nil
@@ -67,7 +67,7 @@ func TestMirrorPull(t *testing.T) {
 	assert.True(t, slices.ContainsFunc(mirrorRepo.Units, func(u *repo_model.RepoUnit) bool { return u.Type == unit.TypeWiki }))
 
 	gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	defer gitRepo.Close()
 
 	findOptions := repo_model.FindReleasesOptions{
@@ -76,7 +76,7 @@ func TestMirrorPull(t *testing.T) {
 		RepoID:        mirrorRepo.ID,
 	}
 	initCount, err := db.Count[repo_model.Release](t.Context(), findOptions)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Zero(t, initCount) // no sync yet, so even though there is a tag in source repo, the mirror's release table is still empty
 
 	assert.NoError(t, release_service.CreateRelease(gitRepo, &repo_model.Release{
@@ -106,18 +106,18 @@ func TestMirrorPull(t *testing.T) {
 	initCount++
 
 	count, err := db.Count[repo_model.Release](t.Context(), findOptions)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, initCount+1, count)
 
 	release, err := repo_model.GetRelease(t.Context(), repo.ID, "v0.2")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.NoError(t, release_service.DeleteReleaseByID(ctx, repo, release, user, true))
 
 	ok = mirror_service.SyncPullMirror(ctx, mirrorRepo.ID)
 	assert.True(t, ok)
 
 	count, err = db.Count[repo_model.Release](t.Context(), findOptions)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, initCount, count)
 
 	mirror = unittest.AssertExistsAndLoadBean(t, &repo_model.Mirror{RepoID: mirrorRepo.ID})

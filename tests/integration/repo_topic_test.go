@@ -12,6 +12,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestTopicSearch(t *testing.T) {
@@ -59,7 +60,7 @@ func TestTopicSearch(t *testing.T) {
 	topics = DecodeJSON(t, res, &struct {
 		TopicNames []*api.TopicResponse `json:"topics"`
 	}{})
-	assert.Len(t, topics.TopicNames, 2)
+	require.Len(t, topics.TopicNames, 2)
 
 	topics.TopicNames = nil
 	query.Set("q", "database")

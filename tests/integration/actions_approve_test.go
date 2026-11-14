@@ -19,6 +19,7 @@ import (
 	api "github.com/hanzoai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestApproveAllRunsOnPullRequestPage(t *testing.T) {
@@ -191,7 +192,7 @@ jobs:
 			ContentBase64: base64.StdEncoding.EncodeToString([]byte("first")),
 		})(t)
 		pr1, err := doAPICreatePullRequest(user4APICtx, baseRepo.OwnerName, baseRepo.Name, baseRepo.DefaultBranch, user4.Name+":first")(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		run1 := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{RepoID: baseRepo.ID, TriggerUserID: user4.ID, Ref: fmt.Sprintf("refs/pull/%d/head", pr1.Index)})
 		assert.True(t, run1.NeedApproval, "first fork PR must require approval")
@@ -217,7 +218,7 @@ jobs:
 			ContentBase64: base64.StdEncoding.EncodeToString([]byte("second")),
 		})(t)
 		pr2, err := doAPICreatePullRequest(user4APICtx, baseRepo.OwnerName, baseRepo.Name, baseRepo.DefaultBranch, user4.Name+":second")(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		run2 := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{RepoID: baseRepo.ID, TriggerUserID: user4.ID, Ref: fmt.Sprintf("refs/pull/%d/head", pr2.Index)})
 		assert.True(t, run2.NeedApproval, "second fork PR must still require approval — prior approval-to-run does not grant trust")
@@ -237,7 +238,7 @@ jobs:
 			ContentBase64: base64.StdEncoding.EncodeToString([]byte("third")),
 		})(t)
 		pr3, err := doAPICreatePullRequest(user4APICtx, baseRepo.OwnerName, baseRepo.Name, baseRepo.DefaultBranch, user4.Name+":third")(t)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		run3 := unittest.AssertExistsAndLoadBean(t, &actions_model.ActionRun{RepoID: baseRepo.ID, TriggerUserID: user4.ID, Ref: fmt.Sprintf("refs/pull/%d/head", pr3.Index)})
 		assert.False(t, run3.NeedApproval, "fork PR from a user with a prior merged PR should not require approval")

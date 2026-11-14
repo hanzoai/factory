@@ -34,6 +34,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageChef(t *testing.T) {
@@ -306,19 +307,19 @@ nwIDAQAB
 		uploadPackage(t, packageVersion, http.StatusCreated)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeChef)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, pd.SemVer)
 		assert.IsType(t, &chef_module.Metadata{}, pd.Metadata)
 		assert.Equal(t, packageName, pd.Package.Name)
 		assert.Equal(t, packageVersion, pd.Version.Version)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, packageVersion+".tar.gz", pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
@@ -348,12 +349,12 @@ nwIDAQAB
 		result := DecodeJSON(t, resp, map[string]map[string]*VersionInfo{})
 
 		assert.Len(t, result, 1)
-		assert.Contains(t, result, packageName)
+		require.Contains(t, result, packageName)
 
 		versions := result[packageName]
 
-		assert.Len(t, versions, 1)
-		assert.Contains(t, versions, packageVersion)
+		require.Len(t, versions, 1)
+		require.Contains(t, versions, packageVersion)
 
 		info := versions[packageVersion]
 
@@ -548,7 +549,7 @@ nwIDAQAB
 			MakeRequest(t, req, http.StatusOK)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeChef)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Empty(t, pvs)
 		})
 	})

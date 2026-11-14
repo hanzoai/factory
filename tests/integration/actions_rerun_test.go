@@ -161,7 +161,7 @@ jobs:
 				AddTokenAuth(token)
 			attemptJobsResp := MakeRequest(t, req, http.StatusOK)
 			apiAttemptJobs := DecodeJSON(t, attemptJobsResp, &api.ActionWorkflowJobsResponse{})
-			assert.Len(t, apiAttemptJobs.Entries, 2)
+			require.Len(t, apiAttemptJobs.Entries, 2)
 			assert.ElementsMatch(t, []int64{job1R1.ID, job2R1.ID}, []int64{apiAttemptJobs.Entries[0].ID, apiAttemptJobs.Entries[1].ID})
 		})
 

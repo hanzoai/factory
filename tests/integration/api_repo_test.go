@@ -416,7 +416,7 @@ func testAPIRepoMigrateConflict(t *testing.T, u *url.URL) {
 		t.Run("CreateRepo", doAPICreateRepository(httpContext, false))
 
 		user, err := user_model.GetUserByName(t.Context(), httpContext.Username)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		userID := user.ID
 
 		cloneURL := "https://github.com/hanzoai/test_repo.git"

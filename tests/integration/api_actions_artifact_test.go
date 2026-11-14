@@ -299,7 +299,7 @@ func TestActionsArtifactDownload(t *testing.T) {
 		AddTokenAuth("8061e833a55f6fc0157c98b883e91fcfeeb1a71a")
 	resp = MakeRequest(t, req, http.StatusOK)
 	downloadResp := DecodeJSON(t, resp, &downloadArtifactResponse{})
-	assert.Len(t, downloadResp.Value, 1)
+	require.Len(t, downloadResp.Value, 1)
 	assert.Equal(t, "artifact-download/abc.txt", downloadResp.Value[0].Path)
 	assert.Equal(t, "file", downloadResp.Value[0].ItemType)
 	assert.Contains(t, downloadResp.Value[0].ContentLocation, "/v1/artifact/_apis/pipelines/workflows/791/artifacts")

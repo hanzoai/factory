@@ -51,7 +51,7 @@ func TestCORS(t *testing.T) {
 			req = NewRequest(t, "OPTIONS", "/v1/version").
 				SetHeader("Origin", "https://example.com").
 				SetHeader("Access-Control-Request-Method", "GET")
-			resp = MakeRequest(t, req, http.StatusMethodNotAllowed)
+			resp = MakeRequest(t, req, http.StatusNotFound)
 			assert.Empty(t, resp.Header().Get("Access-Control-Allow-Origin"))
 			assert.Empty(t, resp.Header().Values("Vary"))
 		})

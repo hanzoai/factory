@@ -20,6 +20,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestLinguist(t *testing.T) {
@@ -257,7 +258,7 @@ func TestLinguist(t *testing.T) {
 				assert.NoError(t, queue.GetManager().FlushAll(t.Context(), 10*time.Second))
 
 				stats, err := repo_model.GetTopLanguageStats(t.Context(), repo, len(c.FilesToAdd))
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				languages := make([]string, 0, len(stats))
 				for _, s := range stats {

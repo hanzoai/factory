@@ -21,6 +21,7 @@ import (
 	files_service "github.com/hanzoai/git/services/repository/files"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestDataAsyncDoubleRead_Issue29101(t *testing.T) {
@@ -45,20 +46,20 @@ func TestDataAsyncDoubleRead_Issue29101(t *testing.T) {
 		sha := resp.Commit.SHA
 
 		gitRepo, err := gitrepo.OpenRepository(t.Context(), repo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		commit, err := gitRepo.GetCommit(sha)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		entry, err := commit.GetTreeEntryByPath(t.Context(), gitRepo, "test.txt")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 
 		b := entry.Blob(gitRepo)
 		r1, err := b.DataAsync()
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer r1.Close()
 		r2, err := b.DataAsync()
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer r2.Close()
 
 		var data1, data2 []byte
@@ -88,7 +89,7 @@ func TestAgitPullPush(t *testing.T) {
 		doGitClone(dstPath, u)(t)
 
 		gitRepo, err := git.OpenRepository(t.Context(), dstPath)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		doGitCreateBranch(dstPath, "test-agit-push")
@@ -151,7 +152,7 @@ func TestAgitReviewStaleness(t *testing.T) {
 		doGitClone(dstPath, u)(t)
 
 		gitRepo, err := git.OpenRepository(t.Context(), dstPath)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer gitRepo.Close()
 
 		doGitCreateBranch(dstPath, "test-agit-review")
@@ -195,8 +196,8 @@ func TestAgitReviewStaleness(t *testing.T) {
 		reviews, err := issues_model.FindReviews(t.Context(), issues_model.FindReviewOptions{
 			IssueID: pr.IssueID,
 		})
-		assert.NoError(t, err)
-		assert.Len(t, reviews, 1)
+		require.NoError(t, err)
+		require.Len(t, reviews, 1)
 		assert.Equal(t, initialCommitID, reviews[0].CommitID)
 		assert.False(t, reviews[0].Stale, "Review should not be stale initially")
 
@@ -220,11 +221,11 @@ func TestAgitReviewStaleness(t *testing.T) {
 		// For AGit PRs, HeadCommitID must be loaded from git references
 		baseRepo := unittest.AssertExistsAndLoadBean(t, &repo_model.Repository{ID: 1})
 		baseGitRepo, err := gitrepo.OpenRepository(t.Context(), baseRepo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		defer baseGitRepo.Close()
 
 		updatedCommitID, err := baseGitRepo.GetRefCommitID(pr.GetGitHeadRefName())
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		t.Logf("Updated commit ID: %s", updatedCommitID)
 
 		// Verify the PR was updated with new commit
@@ -234,8 +235,8 @@ func TestAgitReviewStaleness(t *testing.T) {
 		reviews, err = issues_model.FindReviews(t.Context(), issues_model.FindReviewOptions{
 			IssueID: pr.IssueID,
 		})
-		assert.NoError(t, err)
-		assert.Len(t, reviews, 1)
+		require.NoError(t, err)
+		require.Len(t, reviews, 1)
 
 		assert.True(t, reviews[0].Stale, "Review should be marked as stale after AGit PR update")
 

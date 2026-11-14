@@ -21,6 +21,7 @@ import (
 
 	"github.com/dsnet/compress/bzip2"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageConda(t *testing.T) {
@@ -74,11 +75,11 @@ func TestPackageConda(t *testing.T) {
 			MakeRequest(t, req, http.StatusConflict)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeConda)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Nil(t, pd.SemVer)
 			assert.IsType(t, &conda_module.VersionMetadata{}, pd.Metadata)
 			assert.Equal(t, packageName, pd.Package.Name)
@@ -113,11 +114,11 @@ func TestPackageConda(t *testing.T) {
 			MakeRequest(t, req, http.StatusConflict)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeConda)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 2)
 
 			pds, err := packages.GetPackageDescriptors(t.Context(), pvs)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 
 			assert.Condition(t, func() bool {
 				for _, pd := range pds {
@@ -210,7 +211,7 @@ func TestPackageConda(t *testing.T) {
 			defer tests.PrintCurrentTest(t)()
 
 			pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeConda, packageName, packageVersion)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pv)
 			assert.NoError(t, err)
@@ -225,7 +226,7 @@ func TestPackageConda(t *testing.T) {
 			assert.Empty(t, result.Removed)
 
 			filename := fmt.Sprintf("%s-%s-xxx.tar.bz2", packageName, packageVersion)
-			assert.Contains(t, result.Packages, filename)
+			require.Contains(t, result.Packages, filename)
 			packageInfo := result.Packages[filename]
 			assert.Equal(t, packageName, packageInfo.Name)
 			assert.Equal(t, packageVersion, packageInfo.Version)
@@ -242,7 +243,7 @@ func TestPackageConda(t *testing.T) {
 			defer tests.PrintCurrentTest(t)()
 
 			pv, err := packages.GetVersionByNameAndVersion(t.Context(), user.ID, packages.TypeConda, channel+"/"+packageName, packageVersion)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 
 			pd, err := packages.GetPackageDescriptor(t.Context(), pv)
 			assert.NoError(t, err)
@@ -257,7 +258,7 @@ func TestPackageConda(t *testing.T) {
 			assert.Empty(t, result.Removed)
 
 			filename := fmt.Sprintf("%s-%s-xxx.conda", packageName, packageVersion)
-			assert.Contains(t, result.PackagesConda, filename)
+			require.Contains(t, result.PackagesConda, filename)
 			packageInfo := result.PackagesConda[filename]
 			assert.Equal(t, packageName, packageInfo.Name)
 			assert.Equal(t, packageVersion, packageInfo.Version)

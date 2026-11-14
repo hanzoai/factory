@@ -71,11 +71,11 @@ func testPullMerge(t *testing.T, session *TestSession, user, repo, pullNum strin
 	assert.Equal(t, fmt.Sprintf("/%s/%s/pulls/%s", user, repo, pullNum), redirect)
 
 	pullNumInt, err := strconv.ParseInt(pullNum, 10, 64)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	repository, err := repo_model.GetRepositoryByOwnerAndName(t.Context(), user, repo)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	pull, err := issues_model.GetPullRequestByIndex(t.Context(), repository.ID, pullNumInt)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.True(t, pull.HasMerged)
 
 	return resp
@@ -244,7 +244,7 @@ func TestPullSquashWithHeadCommitID(t *testing.T) {
 
 		repo1 := unittest.AssertExistsAndLoadBean(t, &repo_model.Repository{OwnerName: "user1", Name: "repo1"})
 		headBranch, err := git_model.GetBranch(t.Context(), repo1.ID, "master")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.NotNil(t, headBranch)
 
 		elem := strings.Split(test.RedirectURL(resp), "/")
@@ -817,7 +817,7 @@ func TestPullAutoMergeAfterCommitStatusSucceed(t *testing.T) {
 		}
 		// first time insert automerge record, return true
 		scheduled, err := automerge.ScheduleAutoMerge(t.Context(), user1, pr, repo_model.MergeStyleMerge, "auto merge test", false)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, scheduled)
 		// and the pr should be added to automergequeue, in case it is already "mergeable"
 		select {
@@ -839,7 +839,7 @@ func TestPullAutoMergeAfterCommitStatusSucceed(t *testing.T) {
 
 		// update commit status to success, then it should be merged automatically
 		baseGitRepo, err := gitrepo.OpenRepository(t.Context(), baseRepo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		sha, err := baseGitRepo.GetRefCommitID(pr.GetGitHeadRefName())
 		assert.NoError(t, err)
 		branches, _, err := baseGitRepo.GetBranchNames(0, 100)
@@ -896,7 +896,7 @@ func TestPullAutoMergeAfterCommitStatusSucceedAndApproval(t *testing.T) {
 
 		// first time insert automerge record, return true
 		scheduled, err := automerge.ScheduleAutoMerge(t.Context(), baseUser, pr, repo_model.MergeStyleMerge, "auto merge test", false)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, scheduled)
 
 		// second time insert automerge record, return false because it does exist
@@ -911,9 +911,9 @@ func TestPullAutoMergeAfterCommitStatusSucceedAndApproval(t *testing.T) {
 
 		// update commit status to success, then it should be merged automatically
 		baseGitRepo, err := gitrepo.OpenRepository(t.Context(), baseRepo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		sha, err := baseGitRepo.GetRefCommitID(pr.GetGitHeadRefName())
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		baseGitRepo.Close()
 
 		err = commitstatus_service.CreateCommitStatus(t.Context(), baseRepo, baseUser, sha, &git_model.CommitStatus{
@@ -1009,7 +1009,7 @@ func TestPullAutoMergeAfterCommitStatusSucceedAndApprovalForAgitFlow(t *testing.
 		user1 := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 1})
 		// first time insert automerge record, return true
 		scheduled, err := automerge.ScheduleAutoMerge(t.Context(), user1, pr, repo_model.MergeStyleMerge, "auto merge test", false)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, scheduled)
 
 		// second time insert automerge record, return false because it does exist
@@ -1024,9 +1024,9 @@ func TestPullAutoMergeAfterCommitStatusSucceedAndApprovalForAgitFlow(t *testing.
 
 		// update commit status to success, then it should be merged automatically
 		baseGitRepo, err := gitrepo.OpenRepository(t.Context(), baseRepo)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		sha, err := baseGitRepo.GetRefCommitID(pr.GetGitHeadRefName())
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		baseGitRepo.Close()
 		err = commitstatus_service.CreateCommitStatus(t.Context(), baseRepo, user1, sha, &git_model.CommitStatus{
 			State:     commitstatus.CommitStatusSuccess,
@@ -1154,7 +1154,7 @@ func TestPullForceMergeForBypassAllowlistUser(t *testing.T) {
 
 		baseRepo := unittest.AssertExistsAndLoadBean(t, &repo_model.Repository{OwnerName: "user2", Name: "repo1"})
 		pr, err := issues_model.GetPullRequestByIndex(t.Context(), baseRepo.ID, prIndex)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.True(t, pr.HasMerged)
 	})
 }
@@ -1319,7 +1319,7 @@ Co-authored-by: user4 <user4@example.com>
 				})
 				elems := strings.Split(test.RedirectURL(resp), "/")
 				pullIndex, err := strconv.ParseInt(elems[4], 10, 64)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				pullRequest := unittest.AssertExistsAndLoadBean(t, &issues_model.PullRequest{BaseRepoID: repo.ID, Index: pullIndex})
 				squashMergeCommitMessage := pull_service.GetSquashMergeCommitMessages(t.Context(), pullRequest)
 				assert.Equal(t, tc.expectedMessage, squashMergeCommitMessage)

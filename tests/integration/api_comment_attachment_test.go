@@ -20,6 +20,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIGetCommentAttachment(t *testing.T) {
@@ -76,7 +77,7 @@ func TestAPIListCommentAttachments(t *testing.T) {
 
 	apiAttachments := DecodeJSON(t, resp, []*api.Attachment{})
 	expectedCount := unittest.GetCount(t, &repo_model.Attachment{CommentID: comment.ID})
-	assert.Len(t, apiAttachments, expectedCount)
+	require.Len(t, apiAttachments, expectedCount)
 
 	unittest.AssertExistsAndLoadBean(t, &repo_model.Attachment{ID: apiAttachments[0].ID, CommentID: comment.ID})
 }
@@ -97,7 +98,7 @@ func TestAPICreateCommentAttachment(t *testing.T) {
 	// Setup multi-part
 	writer := multipart.NewWriter(body)
 	part, err := writer.CreateFormFile("attachment", "image.png")
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	_, err = part.Write(testGeneratePngBytes())
 	assert.NoError(t, err)
 	err = writer.Close()

@@ -12,6 +12,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestHeatmapEndpoints(t *testing.T) {
@@ -29,8 +30,8 @@ func TestHeatmapEndpoints(t *testing.T) {
 		resp := session.MakeRequest(t, req, http.StatusOK)
 
 		result := DecodeJSON(t, resp, map[string]any{})
-		assert.Contains(t, result, "heatmapData")
-		assert.Contains(t, result, "totalContributions")
+		require.Contains(t, result, "heatmapData")
+		require.Contains(t, result, "totalContributions")
 		assert.Positive(t, result["totalContributions"])
 	})
 

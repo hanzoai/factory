@@ -308,7 +308,7 @@ func testAPIActionsListUserWorkflows(t *testing.T) {
 
 		for _, run := range runs.Entries {
 			assert.NotEmpty(t, run.DisplayTitle, "display_title should be populated")
-			assert.NotNil(t, run.Repository, "repository should be populated via batch loading")
+			require.NotNil(t, run.Repository, "repository should be populated via batch loading")
 			assert.NotEmpty(t, run.Repository.FullName, "repository full_name should be populated")
 			assert.NotNil(t, run.TriggerActor, "trigger_actor should be populated via batch loading")
 		}
@@ -367,7 +367,7 @@ func testAPIActionsListRepoWorkflows(t *testing.T) {
 	assert.NotEmpty(t, runs.Entries)
 
 	for _, run := range runs.Entries {
-		assert.NotNil(t, run.Repository, "repository should be populated from ctx.Repo")
+		require.NotNil(t, run.Repository, "repository should be populated from ctx.Repo")
 		assert.Equal(t, repo.FullName(), run.Repository.FullName, "repository full_name should match")
 		assert.NotNil(t, run.TriggerActor, "trigger_actor should be populated")
 	}

@@ -134,7 +134,7 @@ func TestAPIPullUpdateByRebase(t *testing.T) {
 
 		// Test GetDiverging
 		diffCount, err := gitrepo.GetDivergingCommits(t.Context(), pr.BaseRepo, pr.BaseBranch, pr.GetGitHeadRefName())
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, 1, diffCount.Behind)
 		assert.Equal(t, 1, diffCount.Ahead)
 		assert.NoError(t, pr.LoadIssue(t.Context()))
@@ -169,7 +169,7 @@ func TestAPIPullUpdateByRebase(t *testing.T) {
 
 		// Test GetDiverging after update
 		diffCount, err = gitrepo.GetDivergingCommits(t.Context(), pr.BaseRepo, pr.BaseBranch, pr.GetGitHeadRefName())
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, 0, diffCount.Behind)
 		assert.Equal(t, 1, diffCount.Ahead)
 	})

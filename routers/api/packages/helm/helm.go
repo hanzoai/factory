@@ -90,7 +90,7 @@ func Index(ctx *context.Context) {
 		Entries:    entries,
 		Generated:  time.Now(),
 		ServerInfo: &ServerInfo{
-			ContextPath: setting.AppSubURL + "/api/packages/" + url.PathEscape(ctx.Package.Owner.Name) + "/helm",
+			ContextPath: setting.AppSubURL + "/v1/packages/" + url.PathEscape(ctx.Package.Owner.Name) + "/helm",
 		},
 	})
 }

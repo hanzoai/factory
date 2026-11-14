@@ -179,7 +179,7 @@ func TestActionsArtifactV4UploadSingleFile(t *testing.T) {
 					Latest: blocks,
 				}
 				rawBlockList, err := xml.Marshal(blockList)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				req = NewRequestWithBody(t, "PUT", blockListURL, bytes.NewReader(rawBlockList))
 				MakeRequest(t, req, http.StatusCreated)
 			}
@@ -347,7 +347,7 @@ func TestActionsArtifactV4UploadSingleFileWithPotentialHarmfulBlockID(t *testing
 		},
 	}
 	rawBlockList, err := xml.Marshal(blockList)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	req = NewRequestWithBody(t, "PUT", blockListURL, bytes.NewReader(rawBlockList))
 	MakeRequest(t, req, http.StatusCreated)
 
@@ -455,7 +455,7 @@ func TestActionsArtifactV4UploadSingleFileWithChunksOutOfOrder(t *testing.T) {
 				},
 			}
 			rawBlockList, err := xml.Marshal(blockList)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			req = NewRequestWithBody(t, "PUT", blockListURL, bytes.NewReader(rawBlockList))
 			if entry.serveDirect {
 				req.Request.RequestURI = ""

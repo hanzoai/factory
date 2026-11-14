@@ -24,6 +24,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIIssue(t *testing.T) {
@@ -508,7 +509,7 @@ func testAPIIssueAssignees(t *testing.T) {
 	urlStr := fmt.Sprintf("/v1/repos/%s/%s/issues/%d/assignees", owner.Name, repo.Name, issue.Index)
 	getAssigneeIDs := func(issueID int64) []int64 {
 		assigneeIDs, err := issues_model.GetAssigneeIDsByIssue(t.Context(), issueID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		return assigneeIDs
 	}
 
@@ -563,7 +564,7 @@ func testAPIIssueAssignees(t *testing.T) {
 			AddTokenAuth(token)
 		resp := MakeRequest(t, req, http.StatusCreated)
 		apiIssue := DecodeJSON(t, resp, &api.Issue{})
-		assert.Len(t, apiIssue.Assignees, 2)
+		require.Len(t, apiIssue.Assignees, 2)
 		assert.ElementsMatch(t, []int64{1, 40}, []int64{apiIssue.Assignees[0].ID, apiIssue.Assignees[1].ID})
 
 		checkReq := NewRequest(t, "GET", fmt.Sprintf("%s/%s", urlStr, "user40")).AddTokenAuth(token)
@@ -577,7 +578,7 @@ func testAPIIssueAssignees(t *testing.T) {
 			AddTokenAuth(token)
 		resp = MakeRequest(t, req, http.StatusOK)
 		apiIssue = DecodeJSON(t, resp, &api.Issue{})
-		assert.Len(t, apiIssue.Assignees, 1)
+		require.Len(t, apiIssue.Assignees, 1)
 		assert.Equal(t, int64(40), apiIssue.Assignees[0].ID)
 	})
 }
@@ -598,14 +599,14 @@ func testAPIIssueProjects(t *testing.T) {
 	}).AddTokenAuth(token)
 	resp := MakeRequest(t, req, http.StatusCreated)
 	apiIssue := DecodeJSON(t, resp, &api.Issue{})
-	assert.Len(t, apiIssue.Projects, 1)
+	require.Len(t, apiIssue.Projects, 1)
 	assert.EqualValues(t, 1, apiIssue.Projects[0].ID)
 
 	// Get issue should include projects
 	req = NewRequest(t, "GET", fmt.Sprintf("%s/%d", urlStr, apiIssue.Index)).AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiIssue = DecodeJSON(t, resp, &api.Issue{})
-	assert.Len(t, apiIssue.Projects, 1)
+	require.Len(t, apiIssue.Projects, 1)
 	assert.EqualValues(t, 1, apiIssue.Projects[0].ID)
 
 	// Edit issue to remove projects
@@ -624,7 +625,7 @@ func testAPIIssueProjects(t *testing.T) {
 	}).AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusCreated)
 	apiIssue = DecodeJSON(t, resp, &api.Issue{})
-	assert.Len(t, apiIssue.Projects, 1)
+	require.Len(t, apiIssue.Projects, 1)
 	assert.EqualValues(t, 1, apiIssue.Projects[0].ID)
 
 	// Test invalid project ID

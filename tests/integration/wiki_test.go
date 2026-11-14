@@ -67,7 +67,7 @@ EOF
 	require.NoError(t, runErr)
 
 	content, err := os.ReadFile(filepath.Join(dstLocalPath, "Home.md"))
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, "# Home page\n\nThis is the home page!\n", string(content))
 
 	// reader can't push
@@ -97,7 +97,7 @@ func testRepoWikiCloneSSH(t *testing.T, u *url.URL) {
 		t.Run("CreateUserKey", doAPICreateUserKey(baseAPITestContext, "test-key", keyFile))
 		assert.NoError(t, git.Clone(t.Context(), sshURL.String(), dstLocalPath, git.CloneRepoOptions{}))
 		content, err := os.ReadFile(filepath.Join(dstLocalPath, "Home.md"))
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, "# Home page\n\nThis is the home page!\n", string(content))
 	})
 }

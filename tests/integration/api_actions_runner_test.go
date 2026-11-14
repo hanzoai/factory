@@ -51,7 +51,7 @@ func testActionsRunnerAdmin(t *testing.T) {
 	assert.Equal(t, "runner_to_be_deleted", expectedRunner.Name)
 	assert.False(t, expectedRunner.Disabled)
 	assert.False(t, expectedRunner.Ephemeral)
-	assert.Len(t, expectedRunner.Labels, 2)
+	require.Len(t, expectedRunner.Labels, 2)
 	assert.Equal(t, "runner_to_be_deleted", expectedRunner.Labels[0].Name)
 	assert.Equal(t, "linux", expectedRunner.Labels[1].Name)
 
@@ -107,7 +107,7 @@ func testActionsRunnerUser(t *testing.T) {
 	runnerListResp := MakeRequest(t, req, http.StatusOK)
 	runnerList := DecodeJSON(t, runnerListResp, &api.ActionRunnersResponse{})
 
-	assert.Len(t, runnerList.Entries, 1)
+	require.Len(t, runnerList.Entries, 1)
 	assert.Equal(t, "runner_to_be_deleted-user", runnerList.Entries[0].Name)
 	assert.Equal(t, int64(34346), runnerList.Entries[0].ID)
 	assert.False(t, runnerList.Entries[0].Disabled)
@@ -126,7 +126,7 @@ func testActionsRunnerUser(t *testing.T) {
 	assert.Equal(t, int64(34346), runner.ID)
 	assert.False(t, runner.Disabled)
 	assert.False(t, runner.Ephemeral)
-	assert.Len(t, runner.Labels, 2)
+	require.Len(t, runner.Labels, 2)
 	assert.Equal(t, "runner_to_be_deleted", runner.Labels[0].Name)
 	assert.Equal(t, "linux", runner.Labels[1].Name)
 
@@ -169,7 +169,7 @@ func testActionsRunnerOwner(t *testing.T) {
 		assert.Equal(t, int64(34347), runner.ID)
 		assert.False(t, runner.Disabled)
 		assert.False(t, runner.Ephemeral)
-		assert.Len(t, runner.Labels, 2)
+		require.Len(t, runner.Labels, 2)
 		assert.Equal(t, "runner_to_be_deleted", runner.Labels[0].Name)
 		assert.Equal(t, "linux", runner.Labels[1].Name)
 	})
@@ -197,7 +197,7 @@ func testActionsRunnerOwner(t *testing.T) {
 		assert.Equal(t, int64(34347), expectedRunner.ID)
 		assert.False(t, expectedRunner.Disabled)
 		assert.False(t, expectedRunner.Ephemeral)
-		assert.Len(t, expectedRunner.Labels, 2)
+		require.Len(t, expectedRunner.Labels, 2)
 		assert.Equal(t, "runner_to_be_deleted", expectedRunner.Labels[0].Name)
 		assert.Equal(t, "linux", expectedRunner.Labels[1].Name)
 
@@ -211,7 +211,7 @@ func testActionsRunnerOwner(t *testing.T) {
 		assert.Equal(t, int64(34347), runner.ID)
 		assert.False(t, runner.Disabled)
 		assert.False(t, runner.Ephemeral)
-		assert.Len(t, runner.Labels, 2)
+		require.Len(t, runner.Labels, 2)
 		assert.Equal(t, "runner_to_be_deleted", runner.Labels[0].Name)
 		assert.Equal(t, "linux", runner.Labels[1].Name)
 
@@ -306,7 +306,7 @@ func testActionsRunnerRepo(t *testing.T) {
 		assert.Equal(t, int64(34348), runner.ID)
 		assert.False(t, runner.Disabled)
 		assert.False(t, runner.Ephemeral)
-		assert.Len(t, runner.Labels, 2)
+		require.Len(t, runner.Labels, 2)
 		assert.Equal(t, "runner_to_be_deleted", runner.Labels[0].Name)
 		assert.Equal(t, "linux", runner.Labels[1].Name)
 	})
@@ -325,7 +325,7 @@ func testActionsRunnerRepo(t *testing.T) {
 		runnerListResp := MakeRequest(t, req, http.StatusOK)
 		runnerList := DecodeJSON(t, runnerListResp, &api.ActionRunnersResponse{})
 
-		assert.Len(t, runnerList.Entries, 1)
+		require.Len(t, runnerList.Entries, 1)
 		assert.Equal(t, "runner_to_be_deleted-repo1", runnerList.Entries[0].Name)
 		assert.Equal(t, int64(34348), runnerList.Entries[0].ID)
 		assert.False(t, runnerList.Entries[0].Disabled)
@@ -344,7 +344,7 @@ func testActionsRunnerRepo(t *testing.T) {
 		assert.Equal(t, int64(34348), runner.ID)
 		assert.False(t, runner.Disabled)
 		assert.False(t, runner.Ephemeral)
-		assert.Len(t, runner.Labels, 2)
+		require.Len(t, runner.Labels, 2)
 		assert.Equal(t, "runner_to_be_deleted", runner.Labels[0].Name)
 		assert.Equal(t, "linux", runner.Labels[1].Name)
 

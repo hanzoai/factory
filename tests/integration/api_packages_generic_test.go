@@ -21,6 +21,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPackageGeneric(t *testing.T) {
@@ -43,23 +44,23 @@ func TestPackageGeneric(t *testing.T) {
 		MakeRequest(t, req, http.StatusCreated)
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-		assert.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.NoError(t, err)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Nil(t, pd.Metadata)
 		assert.Equal(t, packageName, pd.Package.Name)
 		assert.Equal(t, packageVersion, pd.Version.Version)
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-		assert.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.NoError(t, err)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, filename, pfs[0].Name)
 		assert.True(t, pfs[0].IsLead)
 
 		pb, err := packages.GetBlobByID(t.Context(), pfs[0].BlobID)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Equal(t, int64(len(content)), pb.Size)
 
 		t.Run("Exists", func(t *testing.T) {
@@ -79,8 +80,8 @@ func TestPackageGeneric(t *testing.T) {
 
 			// Check deduplication
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
-			assert.Len(t, pfs, 2)
+			require.NoError(t, err)
+			require.Len(t, pfs, 2)
 			assert.Equal(t, pfs[0].BlobID, pfs[1].BlobID)
 		})
 
@@ -106,8 +107,8 @@ func TestPackageGeneric(t *testing.T) {
 
 		checkDownloadCount := func(count int64) {
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 			assert.Equal(t, count, pvs[0].DownloadCount)
 		}
 
@@ -166,12 +167,12 @@ func TestPackageGeneric(t *testing.T) {
 			assert.NotEmpty(t, location)
 
 			resp2, err := (&http.Client{}).Get(location)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			defer resp2.Body.Close()
 			assert.Equal(t, http.StatusOK, resp2.StatusCode, location)
 
 			body, err := io.ReadAll(resp2.Body)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, content, body)
 
 			checkDownloadCount(3)
@@ -181,12 +182,12 @@ func TestPackageGeneric(t *testing.T) {
 			defer tests.PrintCurrentTest(t)()
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-			assert.NoError(t, err)
-			assert.Len(t, pvs, 1)
+			require.NoError(t, err)
+			require.Len(t, pvs, 1)
 
 			pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-			assert.NoError(t, err)
-			assert.NotEmpty(t, pfs)
+			require.NoError(t, err)
+			require.NotEmpty(t, pfs)
 
 			req = NewRequest(t, "GET", fmt.Sprintf("/%s/-/packages/generic/%s/%s/files/%d", user.Name, neturl.PathEscape(packageName), neturl.PathEscape(packageVersion), pfs[0].ID))
 			resp = MakeRequest(t, req, http.StatusOK)
@@ -220,7 +221,7 @@ func TestPackageGeneric(t *testing.T) {
 			MakeRequest(t, req, http.StatusNotFound)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Len(t, pvs, 1)
 
 			t.Run("RemovesVersion", func(t *testing.T) {
@@ -231,7 +232,7 @@ func TestPackageGeneric(t *testing.T) {
 				MakeRequest(t, req, http.StatusNoContent)
 
 				pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Empty(t, pvs)
 			})
 		})
@@ -251,7 +252,7 @@ func TestPackageGeneric(t *testing.T) {
 			MakeRequest(t, req, http.StatusNoContent)
 
 			pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeGeneric)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Empty(t, pvs)
 
 			req = NewRequest(t, "GET", url+"/"+filename)
@@ -283,7 +284,7 @@ func TestPackageGenericPublicOnlyTokenLimitedOwner(t *testing.T) {
 	req = NewRequest(t, "GET", base+"/file.bin").AddTokenAuth(publicOnlyToken)
 	MakeRequest(t, req, http.StatusForbidden)
 	// same via the v1 package API surface (checkTokenPublicOnly)
-	req = NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s/generic/pkg/1.0.0", owner.Name)).AddTokenAuth(publicOnlyToken)
+	req = NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages/generic/pkg/1.0.0", owner.Name)).AddTokenAuth(publicOnlyToken)
 	MakeRequest(t, req, http.StatusForbidden)
 
 	// a normal read:package token still works, proving only public-only is restricted

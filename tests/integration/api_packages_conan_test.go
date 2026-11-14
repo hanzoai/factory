@@ -4,6 +4,7 @@
 package integration
 
 import (
+	"crypto/md5"
 	"fmt"
 	"net/http"
 	stdurl "net/url"
@@ -18,11 +19,13 @@ import (
 	user_model "github.com/hanzoai/git/models/user"
 	conan_module "github.com/hanzoai/git/modules/packages/conan"
 	"github.com/hanzoai/git/modules/setting"
+	"github.com/hanzoai/git/modules/util"
 	conan_router "github.com/hanzoai/git/routers/api/packages/conan"
 	package_service "github.com/hanzoai/git/services/packages"
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 const (
@@ -235,9 +238,9 @@ func TestPackageConan(t *testing.T) {
 			assert.NotEmpty(t, token)
 
 			pkgMeta, err := package_service.ParseAuthorizationToken(token)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, user.ID, pkgMeta.UserID)
-			assert.Equal(t, auth_model.AccessTokenScopeAll, pkgMeta.Scope)
+			assert.Equal(t, memberAllScope(t), pkgMeta.Scope)
 		})
 
 		badToken := ""
@@ -264,9 +267,9 @@ func TestPackageConan(t *testing.T) {
 				assert.NotEmpty(t, body)
 
 				pkgMeta, err := package_service.ParseAuthorizationToken(body)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Equal(t, user.ID, pkgMeta.UserID)
-				assert.Equal(t, scope, pkgMeta.Scope)
+				assert.Equal(t, util.Iif(scope == auth_model.AccessTokenScopeAll, memberAllScope(t), scope), pkgMeta.Scope)
 
 				recipeURL := fmt.Sprintf("%s/v1/conans/%s/%s/%s/%s", url, "TestScope", version1, "testing", channel1)
 
@@ -319,11 +322,11 @@ func TestPackageConan(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
 				pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeConan)
-				assert.NoError(t, err)
-				assert.Len(t, pvs, 1)
+				require.NoError(t, err)
+				require.Len(t, pvs, 1)
 
 				pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Nil(t, pd.SemVer)
 				assert.Equal(t, name, pd.Package.Name)
 				assert.Equal(t, version1, pd.Version.Version)
@@ -337,7 +340,7 @@ func TestPackageConan(t *testing.T) {
 				assert.Equal(t, []string{conanTopic}, metadata.Keywords)
 
 				pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Len(t, pfs, 2)
 
 				for _, pf := range pfs {
@@ -370,8 +373,8 @@ func TestPackageConan(t *testing.T) {
 
 			fileHashes := DecodeJSON(t, resp, map[string]string{})
 			assert.Len(t, fileHashes, 1)
-			assert.Contains(t, fileHashes, conanfileName)
-			assert.Equal(t, "7abc52241c22090782c54731371847a8", fileHashes[conanfileName])
+			require.Contains(t, fileHashes, conanfileName)
+			assert.Equal(t, fmt.Sprintf("%x", md5.Sum([]byte(buildConanfileContent(name, version1)))), fileHashes[conanfileName])
 
 			req = NewRequest(t, "GET", recipeURL+"/digest")
 			resp = MakeRequest(t, req, http.StatusOK)
@@ -383,7 +386,7 @@ func TestPackageConan(t *testing.T) {
 			resp = MakeRequest(t, req, http.StatusOK)
 
 			downloadURLs = DecodeJSON(t, resp, map[string]string{})
-			assert.Contains(t, downloadURLs, conanfileName)
+			require.Contains(t, downloadURLs, conanfileName)
 
 			req = NewRequest(t, "GET", downloadURLs[conanfileName])
 			resp = MakeRequest(t, req, http.StatusOK)
@@ -396,7 +399,7 @@ func TestPackageConan(t *testing.T) {
 
 			fileHashes = DecodeJSON(t, resp, map[string]string{})
 			assert.Len(t, fileHashes, 1)
-			assert.Contains(t, fileHashes, conaninfoName)
+			require.Contains(t, fileHashes, conaninfoName)
 			assert.Equal(t, "7628bfcc5b17f1470c468621a78df394", fileHashes[conaninfoName])
 
 			req = NewRequest(t, "GET", packageURL+"/digest")
@@ -409,7 +412,7 @@ func TestPackageConan(t *testing.T) {
 			resp = MakeRequest(t, req, http.StatusOK)
 
 			downloadURLs = DecodeJSON(t, resp, map[string]string{})
-			assert.Contains(t, downloadURLs, conaninfoName)
+			require.Contains(t, downloadURLs, conaninfoName)
 
 			req = NewRequest(t, "GET", downloadURLs[conaninfoName])
 			resp = MakeRequest(t, req, http.StatusOK)
@@ -466,7 +469,7 @@ func TestPackageConan(t *testing.T) {
 
 				result := DecodeJSON(t, resp, map[string]*conan_module.Conaninfo{})
 
-				assert.Contains(t, result, conanPackageReference)
+				require.Contains(t, result, conanPackageReference)
 				info := result[conanPackageReference]
 				assert.NotEmpty(t, info.Settings)
 			})
@@ -487,7 +490,7 @@ func TestPackageConan(t *testing.T) {
 				for i, c := range cases {
 					rref, _ := conan_module.NewRecipeReference(name, version1, user1, c.Channel, conan_module.DefaultRevision)
 					references, err := conan_model.GetPackageReferences(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.NotEmpty(t, references)
 
 					req := NewRequestWithJSON(t, "POST", fmt.Sprintf("%s/v1/conans/%s/%s/%s/%s/packages/delete", url, name, version1, user1, c.Channel), map[string][]string{
@@ -501,7 +504,7 @@ func TestPackageConan(t *testing.T) {
 					MakeRequest(t, req, http.StatusOK)
 
 					references, err = conan_model.GetPackageReferences(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Empty(t, references, "case %d: should be empty", i)
 				}
 			})
@@ -519,7 +522,7 @@ func TestPackageConan(t *testing.T) {
 				for i, c := range cases {
 					rref, _ := conan_module.NewRecipeReference(name, version1, user1, c.Channel, conan_module.DefaultRevision)
 					revisions, err := conan_model.GetRecipeRevisions(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.NotEmpty(t, revisions)
 
 					req := NewRequest(t, "DELETE", fmt.Sprintf("%s/v1/conans/%s/%s/%s/%s", url, name, version1, user1, c.Channel)).
@@ -531,7 +534,7 @@ func TestPackageConan(t *testing.T) {
 					MakeRequest(t, req, http.StatusOK)
 
 					revisions, err = conan_model.GetRecipeRevisions(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Empty(t, revisions, "case %d: should be empty", i)
 				}
 			})
@@ -561,9 +564,9 @@ func TestPackageConan(t *testing.T) {
 			assert.NotEmpty(t, body)
 
 			pkgMeta, err := package_service.ParseAuthorizationToken(body)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, user.ID, pkgMeta.UserID)
-			assert.Equal(t, auth_model.AccessTokenScopeAll, pkgMeta.Scope)
+			assert.Equal(t, memberAllScope(t), pkgMeta.Scope)
 
 			token = "Bearer " + body
 		})
@@ -593,9 +596,9 @@ func TestPackageConan(t *testing.T) {
 				assert.NotEmpty(t, body)
 
 				pkgMeta, err := package_service.ParseAuthorizationToken(body)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Equal(t, user.ID, pkgMeta.UserID)
-				assert.Equal(t, scope, pkgMeta.Scope)
+				assert.Equal(t, util.Iif(scope == auth_model.AccessTokenScopeAll, memberAllScope(t), scope), pkgMeta.Scope)
 
 				recipeURL := fmt.Sprintf("%s/v2/conans/%s/%s/%s/%s/revisions/%s", url, "TestScope", version1, "testing", channel1, revision1)
 
@@ -646,7 +649,7 @@ func TestPackageConan(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
 				pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeConan)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Len(t, pvs, 3)
 			})
 		})
@@ -660,14 +663,14 @@ func TestPackageConan(t *testing.T) {
 			resp := MakeRequest(t, req, http.StatusOK)
 
 			obj := DecodeJSON(t, resp, map[string]string{})
-			assert.Contains(t, obj, "revision")
+			require.Contains(t, obj, "revision")
 			assert.Equal(t, revision1, obj["revision"])
 
 			req = NewRequest(t, "GET", fmt.Sprintf("%s/revisions/%s/packages/%s/latest", recipeURL, revision1, conanPackageReference))
 			resp = MakeRequest(t, req, http.StatusOK)
 
 			obj = DecodeJSON(t, resp, map[string]string{})
-			assert.Contains(t, obj, "revision")
+			require.Contains(t, obj, "revision")
 			assert.Equal(t, revision1, obj["revision"])
 		})
 
@@ -757,7 +760,7 @@ func TestPackageConan(t *testing.T) {
 
 				result := DecodeJSON(t, resp, map[string]*conan_module.Conaninfo{})
 
-				assert.Contains(t, result, conanPackageReference)
+				require.Contains(t, result, conanPackageReference)
 				info := result[conanPackageReference]
 				assert.NotEmpty(t, info.Settings)
 
@@ -766,7 +769,7 @@ func TestPackageConan(t *testing.T) {
 
 				result = DecodeJSON(t, resp, map[string]*conan_module.Conaninfo{})
 
-				assert.Contains(t, result, conanPackageReference)
+				require.Contains(t, result, conanPackageReference)
 				info = result[conanPackageReference]
 				assert.NotEmpty(t, info.Settings)
 			})
@@ -781,12 +784,12 @@ func TestPackageConan(t *testing.T) {
 
 				checkPackageRevisionCount := func(count int) {
 					revisions, err := conan_model.GetPackageRevisions(t.Context(), user.ID, pref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Len(t, revisions, count)
 				}
 				checkPackageReferenceCount := func(count int) {
 					references, err := conan_model.GetPackageReferences(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Len(t, references, count)
 				}
 
@@ -834,7 +837,7 @@ func TestPackageConan(t *testing.T) {
 
 				checkRecipeRevisionCount := func(count int) {
 					revisions, err := conan_model.GetRecipeRevisions(t.Context(), user.ID, rref)
-					assert.NoError(t, err)
+					require.NoError(t, err)
 					assert.Len(t, revisions, count)
 				}
 

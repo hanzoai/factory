@@ -4,6 +4,10 @@
 package integration
 
 import (
+	"crypto/md5"
+	"crypto/sha1"
+	"crypto/sha256"
+	"crypto/sha512"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -56,7 +60,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeMaven)
 		require.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
 		require.NoError(t, err)
@@ -67,7 +71,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pfs, err := packages.GetFilesByVersionID(t.Context(), pvs[0].ID)
 		require.NoError(t, err)
-		assert.Len(t, pfs, 1)
+		require.Len(t, pfs, 1)
 		assert.Equal(t, filename, pfs[0].Name)
 		assert.False(t, pfs[0].IsLead)
 
@@ -153,7 +157,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeMaven)
 		require.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(0), pvs[0].DownloadCount)
 	})
 
@@ -185,7 +189,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeMaven)
 		require.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.Len(t, pvs, 1)
 
 		pd, err := packages.GetPackageDescriptor(t.Context(), pvs[0])
 		require.NoError(t, err)
@@ -195,7 +199,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pvs, err = packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeMaven)
 		require.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.Len(t, pvs, 1)
 
 		pd, err = packages.GetPackageDescriptor(t.Context(), pvs[0])
 		require.NoError(t, err)
@@ -232,7 +236,7 @@ func TestPackageMaven(t *testing.T) {
 
 		pvs, err := packages.GetVersionsByPackageType(t.Context(), user.ID, packages.TypeMaven)
 		require.NoError(t, err)
-		assert.Len(t, pvs, 1)
+		require.Len(t, pvs, 1)
 		assert.Equal(t, int64(1), pvs[0].DownloadCount)
 	})
 
@@ -267,11 +271,12 @@ func TestPackageMaven(t *testing.T) {
 
 		assert.Equal(t, expectedMetadata, resp.Body.String())
 
+		metadata := []byte(expectedMetadata)
 		for key, checksum := range map[string]string{
-			"md5":    "6bee0cebaaa686d658adf3e7e16371a0",
-			"sha1":   "8696abce499fe84d9ea93e5492abe7147e195b6c",
-			"sha256": "3f48322f81c4b2c3bb8649ae1e5c9801476162b520e1c2734ac06b2c06143208",
-			"sha512": "cb075aa2e2ef1a83cdc14dd1e08c505b72d633399b39e73a21f00f0deecb39a3e2c79f157c1163f8a3854828750706e0dec3a0f5e4778e91f8ec2cf351a855f2",
+			"md5":    fmt.Sprintf("%x", md5.Sum(metadata)),
+			"sha1":   fmt.Sprintf("%x", sha1.Sum(metadata)),
+			"sha256": fmt.Sprintf("%x", sha256.Sum256(metadata)),
+			"sha512": fmt.Sprintf("%x", sha512.Sum512(metadata)),
 		} {
 			req := NewRequest(t, "GET", fmt.Sprintf("%s/maven-metadata.xml.%s", root, key)).AddBasicAuth(user.Name)
 			resp := MakeRequest(t, req, http.StatusOK)

@@ -20,6 +20,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPIUpdateRepoAvatar(t *testing.T) {
@@ -31,7 +32,7 @@ func TestAPIUpdateRepoAvatar(t *testing.T) {
 
 	// Test what happens if you use a valid image
 	avatar, err := os.ReadFile(filepath.Join(setting.GetGitTestSourceRoot(), "tests/integration/avatar.png"))
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	if err != nil {
 		assert.FailNow(t, "Unable to open avatar.png")
 	}

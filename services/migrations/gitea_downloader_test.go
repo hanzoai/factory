@@ -4,6 +4,8 @@
 package migrations
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -308,4 +310,15 @@ func TestGiteaDownloadRepo(t *testing.T) {
 			Content:      "looks good",
 		},
 	}, reviews)
+}
+
+// A server that is not a Gitea answers none of the SDK's /api/v1 requests; that
+// refuses the migration with an error rather than panicking in the SDK.
+func TestGiteaDownloaderRefusesAServerThatIsNotGitea(t *testing.T) {
+	server := httptest.NewServer(http.NotFoundHandler())
+	defer server.Close()
+
+	downloader, err := NewGiteaDownloader(t.Context(), server.URL, "owner/repo", "", "", "token")
+	assert.Nil(t, downloader)
+	assert.Error(t, err)
 }

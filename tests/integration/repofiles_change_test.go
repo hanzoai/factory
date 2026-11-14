@@ -368,7 +368,7 @@ func TestChangeRepoFilesForCreate(t *testing.T) {
 		commitID, _ := gitRepo.GetBranchCommitID(opts.NewBranch)
 		lastCommit, _ := gitRepo.GetCommitByPath("new/file.txt")
 		expectedFileResponse := getExpectedFileResponseForRepoFilesCreate(commitID, lastCommit)
-		assert.NotNil(t, expectedFileResponse)
+		require.NotNil(t, expectedFileResponse)
 		if expectedFileResponse != nil {
 			assert.Equal(t, expectedFileResponse.Content, filesResponse.Files[0])
 			assert.Equal(t, expectedFileResponse.Commit.SHA, filesResponse.Commit.SHA)
@@ -450,7 +450,7 @@ func TestChangeRepoFilesForUpdateWithFileMove(t *testing.T) {
 			t.Fatalf("expected git.ErrNotExist, got:%v", err)
 		}
 		toEntry, err := commit.GetTreeEntryByPath(ctx, gitRepo, opts.Files[0].TreePath)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Nil(t, fromEntry)  // Should no longer exist here
 		assert.NotNil(t, toEntry) // Should exist here
 		// assert SHA has remained the same but paths use the new file name
@@ -556,7 +556,7 @@ func TestChangeRepoFilesForDelete(t *testing.T) {
 			}
 			filesResponse, err := files_service.ChangeRepoFiles(t.Context(), repo, doer, opts)
 			require.NoError(t, err)
-			assert.NotNil(t, filesResponse)
+			require.NotNil(t, filesResponse)
 			assert.Nil(t, filesResponse.Files[0])
 			assert.Equal(t, "test message\n", filesResponse.Commit.Message)
 			MakeRequest(t, NewRequest(t, "GET", urlRaw), http.StatusNotFound)
@@ -606,7 +606,7 @@ func TestChangeRepoFilesForDelete(t *testing.T) {
 			}
 			filesResponse, err := files_service.ChangeRepoFiles(t.Context(), repo, doer, opts)
 			require.NoError(t, err)
-			assert.NotNil(t, filesResponse)
+			require.NotNil(t, filesResponse)
 			assert.Nil(t, filesResponse.Files[0])
 			assert.Equal(t, "test message\n", filesResponse.Commit.Message)
 			MakeRequest(t, NewRequest(t, "GET", urlRaw), http.StatusNotFound)

@@ -49,12 +49,12 @@ func TestAPIViewPulls(t *testing.T) {
 
 	pulls := DecodeJSON(t, resp, []*api.PullRequest{})
 	expectedLen := unittest.GetCount(t, &issues_model.Issue{RepoID: repo.ID}, unittest.Cond("is_pull = ?", true))
-	assert.Len(t, pulls, expectedLen)
+	require.Len(t, pulls, expectedLen)
 
-	assert.Len(t, pulls, 3)
+	require.Len(t, pulls, 3)
 	pull := pulls[0]
 	assert.EqualValues(t, 1, pull.Poster.ID)
-	assert.Len(t, pull.RequestedReviewers, 2)
+	require.Len(t, pull.RequestedReviewers, 2)
 	assert.Empty(t, pull.RequestedReviewersTeams)
 	assert.EqualValues(t, 5, pull.RequestedReviewers[0].ID)
 	assert.EqualValues(t, 6, pull.RequestedReviewers[1].ID)
@@ -62,9 +62,9 @@ func TestAPIViewPulls(t *testing.T) {
 	if assert.EqualValues(t, 5, pull.ID) {
 		resp = ctx.Session.MakeRequest(t, NewRequest(t, "GET", pull.DiffURL), http.StatusOK)
 		bs, err := io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		patch, err := gitdiff.ParsePatch(t.Context(), 1000, 5000, 10, bytes.NewReader(bs), "")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		if assert.Len(t, patch.Files, 1) {
 			assert.Equal(t, "File-WoW", patch.Files[0].Name)
 			// FIXME: The old name should be empty if it's a file add type
@@ -89,7 +89,7 @@ func TestAPIViewPulls(t *testing.T) {
 
 	pull = pulls[1]
 	assert.EqualValues(t, 1, pull.Poster.ID)
-	assert.Len(t, pull.RequestedReviewers, 4)
+	require.Len(t, pull.RequestedReviewers, 4)
 	assert.Empty(t, pull.RequestedReviewersTeams)
 	assert.EqualValues(t, 3, pull.RequestedReviewers[0].ID)
 	assert.EqualValues(t, 4, pull.RequestedReviewers[1].ID)
@@ -99,9 +99,9 @@ func TestAPIViewPulls(t *testing.T) {
 	if assert.EqualValues(t, 2, pull.ID) {
 		resp = ctx.Session.MakeRequest(t, NewRequest(t, "GET", pull.DiffURL), http.StatusOK)
 		bs, err := io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		patch, err := gitdiff.ParsePatch(t.Context(), 1000, 5000, 10, bytes.NewReader(bs), "")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		if assert.Len(t, patch.Files, 1) {
 			assert.Equal(t, "README.md", patch.Files[0].Name)
 			assert.Equal(t, "README.md", patch.Files[0].OldName)
@@ -125,16 +125,16 @@ func TestAPIViewPulls(t *testing.T) {
 
 	pull = pulls[0]
 	assert.EqualValues(t, 1, pull.Poster.ID)
-	assert.Len(t, pull.RequestedReviewers, 2)
+	require.Len(t, pull.RequestedReviewers, 2)
 	assert.Empty(t, pull.RequestedReviewersTeams)
 	assert.EqualValues(t, 5, pull.RequestedReviewers[0].ID)
 
 	if assert.EqualValues(t, 5, pull.ID) {
 		resp = ctx.Session.MakeRequest(t, NewRequest(t, "GET", pull.DiffURL), http.StatusOK)
 		bs, err := io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		patch, err := gitdiff.ParsePatch(t.Context(), 1000, 5000, 10, bytes.NewReader(bs), "")
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Len(t, patch.Files, 1)
 
 		t.Run(fmt.Sprintf("APIGetPullFiles_%d", pull.ID),
@@ -396,12 +396,12 @@ func TestAPICreatePullWithFieldsSuccess(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusCreated)
 	pull := DecodeJSON(t, resp, &api.PullRequest{})
 
-	assert.NotNil(t, pull.Milestone)
+	require.NotNil(t, pull.Milestone)
 	assert.Equal(t, opts.Milestone, pull.Milestone.ID)
 	if assert.Len(t, pull.Assignees, 1) {
 		assert.Equal(t, opts.Assignees[0], owner10.Name)
 	}
-	assert.NotNil(t, pull.Labels)
+	require.NotNil(t, pull.Labels)
 	assert.Equal(t, opts.Labels[0], pull.Labels[0].ID)
 }
 

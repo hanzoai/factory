@@ -140,9 +140,9 @@ func TestPackageContainer(t *testing.T) {
 			assert.NotEmpty(t, tokenResponse.Token)
 
 			pkgMeta, err := package_service.ParseAuthorizationToken(tokenResponse.Token)
-			assert.NoError(t, err)
+			require.NoError(t, err)
 			assert.Equal(t, user.ID, pkgMeta.UserID)
-			assert.Equal(t, auth_model.AccessTokenScopeAll, pkgMeta.Scope)
+			assert.Equal(t, memberAllScope(t), pkgMeta.Scope)
 
 			userToken = "Bearer " + tokenResponse.Token
 
@@ -245,14 +245,14 @@ func TestPackageContainer(t *testing.T) {
 				assert.Equal(t, blobDigest, resp.Header().Get("Docker-Content-Digest"))
 
 				pv, err := packages_model.GetInternalVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, container_module.UploadVersion)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				pfs, err := packages_model.GetFilesByVersionID(t.Context(), pv.ID)
-				assert.NoError(t, err)
-				assert.Len(t, pfs, 1)
+				require.NoError(t, err)
+				require.Len(t, pfs, 1)
 
 				pb, err := packages_model.GetBlobByID(t.Context(), pfs[0].BlobID)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.EqualValues(t, len(blobContent), pb.Size)
 			})
 
@@ -275,11 +275,11 @@ func TestPackageContainer(t *testing.T) {
 				assert.NotEmpty(t, uuid)
 
 				pbu, err := packages_model.GetBlobUploadByID(t.Context(), uuid)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.EqualValues(t, 0, pbu.BytesReceived)
 
 				uploadURL := resp.Header().Get("Location")
-				assert.NotEmpty(t, uploadURL)
+				require.NotEmpty(t, uploadURL)
 
 				req = NewRequestWithBody(t, "PATCH", setting.AppURL+uploadURL[1:]+"000", bytes.NewReader(blobContent)).
 					AddTokenAuth(userToken)
@@ -319,7 +319,7 @@ func TestPackageContainer(t *testing.T) {
 				assert.Equal(t, contentRange, resp.Header().Get("Range"))
 
 				pbu, err = packages_model.GetBlobUploadByID(t.Context(), uuid)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.EqualValues(t, len(blobContent), pbu.BytesReceived)
 
 				req = NewRequest(t, "PUT", fmt.Sprintf("%s?digest=%s", setting.AppURL+uploadURL[1:], blobDigest)).
@@ -340,7 +340,7 @@ func TestPackageContainer(t *testing.T) {
 					assert.NotEmpty(t, uuid)
 
 					uploadURL := resp.Header().Get("Location")
-					assert.NotEmpty(t, uploadURL)
+					require.NotEmpty(t, uploadURL)
 
 					req = NewRequest(t, "GET", setting.AppURL+uploadURL[1:]).
 						AddTokenAuth(userToken)
@@ -363,7 +363,7 @@ func TestPackageContainer(t *testing.T) {
 			t.Run("UploadBlob/Mount", func(t *testing.T) {
 				defer tests.PrintCurrentTest(t)()
 
-				privateBlobDigest := "sha256:6ccce4863b70f258d691f59609d31b4502e1ba5199942d3bc5d35d17a4ce771d"
+				privateBlobDigest := "sha256:71b41d6dd48dc58eba8f5cf9edf30fef6597fdf285a521bb8fcbad4b3d50887d"
 				req := NewRequestWithBody(t, "POST", fmt.Sprintf("%sv2/%s/%s/blobs/uploads?digest=%s", setting.AppURL, privateUser.Name, image, privateBlobDigest), strings.NewReader("forge")).
 					AddBasicAuth(privateUser.Name)
 				MakeRequest(t, req, http.StatusCreated)
@@ -417,10 +417,10 @@ func TestPackageContainer(t *testing.T) {
 						assert.Equal(t, manifestDigest, resp.Header().Get("Docker-Content-Digest"))
 
 						pv, err := packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, tag)
-						assert.NoError(t, err)
+						require.NoError(t, err)
 
 						pd, err := packages_model.GetPackageDescriptor(t.Context(), pv)
-						assert.NoError(t, err)
+						require.NoError(t, err)
 						assert.Nil(t, pd.SemVer)
 						assert.Equal(t, image, pd.Package.Name)
 						assert.Equal(t, tag, pd.Version.Version)
@@ -458,7 +458,7 @@ func TestPackageContainer(t *testing.T) {
 						MakeRequest(t, req, http.StatusOK)
 
 						pv, err = packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, tag)
-						assert.NoError(t, err)
+						require.NoError(t, err)
 						assert.EqualValues(t, 1, pv.DownloadCount)
 
 						t.Run("OverwriteTagKeepDownloadCount", func(t *testing.T) {
@@ -468,7 +468,7 @@ func TestPackageContainer(t *testing.T) {
 							MakeRequest(t, req, http.StatusCreated)
 
 							pv, err = packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, tag)
-							assert.NoError(t, err)
+							require.NoError(t, err)
 							assert.EqualValues(t, 1, pv.DownloadCount)
 						})
 					})
@@ -525,10 +525,10 @@ func TestPackageContainer(t *testing.T) {
 				assert.Equal(t, untaggedManifestDigest, resp.Header().Get("Docker-Content-Digest"))
 
 				pv, err := packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, untaggedManifestDigest)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				pd, err := packages_model.GetPackageDescriptor(t.Context(), pv)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Nil(t, pd.SemVer)
 				assert.Equal(t, image, pd.Package.Name)
 				assert.Equal(t, untaggedManifestDigest, pd.Version.Version)
@@ -558,10 +558,10 @@ func TestPackageContainer(t *testing.T) {
 				assert.Equal(t, indexManifestDigest, resp.Header().Get("Docker-Content-Digest"))
 
 				pv, err := packages_model.GetVersionByNameAndVersion(t.Context(), user.ID, packages_model.TypeContainer, image, multiTag)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 
 				pd, err := packages_model.GetPackageDescriptor(t.Context(), pv)
-				assert.NoError(t, err)
+				require.NoError(t, err)
 				assert.Nil(t, pd.SemVer)
 				assert.Equal(t, image, pd.Package.Name)
 				assert.Equal(t, multiTag, pd.Version.Version)
@@ -590,7 +590,7 @@ func TestPackageContainer(t *testing.T) {
 					return true
 				})
 
-				assert.Len(t, pd.Files, 1)
+				require.Len(t, pd.Files, 1)
 				assert.True(t, pd.Files[0].File.IsLead)
 				assert.Equal(t, oci.MediaTypeImageIndex, pd.Files[0].Properties.GetByName(container_module.PropertyMediaType))
 				assert.Equal(t, indexManifestDigest, pd.Files[0].Properties.GetByName(container_module.PropertyDigest))
@@ -710,7 +710,7 @@ func TestPackageContainer(t *testing.T) {
 					assert.Equal(t, c.ExpectedLink, resp.Header().Get("Link"))
 				}
 
-				req := NewRequest(t, "GET", fmt.Sprintf("/v1/packages/%s?type=container&q=%s", user.Name, image)).
+				req := NewRequest(t, "GET", fmt.Sprintf("/v1/owners/%s/packages?type=container&q=%s", user.Name, image)).
 					AddTokenAuth(token)
 				resp := MakeRequest(t, req, http.StatusOK)
 

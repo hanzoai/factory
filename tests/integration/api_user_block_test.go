@@ -16,6 +16,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockUser(t *testing.T) {
@@ -118,7 +119,7 @@ func TestBlockUser(t *testing.T) {
 
 			users := DecodeJSON(t, resp, []api.User{})
 
-			assert.Len(t, users, 1)
+			require.Len(t, users, 1)
 			assert.Equal(t, blockeeName, users[0].UserName)
 		})
 
@@ -206,7 +207,7 @@ func TestBlockUser(t *testing.T) {
 
 			users := DecodeJSON(t, resp, []api.User{})
 
-			assert.Len(t, users, 1)
+			require.Len(t, users, 1)
 			assert.Equal(t, blockeeName, users[0].UserName)
 		})
 

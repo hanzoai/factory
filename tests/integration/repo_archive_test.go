@@ -29,7 +29,7 @@ func TestRepoDownloadArchive(t *testing.T) {
 		req.Header.Set("Accept-Encoding", "gzip")
 		resp := MakeRequest(t, req, http.StatusOK)
 		bs, err := io.ReadAll(resp.Body)
-		assert.NoError(t, err)
+		require.NoError(t, err)
 		assert.Empty(t, resp.Header().Get("Content-Encoding"))
 		assert.Len(t, bs, 320)
 	})

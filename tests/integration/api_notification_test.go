@@ -17,6 +17,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAPINotification(t *testing.T) {
@@ -39,7 +40,7 @@ func TestAPINotification(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 	apiNL := DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 1)
+	require.Len(t, apiNL, 1)
 	assert.EqualValues(t, 5, apiNL[0].ID)
 
 	// test filter
@@ -50,7 +51,7 @@ func TestAPINotification(t *testing.T) {
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiNL = DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 3)
+	require.Len(t, apiNL, 3)
 	assert.EqualValues(t, 4, apiNL[0].ID)
 	assert.True(t, apiNL[0].Unread)
 	assert.False(t, apiNL[0].Pinned)
@@ -67,7 +68,7 @@ func TestAPINotification(t *testing.T) {
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiNL = DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 1)
+	require.Len(t, apiNL, 1)
 	assert.EqualValues(t, 4, apiNL[0].ID)
 
 	// -- GET /repos/{owner}/{repo}/notifications -- multiple status-types
@@ -76,7 +77,7 @@ func TestAPINotification(t *testing.T) {
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiNL = DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 2)
+	require.Len(t, apiNL, 2)
 	assert.EqualValues(t, 4, apiNL[0].ID)
 	assert.True(t, apiNL[0].Unread)
 	assert.False(t, apiNL[0].Pinned)
@@ -169,7 +170,7 @@ func TestAPINotificationPUT(t *testing.T) {
 	resp := MakeRequest(t, req, http.StatusOK)
 	apiNL := DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 4)
+	require.Len(t, apiNL, 4)
 	assert.EqualValues(t, 5, apiNL[0].ID)
 	assert.True(t, apiNL[0].Unread)
 	assert.False(t, apiNL[0].Pinned)
@@ -191,7 +192,7 @@ func TestAPINotificationPUT(t *testing.T) {
 		AddTokenAuth(token)
 	resp = MakeRequest(t, req, http.StatusResetContent)
 	apiNL = DecodeJSON(t, resp, []api.NotificationThread{})
-	assert.Len(t, apiNL, 1)
+	require.Len(t, apiNL, 1)
 	assert.EqualValues(t, 2, apiNL[0].ID)
 	assert.True(t, apiNL[0].Unread)
 	assert.False(t, apiNL[0].Pinned)
@@ -204,7 +205,7 @@ func TestAPINotificationPUT(t *testing.T) {
 	resp = MakeRequest(t, req, http.StatusOK)
 	apiNL = DecodeJSON(t, resp, []api.NotificationThread{})
 
-	assert.Len(t, apiNL, 4)
+	require.Len(t, apiNL, 4)
 	assert.EqualValues(t, 2, apiNL[0].ID)
 	assert.True(t, apiNL[0].Unread)
 	assert.False(t, apiNL[0].Pinned)

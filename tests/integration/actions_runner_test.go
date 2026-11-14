@@ -168,10 +168,16 @@ func (r *mockRunner) execTask(t *testing.T, task *runner_module.Task, outcome *m
 		stored = append(stored, outputKey)
 		assert.ElementsMatch(t, stored, out.Stored)
 	}
-	out, err := r.state(t, &runner_module.StateIn{
-		State: runner_module.State{ID: task.ID, Result: outcome.result, Stopped: time.Now().UnixNano()},
-	})
-	assert.NoError(t, err)
+	state := runner_module.State{ID: task.ID, Result: outcome.result, Stopped: time.Now().UnixNano()}
+	if outcome.result == runner_module.Failure {
+		// A job that failed ran a step that failed. A runner that reports a failure
+		// with no step started is one that never ran the job, and its job goes back
+		// to the queue instead of ending red.
+		now := time.Now().UnixNano()
+		state.Steps = []runner_module.Step{{ID: 0, Result: runner_module.Failure, Started: now, Stopped: now}}
+	}
+	out, err := r.state(t, &runner_module.StateIn{State: state})
+	require.NoError(t, err)
 	assert.Equal(t, outcome.result, out.State.Result)
 }
 

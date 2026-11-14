@@ -14,6 +14,7 @@ import (
 	"github.com/hanzoai/git/tests"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func compareCommitFiles(t *testing.T, expect []string, files []*api.CommitAffectedFiles) {
@@ -87,7 +88,7 @@ func TestAPIReposGitCommitList(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 2)
+	require.Len(t, apiData, 2)
 	assert.Equal(t, "cfe3b3c1fd36fba04f9183287b106497e1afe986", apiData[0].CommitMeta.SHA)
 	compareCommitFiles(t, []string{"link_hi", "test.csv"}, apiData[0].Files)
 	assert.Equal(t, "c8e31bc7688741a5287fcde4fbb8fc129ca07027", apiData[1].CommitMeta.SHA)
@@ -110,7 +111,7 @@ func TestAPIReposGitCommitListNotMaster(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 3)
+	require.Len(t, apiData, 3)
 	assert.Equal(t, "69554a64c1e6030f051e5c3f94bfbd773cd6a324", apiData[0].CommitMeta.SHA)
 	compareCommitFiles(t, []string{"readme.md"}, apiData[0].Files)
 	assert.Equal(t, "27566bd5738fc8b4e3fef3c5e72cce608537bd95", apiData[1].CommitMeta.SHA)
@@ -152,7 +153,7 @@ func TestAPIReposGitCommitListDifferentBranch(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 1)
+	require.Len(t, apiData, 1)
 	assert.Equal(t, "f27c2b2b03dcab38beaf89b0ab4ff61f6de63441", apiData[0].CommitMeta.SHA)
 	compareCommitFiles(t, []string{"readme.md"}, apiData[0].Files)
 }
@@ -171,7 +172,7 @@ func TestAPIReposGitCommitListWithoutSelectFields(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 1)
+	require.Len(t, apiData, 1)
 	assert.Equal(t, "f27c2b2b03dcab38beaf89b0ab4ff61f6de63441", apiData[0].CommitMeta.SHA)
 	assert.Equal(t, (*api.CommitStats)(nil), apiData[0].Stats)
 	assert.Equal(t, (*api.PayloadCommitVerification)(nil), apiData[0].RepoCommit.Verification)
@@ -215,7 +216,7 @@ func TestGetFileHistory(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 1)
+	require.Len(t, apiData, 1)
 	assert.Equal(t, "f27c2b2b03dcab38beaf89b0ab4ff61f6de63441", apiData[0].CommitMeta.SHA)
 	compareCommitFiles(t, []string{"readme.md"}, apiData[0].Files)
 
@@ -235,7 +236,7 @@ func TestGetFileHistoryNotOnMaster(t *testing.T) {
 
 	apiData := DecodeJSON(t, resp, []api.Commit{})
 
-	assert.Len(t, apiData, 1)
+	require.Len(t, apiData, 1)
 	assert.Equal(t, "c8e31bc7688741a5287fcde4fbb8fc129ca07027", apiData[0].CommitMeta.SHA)
 	compareCommitFiles(t, []string{"test.csv"}, apiData[0].Files)
 
