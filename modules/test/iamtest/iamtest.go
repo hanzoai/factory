@@ -102,13 +102,29 @@ func (p *IDP) Sign(tb testing.TB, iss, sub string, life time.Duration) string {
 
 // Mint is Sign for a caller that has no test to report to.
 func (p *IDP) Mint(iss, sub string, life time.Duration) (string, error) {
-	return p.sign(jwt.MapClaims{
+	return p.MintWith(iss, sub, life, nil)
+}
+
+// MintScoped is Mint for a token whose `scope` claim is scope, as IAM puts the
+// granted set (RFC 9068): one space-separated list.
+func (p *IDP) MintScoped(iss, sub, scope string, life time.Duration) (string, error) {
+	return p.MintWith(iss, sub, life, jwt.MapClaims{"scope": scope})
+}
+
+// MintWith is Mint plus extra claims, which win over the standard ones. It lets a
+// test sign a claim IAM would never write, such as a `scope` of the wrong type.
+func (p *IDP) MintWith(iss, sub string, life time.Duration, extra jwt.MapClaims) (string, error) {
+	claims := jwt.MapClaims{
 		"iss": iss,
 		"sub": sub,
 		"aud": jwt.ClaimStrings{"hanzo-cli"},
 		"iat": jwt.NewNumericDate(time.Now()),
 		"exp": jwt.NewNumericDate(time.Now().Add(life)),
-	})
+	}
+	for k, v := range extra {
+		claims[k] = v
+	}
+	return p.sign(claims)
 }
 
 func (p *IDP) sign(claims jwt.MapClaims) (string, error) {

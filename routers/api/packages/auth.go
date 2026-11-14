@@ -27,8 +27,11 @@ func (a *Auth) Name() string {
 func (a *Auth) Verify(req *http.Request, w http.ResponseWriter, store auth.DataStore, sess auth.SessionStore) (*user_model.User, error) {
 	packageMeta, err := packages.ParseAuthorizationRequest(req)
 	if err != nil {
+		// A bearer this method cannot read, such as an IAM access token, is not its
+		// to answer. Failing the request here would 401 a credential the next
+		// method in the group accepts.
 		log.Trace("ParseAuthorizationToken: %v", err)
-		return nil, err
+		return nil, nil //nolint:nilnil // the auth method is not applicable
 	}
 
 	if packageMeta == nil || packageMeta.UserID == 0 {

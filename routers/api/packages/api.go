@@ -119,6 +119,7 @@ func CommonRoutes() *web.Router {
 
 	verifyAuth(r, []auth.Method{
 		&auth.Basic{},
+		&auth.IAM{}, // an IAM access token as a Bearer, which npm and friends send
 		&nuget.Auth{},
 		&Auth{},
 		&chef.Auth{},

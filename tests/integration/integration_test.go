@@ -165,7 +165,8 @@ var testIDP *iamtest.IDP
 // them; accounts a test creates are linked at sign-in.
 func iamSubject(userName string) string { return strings.ToLower(userName) }
 
-// iamToken is an access token testIDP signed for userName.
+// iamToken is an unscoped access token testIDP signed for userName: it carries no
+// forge scope, so the server grants it the compatibility default for its role.
 func iamToken(userName string) string {
 	tok, err := testIDP.Mint(testIDP.URL, iamSubject(userName), 24*time.Hour)
 	if err != nil {
@@ -174,13 +175,31 @@ func iamToken(userName string) string {
 	return tok
 }
 
-// getUserToken returns the credential IAM issues userName. Its authority is what
-// the server grants an IAM token (services/auth iamScope), not what a caller asks
-// for: a token cannot be minted wider than that.
-func getUserToken(t testing.TB, userName string, _ ...auth.AccessTokenScope) string {
+// iamScopedToken is iamToken with the scopes in its `scope` claim, as IAM puts a
+// grant there: one space-separated list. The server grants the claim narrowed to
+// the holder's role, so asking for more than the role allows still gets only the role.
+func iamScopedToken(userName string, scopes ...auth.AccessTokenScope) string {
+	var claim []string
+	for _, s := range scopes {
+		claim = append(claim, strings.Split(string(s), ",")...)
+	}
+	tok, err := testIDP.MintScoped(testIDP.URL, iamSubject(userName), strings.Join(claim, " "), 24*time.Hour)
+	if err != nil {
+		panic(err)
+	}
+	return tok
+}
+
+// getUserToken returns the credential IAM issues userName for scopes. With none
+// asked it is unscoped (the role's default); otherwise the scopes ride in the
+// token's claim and the server grants them narrowed to the holder's role.
+func getUserToken(t testing.TB, userName string, scopes ...auth.AccessTokenScope) string {
 	t.Helper()
 	ensureLinked(t, userName)
-	return iamToken(userName)
+	if len(scopes) == 0 {
+		return iamToken(userName)
+	}
+	return iamScopedToken(userName, scopes...)
 }
 
 // ensureLinked makes userName's IAM subject name that account, as a first sign-in
@@ -237,7 +256,7 @@ type RequestWrapper struct {
 func (req *RequestWrapper) AddBasicAuth(username string, password ...string) *RequestWrapper {
 	pass := util.OptionalArg(password, userPassword)
 	if pass == userPassword {
-		pass = iamToken(username)
+		pass = iamScopedToken(username, auth.AccessTokenScopeAll)
 	}
 	req.Request.SetBasicAuth(username, pass)
 	return req

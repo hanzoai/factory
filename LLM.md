@@ -538,3 +538,49 @@ places for a rule to live, and a rule that exists twice drifts.
 ## Native machine credential cutover
 
 `[iam] MACHINE_SUBJECT` explicitly names the immutable IAM subject of the deployment's confidential machine client. Only a verified credential for that exact subject, resolving to an active local administrator, receives the API scope needed for the control plane. Ordinary credentials remain repository-scoped, including human administrators. The configured subject is never derived from email or username. `GET /v1/identity-authority` advertises native machine readiness without exposing account bindings; cloud uses it for the staged KMS credential cutover. No local API token authority is restored.
+
+## IAM token scope: token ∩ role ∩ resource (services/auth/iamscope.go)
+
+IAM puts the grant in the access token's `scope` claim: one space-separated list
+(RFC 9068) holding OIDC scopes and this forge's own (`read:<area>`, `write:<area>`,
+`public-only`, `all`). IAM has already trimmed a request to what its application
+may be granted (hanzoai/iam `forgeScoped`); the forge trims again to the role.
+Effective authority = token scopes ∩ role ceiling ∩ the holder's permission on the
+resource; scope only narrows, and `write:organization` / `write:admin` never make
+anyone an org or site admin (handlers still check the resource permission).
+
+Ceilings (`iamRole`): machine (configured subject AND a site-admin account) = all;
+reader (`READER_SUBJECT`, by subject alone, whatever its account) = read:repository +
+read:package, always; ordinary user = write on repository, issue, organization,
+package, user, notification, misc, activitypub, never admin (a site administrator's
+account adds write:admin only). `public-only` rides through every role.
+
+No forge scope in the claim (absent, empty, OIDC-only, or garbage that is none of
+ours) = no claim = the role's compatibility default (write:repository / all / reader's
+read pair): the safer reading, because every token IAM issued before scopes has that
+shape. A claim naming forge scopes is honoured as written minus what is unknown or
+above the ceiling; nothing left = the empty scope, which every scoped route refuses.
+A `scope` of the wrong JSON type fails verification and the token is refused.
+
+Sunset of the compatibility default: unscoped tokens are counted
+(`hanzo_git_iam_tokens_total{role,scoped}`) and logged once per subject per hour.
+The default is removed (an unscoped token gets `public-only` only) at the first forge
+release cut on or after 2027-03-01, once the `scoped="false"` counter has read zero
+for a release. Callers to migrate: cloud's machine identity (admin/cloud forge
+credential) and the hanzo-build forge-reader workload (needs `read:repository`, plus
+`read:package` if builds pull packages). Follow-up, not done: restrict the reader to
+named repositories.
+
+Where a token is read: the API group, the packages registry (`CommonRoutes`, after Basic)
+and every web route that allows tokens (`webAuth.AllowOAuth2`, which had been left
+empty when the forge's own OAuth2 method was deleted, so a Bearer on raw, archive,
+media, attachment and feed routes was read as anonymous and the scope checks there
+never ran). The packages `Auth` method declines a bearer it cannot parse instead of
+401-ing it ahead of the IAM method.
+
+Known, not fixed here: `/v1/packages` is mounted twice (the registry's `CommonRoutes`
+and the API's package-by-version routes, which upstream keeps apart at `/api/packages`
+and `/api/v1/packages`), so `GET|DELETE /v1/packages/{owner}/{type}/{name}/{version}`
+answers 404 from the registry router. TestAPIDeniesPermissionBasedOnTokenScope's two
+package cases and the second half of TestPackageGenericPublicOnlyTokenLimitedOwner
+fail on that, not on scope.

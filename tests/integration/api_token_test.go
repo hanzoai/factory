@@ -577,12 +577,12 @@ func runTestCase(t *testing.T, testCase *requiredScopeTestCase, user *user_model
 			unauthorizedScopes = append(unauthorizedScopes, categoryUnauthorizedScopes...)
 		}
 
-		accessToken := createAPIAccessTokenWithoutCleanUp(t, "test-token", user, unauthorizedScopes)
-		defer deleteAPIAccessToken(t, accessToken, user)
+		// The credential IAM issues for exactly those scopes; the forge mints none.
+		token := getUserToken(t, user.Name, unauthorizedScopes...)
 
 		// Request the endpoint.  Verify that permission is denied.
 		req := NewRequest(t, testCase.method, testCase.url).
-			AddTokenAuth(accessToken.Token)
+			AddTokenAuth(token)
 		MakeRequest(t, req, http.StatusForbidden)
 	})
 }

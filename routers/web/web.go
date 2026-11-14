@@ -119,7 +119,11 @@ func newWebAuthMiddleware() *AuthMiddleware {
 
 		// Most auth methods should ignore the user id stored in the session.
 		// If the auth succeeds, it must use the user id from the auth method to make sure the new login succeeds.
+		// An IAM access token presented as a Bearer (or ?token=) is the only
+		// credential the routes that allow tokens take; its scope claim is held
+		// to the holder's role in services/auth/iamscope.go.
 		if allowOAuth2 {
+			group.Add(&auth_service.IAM{})
 		}
 		if allowBasic {
 			group.Add(&auth_service.Basic{})

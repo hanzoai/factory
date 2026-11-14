@@ -30,7 +30,7 @@ package auth
 // identity land on somebody else's account. A subject that names no account here,
 // or more than one, resolves to nobody.
 //
-// WHAT IT MAY DO is write:repository — clone, fetch, push. It is deliberately not
+// WHAT IT MAY DO is decided in iamscope.go (token scope ∩ role). With no scope claim it is write:repository — clone, fetch, push. It is deliberately not
 // the whole API: a credential that exists so a checkout works has no business
 // minting tokens, adding keys, or administering anything, and the sandbox that
 // carries one runs code its owner submitted.
@@ -54,7 +54,6 @@ import (
 	"github.com/hanzoai/authz/edge"
 	"github.com/hanzoai/builder"
 
-	auth_model "github.com/hanzoai/git/models/auth"
 	"github.com/hanzoai/git/models/db"
 	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/auth/httpauth"
@@ -110,6 +109,8 @@ type provider struct {
 type iamIdentity struct {
 	user    *user_model.User
 	subject string
+	// scope is the token's `scope` claim exactly as IAM signed it (iamscope.go).
+	scope string
 }
 
 func iamUser(ctx context.Context, token string) *user_model.User {
@@ -160,7 +161,7 @@ func iamPrincipal(ctx context.Context, token string) *iamIdentity {
 		log.Trace("IAM Authorization: account may not sign in")
 		return nil
 	}
-	return &iamIdentity{user: u, subject: claims.Subject}
+	return &iamIdentity{user: u, subject: claims.Subject, scope: claims.Scope}
 }
 
 // Account is the account an IAM subject names here, or nil when none does or the
@@ -344,36 +345,33 @@ func setIAMTokenScope(store DataStore, identity *iamIdentity) {
 	store.GetData()["IAMCredentialRole"] = iamRole(identity)
 }
 
-// A deployment may explicitly grant its single IAM machine subject the API
-// authority its linked administrator already holds. Ordinary IAM credentials
-// remain repository-scoped, even when their holder is an administrator.
+// iamRole is the ceiling class of an IAM credential, decided by the verified
+// subject and the linked account:
+//
+//	machine     the one configured machine subject, and only when its account is a
+//	            site administrator: the API authority that account already holds
+//	reader      the configured build-reader subject, whoever its account is: read-only
+//	invalid     machine and reader configured to the same subject: read:repository
+//	repository  everyone else
+//
+// The reader is decided by the subject alone. It used to require an administrator
+// account too, so a reader whose account was an ordinary user fell through to
+// "repository" and could write.
 func iamRole(identity *iamIdentity) string {
-	if identity == nil || identity.user == nil || !identity.user.IsAdmin {
+	if identity == nil || identity.user == nil {
 		return "repository"
 	}
-	if setting.IAM.MachineSubject != "" && setting.IAM.MachineSubject == setting.IAM.ReaderSubject {
+	collide := setting.IAM.MachineSubject != "" && setting.IAM.MachineSubject == setting.IAM.ReaderSubject
+	if collide && (identity.subject == setting.IAM.ReaderSubject || identity.user.IsAdmin) {
 		return "invalid"
-	}
-	if setting.IAM.MachineSubject != "" && identity.subject == setting.IAM.MachineSubject {
-		return "machine"
 	}
 	if setting.IAM.ReaderSubject != "" && identity.subject == setting.IAM.ReaderSubject {
 		return "reader"
 	}
-	return "repository"
-}
-
-func iamScope(identity *iamIdentity) auth_model.AccessTokenScope {
-	switch iamRole(identity) {
-	case "invalid":
-		return auth_model.AccessTokenScopeReadRepository
-	case "machine":
-		return auth_model.AccessTokenScopeAll
-	case "reader":
-		return auth_model.AccessTokenScopeReadRepository + "," + auth_model.AccessTokenScopeReadPackage
-	default:
-		return auth_model.AccessTokenScopeWriteRepository
+	if identity.user.IsAdmin && setting.IAM.MachineSubject != "" && identity.subject == setting.IAM.MachineSubject {
+		return "machine"
 	}
+	return "repository"
 }
 
 // parseToken pulls the presented bearer out of a request.
