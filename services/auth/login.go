@@ -32,6 +32,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hanzoai/git/modules/httplib"
 	"github.com/hanzoai/git/modules/log"
 	"github.com/hanzoai/git/modules/setting"
 )
@@ -55,9 +56,21 @@ func Configured() bool {
 	return setting.IAM.Issuer != "" && setting.IAM.ClientID != "" && setting.IAM.ClientSecret != ""
 }
 
-// RedirectURI is the callback as IAM knows it.
-func RedirectURI() string {
-	return strings.TrimSuffix(setting.AppURL, "/") + Callback
+// RedirectURI is the callback on the name this request came in on.
+//
+// This instance answers on more than one name (git.hanzo.ai and forge.hanzo.ai),
+// and an attempt lives in the session of the name that opened it: the session
+// cookie is host-only. So IAM must send the browser back to that same name. Built
+// from ROOT_URL alone, a sign-in begun on any other name came back to ROOT_URL's,
+// whose session holds no such attempt, and the person stayed signed out where they
+// began (hanzo-inc/cloud#771).
+//
+// The name is the request's own, read as PUBLIC_URL_DETECTION says (ROOT_URL's
+// when it is "never", or when there is no request). IAM matches the URI exactly
+// against the hosts registered for this client, so a Host that is not one of them
+// ends at IAM's refusal, never at a callback anywhere else.
+func RedirectURI(ctx context.Context) string {
+	return strings.TrimSuffix(httplib.GuessCurrentAppURL(ctx), "/") + Callback
 }
 
 // Attempt is one sign-in in flight. State is the browser's to carry; the verifier
@@ -68,11 +81,24 @@ type Attempt struct {
 	Nonce    string `json:"nonce"`
 	// To is where the sign-in goes on to, a path on this site.
 	To string `json:"to"`
+	// RedirectURI is the callback the attempt sent IAM. The token request repeats
+	// it, and must repeat it exactly (RFC 6749 §4.1.3).
+	RedirectURI string `json:"redirect_uri,omitempty"`
 }
 
-// NewAttempt opens a sign-in that goes on to to.
-func NewAttempt(to string) Attempt {
-	return Attempt{State: random(), Verifier: random(), Nonce: random(), To: to}
+// NewAttempt opens a sign-in that goes on to to and comes back to the name ctx's
+// request came in on.
+func NewAttempt(ctx context.Context, to string) Attempt {
+	return Attempt{State: random(), Verifier: random(), Nonce: random(), To: to, RedirectURI: RedirectURI(ctx)}
+}
+
+// callback is the redirect URI a was opened with. An attempt a session held from
+// before attempts carried one was opened for ROOT_URL's name, the only one then.
+func (a Attempt) callback() string {
+	if a.RedirectURI != "" {
+		return a.RedirectURI
+	}
+	return strings.TrimSuffix(setting.AppURL, "/") + Callback
 }
 
 // Challenge is the verifier's S256 challenge (RFC 7636 §4.2), the only form of it
@@ -106,7 +132,7 @@ func AuthorizeURL(ctx context.Context, a Attempt, extra url.Values) (string, err
 		q[k] = v
 	}
 	q.Set("client_id", setting.IAM.ClientID)
-	q.Set("redirect_uri", RedirectURI())
+	q.Set("redirect_uri", a.callback())
 	q.Set("response_type", "code")
 	q.Set("scope", Scope)
 	q.Set("state", a.State)
@@ -139,7 +165,7 @@ func Redeem(ctx context.Context, a Attempt, code string) (*Identity, error) {
 	form := url.Values{
 		"grant_type":    {"authorization_code"},
 		"code":          {code},
-		"redirect_uri":  {RedirectURI()},
+		"redirect_uri":  {a.callback()},
 		"code_verifier": {a.Verifier},
 		"client_id":     {setting.IAM.ClientID},
 		"client_secret": {setting.IAM.ClientSecret},

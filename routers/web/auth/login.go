@@ -222,7 +222,7 @@ func signIn(ctx *context.Context, u *user_model.User) error {
 
 // open starts an attempt that goes on to to, kept in this session.
 func open(ctx *context.Context, to string) (auth_service.Attempt, error) {
-	a := auth_service.NewAttempt(to)
+	a := auth_service.NewAttempt(ctx, to)
 	held := append(attempts(ctx), a)
 	if len(held) > keep {
 		held = held[len(held)-keep:]

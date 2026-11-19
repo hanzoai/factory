@@ -45,8 +45,8 @@ const (
 
 // grant is what IAM bound a code to when it minted it.
 type grant struct {
-	challenge, nonce string
-	claims           map[string]any
+	challenge, nonce, redirect string
+	claims                     map[string]any
 }
 
 type iam struct {
@@ -88,7 +88,7 @@ func newIAM(t *testing.T) *iam {
 		s.mu.Unlock()
 		sum := sha256.Sum256([]byte(r.PostForm.Get("code_verifier")))
 		if !ok || r.PostForm.Get("client_id") != client || r.PostForm.Get("client_secret") != secret ||
-			r.PostForm.Get("redirect_uri") != auth_service.RedirectURI() ||
+			g.redirect == "" || r.PostForm.Get("redirect_uri") != g.redirect ||
 			base64.RawURLEncoding.EncodeToString(sum[:]) != g.challenge {
 			w.WriteHeader(http.StatusBadRequest)
 			_ = json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant"})
@@ -116,12 +116,12 @@ func (s *iam) sign(t *testing.T, g grant) string {
 }
 
 // mint is IAM answering a credential for the attempt the page carried: a code bound
-// to its challenge and nonce, naming the identity in claims.
+// to its challenge, nonce and redirect URI, naming the identity in claims.
 func (s *iam) mint(a auth_service.Attempt, claims map[string]any) string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	code := "code-" + a.State[:8]
-	s.codes[code] = grant{challenge: a.Challenge(), nonce: a.Nonce, claims: claims}
+	s.codes[code] = grant{challenge: a.Challenge(), nonce: a.Nonce, redirect: a.RedirectURI, claims: claims}
 	return code
 }
 
@@ -180,6 +180,43 @@ func TestSignInGoesStraightToIAM(t *testing.T) {
 	open := held(t, store)
 	assert.Len(t, open, keep)
 	assert.Empty(t, open[keep-1].To)
+}
+
+// This instance answers on more than one name, and a sign-in begun on a name that
+// is not ROOT_URL's comes back to that name: the attempt is held in that name's
+// session, so that is the only place it can be finished (hanzo-inc/cloud#771).
+func TestSignInComesBackToTheNameItBeganOn(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 4})
+	u.LoginName = "iam-sub-4"
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "login_name"))
+	store := session.NewMockMemStore("sid")
+	const back = "https://forge.example.com/user/oauth2/hanzo/callback"
+
+	// The edge in front of the forge says the request came in over https.
+	ctx, resp := page(t, "https://forge.example.com/user/login?redirect_to=%2Fuser2%2Frepo1", store)
+	ctx.Req.Header.Set("X-Forwarded-Proto", "https")
+	SignIn(ctx)
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	to, err := url.Parse(resp.Header().Get("Location"))
+	require.NoError(t, err)
+	assert.Equal(t, back, to.Query().Get("redirect_uri"), "IAM returns the browser to the name it left")
+	a := held(t, store)[0]
+	assert.Equal(t, back, a.RedirectURI)
+
+	code := s.mint(a, map[string]any{"sub": "iam-sub-4", "email": u.Email})
+	ctx, resp = page(t, "https://forge.example.com/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+	ctx.Req.Header.Set("X-Forwarded-Proto", "https")
+	Callback(ctx)
+	assert.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "/user2/repo1", resp.Header().Get("Location"))
+	assert.Equal(t, u.ID, store.Get(session.KeyUID), "signed in on the name the sign-in began on")
+
+	// The code is redeemed with the redirect URI it was issued for (RFC 6749 §4.1.3).
+	require.Len(t, s.redeemed, 1)
+	assert.Equal(t, back, s.redeemed[0].Get("redirect_uri"))
 }
 
 func TestSignInAfterASignOutDrawsOneButton(t *testing.T) {
