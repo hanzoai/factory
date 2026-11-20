@@ -13,7 +13,7 @@ images:
       GIT_VERSION: ${VERSION}
 test:
   - name: identity
-    run: GOWORK=off go test ./modules/setting/... ./services/auth ./routers/web/auth -run 'TestIAM|TestSignIn|TestLoad|TestAttempt|TestCallback' -count=1
+    run: GOWORK=off go test ./modules/setting/... ./services/auth ./routers/web/auth -run 'TestIAM|TestSignIn|TestSignOut|TestLoad|TestAttempt|TestCallback' -count=1
   - name: sync
     run: GOWORK=off go test ./routers/web/misc -run 'TestSync|TestValidSignature|TestRepoFromPayload' -count=1
   - name: cron

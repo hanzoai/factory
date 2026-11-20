@@ -265,23 +265,27 @@ a live volume migration, not a branding change. `/app/git/gitd` and
 
 - Published as **`ghcr.io/hanzoai/git`** — v1-only, semver-pinned, never `:latest`.
   First release **`1.26.5`** (next patch over the upstream base 1.26.4).
-- **The git tag IS the version.** `.hanzo/workflows/cicd.yml` (native CI, on the
-  self-hosted `hanzo-build-linux-amd64` pool) delegates to
-  `hanzoai/ci/.github/workflows/build.yml@v1`, which reads `hanzo.yml` and, on a
-  `v*` ref, tags the image from the ref itself — `ghcr.io/hanzoai/git:v1.26.22`
-  plus the v-stripped `1.26.22`. A branch push gets only `sha-<sha7>-amd64`. The
-  Makefile derives `main.Version` from the same tag (`git describe` over the
-  checkout), so the tag, the image tag and `gitd --version` are one fact.
-- **Cut a release: `git tag -a v1.26.22 && git push canonical v1.26.22`.**
-  `canonical` is `git.hanzo.ai/hanzoai/git`. Pushing a tag to the GitHub mirror
-  builds NOTHING: `sync-from-github.yml` fast-forwards `main` and nothing else,
-  by design — releases are declared where CI runs.
-- **Measured 2026-10-26, nothing above runs.** `git.hanzo.ai/hanzoai/git` is a pull
-  mirror of GitHub (`mirror: true`, `has_actions: false`), so it neither takes a pushed
-  tag nor runs `cicd.yml`; github.com runs only `.github/workflows`, where this repo has
-  none; and there is no `hanzo.yml`, so the reusable would skip the image even if it ran
-  ("no images: in hanzo.yml"). A push to main builds nothing anywhere until a caller
-  sits under `.github/workflows` and `hanzo.yml` declares the image again.
+- **The git tag IS the version.** `.github/workflows/cicd.yml` runs on GitHub and
+  calls `hanzoai/ci/.github/workflows/build.yml@v2`, which reads `hanzo.yml` and, on
+  a `v*` ref, tags the image from the ref itself — `ghcr.io/hanzoai/git:v1.26.65`
+  plus the v-stripped `1.26.65`. The Makefile derives `main.Version` from the same
+  tag (`git describe` over the checkout), so the tag, the image tag and
+  `gitd --version` are one fact. `oci.hanzo.ai/hanzoai/git` is a pull-through cache
+  of GHCR: the same digest under the name universe pins.
+- **Cut a release: tag on GitHub, `git push origin refs/tags/v1.26.N`.** The push
+  runs `cicd.yml` with `mode: delegate`: the job POSTs the image to the build door
+  (`/v1/build`) and ends green once it is QUEUED (`{"buildJobId":…,"status":
+  "queued"}`), not once it is published. So a green tag run is not a release: check
+  GHCR (`/v2/hanzoai/git/manifests/1.26.N`, anonymous token) before pinning.
+- **When the door does not publish** (v1.26.64, `bld_wnzzGgVM11zjGRG5bGfrSg`, queued
+  2026-11-19, never landed): build on the runner. buildx builds natively or refuses,
+  so the release commit says `platforms: [linux/amd64]` in `hanzo.yml` (all hanzo-git
+  runs on; universe pins `kubernetes.io/arch: amd64`) on a `release/v1.26.N` branch
+  off main, tagged there, then
+  `gh workflow run cicd.yml --repo hanzoai/git --ref v1.26.N -f mode=buildx`.
+  main keeps both platforms for the door. v1.26.65 was released this way.
+- **Then pin it** in universe `charts/app/values/hanzo/hanzo-git.yaml`: `image.tag`,
+  `image.digest`, and the `reap` sidecar's image, kept in step.
 - Do **not** `crane copy` a `sha-` image onto a semver name. `v1.26.19` and
   `v1.26.20` were made that way while the tag lane was red, and both carry a
   binary that reports its commit instead of its version.
