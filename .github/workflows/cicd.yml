@@ -5,9 +5,20 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      # Where the image is built (hanzoai/ci build.yml `mode`). A push always
+      # delegates to the build door, which builds both architectures. A run
+      # started by hand may build on the runner instead (`buildx`, amd64 only,
+      # which is all hanzo-git runs on: universe hanzo-git.yaml pins
+      # kubernetes.io/arch amd64), for a release the door has not published.
+      mode:
+        description: delegate (build door, both architectures) or buildx (this runner, amd64)
+        type: choice
+        options: [delegate, buildx]
+        default: delegate
 jobs:
   cicd:
     uses: hanzoai/ci/.github/workflows/build.yml@v2
     with:
-      mode: delegate
+      mode: ${{ inputs.mode || 'delegate' }}
     secrets: inherit
