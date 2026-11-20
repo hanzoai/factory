@@ -70,6 +70,7 @@ func newIAM(t *testing.T) *iam {
 			"authorization_endpoint": s.url + "/v1/iam/oauth/authorize",
 			"token_endpoint":         s.url + "/v1/iam/oauth/token",
 			"jwks_uri":               s.url + "/jwks",
+			"end_session_endpoint":   s.url + "/v1/iam/oauth/logout",
 		})
 	})
 	mux.HandleFunc("/jwks", func(w http.ResponseWriter, _ *http.Request) {
@@ -402,9 +403,40 @@ func TestCallbackRefusesAnAccountThatMayNotSignIn(t *testing.T) {
 	assert.Nil(t, store.Get(session.KeyUID))
 }
 
+// With no issuer to end it at, a sign-out ends this instance's session and lands on
+// the sign-in page marked as a sign-out, which does not start a sign-in.
 func TestSignOutLandsOnASignInThatDoesNotResume(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
+	t.Cleanup(test.MockVariableValue(&setting.IAM.Issuer, ""))
 	ctx, resp := page(t, "/user/logout", session.NewMockMemStore("sid"))
 	SignOut(ctx)
 	assert.Equal(t, "/user/login?from=logout", resp.Header().Get("Location"))
+}
+
+// A sign-out ends the person's Hanzo session too, as every Hanzo site's does: it
+// goes on through IAM's end-session endpoint, for every application (`everywhere`),
+// and comes back to the sign-in page on the name it came in on. Ending only this
+// instance's session left IAM's alive, and the next "Sign in with Hanzo" was
+// answered from it with the account just left.
+func TestSignOutEndsTheHanzoSessionEverywhere(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	store := session.NewMockMemStore("sid")
+	require.NoError(t, store.Set(session.KeyUID, int64(4)))
+
+	ctx, resp := page(t, "https://forge.example.com/user/logout", store)
+	ctx.Req.Header.Set("X-Forwarded-Proto", "https")
+	SignOut(ctx)
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	to, err := url.Parse(resp.Header().Get("Location"))
+	require.NoError(t, err)
+	assert.Equal(t, s.url+"/v1/iam/oauth/logout", to.Scheme+"://"+to.Host+to.Path, "IAM's end-session endpoint, from discovery")
+	assert.Equal(t, client, to.Query().Get("client_id"))
+	assert.Equal(t, "true", to.Query().Get("everywhere"), "every Hanzo application, not only this one")
+	assert.Equal(t, "https://forge.example.com/user/login?from=logout", to.Query().Get("post_logout_redirect_uri"),
+		"back to the sign-in page, on the name the sign-out came in on")
+	assert.Empty(t, to.Query().Get("id_token_hint"), "this instance keeps no ID token")
+	assert.Contains(t, resp.Header().Get("Set-Cookie"), setting.SessionConfig.CookieName+"=",
+		"this instance's session cookie is dropped before the browser leaves")
 }

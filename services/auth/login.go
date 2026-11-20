@@ -116,6 +116,48 @@ func random() string {
 	return base64.RawURLEncoding.EncodeToString(b)
 }
 
+// SignedOut is the page a sign-out lands on: the sign-in page, marked as a sign-out
+// so it draws its one button rather than starting a sign-in at once.
+const SignedOut = "/user/login?from=logout"
+
+// EndSessionURL is where a sign-out goes on to once this instance's own session is
+// gone: IAM's end-session endpoint (OpenID Connect RP-Initiated Logout), asked to
+// end the person's Hanzo session everywhere. IAM ends it on hanzo.id and on every
+// sign-in origin it walks (hanzo.ai among them), retires every Hanzo application's
+// grant to the person (`everywhere`), and returns the browser to SignedOut on the
+// name the sign-out came in on.
+//
+// So signing out here signs the person out of Hanzo, as signing out on hanzo.ai or
+// hanzo.team does. Ending only this instance's session left IAM's session alive on
+// the browser, and the next "Sign in with Hanzo" was answered from it: the person
+// came straight back as the account they had just left, with no way to choose
+// another.
+//
+// No id_token_hint: this instance keeps no ID token past the callback. The client
+// names the application, and IAM returns only to an address it registered (universe
+// iam-provision.yaml, app `git`). "" when browser sign-in is not configured or
+// discovery names no end-session endpoint; the caller then lands on SignedOut
+// itself.
+func EndSessionURL(ctx context.Context) string {
+	if !Configured() {
+		return ""
+	}
+	p := current(ctx)
+	if p == nil || p.endSession == "" {
+		return ""
+	}
+	u, err := url.Parse(p.endSession)
+	if err != nil {
+		return ""
+	}
+	q := u.Query()
+	q.Set("client_id", setting.IAM.ClientID)
+	q.Set("everywhere", "true")
+	q.Set("post_logout_redirect_uri", strings.TrimSuffix(httplib.GuessCurrentAppURL(ctx), "/")+SignedOut)
+	u.RawQuery = q.Encode()
+	return u.String()
+}
+
 // AuthorizeURL is IAM's authorize endpoint for a, with extra (provider,
 // login_hint) passed through.
 func AuthorizeURL(ctx context.Context, a Attempt, extra url.Values) (string, error) {

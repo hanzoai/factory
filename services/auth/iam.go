@@ -89,10 +89,12 @@ var reader struct {
 }
 
 // provider is the issuer as this instance uses it: where a browser is sent to sign
-// in, where a code is redeemed, and the two readers over the issuer's keys.
+// in, where a code is redeemed, where a sign-out ends the person's Hanzo session,
+// and the two readers over the issuer's keys.
 type provider struct {
-	authorize string
-	token     string
+	authorize  string
+	token      string
+	endSession string
 	// bearer reads a presented credential. No audience allowlist — see the file
 	// comment. The issuer list is what fails closed, and it always has exactly
 	// this instance's provider in it.
@@ -245,20 +247,22 @@ func current(ctx context.Context) *provider {
 	}
 	issuers := []string{doc.Issuer}
 	reader.provider = &provider{
-		authorize: doc.Authorize,
-		token:     doc.Token,
-		bearer:    edge.NewVerifier(doc.JWKS, issuers, nil, jwksTTL),
-		id:        edge.NewVerifier(doc.JWKS, issuers, []string{setting.IAM.ClientID}, jwksTTL),
+		authorize:  doc.Authorize,
+		token:      doc.Token,
+		endSession: doc.EndSession,
+		bearer:     edge.NewVerifier(doc.JWKS, issuers, nil, jwksTTL),
+		id:         edge.NewVerifier(doc.JWKS, issuers, []string{setting.IAM.ClientID}, jwksTTL),
 	}
 	return reader.provider
 }
 
 // discovery is the part of an OIDC discovery document this instance reads.
 type discovery struct {
-	Issuer    string `json:"issuer"`
-	JWKS      string `json:"jwks_uri"`
-	Authorize string `json:"authorization_endpoint"`
-	Token     string `json:"token_endpoint"`
+	Issuer     string `json:"issuer"`
+	JWKS       string `json:"jwks_uri"`
+	Authorize  string `json:"authorization_endpoint"`
+	Token      string `json:"token_endpoint"`
+	EndSession string `json:"end_session_endpoint"`
 }
 
 // discoverAt reads an OIDC discovery document. Not ok on any failure, which leaves

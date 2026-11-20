@@ -21,20 +21,31 @@
 package auth
 
 import (
+	"net/http"
+
 	"github.com/hanzoai/git/modules/setting"
+	auth_service "github.com/hanzoai/git/services/auth"
 	"github.com/hanzoai/git/services/context"
 )
 
-// SignOut ends the session this instance is holding.
+// SignOut ends the session this instance is holding, and then the person's Hanzo
+// session.
 //
-// Ending a session is not authentication: it destroys state we already have and
-// asks nobody anything. It does not reach IAM — signing out there is IAM's own
-// surface, and driving it from here would make one action two systems' business.
-// So it lands on the sign-in page marked as a sign-out, which does not spend the
-// IAM session still on this browser to sign straight back in.
+// Ending only ours left IAM's session alive on the browser: the sign-in page's one
+// button went to IAM, IAM answered from that session, and the person was back as
+// the account they had just left, with no way to choose another. Every other Hanzo
+// site's sign-out ends the Hanzo session everywhere, so this one does too: the
+// browser goes on through IAM's end-session endpoint (auth_service.EndSessionURL),
+// which comes back to the sign-in page marked as a sign-out. Without an issuer to
+// end it at, the browser lands on that page directly, as before.
 func SignOut(ctx *context.Context) {
 	HandleSignOut(ctx)
-	ctx.Redirect(setting.AppSubURL + "/user/login?from=logout")
+	if to := auth_service.EndSessionURL(ctx); to != "" {
+		// http.Redirect, not ctx.Redirect: the address is IAM's, off this site.
+		http.Redirect(ctx.Resp, ctx.Req, to, http.StatusSeeOther)
+		return
+	}
+	ctx.Redirect(setting.AppSubURL + auth_service.SignedOut)
 }
 
 // HandleSignOut drops the session without answering the request, for a caller
