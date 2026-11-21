@@ -45,6 +45,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -245,7 +246,7 @@ func current(ctx context.Context) *provider {
 	if !ok {
 		return nil
 	}
-	issuers := []string{doc.Issuer}
+	issuers := trustedIssuers(doc.Issuer)
 	reader.provider = &provider{
 		authorize:  doc.Authorize,
 		token:      doc.Token,
@@ -254,6 +255,21 @@ func current(ctx context.Context) *provider {
 		id:         edge.NewVerifier(doc.JWKS, issuers, []string{setting.IAM.ClientID}, jwksTTL),
 	}
 	return reader.provider
+}
+
+// platformIssuers are the two spellings of the platform's issuer while it moves from
+// hanzo.id to hanzo.ai.
+var platformIssuers = []string{"https://hanzo.id", "https://hanzo.ai"}
+
+// trustedIssuers is every issuer whose tokens this instance accepts: the one its
+// discovery document names and, when that is the platform's, the platform's other
+// spelling, each matched exactly. An organization's own issuer
+// (https://hanzo.ai/<org>) is never the platform's.
+func trustedIssuers(discovered string) []string {
+	if slices.Contains(platformIssuers, discovered) {
+		return slices.Clone(platformIssuers)
+	}
+	return []string{discovered}
 }
 
 // discovery is the part of an OIDC discovery document this instance reads.

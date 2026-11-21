@@ -270,3 +270,16 @@ func TestIAMBuildReaderCannotWriteOrAdminister(t *testing.T) {
 	setting.IAM.MachineSubject = "build-reader"
 	assert.Equal(t, auth_model.AccessTokenScopeReadRepository, iamScope(reader), "colliding subject configuration never grants write or machine authority")
 }
+
+// While the platform's issuer moves from hanzo.id to hanzo.ai the instance trusts both
+// spellings, each exactly, and never an organization's own issuer, which sits one path
+// segment under hanzo.ai.
+func TestBothPlatformIssuersAreTrustedAndAnOrgsIsNot(t *testing.T) {
+	both := []string{"https://hanzo.id", "https://hanzo.ai"}
+	assert.ElementsMatch(t, both, trustedIssuers("https://hanzo.id"))
+	assert.ElementsMatch(t, both, trustedIssuers("https://hanzo.ai"))
+	for _, discovered := range []string{"https://hanzo.ai/acme", "https://hanzo.ai.evil.test", "http://hanzo.ai", "https://elsewhere.example"} {
+		assert.Equal(t, []string{discovered}, trustedIssuers(discovered), "discovered %s", discovered)
+		assert.NotContains(t, trustedIssuers(discovered), "https://hanzo.ai")
+	}
+}
