@@ -279,6 +279,29 @@ func getRepoPullMirrorLockKey(repoID int64) string {
 	return fmt.Sprintf("repo_pull_mirror_%d", repoID)
 }
 
+// RefreshPullMirror brings a pull mirror up to date for a reader. A sync already
+// in flight began no earlier than this read, so the reader waits for it and is
+// served its result rather than queueing a fetch of its own: N concurrent clones
+// of one mirror cost one upstream fetch, not N serialised ones.
+func RefreshPullMirror(ctx context.Context, repoID int64) bool {
+	key := getRepoPullMirrorLockKey(repoID)
+	free, release, err := globallock.TryLock(ctx, key)
+	if err != nil {
+		log.Error("globallock.TryLock(): %v", err)
+		return false
+	}
+	release()
+	if free {
+		return SyncPullMirror(ctx, repoID)
+	}
+	release, err = globallock.Lock(ctx, key)
+	if err != nil {
+		return false
+	}
+	release()
+	return true
+}
+
 // SyncPullMirror starts the sync of the pull mirror and schedules the next run.
 func SyncPullMirror(ctx context.Context, repoID int64) bool {
 	log.Trace("SyncMirrors [repo_id: %v]", repoID)

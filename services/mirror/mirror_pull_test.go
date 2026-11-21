@@ -5,6 +5,9 @@ package mirror
 
 import (
 	"testing"
+	"time"
+
+	"github.com/hanzoai/git/modules/globallock"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -35,4 +38,15 @@ func Test_checkRecoverableSyncError(t *testing.T) {
 	for _, c := range cases {
 		assert.Equal(t, c.recoverable, checkRecoverableSyncError(c.message), "test case: %s", c.message)
 	}
+}
+
+func TestRefreshPullMirrorJoinsSyncInFlight(t *testing.T) {
+	ctx := t.Context()
+	release, err := globallock.Lock(ctx, getRepoPullMirrorLockKey(-1))
+	assert.NoError(t, err)
+	time.AfterFunc(200*time.Millisecond, release)
+
+	start := time.Now()
+	assert.True(t, RefreshPullMirror(ctx, -1))
+	assert.GreaterOrEqual(t, time.Since(start), 200*time.Millisecond)
 }

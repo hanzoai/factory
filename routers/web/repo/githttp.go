@@ -463,7 +463,7 @@ func GetInfoRefs(ctx *context.Context) {
 	// clock, and a cache that contradicts its upstream still answers 200.
 	// Upstream down serves the cached copy — that is what the cache is for.
 	if h.repo != nil && h.repo.IsMirror && h.serviceType == ServiceTypeUploadPack {
-		if !mirror_service.SyncPullMirror(ctx, h.repo.ID) {
+		if !mirror_service.RefreshPullMirror(ctx, h.repo.ID) {
 			log.Warn("mirror %s: upstream sync failed, serving the cached copy", h.repo.FullName())
 		}
 	}
