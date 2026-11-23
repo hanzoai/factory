@@ -150,11 +150,29 @@ test.describe('people pages', () => {
     expect(gap).toBeGreaterThanOrEqual(32);
   });
 
+  test('on a phone, a profile shows what the person builds on the first screen', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto(`/${alice}`);
+    const row = page.locator('.flex-divided-list > .item').first();
+    await expect(row).toBeVisible();
+    expect((await row.boundingBox())!.y).toBeLessThan(800);
+  });
+
+  test('on a phone, the install command stays on one line', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto(`/${owner}/-/packages/npm/${pkg}/1.1.0`);
+    const code = page.locator('.hanzo-install code');
+    await expect(code).toHaveCSS('white-space', 'pre');
+  });
+
   test('the API reference is set in Zen', async ({page}) => {
     await page.goto('/swagger');
     await expect(page.locator('#swagger-ui .info .title')).toBeVisible();
     await expect(page.locator('#swagger-ui .info .title')).toHaveCSS('font-family', /^Zen/);
     await expect(page.locator('.swagger-back-link')).toBeVisible();
+    // every badge and button is neutral: colour is for state
+    await expect(page.locator('#swagger-ui .info .title small').first()).toHaveCSS('color', await page.locator('#swagger-ui .info .title').evaluate((e) => getComputedStyle(e).color));
+    await expect(page.locator('#swagger-ui .btn.authorize svg')).toHaveCSS('fill', await page.locator('#swagger-ui .btn.authorize').evaluate((e) => getComputedStyle(e).color));
   });
 
   test('the light theme restyles the profile and the organization', async ({page}) => {

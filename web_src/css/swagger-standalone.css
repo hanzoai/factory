@@ -1,9 +1,10 @@
 @import "font.css";
+@import "@hanzo/design/tokens/radius.css";
 @import "swagger-render.css";
 
 /* The API reference (/swagger): swagger-ui's content, in Forge's shell. Zen for prose, Zen Mono for paths, methods and
    code; monochrome, so a method is told by its word, as colour is kept for state. This page loads the theme (the colour
-   tokens) but not index.css, so the font stacks are named here. The #swagger-ui id outranks swagger-ui's own
+   tokens) but not index.css, so the font stacks are named here and the radii come from @hanzo/design. The #swagger-ui id outranks swagger-ui's own
    class selectors without !important. */
 
 body {
@@ -19,10 +20,10 @@ body {
   align-items: center;
   gap: 8px;
   min-height: 32px;
-  margin: 24px 32px 0;
+  margin: 24px 0 0 max(32px, calc((100% - 1280px) / 2 + 32px));
   padding: 0 12px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--border-radius-full);
+  border-radius: var(--radius-full);
   color: var(--foreground);
   font-size: 13px;
   text-decoration: none;
@@ -74,6 +75,18 @@ body {
   line-height: 1.2;
 }
 
+/* The version stamps are labels, not state: neutral like every other label. */
+#swagger-ui .info .title small,
+#swagger-ui .info .title small pre {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+#swagger-ui .info .title small {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
 #swagger-ui .info :is(a, .link) {
   color: var(--foreground);
   text-decoration: underline;
@@ -110,7 +123,7 @@ body {
 #swagger-ui .opblock {
   margin-bottom: 8px;
   border: 1px solid var(--border);
-  border-radius: var(--border-radius-medium);
+  border-radius: var(--radius-lg);
   background: var(--card);
   box-shadow: none;
 }
@@ -126,7 +139,7 @@ body {
 #swagger-ui .opblock .opblock-summary-method {
   min-width: 72px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--border-radius-full);
+  border-radius: var(--radius-full);
   background: var(--muted);
   color: var(--foreground);
   font-size: 12px;
@@ -155,7 +168,7 @@ body {
 /* Controls: one outline button, the one filled action is Execute. */
 #swagger-ui .btn {
   border: 1px solid var(--border-strong);
-  border-radius: var(--border-radius-full);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--foreground);
   box-shadow: none;
@@ -174,24 +187,25 @@ body {
 
 #swagger-ui .btn.authorize svg,
 #swagger-ui :is(.expand-operation, .opblock-control-arrow, .models-control) svg {
+  color: inherit;
   fill: currentcolor;
 }
 
 #swagger-ui :is(input[type="text"], input[type="password"], input[type="search"], input[type="email"], input[type="file"], textarea, select) {
   border: 1px solid var(--border-strong);
-  border-radius: var(--border-radius-small);
+  border-radius: var(--radius-md);
   background: var(--card);
   color: var(--foreground);
   box-shadow: none;
 }
 
 #swagger-ui :is(.highlight-code, .microlight, .model-box) {
-  border-radius: var(--border-radius-small);
+  border-radius: var(--radius-md);
 }
 
 #swagger-ui section.models {
   border: 1px solid var(--border);
-  border-radius: var(--border-radius-medium);
+  border-radius: var(--radius-lg);
 }
 
 #swagger-ui section.models h4 {
@@ -208,7 +222,7 @@ body {
 
 @media (max-width: 767.98px) {
   .swagger-back-link {
-    margin: 16px 16px 0;
+    margin: 16px 0 0 16px;
   }
 
   #swagger-ui .wrapper {
