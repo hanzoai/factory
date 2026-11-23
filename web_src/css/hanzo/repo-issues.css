@@ -151,6 +151,21 @@
 }
 
 @media (max-width: 767.98px) {
+  /* triage on a phone: open and closed come first, then the filters in two tight rows, then the list */
+  .issue-list-toolbar {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .issue-list-toolbar-right .ui.secondary.filter.menu {
+    flex-wrap: wrap;
+    gap: 0 var(--space-1);
+  }
+
+  .issue-list-toolbar-right .ui.secondary.filter.menu > .item {
+    padding-inline: var(--space-2);
+  }
+
   /* a row's facts (number, who opened it, milestone, branches) wrap as whole facts, never letter by letter */
   #issue-list .item-body {
     flex-wrap: wrap;

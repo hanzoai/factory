@@ -240,7 +240,96 @@
   }
 
   #release-list .release-entry .meta {
+    flex-basis: auto;
     margin-left: 0;
+  }
+
+  /* the title wraps before its Pre-Release or Stable label is cut */
+  #release-list .release-list-title {
+    flex-wrap: wrap;
+    font-size: var(--font-size-xl);
+  }
+
+  #release-list .release-list-title .ui.label {
+    flex: none;
+  }
+
+  /* commits: the message is the row, across the full width; author, age and actions share one line under it */
+  #commits-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #commits-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "message message message" "author date actions";
+    align-items: center;
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-1);
+  }
+
+  #commits-table tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .repository .ui.attached.table.segment #commits-table tbody td {
+    padding: var(--space-1) var(--space-2);
+    border-top: 0;
+  }
+
+  #commits-table tbody td.author {
+    grid-area: author;
+  }
+
+  #commits-table tbody td.message {
+    grid-area: message;
+  }
+
+  #commits-table tbody td:nth-child(4) {
+    grid-area: date;
+    color: var(--muted-foreground);
+    font-size: var(--font-size-sm);
+    text-align: start;
+  }
+
+  #commits-table tbody td:nth-child(5) {
+    grid-area: actions;
+  }
+
+  /* branches: the name is the row; ahead/behind, the pull request and the actions share one line under it */
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td {
+    width: auto;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td:first-child {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td:last-child {
+    margin-inline-start: auto;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable .commit-divergence {
+    width: var(--space-20);
   }
 }
 

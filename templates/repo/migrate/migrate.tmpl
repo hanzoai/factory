@@ -7,21 +7,21 @@
 				{{range .Services}}
 					<a class="ui card migrate-entry flex-text-block" href="{{AppSubUrl}}/repo/migrate?service_type={{.}}&org={{$.Org}}&mirror={{$.Mirror}}">
 						{{if eq .Name "github"}}
-							{{svg "octicon-mark-github" 184 "tw-p-4"}}
+							{{svg "octicon-mark-github" 32}}
 						{{else if eq .Name "gitlab"}}
-							{{svg "hanzo-gitlab" 184 "tw-p-4"}}
+							{{svg "hanzo-gitlab" 32}}
 						{{else if eq .Name "gitbucket"}}
-							{{svg "hanzo-gitbucket" 184 "tw-p-4"}}
+							{{svg "hanzo-gitbucket" 32}}
 						{{else if eq .Name "gitea"}}{{/* its mark left the icon set with the rebrand; a neutral repository mark stands in */}}
-							{{svg "octicon-repo" 184 "tw-p-4"}}
+							{{svg "octicon-repo" 32}}
 						{{else}}
-							{{svg (printf "hanzo-%s" .Name) 184}}
+							{{svg (printf "hanzo-%s" .Name) 32}}
 						{{end}}
 						<div class="content">
-							<div class="header tw-text-center">
+							<div class="header">
 								{{.Title}}
 							</div>
-							<div class="description tw-text-center tw-text-balance">
+							<div class="description">
 								{{ctx.Locale.Tr (printf "repo.migrate.%s.description" .Name)}}
 							</div>
 						</div>
