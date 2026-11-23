@@ -219,7 +219,10 @@ test('controls are pills and avatars circles, dark and light, on pages alice mad
     expect(await corners(select)).toEqual(round);
     await select.click();
     await expect(select.locator('.menu')).toBeVisible();
-    expect(await corners(select)).toEqual(['4px', '4px', flat, flat]);
+    // open, its top takes the corners of the menu it meets (the --border-radius token), and its bottom is flat
+    const [, , menuBottomRight, menuBottomLeft] = await corners(select.locator('.menu'));
+    expect(menuBottomRight).not.toBe(flat);
+    expect(await corners(select)).toEqual([menuBottomLeft, menuBottomRight, flat, flat]);
     await select.locator(`.item[data-value="${theme}"]`).click();
     await page.getByRole('button', {name: 'Update Theme'}).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
