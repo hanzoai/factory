@@ -74,6 +74,17 @@ test.describe('layout', () => {
     }
   });
 
+  test('the h1, the lede and the primary button are in the first screen on a phone and a laptop', async ({page}) => {
+    for (const [width, height] of [[360, 800], [1440, 800]]) {
+      await page.setViewportSize({width, height});
+      await page.goto('/');
+      for (const sel of ['h1', '.hanzo-hero-lede', '.hanzo-hero-actions .ui.primary.button']) {
+        const box = await page.locator(sel).first().boundingBox();
+        expect(box!.y + box!.height, `${sel} at ${width}px ends at ${Math.round(box!.y + box!.height)}px`).toBeLessThanOrEqual(height);
+      }
+    }
+  });
+
   test('bug 9: the landing and the footer take their colours from the theme tokens', async ({page}) => {
     await page.goto('/');
     // Swap the tokens as another theme would; whatever is hard-coded would stay as it was.
