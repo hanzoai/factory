@@ -218,6 +218,11 @@
     flex-wrap: wrap;
   }
 
+  /* the tab row is never wider than its header, so its tabs wrap rather than push the page */
+  .repository.file.editor .repo-editor-menu {
+    max-width: 100%;
+  }
+
   .repository.file.editor .commit-form-wrapper {
     padding-left: 0;
   }

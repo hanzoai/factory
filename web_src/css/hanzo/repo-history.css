@@ -173,6 +173,36 @@
     white-space: normal;
   }
 
+  .repository .ui.attached.table.segment.commit-table {
+    overflow-x: auto;
+  }
+
+  /* compare: the base and head pickers wrap onto their own lines instead of widening the page */
+  .repository.compare .choose.branch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .repository.compare .choose.branch .ui.dropdown,
+  .repository.compare .choose.branch .ui.dropdown > .button {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* a long "owner:branch" truncates inside its button; the menu still names it in full */
+  .repository.compare .choose.branch .ui.dropdown > .button > .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .repository.compare .choose.branch .ui.dropdown > .button > .dropdown.icon {
+    flex-shrink: 0;
+  }
+
   #release-list .release-entry {
     gap: var(--space-3);
   }
