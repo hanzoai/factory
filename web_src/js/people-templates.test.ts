@@ -68,6 +68,20 @@ describe('packages', () => {
     }
   });
 
+  test('the install command is the first field of the installation form, marked once', () => {
+    // system package managers (alpine, arch, debian, rpm) and maven keep their steps in order: adding the repository
+    // is a command that has to run before the install one does.
+    const stepped = ['alpine', 'arch', 'debian', 'rpm', 'maven'];
+    const dir = join(root, 'templates/package/content');
+    const types = readdirSync(dir).filter((f) => !f.includes('_')).map((f) => f.replace('.tmpl', ''));
+    for (const type of types.filter((t) => !stepped.includes(t))) {
+      const page = read(`templates/package/content/${type}.tmpl`);
+      expect(page.match(/class="field hanzo-install"/g), type).toHaveLength(1);
+      const form = page.slice(page.indexOf('<div class="ui form">'));
+      expect(form.indexOf('class="field'), type).toBe(form.indexOf('class="field hanzo-install"'));
+    }
+  });
+
   test('the package name is an h2 under the owner h1', () => {
     expect(read('templates/package/shared/view.tmpl')).toContain('<h2 class="hanzo-package-title">');
   });

@@ -2,6 +2,11 @@
 	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
+			<div class="field hanzo-install">
+				<label>{{svg "octicon-terminal"}} {{ctx.Locale.Tr "packages.conda.install"}}</label>
+				{{$channel := .PackageDescriptor.PackageProperties.GetByName "conda.channel"}}
+				<div class="markup"><pre class="code-block"><code>conda install{{if $channel}} -c {{$channel}}{{end}} {{.PackageDescriptor.PackageProperties.GetByName "conda.name"}}={{.PackageDescriptor.Version.Version}}</code></pre></div>
+			</div>
 			<div class="field">
 				<label>{{svg "octicon-code"}} {{ctx.Locale.Tr "packages.conda.registry"}}</label>
 				<div class="markup"><pre class="code-block"><code>channel_alias: {{ctx.AppFullLink}}/v1/packages/{{.PackageDescriptor.Owner.Name}}/conda
@@ -9,11 +14,6 @@ channels:
 &#32;&#32;- {{ctx.AppFullLink}}/v1/packages/{{.PackageDescriptor.Owner.Name}}/conda
 default_channels:
 &#32;&#32;- {{ctx.AppFullLink}}/v1/packages/{{.PackageDescriptor.Owner.Name}}/conda</code></pre></div>
-			</div>
-			<div class="field">
-				<label>{{svg "octicon-terminal"}} {{ctx.Locale.Tr "packages.conda.install"}}</label>
-				{{$channel := .PackageDescriptor.PackageProperties.GetByName "conda.channel"}}
-				<div class="markup"><pre class="code-block"><code>conda install{{if $channel}} -c {{$channel}}{{end}} {{.PackageDescriptor.PackageProperties.GetByName "conda.name"}}={{.PackageDescriptor.Version.Version}}</code></pre></div>
 			</div>
 			<div class="field">
 				<label>{{ctx.Locale.Tr "packages.registry.documentation" "Conda" "https://docs.hanzo.ai/usage/packages/conda/"}}</label>
