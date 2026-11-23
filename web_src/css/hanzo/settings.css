@@ -190,17 +190,20 @@
   margin-top: var(--space-2);
 }
 
-@media (min-width: 768px) {
-  .hanzo-section-nav > summary {
-    display: none;
-  }
+/* where a browser cannot show a closed details element's content, the summary stays: the fold still works there */
+@supports selector(::details-content) {
+  @media (min-width: 768px) {
+    .hanzo-section-nav > summary {
+      display: none;
+    }
 
-  .hanzo-section-nav::details-content {
-    content-visibility: visible;
-  }
+    .hanzo-section-nav::details-content {
+      content-visibility: visible;
+    }
 
-  .hanzo-section-nav[open] > .ui.menu {
-    margin-top: 0;
+    .hanzo-section-nav[open] > .ui.menu {
+      margin-top: 0;
+    }
   }
 }
 
