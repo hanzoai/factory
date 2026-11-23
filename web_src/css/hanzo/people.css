@@ -305,9 +305,49 @@ h2.hanzo-package-title {
   font-size: var(--font-size-sm);
 }
 
+/* A command is copied whole, so it never breaks inside a word: a long one scrolls in its own box. */
+.packages-content-left .ui.form .field pre.code-block,
+.packages-content-left .ui.form .field pre.code-block code {
+  white-space: pre;
+}
+
 @media (max-width: 767.98px) {
   .packages-content-left .ui.form .field.hanzo-install pre.code-block {
     font-size: var(--font-size-md);
+  }
+
+  /* On a phone the person is a compact header (avatar beside the name), so what they build starts on the first screen. */
+  .user.profile #profile-avatar-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .user.profile #profile-avatar-card > .content {
+    border-top: 0;
+  }
+
+  .user.profile #profile-avatar-card > .content:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+  }
+
+  .user.profile #profile-avatar-card > .extra.content > ul {
+    width: 100%;
+  }
+
+  .user.profile #profile-avatar-card #profile-avatar {
+    padding-inline-end: 0;
+  }
+
+  .user.profile .ui.card #profile-avatar .avatar {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  .user.profile #profile-avatar-card .profile-avatar-name,
+  .user.profile #profile-avatar-card .profile-avatar-name .text.center {
+    text-align: start;
   }
 
   .page-content.organization .hanzo-identity {
@@ -331,4 +371,24 @@ h2.hanzo-package-title {
   .packages-content {
     gap: var(--space-4);
   }
+}
+
+/* Followers, following and organizations on a profile: the person row in an equal grid that never squeezes a name.
+   (The repository's stargazers use the same row in repo-misc.css; one selector there could serve both.) */
+.user.profile .user-cards .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.user.profile .user-cards .list .item {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  float: none;
+  overflow-wrap: anywhere;
 }
