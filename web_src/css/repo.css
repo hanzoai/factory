@@ -830,10 +830,6 @@ td .commit-summary {
   border-radius: var(--border-radius);
 }
 
-.repository .diff-file-box .file-body.file-code .lines-num {
-  text-align: right;
-}
-
 .repository .diff-file-box .file-body.file-code .lines-num span.fold {
   display: block;
   text-align: center;
@@ -921,26 +917,6 @@ td .commit-summary {
   margin: 0; /* remove fomantic negative margins */
   width: initial; /* remove fomantic over 100% width */
   max-width: initial; /* remove fomantic over 100% width */
-}
-
-.repository .diff-stats {
-  clear: both;
-  margin-bottom: 5px;
-  max-height: 200px;
-  height: fit-content;
-  overflow: auto;
-  padding-left: 0;
-}
-
-.repository .diff-stats li {
-  list-style: none;
-  padding-bottom: 4px;
-  margin-bottom: 4px;
-  padding-left: 6px;
-}
-
-.repository .diff-stats li + li {
-  border-top: 1px solid var(--color-secondary);
 }
 
 .repository .repo-search-result {
@@ -1708,15 +1684,6 @@ tbody.commit-list {
   .commit-table th.sha {
     display: none !important;
   }
-}
-
-.commit-status-header {
-  /* reset the default ".ui.attached.header" styles, to use the outer border */
-  border: none !important;
-  /* add a bottom border to make sure the there is always a divider between the header and list when the list is scrolling */
-  border-bottom: 1px solid var(--color-secondary) !important;
-  /* use negative margin to avoid the newly added border conflict with the list's top border */
-  margin: 0 0 -1px !important;
 }
 
 .commit-status-list {

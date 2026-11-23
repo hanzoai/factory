@@ -456,9 +456,6 @@
   margin: 0 0 0.35714286em;
   border-radius: var(--border-radius-small) !important;
 }
-.ui.secondary.vertical.menu > .header.item {
-  border-radius: 0;
-}
 
 .ui.vertical.secondary.menu .item > .menu .item {
   background-color: transparent;
@@ -603,24 +600,15 @@
 .ui.mini.menu .dropdown .menu > .item {
   font-size: 0.78571429rem;
 }
-.ui.mini.vertical.menu:not(.icon) {
-  width: 9rem;
-}
 .ui.tiny.menu,
 .ui.tiny.menu .dropdown,
 .ui.tiny.menu .dropdown .menu > .item {
   font-size: 0.85714286rem;
 }
-.ui.tiny.vertical.menu:not(.icon) {
-  width: 11rem;
-}
 .ui.small.menu,
 .ui.small.menu .dropdown,
 .ui.small.menu .dropdown .menu > .item {
   font-size: 0.92857143rem;
-}
-.ui.small.vertical.menu:not(.icon) {
-  width: 13rem;
 }
 
 .ui .menu:not(.vertical) .item > .button.small {

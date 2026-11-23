@@ -5,7 +5,6 @@
   position: relative;
   font-weight: var(--font-weight-normal);
   display: inline-flex;
-  color: var(--color-input-text);
 }
 .ui.input > input {
   margin: 0;
@@ -14,8 +13,6 @@
   outline: none;
   font-family: var(--fonts-regular);
   padding: 0.67857143em 1em;
-  border: 1px solid var(--color-input-border);
-  color: var(--color-input-text);
   border-radius: var(--border-radius-full);
   line-height: var(--line-height-default);
   text-align: start;

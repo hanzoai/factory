@@ -128,7 +128,6 @@
 .ui.menu .ui.list .list > .item::before,
 .ui.menu .ui.list > .item::before {
   border: none;
-  background: none;
 }
 .ui.menu .ui.list .list > .item:first-child,
 .ui.menu .ui.list > .item:first-child {

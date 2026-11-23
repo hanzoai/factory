@@ -408,12 +408,6 @@ a.label,
 }
 
 .empty-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  text-align: center;
   text-wrap: balance;
 }
 
@@ -469,16 +463,6 @@ a.label,
   font-size: 13px;
   font-weight: var(--font-weight-normal);
   flex-shrink: 0;
-}
-
-.ui .button.truncate {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  vertical-align: top;
-  white-space: nowrap;
-  margin-right: 6px;
 }
 
 .ui.status.buttons .svg {
@@ -642,10 +626,6 @@ overflow-menu .ui.label {
 
 .activity-bar-graph-alt {
   color: var(--color-primary-contrast);
-}
-
-.oauth2-authorize-application-box {
-  margin-top: 3em !important;
 }
 
 .lines-blame-btn {

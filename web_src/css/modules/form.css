@@ -51,7 +51,6 @@
   line-height: 1.21428571;
   padding: 0.67857143em 1em;
   font-size: 1em;
-  color: var(--color-text);
   border-radius: var(--border-radius-full);
 }
 
@@ -210,11 +209,6 @@ textarea:focus,
 
 .ui.form .field.error select {
   appearance: menulist-button;
-}
-
-.ui.form .fields.error .field .ui.dropdown,
-.ui.form .field.error .ui.dropdown {
-  border-color: var(--color-error-border);
 }
 .ui.form .fields.error .field .ui.dropdown:hover,
 .ui.form .field.error .ui.dropdown:hover {
@@ -379,10 +373,6 @@ textarea:focus,
   height: 1px;
   overflow: hidden;
   z-index: -10000;
-}
-
-.ui .form .sub.field {
-  margin-left: 25px;
 }
 
 .ui.form .fields.error .field .ui.dropdown,
