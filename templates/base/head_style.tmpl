@@ -1,2 +1,5 @@
 {{AssetCSSLinks "web_src/js/index.ts" "web_src/css/index.css"}}
+{{if .Repository}}<link rel="stylesheet" href="{{AssetURI "web_src/css/hanzo/family-repo.css"}}">{{end}}
+{{if or (StringUtils.HasPrefix ctx.Locale.Lang "ja") (StringUtils.HasPrefix ctx.Locale.Lang "zh") (StringUtils.HasPrefix ctx.Locale.Lang "ko")}}<link rel="stylesheet" href="{{AssetURI "web_src/css/font_i18n.css"}}">{{end}}
+<link rel="stylesheet" href="{{AssetURI "web_src/css/hanzo/utilities.css"}}">
 <link rel="stylesheet" href="{{ctx.CurrentWebTheme.PublicAssetURI}}">

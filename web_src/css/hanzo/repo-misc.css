@@ -171,28 +171,6 @@
 }
 
 /* one column at prose width */
-.page-content.repository .ui.container.medium-width {
-  width: var(--prose-width);
-}
-
-.page-content.repository .ui.container.medium-width > .ui.top.attached.header {
-  min-height: var(--control-height-xl);
-  border-color: var(--border);
-  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
-  background: var(--muted);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-heading);
-}
-
-.page-content.repository .ui.container.medium-width > .ui.attached.segment {
-  border-color: var(--border);
-  background: var(--card);
-}
-
-.page-content.repository .ui.container.medium-width > .ui.attached.segment:last-child {
-  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
-}
 
 .repository.new-repo .ui.form .help,
 .repository.migrate .ui.form .help {
@@ -201,21 +179,6 @@
 }
 
 /* forms are one column: the label sits over its field at every width, not beside it, so the eye runs down one edge to the one primary action */
-.repository .ui.form.left-right-form .inline.field > label {
-  width: 100%;
-  margin: 0 0 var(--space-1);
-  text-align: left;
-}
-
-.repository .ui.form.left-right-form .inline.field > .help {
-  margin: var(--space-1) 0 0;
-}
-
-.repository .ui.form.left-right-form .inline.field input:not([type="checkbox"], [type="radio"]),
-.repository .ui.form.left-right-form .inline.field .ui.dropdown,
-.repository .ui.form.left-right-form .inline.field textarea {
-  width: 100%;
-}
 
 /* the editor: path field, then the commit form on one card */
 .repo-editor-header {
@@ -252,10 +215,6 @@
 @media (max-width: 767.98px) {
   .repository.wiki .wiki-content-main.markup {
     padding: var(--space-4);
-  }
-
-  .page-content.repository .ui.container.medium-width {
-    width: 100%;
   }
 
   /* the editor's header controls wrap instead of widening the page */

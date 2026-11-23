@@ -7,15 +7,6 @@
   margin-top: var(--space-4);
 }
 
-.list-header {
-  gap: var(--space-2);
-}
-
-.list-item-large-title {
-  font-size: var(--font-size-md);
-  letter-spacing: var(--tracking-heading);
-}
-
 .list-item-secondary-bar,
 .list-item-secondary-bar a {
   color: var(--muted-foreground);
@@ -23,19 +14,6 @@
 
 .list-item-secondary-bar {
   font-size: var(--font-size-sm);
-}
-
-#issue-list .item-body,
-#issue-list .item-trailing {
-  font-variant-numeric: tabular-nums;
-}
-
-#issue-list .branches .branch {
-  border-radius: var(--border-radius-small);
-}
-
-#issue-list .branches .truncated-name {
-  max-width: min(200px, 40vw);
 }
 
 /* the thread: a title, its state, then the timeline beside its metadata column */
@@ -167,19 +145,8 @@
   }
 
   /* a row's facts (number, who opened it, milestone, branches) wrap as whole facts, never letter by letter */
-  #issue-list .item-body {
-    flex-wrap: wrap;
-  }
-
-  #issue-list .item-body > * {
-    flex-shrink: 0;
-    max-width: 100%;
-  }
 
   /* "opened 9 minutes ago by …" is one sentence: it wraps as text, not as a row of shrinking flex pieces */
-  #issue-list .item-body > .flex-text-inline:not(.branches) {
-    display: inline-block;
-  }
 
   /* reviewing starts from these tabs, so on a phone all of them show, wrapped, instead of scrolling out of sight */
   .repository .ui.pull.tabular.menu {

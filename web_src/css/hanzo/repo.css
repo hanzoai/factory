@@ -58,9 +58,6 @@
 }
 
 /* the tab bar sits on one hairline: the tabs' own bottom border yields to the divider */
-.secondary-nav .ui.secondary.pointing.menu {
-  border-bottom: 0;
-}
 
 .secondary-nav .ui.tabs.divider {
   margin: 0 0 var(--space-4);
@@ -370,9 +367,6 @@
 }
 
 /* blame: the commit column clears the card's edge */
-.lines-commit .blame-info {
-  padding-left: var(--space-3);
-}
 
 /* a long line never widens the page: code scrolls inside its box */
 .file-view-container,

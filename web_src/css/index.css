@@ -54,24 +54,15 @@
 @import "./markup/codepreview.css";
 @import "./markup/jupyter.css";
 
-@import "./font_i18n.css";
 @import "./base.css";
 @import "./avatar.css";
 @import "./home.css";
 @import "./install.css";
 
-@import "./repo.css";
-@import "./repo/release-tag.css";
 @import "./repo/issue-card.css";
 @import "./repo/issue-label.css";
 @import "./repo/issue-list.css";
 @import "./repo/list-header.css";
-@import "./repo/file-view.css";
-@import "./repo/wiki.css";
-@import "./repo/home.css";
-@import "./repo/home-file-list.css";
-@import "./repo/reactions.css";
-@import "./repo/clone.css";
 @import "./repo/commit-sign.css";
 @import "./repo/packages.css";
 
@@ -82,7 +73,6 @@
 @import "./dashboard.css";
 @import "./admin.css";
 @import "./explore.css";
-@import "./review.css";
 @import "./actions.css";
 
 @import "./helpers.css";
@@ -106,9 +96,7 @@
 @import "./hanzo/hero.css";
 @import "./hanzo/activity.css";
 @import "./hanzo/explore.css";
-@import "./hanzo/repo.css";
+@import "./hanzo/repo-shared.css";
 @import "./hanzo/people.css";
 @import "./hanzo/settings.css";
 @import "./hanzo/status.css";
-
-@tailwind utilities;

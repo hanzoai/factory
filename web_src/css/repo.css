@@ -4,10 +4,6 @@
   user-select: none;
 }
 
-.repository .owner.dropdown {
-  min-width: 40% !important;
-}
-
 .issue-content {
   display: flex;
   align-items: flex-start;
@@ -83,22 +79,8 @@
 }
 
 /* make all issue filter dropdown (user dashboard, repo issue list) menus popup leftward, to avoid go out the viewport (right side) */
-.list-header-filters .ui.dropdown .menu,
-.issue-list-toolbar .ui.dropdown .menu {
-  max-height: 500px;
-  max-width: 300px;
-  overflow-x: hidden;
-  right: 0;
-  left: auto;
-}
 
 /* the label-filter is the first dropdown, it shouldn't be shown leftward, otherwise it may go out the viewport (left side) */
-.list-header-filters .ui.dropdown.label-filter .menu,
-.issue-list-toolbar .ui.dropdown.label-filter .menu {
-  min-width: max-content;
-  right: unset;
-  left: 0;
-}
 
 /* For the secondary pointing menu, respect its own border-bottom */
 /* style reference: https://semantic-ui.com/collections/menu.html#pointing */
@@ -173,10 +155,6 @@ td .commit-summary {
 .non-diff-file-content .csv {
   overflow-x: auto;
   padding: 0 !important;
-}
-
-.non-diff-file-content pre {
-  overflow: auto;
 }
 
 .repo-editor-header {
@@ -270,11 +248,6 @@ td .commit-summary {
 }
 
 /* issue title & meta & edit */
-.issue-title-header {
-  width: 100%;
-  padding-bottom: 4px;
-  margin-bottom: 1rem;
-}
 
 .issue-title-meta {
   display: flex;
@@ -323,10 +296,6 @@ td .commit-summary {
 .repository.view.issue .issue-title .ui.input input {
   font-size: 1.5em;
   padding: 2px .5rem;
-}
-
-.issue-title .index {
-  color: var(--color-text-light-2);
 }
 
 .issue-title .label {
@@ -897,32 +866,7 @@ td .commit-summary {
   padding-bottom: 5px;
 }
 
-.diff-file-box {
-  border: 1px solid transparent;
-  border-radius: var(--border-radius);
-  scroll-margin-top: 47px; /* match .repository .diff-detail-box */
-}
-
-.file.editor .diff-file-box {
-  border: none;
-}
-
-.file.editor .diff-file-box .ui.attached.table {
-  border: none;
-}
-
 /* TODO: this can potentially be made "global" by removing the class prefix */
-.diff-file-box .ui.attached.header,
-.diff-file-box .ui.attached.table {
-  margin: 0; /* remove fomantic negative margins */
-  width: initial; /* remove fomantic over 100% width */
-  max-width: initial; /* remove fomantic over 100% width */
-}
-
-.repository .repo-search-result {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
 
 .repository .repo-search-result .lines-num a {
   color: inherit;
@@ -1076,14 +1020,6 @@ td .commit-summary {
 
 #search-user-box .results .result .content {
   margin: 0; /* remove margin reserved for avatar because we move it to left via `order: 0` */
-}
-
-.ui.menu .item > img:not(.ui) {
-  width: auto;
-}
-
-.page.buttons {
-  padding-top: 15px;
 }
 
 .commit-header-buttons {
@@ -1540,11 +1476,6 @@ tbody.commit-list {
   height: 100%;
 }
 
-.ui.form .right .ui.button {
-  margin-left: 0.25em;
-  margin-right: 0;
-}
-
 .removed-code {
   color: var(--color-text);
   background: var(--color-diff-removed-word-bg);
@@ -1617,32 +1548,6 @@ tbody.commit-list {
   border-left: 1px solid var(--color-secondary);
 }
 
-.migrate-entries {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin: 0 !important;
-}
-
-@media (max-width: 767.98px) {
-  .migrate-entries {
-    grid-template-columns: repeat(1, 1fr);
-  }
-}
-
-.migrate-entry {
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
-  box-shadow: none !important;
-  border: 1px solid var(--color-secondary);
-  color: var(--color-text) !important;
-  width: auto !important;
-  margin: 0 !important;
-}
-
-.migrate-entry:hover {
-  border-color: var(--border-strong); /* a card never lifts or scales on hover */
-}
-
 @media (max-width: 767.98px) {
   .repository.view.issue .comment-list,
   .repository.view.issue .comment-list .timeline-item {
@@ -1692,18 +1597,6 @@ tbody.commit-list {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-}
-
-.username-display {
-  display: inline-flex;
-  gap: var(--gap-inline);
-  align-items: center;
-  max-width: 100%; /* min/max widths are for "gt-ellipsis", see the comment of other "flex-xxx" family classes */
-  min-width: 0;
-}
-
-.username-display > .username-fullname {
-  color: var(--color-text-light-2);
 }
 
 #issue-pins {
