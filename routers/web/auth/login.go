@@ -9,10 +9,12 @@ package auth
 //
 //   GET  /user/login                   straight to IAM; a page with one button only
 //                                      when a sign-in failed or after a sign-out
+//   GET  /user/sign_up                 straight to Hanzo IAM sign-up (https://hanzo.ai/signup)
 //   GET  /user/oauth2/hanzo            the same attempt, as a link
 //   GET  /user/oauth2/hanzo/callback   every attempt ends here
 
 import (
+	stdCtx "context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -64,6 +66,15 @@ func SignIn(ctx *context.Context) {
 	ctx.HTML(http.StatusOK, tplSignIn)
 }
 
+// SignUp sends the browser straight to Hanzo IAM's sign-up page.
+func SignUp(ctx *context.Context) {
+	if setting.IAM.SignUp != "" {
+		http.Redirect(ctx.Resp, ctx.Req, setting.IAM.SignUp, http.StatusSeeOther)
+		return
+	}
+	authorize(ctx, destination(ctx, ctx.FormString("redirect_to"), middleware.GetRedirectToCookie(ctx.Req)))
+}
+
 // Authorize sends the browser to IAM's authorize page with a new attempt.
 func Authorize(ctx *context.Context) {
 	authorize(ctx, destination(ctx, ctx.FormString("redirect_to")))
@@ -113,6 +124,12 @@ func Callback(ctx *context.Context) {
 		return
 	}
 	if u == nil {
+		if u, err = linkByVerifiedEmail(ctx, id); err != nil {
+			ctx.ServerError("link", err)
+			return
+		}
+	}
+	if u == nil {
 		if u, err = register(ctx, id); err != nil {
 			var refused refusal
 			if errors.As(err, &refused) {
@@ -142,12 +159,55 @@ type refusal string
 
 func (r refusal) Error() string { return string(r) }
 
+// linkByVerifiedEmail binds an existing individual account to id.Subject when
+// [oauth2_client] ACCOUNT_LINKING is "auto" and IAM explicitly verified the
+// address. Unverified claims, synthetic noreply addresses, and username-only
+// collisions are never linked.
+func linkByVerifiedEmail(ctx *context.Context, id *auth_service.Identity) (*user_model.User, error) {
+	if setting.OAuth2Client.AccountLinking != setting.OAuth2AccountLinkingAuto {
+		return nil, nil //nolint:nilnil // auto-linking is not enabled
+	}
+	email := strings.TrimSpace(id.Email)
+	if email == "" || !id.EmailVerified {
+		return nil, nil //nolint:nilnil // only IAM-verified emails may auto-link
+	}
+	if setting.Service.NoReplyAddress != "" && strings.HasSuffix(strings.ToLower(email), "@"+strings.ToLower(setting.Service.NoReplyAddress)) {
+		return nil, nil //nolint:nilnil // never link via synthetic noreply address
+	}
+	u, err := user_model.GetUserByEmail(ctx, email)
+	if err != nil {
+		if user_model.IsErrUserNotExist(err) {
+			return nil, nil //nolint:nilnil // no existing account owns this verified email
+		}
+		return nil, err
+	}
+	if u == nil || !u.IsIndividual() {
+		return nil, nil //nolint:nilnil // only individual accounts may sign in
+	}
+	if !u.IsActive || u.ProhibitLogin {
+		return u, nil
+	}
+	if err := db.WithTx(ctx, func(txCtx stdCtx.Context) error {
+		// Drop stale external links for this user so Account(sub) resolves unambiguously.
+		if err := user_model.RemoveAllAccountLinks(txCtx, u); err != nil {
+			return err
+		}
+		u.LoginType = auth_model.OAuth2
+		u.LoginName = id.Subject
+		return user_model.UpdateUserCols(txCtx, u, "login_type", "login_name")
+	}); err != nil {
+		return nil, err
+	}
+	log.Info("IAM sign-in: linked existing account %s (id=%d) to subject %s via verified email", u.Name, u.ID, id.Subject)
+	return u, nil
+}
+
 // register makes the account a new identity signs in to, when this instance makes
 // accounts at sign-in ([oauth2_client] ENABLE_AUTO_REGISTRATION). The account is
 // provisioned for the subject — login_name is the `sub` — which is how every later
 // sign-in and every IAM token finds it (auth_service.Account). A name or address
-// another account holds is refused, never linked: a match on either would land an
-// identity on somebody else's account.
+// another account holds is refused when not linked above: username-only matches
+// or unverified addresses never land on somebody else's account.
 func register(ctx *context.Context, id *auth_service.Identity) (*user_model.User, error) {
 	if setting.Service.AllowOnlyInternalRegistration || !setting.OAuth2Client.EnableAutoRegistration {
 		return nil, refusal("auth.login.error.unknown")

@@ -21,6 +21,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	auth_model "github.com/hanzoai/git/models/auth"
 	"github.com/hanzoai/git/models/unittest"
 	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/session"
@@ -232,9 +233,19 @@ func TestSignInAfterASignOutDrawsOneButton(t *testing.T) {
 	assert.Contains(t, body, "auth.login.submit")
 	assert.Contains(t, body, `href="/user/oauth2/hanzo"`)
 	assert.Empty(t, held(t, store), "no attempt is opened for a page nobody followed")
-	for _, gone := range []string{"<form", "<input", `type="password"`, "<script", "signup", "provider"} {
-		assert.NotContains(t, body, gone, "no form, credential field or second way in")
+	for _, gone := range []string{"<form", "<input", `type="password"`, "<script", "signup", "provider", "login-bar", "login-mark"} {
+		assert.NotContains(t, body, gone, "no form, credential field, top-left wordmark, or second way in")
 	}
+}
+
+func TestSignInSignUpGoesStraightToHanzoAI(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	t.Cleanup(test.MockVariableValue(&setting.IAM.SignUp, "https://hanzo.ai/signup"))
+
+	ctx, resp := page(t, "/user/sign_up", session.NewMockMemStore("sid"))
+	SignUp(ctx)
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "https://hanzo.ai/signup", resp.Header().Get("Location"))
 }
 
 func TestSignInWithoutAClientSaysSo(t *testing.T) {
@@ -372,6 +383,202 @@ func TestCallbackNeverLinksByNameOrAddress(t *testing.T) {
 	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
 	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
 	assert.Nil(t, store.Get(session.KeyUID))
+}
+
+func TestCallbackAutoLinksExistingAccountByVerifiedEmail(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, setting.OAuth2AccountLinkingAuto))
+
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	require.NoError(t, user_model.LinkExternalToUser(t.Context(), u, &user_model.ExternalLoginUser{
+		ExternalID:    "stale-iam-sub",
+		UserID:        u.ID,
+		LoginSourceID: 1,
+		Provider:      "hanzo",
+	}))
+
+	store, a := sessionOf(t, "/user2/repo1")
+	code := s.mint(a, map[string]any{
+		"sub":            "iam-sub-user2",
+		"email":          "user2@example.com",
+		"email_verified": true,
+	})
+	resp := callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "/user2/repo1", resp.Header().Get("Location"))
+	assert.Equal(t, u.ID, store.Get(session.KeyUID))
+	assert.Equal(t, u.Name, store.Get(session.KeyUname))
+
+	reloaded := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	assert.Equal(t, auth_model.OAuth2, reloaded.LoginType)
+	assert.Equal(t, "iam-sub-user2", reloaded.LoginName)
+
+	// Stale external links are removed so Account(sub) resolves unambiguously for web and API/git auth.
+	stale, err := auth_service.Account(t.Context(), "stale-iam-sub")
+	require.NoError(t, err)
+	assert.Nil(t, stale)
+
+	linked, err := auth_service.Account(t.Context(), "iam-sub-user2")
+	require.NoError(t, err)
+	require.NotNil(t, linked)
+	assert.Equal(t, u.ID, linked.ID)
+
+	// Subsequent sign-in resolves directly by subject without needing email claims.
+	store, a = sessionOf(t, "/explore")
+	code = s.mint(a, map[string]any{"sub": "iam-sub-user2"})
+	resp = callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "/explore", resp.Header().Get("Location"))
+	assert.Equal(t, u.ID, store.Get(session.KeyUID))
+
+	// Secondary verified email also matches and links the owning individual account.
+	store, a = sessionOf(t, "/")
+	code = s.mint(a, map[string]any{
+		"sub":            "iam-sub-user10",
+		"email":          "user101@example.com",
+		"email_verified": true,
+	})
+	resp = callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, int64(10), store.Get(session.KeyUID))
+	u10 := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 10})
+	assert.Equal(t, auth_model.OAuth2, u10.LoginType)
+	assert.Equal(t, "iam-sub-user10", u10.LoginName)
+}
+
+func TestCallbackRefusesAutoLinkWhenEmailUnverified(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		claims map[string]any
+	}{
+		{
+			name:   "email_verified false",
+			claims: map[string]any{"sub": "iam-unverified-false", "email": "user2@example.com", "email_verified": false},
+		},
+		{
+			name:   "email_verified omitted",
+			claims: map[string]any{"sub": "iam-unverified-omitted", "email": "user2@example.com"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			require.NoError(t, unittest.PrepareTestDatabase())
+			s := newIAM(t)
+			signInAt(t, s)
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, setting.OAuth2AccountLinkingAuto))
+
+			store, a := sessionOf(t, "/")
+			code := s.mint(a, tc.claims)
+			ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+			Callback(ctx)
+			assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
+			assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
+			assert.Nil(t, store.Get(session.KeyUID))
+
+			u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+			assert.Equal(t, "user2", u.LoginName, "unverified email must never relink an account")
+		})
+	}
+}
+
+func TestCallbackRefusesAutoLinkOnUsernameCollisionWithDifferentEmail(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, setting.OAuth2AccountLinkingAuto))
+
+	store, a := sessionOf(t, "/")
+	code := s.mint(a, map[string]any{
+		"sub":            "iam-impostor",
+		"email":          "user2@somewhere.else",
+		"email_verified": true,
+	})
+	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+	Callback(ctx)
+	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
+	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
+	assert.Nil(t, store.Get(session.KeyUID))
+
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	assert.Equal(t, "user2", u.LoginName, "different email with colliding username must never link")
+}
+
+func TestCallbackRefusesAutoLinkWhenDisabledOrLogin(t *testing.T) {
+	for _, mode := range []setting.OAuth2AccountLinkingType{
+		setting.OAuth2AccountLinkingLogin,
+		setting.OAuth2AccountLinkingDisabled,
+	} {
+		t.Run(string(mode), func(t *testing.T) {
+			require.NoError(t, unittest.PrepareTestDatabase())
+			s := newIAM(t)
+			signInAt(t, s)
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+			t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, mode))
+
+			store, a := sessionOf(t, "/")
+			code := s.mint(a, map[string]any{
+				"sub":            "iam-sub-user2",
+				"email":          "user2@example.com",
+				"email_verified": true,
+			})
+			ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+			Callback(ctx)
+			assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
+			assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
+			assert.Nil(t, store.Get(session.KeyUID))
+
+			u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+			assert.Equal(t, "user2", u.LoginName)
+		})
+	}
+}
+
+func TestCallbackRefusesAutoLinkForProhibitedAccountAndNoReplyEmail(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, setting.OAuth2AccountLinkingAuto))
+	t.Cleanup(test.MockVariableValue(&setting.Service.NoReplyAddress, "noreply.example.org"))
+
+	// Synthetic noreply email must never match or link an existing account.
+	store, a := sessionOf(t, "/")
+	code := s.mint(a, map[string]any{
+		"sub":            "iam-noreply",
+		"email":          "user2@noreply.example.org",
+		"email_verified": true,
+	})
+	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+	Callback(ctx)
+	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
+	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
+	assert.Nil(t, store.Get(session.KeyUID))
+	assert.Equal(t, "user2", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}).LoginName)
+
+	// A prohibited account is refused without mutating its login_name.
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	u.ProhibitLogin = true
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), u, "prohibit_login"))
+
+	store, a = sessionOf(t, "/")
+	code = s.mint(a, map[string]any{
+		"sub":            "iam-sub-prohibited",
+		"email":          "user2@example.com",
+		"email_verified": true,
+	})
+	resp = callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	assert.Equal(t, http.StatusOK, resp.Code)
+	assert.Nil(t, store.Get(session.KeyUID))
+	assert.Equal(t, "user2", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}).LoginName)
 }
 
 func TestCallbackWithoutRegistrationNamesNobody(t *testing.T) {

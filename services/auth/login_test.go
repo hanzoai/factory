@@ -4,9 +4,11 @@
 package auth
 
 import (
+	"encoding/base64"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // RFC 7636 Appendix B: the verifier and the S256 challenge it must produce.
@@ -24,4 +26,24 @@ func TestAttemptChallengeIsS256(t *testing.T) {
 	// session held from before attempts carried one is redeemed with that too.
 	assert.Equal(t, "https://try.example.com/user/oauth2/hanzo/callback", b.RedirectURI)
 	assert.Equal(t, b.RedirectURI, Attempt{}.callback())
+}
+
+func TestIAMIdentityPayloadEmailVerified(t *testing.T) {
+	makeToken := func(claims string) string {
+		return "hdr." + base64.RawURLEncoding.EncodeToString([]byte(claims)) + ".sig"
+	}
+
+	id, err := payload(makeToken(`{"sub":"s1","email":"a@hanzo.ai","email_verified":true}`))
+	require.NoError(t, err)
+	assert.Equal(t, "s1", id.Subject)
+	assert.Equal(t, "a@hanzo.ai", id.Email)
+	assert.True(t, id.EmailVerified)
+
+	id, err = payload(makeToken(`{"sub":"s2","email":"a@hanzo.ai","email_verified":false}`))
+	require.NoError(t, err)
+	assert.False(t, id.EmailVerified)
+
+	id, err = payload(makeToken(`{"sub":"s3","email":"a@hanzo.ai"}`))
+	require.NoError(t, err)
+	assert.False(t, id.EmailVerified)
 }

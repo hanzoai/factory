@@ -189,6 +189,7 @@ func AuthorizeURL(ctx context.Context, a Attempt, extra url.Values) (string, err
 type Identity struct {
 	Subject           string `json:"sub"`
 	Email             string `json:"email"`
+	EmailVerified     bool   `json:"email_verified"`
 	Name              string `json:"name"`
 	PreferredUsername string `json:"preferred_username"`
 	Nickname          string `json:"nickname"`
