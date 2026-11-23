@@ -187,7 +187,6 @@
   display: inline-block;
   vertical-align: middle;
   margin: -0.3em 0;
-  width: 2.5em;
 }
 .ui.vertical.menu .item > img:not(.ui):only-child {
   display: block;
