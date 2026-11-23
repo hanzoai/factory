@@ -3,10 +3,10 @@
 
 	{{template "admin/trace_tabs" .}}
 
-	<h4 class="ui top attached header">
+	<h2 class="ui top attached header">
 		{{printf "%d Goroutines" .GoroutineCount}}{{/* Goroutine is non-translatable*/}}
 		{{- if .ProcessCount -}}, {{ctx.Locale.Tr "admin.monitor.processes_count" .ProcessCount}}{{- end -}}
-	</h4>
+	</h2>
 
 	{{if .ProcessStacks}}
 	<div class="ui attached segment">

@@ -28,6 +28,16 @@ export default {
       files: ['**/*.vue'],
       customSyntax: 'postcss-html',
     },
+    {
+      // the fork's component layer reads tokens only: a colour, size, radius or duration typed here is a second source of truth
+      files: ['web_src/css/hanzo/**/*.css'],
+      rules: {
+        'scale-unlimited/declaration-strict-value': [
+          ['/color$/', 'fill', 'stroke', 'font-weight', 'font-size', '/radius$/', '/^transition(-duration)?$/', '/^animation(-duration)?$/'],
+          {ignoreValues: '/^(inherit|transparent|unset|initial|currentcolor|none|0)$/', ignoreFunctions: true, disableFix: true, expandShorthand: true},
+        ],
+      },
+    },
   ],
   rules: {
     '@stylistic/at-rule-name-case': null,
@@ -107,7 +117,7 @@ export default {
     '@stylistic/value-list-comma-space-after': null,
     '@stylistic/value-list-comma-space-before': null,
     '@stylistic/value-list-max-empty-lines': 0,
-    'at-rule-no-unknown': [true, {ignoreAtRules: ['tailwind']}],
+    'at-rule-no-unknown': [true, {ignoreAtRules: ['tailwind', 'view-transition']}],
     'at-rule-no-vendor-prefix': true,
     'csstools/value-no-unknown-custom-properties': [true, {importFrom: cssVarFiles}],
     'declaration-block-no-duplicate-properties': [true, {ignore: ['consecutive-duplicates-with-different-values']}],

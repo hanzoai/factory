@@ -1,8 +1,8 @@
 {{if eq .PackageDescriptor.Package.Type "pypi"}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
-			<div class="field">
+			<div class="field hanzo-install">
 				<label>{{svg "octicon-terminal"}} {{ctx.Locale.Tr "packages.pypi.install"}}</label>
 				<div class="markup"><pre class="code-block"><code>pip install --index-url {{ctx.AppFullLink}}/v1/packages/{{.PackageDescriptor.Owner.Name}}/pypi/simple/ --extra-index-url https://pypi.org/simple {{.PackageDescriptor.Package.Name}}</code></pre></div>
 			</div>
@@ -12,7 +12,7 @@
 		</div>
 	</div>
 	{{if or .PackageDescriptor.Metadata.Description .PackageDescriptor.Metadata.LongDescription .PackageDescriptor.Metadata.Summary}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h3>
 		<div class="ui attached segment">
 			<p>{{if .PackageDescriptor.Metadata.Summary}}{{.PackageDescriptor.Metadata.Summary}}{{end}}</p>
 			{{if .PackageDescriptor.Metadata.LongDescription}}
@@ -23,7 +23,7 @@
 		</div>
 	{{end}}
 	{{if .PackageDescriptor.Metadata.RequiresPython}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.requirements"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.requirements"}}</h3>
 		<div class="ui attached segment">
 			{{ctx.Locale.Tr "packages.pypi.requires"}}: {{.PackageDescriptor.Metadata.RequiresPython}}
 		</div>

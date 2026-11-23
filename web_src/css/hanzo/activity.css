@@ -1,0 +1,53 @@
+/* Live activity and card facts: layout only. Rows, stats and links are the shared components. */
+.hanzo-live-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.hanzo-live-stats .hanzo-stat {
+  gap: var(--space-2);
+  color: var(--muted-foreground);
+}
+
+.hanzo-live-stats .hanzo-stat-number {
+  color: var(--foreground);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hanzo-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The live section: the three totals in one row, then the latest repositories in two columns. */
+.hanzo-live > .hanzo-live-stats {
+  gap: var(--space-8);
+  margin-block-end: var(--space-6);
+}
+
+.hanzo-live > .hanzo-live-stats .hanzo-stat-number {
+  font-size: var(--font-size-3xl);
+}
+
+@media (min-width: 1024px) {
+  .hanzo-live > .hanzo-live-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}
+
+/* Each fact is a link: at least 24px tall, like every other target. */
+.hanzo-facts a {
+  min-height: var(--space-6);
+}

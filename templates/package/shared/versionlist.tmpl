@@ -25,8 +25,9 @@
 	</div>
 </form>
 <div>
-	{{range .PackageDescriptors}}
+	{{if .PackageDescriptors}}
 	<div class="flex-divided-list items-with-main">
+		{{range .PackageDescriptors}}
 		<div class="item">
 			<div class="item-main">
 				<a class="item-title" href="{{.VersionWebLink}}">{{.Version.LowerVersion}}</a>
@@ -35,6 +36,7 @@
 				</div>
 			</div>
 		</div>
+		{{end}}
 	</div>
 	{{else}}
 		<p class="tw-py-4">{{ctx.Locale.Tr "packages.filter.no_result"}}</p>

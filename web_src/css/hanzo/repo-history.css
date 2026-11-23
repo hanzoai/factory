@@ -1,0 +1,342 @@
+/* R3: history lists (commits, branches, tags, releases). One row type per list: names on one left edge,
+   hashes and dates in their own aligned columns, long names truncate. */
+
+/* the list header: count at the left, its filters at the right, on one surface */
+.repository .ui.top.attached.header.flex-left-right {
+  min-height: var(--control-height-xl);
+  border-color: var(--border);
+  background: var(--muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* the two refs of a comparison are static: they are neutral, not green */
+.repository .ui.attached.header .ui.green.sha.label {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--fonts-monospace);
+}
+
+.repository .ui.attached.segment > form.ignore-dirty {
+  margin: 0;
+}
+
+/* tables: one hairline, a quiet head, rows that answer the pointer */
+.repository .ui.attached.table.segment {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.repository .ui.attached.table.segment .ui.table thead th {
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.repository .ui.attached.table.segment .ui.table td {
+  padding: var(--space-3) var(--space-4);
+  border-top-color: var(--border);
+}
+
+.repository .ui.attached.table.segment .ui.table tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.repository .ui.attached.table.segment .ui.table tbody tr:hover {
+  background: var(--color-hover);
+}
+
+/* commits: the hash is code, the date is a number column */
+#commits-table .sha .ui.label,
+#commits-table .sha a {
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+#commits-table td.tw-text-right,
+#commits-table th.tw-text-right {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* finding a change means scanning messages: the message carries the ink, the author steps back */
+#commits-table td.author {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+#commits-table td.message .commit-summary:not(.grey) {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+}
+
+/* break-word, not anywhere: "anywhere" lets the column shrink to one letter on a phone */
+#commits-table .message {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* the row actions are icon buttons: one size, a 44px target on coarse pointers */
+#commits-table .btn.interact-bg,
+.repository.branches .btn.interact-bg {
+  border-radius: var(--border-radius-full);
+  color: var(--muted-foreground);
+}
+
+#commits-table .btn.interact-bg:hover,
+.repository.branches .btn.interact-bg:hover {
+  color: var(--foreground);
+}
+
+/* branches: the name is the row's title, what follows is meta */
+.repository.branches .branch-name {
+  max-width: 100%;
+  font-weight: var(--font-weight-semibold);
+}
+
+.repository.branches td .info {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.repository.branches .commit-divergence {
+  font-variant-numeric: tabular-nums;
+}
+
+/* tags: a name, then one meta line */
+#tags-table .tag-list-row-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+#tags-table .tag-list-row .flex-text-block {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+#tags-table .tag-list-row .tw-font-mono {
+  font-size: var(--font-size-sm);
+}
+
+/* releases: tag and hash at the left, the notes in a card at prose width */
+#release-list {
+  gap: var(--space-6);
+}
+
+#release-list .release-list-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+#release-list .release-entry {
+  gap: var(--space-6);
+}
+
+#release-list .release-entry .meta {
+  flex-basis: 160px;
+  gap: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+#release-list .release-entry .meta .tw-font-mono {
+  font-size: var(--font-size-xs);
+}
+
+#release-list .release-entry .detail {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+#release-list .release-entry .attachment-list {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+}
+
+#release-list .release-entry .attachment-list > .item {
+  padding: var(--space-2) var(--space-3);
+}
+
+#release-list .release-entry .attachment-list > .item a,
+#release-list .release-entry .attachment-list .attachment-right-info {
+  min-width: min(300px, 100%);
+}
+
+@media (max-width: 767.98px) {
+  /* the table tightens to the 8-point step and the date wraps; what still does not fit scrolls inside its card */
+  .repository .ui.attached.table.segment .ui.table td,
+  .repository .ui.attached.table.segment .ui.table thead th {
+    padding: var(--space-2);
+  }
+
+  #commits-table td.tw-text-right,
+  #commits-table th.tw-text-right {
+    white-space: normal;
+  }
+
+  /* releases and tags: the count tabs take their own line, RSS and New Release share the next */
+  .release-tag-header {
+    flex-wrap: wrap;
+  }
+
+  .release-tag-header > .tw-flex-1 {
+    flex-basis: 100%;
+  }
+
+  .repository .ui.attached.table.segment.commit-table {
+    overflow-x: auto;
+  }
+
+  /* compare: the base and head pickers wrap onto their own lines instead of widening the page */
+  .repository.compare .choose.branch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .repository.compare .choose.branch .ui.dropdown,
+  .repository.compare .choose.branch .ui.dropdown > .button {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* a long "owner:branch" truncates inside its button; the menu still names it in full */
+  .repository.compare .choose.branch .ui.dropdown > .button > .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* the "commits from … into …" line under the pickers wraps; a long branch name breaks rather than widening the page */
+  .repository.compare .ui.top.attached.header .flex-text-inline {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .repository.compare .ui.top.attached.header strong,
+  .repository.compare .ui.top.attached.header .ui.label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .repository.compare .choose.branch .ui.dropdown > .button > .dropdown.icon {
+    flex-shrink: 0;
+  }
+
+  #release-list .release-entry {
+    gap: var(--space-3);
+  }
+
+  #release-list .release-entry .meta {
+    flex-basis: auto;
+    margin-left: 0;
+  }
+
+  /* the title wraps before its Pre-Release or Stable label is cut */
+  #release-list .release-list-title {
+    flex-wrap: wrap;
+    font-size: var(--font-size-xl);
+  }
+
+  #release-list .release-list-title .ui.label {
+    flex: none;
+  }
+
+  /* commits: the message is the row, across the full width; author, age and actions share one line under it */
+  #commits-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #commits-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "message message message" "author date actions";
+    align-items: center;
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-1);
+  }
+
+  #commits-table tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .repository .ui.attached.table.segment #commits-table tbody td {
+    padding: var(--space-1) var(--space-2);
+    border-top: 0;
+  }
+
+  #commits-table tbody td.author {
+    grid-area: author;
+  }
+
+  #commits-table tbody td.message {
+    grid-area: message;
+  }
+
+  #commits-table tbody td:nth-child(4) {
+    grid-area: date;
+    color: var(--muted-foreground);
+    font-size: var(--font-size-sm);
+    text-align: start;
+  }
+
+  #commits-table tbody td:nth-child(5) {
+    grid-area: actions;
+  }
+
+  /* branches: the name is the row; ahead/behind, the pull request and the actions share one line under it */
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td {
+    width: auto;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td:first-child {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable td:last-child {
+    margin-inline-start: auto;
+  }
+
+  .repository.branches .ui.attached.table.segment .ui.table.unstackable .commit-divergence {
+    width: var(--space-20);
+  }
+}
+
+@media (pointer: coarse) {
+  #commits-table .btn.interact-bg,
+  .repository.branches .btn.interact-bg {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+}

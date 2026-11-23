@@ -2,7 +2,7 @@
   color: var(--color-white);
   position: fixed;
   opacity: 0;
-  transition: all .2s ease;
+  transition: opacity var(--duration-fast) var(--ease-out), top var(--duration-fast) var(--ease-out), bottom var(--duration-fast) var(--ease-out);
   z-index: var(--z-index-toast);
   border-radius: var(--border-radius);
   box-shadow: 0 8px 24px var(--color-shadow);

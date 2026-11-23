@@ -72,8 +72,9 @@
 			</div>
 		</div>
 	{{else}}
-	<div>
-		{{ctx.Locale.Tr "search.no_results"}}
+	<div class="empty-placeholder">
+		{{svg "octicon-search" 48}}
+		<p>{{ctx.Locale.Tr "search.no_results"}}</p>
 	</div>
 	{{end}}
 </div>

@@ -1,22 +1,39 @@
-<overflow-menu class="ui secondary pointing tabular top attached borderless menu secondary-nav">
-	<div class="overflow-menu-items tw-justify-center">
-		<a class="{{if .PageIsExploreRepositories}}active {{end}}item" href="{{AppSubUrl}}/explore/repos">
+{{/* The explore tabs, on the landing and on every /explore page. The active tab comes from the page's own data and the address,
+so what is highlighted is what the address shows. Order: Recommended, Repositories, Organizations, Users, Trending, Topics, Code. */}}
+{{$onRepos := .PageIsExploreRepositories}}
+{{$topics := and $onRepos .TopicOnly}}
+{{$recommended := and $onRepos .OnlyShowRelevant (not .TopicOnly)}}
+{{$plain := and $onRepos (not .TopicOnly) (not .OnlyShowRelevant)}}
+{{$trending := and $plain (StringUtils.Contains .CurrentURL "sort=recentupdate")}}
+{{$repos := and $plain (not $trending)}}
+<overflow-menu class="ui secondary pointing menu hanzo-tabs">
+	<div class="overflow-menu-items">
+		<a class="{{if $recommended}}active {{end}}item" {{if $recommended}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/repos?only_show_relevant=true">
+			{{svg "octicon-star"}} Recommended
+		</a>
+		<a class="{{if $repos}}active {{end}}item" {{if $repos}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/repos">
 			{{svg "octicon-repo"}} {{ctx.Locale.Tr "explore.repos"}}
 		</a>
+		{{if not .OrganizationsPageIsDisabled}}
+			<a class="{{if .PageIsExploreOrganizations}}active {{end}}item" {{if .PageIsExploreOrganizations}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/organizations">
+				{{svg "octicon-organization"}} {{ctx.Locale.Tr "explore.organizations"}}
+			</a>
+		{{end}}
 		{{if not .UsersPageIsDisabled}}
-			<a class="{{if .PageIsExploreUsers}}active {{end}}item" href="{{AppSubUrl}}/explore/users">
+			<a class="{{if .PageIsExploreUsers}}active {{end}}item" {{if .PageIsExploreUsers}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/users">
 				{{svg "octicon-person"}} {{ctx.Locale.Tr "explore.users"}}
 			</a>
 		{{end}}
-		{{if not .OrganizationsPageIsDisabled}}
-		<a class="{{if .PageIsExploreOrganizations}}active {{end}}item" href="{{AppSubUrl}}/explore/organizations">
-			{{svg "octicon-organization"}} {{ctx.Locale.Tr "explore.organizations"}}
+		<a class="{{if $trending}}active {{end}}item" {{if $trending}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/repos?sort=recentupdate">
+			{{svg "octicon-graph"}} Trending
 		</a>
-		{{end}}
+		<a class="{{if $topics}}active {{end}}item" {{if $topics}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/repos?topic=1">
+			{{svg "octicon-tag"}} Topics
+		</a>
 		{{if and (not ctx.Consts.RepoUnitTypeCode.UnitGlobalDisabled) .IsRepoIndexerEnabled (not .CodePageIsDisabled)}}
-		<a class="{{if .PageIsExploreCode}}active {{end}}item" href="{{AppSubUrl}}/explore/code">
-			{{svg "octicon-code"}} {{ctx.Locale.Tr "explore.code"}}
-		</a>
+			<a class="{{if .PageIsExploreCode}}active {{end}}item" {{if .PageIsExploreCode}}aria-current="page" {{end}}href="{{AppSubUrl}}/explore/code">
+				{{svg "octicon-code"}} {{ctx.Locale.Tr "explore.code"}}
+			</a>
 		{{end}}
 	</div>
 </overflow-menu>

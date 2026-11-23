@@ -1,0 +1,117 @@
+/* R4: diff (commit, compare, pull request files). The diff, added, removed and word colours are semantic and stay as
+   the theme states them; this file only sets the chrome around them: header, totals, file boxes and the file tree.
+   The sticky offsets (44px) match .diff-detail-box in repo.css: change them together. */
+
+/* commit page header: title, then author and hash on one meta line */
+.commit-header.ui.top.attached.header {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+  background: var(--muted);
+}
+
+.commit-header h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: break-word;
+}
+
+/* the title takes the line and the buttons drop under it when there is no room beside it */
+.commit-header > .tw-flex {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.commit-header .commit-summary {
+  white-space: normal;
+}
+
+.commit-header .commit-header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.commit-header .sha.label,
+.commit-header .commit-id-short {
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+/* parent and commit hashes sit on one line when they fit and wrap together when they do not */
+.commit-header-refs {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* change totals: files, additions and deletions as one tabular line */
+.repository .diff-detail-box {
+  background: var(--background);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.repository .diff-detail-box .ui.button {
+  height: var(--control-height-sm);
+}
+
+.repository .diff-detail-box span.status {
+  border-radius: var(--border-radius-small);
+}
+
+/* file boxes: a header that names the path, a body that scrolls inside itself */
+.repository .diff-file-box .header {
+  background-color: var(--muted);
+}
+
+.repository .diff-file-box .file-body.file-code {
+  background: var(--card);
+}
+
+.diff-file-header {
+  border-color: var(--border);
+}
+
+.diff-file-header .file-link {
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.diff-file-header .button {
+  height: var(--control-height-sm);
+}
+
+.diff-file-name {
+  min-width: 0;
+}
+
+.diff-file-body {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.diff-file-body .lines-num {
+  color: var(--color-text-light-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the file tree at the side is a list of paths, quiet until hovered */
+#diff-file-tree {
+  padding-right: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+/* the stats bar: added and removed share one bar, a shape as well as a colour */
+.diff-stats-bar {
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+}
+
+@media (pointer: coarse) {
+  .repository .diff-detail-box .ui.button,
+  .diff-file-header .button {
+    height: var(--tap-target);
+  }
+}

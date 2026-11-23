@@ -273,6 +273,9 @@ export default defineConfig(commonViteOpts({
         'external-render-frontend': join(import.meta.dirname, 'web_src/js/external-render-frontend.ts'),
         'eventsource.sharedworker': join(import.meta.dirname, 'web_src/js/eventsource.sharedworker.ts'),
         devtest: join(import.meta.dirname, 'web_src/css/devtest.css'),
+        'family-repo': join(import.meta.dirname, 'web_src/css/hanzo/family-repo.css'),
+        'font-cjk': join(import.meta.dirname, 'web_src/css/font_i18n.css'),
+        utilities: join(import.meta.dirname, 'web_src/css/hanzo/utilities.css'),
         ...themes,
       },
       output: {

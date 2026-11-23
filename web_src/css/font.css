@@ -2,16 +2,33 @@
    (design/assets/fonts). Variable weight axis; served from custom/public at the
    runtime /assets path so no Google Fonts request leaves the login page. */
 @font-face {
-  font-family: "Zen";
+  font-family: Zen;
   src: url("/assets/fonts/Zen-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 100 900; /* stylelint-disable-line scale-unlimited/declaration-strict-value */ /* a descriptor: var() is not allowed here */
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Zen Mono";
   src: url("/assets/fonts/ZenMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 100 900; /* stylelint-disable-line scale-unlimited/declaration-strict-value */ /* a descriptor: var() is not allowed here */
   font-style: normal;
   font-display: swap;
+}
+/* Metric-matched stand-ins, so the swap to Zen moves nothing (values from hanzoai/site app/system.css). */
+@font-face {
+  font-family: "Zen Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 104.51%;
+  ascent-override: 96.64%;
+  descent-override: 28.71%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Zen Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  size-adjust: 99.98%;
+  ascent-override: 101.02%;
+  descent-override: 30.01%;
+  line-gap-override: 0%;
 }

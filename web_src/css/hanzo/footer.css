@@ -1,0 +1,162 @@
+/* Footer: the Hanzo footer, on tokens. Columns never exceed eight links; below 768px they become one list. */
+.site-footer {
+  margin-top: var(--space-16);
+  padding: var(--space-16) var(--page-margin-x) var(--space-8);
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+.site-footer-container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: var(--space-10);
+  margin-bottom: var(--space-12);
+}
+
+.site-footer-logo {
+  display: inline-block;
+  min-height: var(--space-6);
+  margin-bottom: var(--space-4);
+  color: var(--foreground);
+}
+
+.site-footer-logo .wordmark {
+  display: block;
+  height: var(--space-5);
+  width: auto;
+}
+
+.site-footer-tagline {
+  max-width: 320px;
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-6);
+}
+
+.site-footer-social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-full);
+  color: var(--muted-foreground);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer-social a:hover {
+  border-color: var(--border-strong);
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.site-footer-col h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.site-footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-col li {
+  margin-bottom: var(--space-1);
+}
+
+.site-footer-col a,
+.site-footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer-col a:hover,
+.site-footer-bottom a:hover {
+  color: var(--foreground);
+}
+
+.site-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+  font-size: var(--font-size-xs);
+}
+
+.site-footer-copy,
+.site-footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (max-width: 899.98px) {
+  .site-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A phone: each link group is one wrapping line under its heading, so the footer is never longer than a short page. */
+@media (max-width: 599.98px) {
+  .site-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .site-footer-col ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+
+  .site-footer-col li {
+    margin-bottom: 0;
+  }
+
+  .site-footer {
+    margin-top: var(--space-12);
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .site-footer-bottom {
+    gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-4);
+  }
+}
+
+@media (pointer: coarse) {
+  .site-footer-col a,
+  .site-footer-bottom a {
+    min-height: var(--tap-target);
+  }
+}

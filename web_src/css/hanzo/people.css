@@ -1,0 +1,407 @@
+/* People: organization, user profile, dashboard, notifications and packages.
+   Organization and user share the tab and the list row; they differ in the header: an organization's identity runs across
+   the page, a person's is a card at the side. */
+
+/* ---- Identity ---- */
+.hanzo-identity {
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+/* An organization's identity is a band across the page: what it is first, then its tabs and its repositories. */
+.page-content.organization .hanzo-identity {
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.hanzo-identity .avatar {
+  border-radius: var(--border-radius-full);
+}
+
+h1.hanzo-identity-name {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.hanzo-identity .render-content {
+  max-width: var(--prose-width);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+}
+
+.hanzo-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* The person's identity is a card; its name is the page's heading, the username is the quieter second line. */
+.user.profile #profile-avatar-card {
+  width: 100%;
+}
+
+.user.profile #profile-avatar-card h1.hanzo-identity-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: normal;
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .header {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .username {
+  display: block;
+  color: var(--muted-foreground);
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .username:only-child {
+  color: var(--foreground);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+
+.user.profile .ui.card .extra.content > ul > li {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.user.profile .ui.card .extra.content > ul > li:not(:last-child) {
+  border-bottom-color: var(--border);
+}
+
+.user.profile .ui.card .extra.content > ul > li > .svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.user.profile .ui.card #profile-avatar .avatar {
+  width: 160px;
+  max-width: 100%;
+  height: 160px;
+  border-radius: var(--border-radius-full);
+}
+
+/* The person stays in view while their repositories or activity scroll. */
+@media (min-width: 768px) {
+  .user.profile #profile-avatar-card {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+/* The tab row sits on the content, with room before what it opens. */
+.page-content.user.profile overflow-menu.ui.secondary.pointing.menu {
+  margin-bottom: var(--space-4);
+}
+
+/* The profile README is a card at reading width, whatever column it sits in. */
+#readme_profile {
+  min-width: 0;
+  padding: var(--space-6) var(--space-8);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+.page-content.organization #readme_profile {
+  margin-bottom: var(--space-6);
+}
+
+/* ---- Dashboard ---- */
+/* The context switcher sits on the same left edge as the page below it. */
+.dashboard .secondary-nav {
+  width: var(--page-width);
+  max-width: calc(100% - 2 * var(--page-margin-x));
+  margin-inline: auto;
+  padding-top: var(--space-4);
+}
+
+.dashboard .secondary-nav > .ui.menu > .item:first-child {
+  padding-left: 0;
+}
+
+.dashboard .secondary-nav .ui.menu {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.dashboard .secondary-nav .ui.menu .right.menu {
+  align-items: center;
+}
+
+/* A tab inside a segment (the repository filter) is the same pill; Fomantic's segment rule would paint its active item as the box. */
+.dashboard .ui.segment .ui.tabular.menu .active.item,
+.dashboard .ui.segment .ui.tabular.menu .active.item:hover {
+  background: var(--primary);
+}
+
+/* The heatmap closes the feed instead of opening the page: what happened comes first. */
+.dashboard .activity-heatmap-container {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.dashboard .activity-heatmap-container + .divider {
+  display: none;
+}
+
+#notification_table {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.notifications-item {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.notifications-item + .notifications-item {
+  border-top: 1px solid var(--border);
+}
+
+/* An unread row is set in ink and a heavier weight; a read one steps back. Weight carries it, so it needs no colour. */
+.notifications-item[data-status="1"] .notifications-link,
+.notifications-item[data-status="3"] .notifications-link {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.notifications-item[data-status="2"] .notifications-link {
+  color: var(--muted-foreground);
+}
+
+.notifications-updated {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* An unread row also carries a mark at its start edge, so it is told by shape and weight, never by colour alone. */
+.notifications-item[data-status="1"],
+.notifications-item[data-status="3"] {
+  box-shadow: inset var(--space-1) 0 0 var(--foreground);
+}
+
+/* A row's actions show on hover; they also show when a key reaches them, and always where there is no hover. */
+.notifications-item:focus-within .notifications-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--space-1);
+}
+
+.notifications-item:focus-within .notifications-updated {
+  display: none;
+}
+
+@media (hover: none) {
+  .notifications-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--space-1);
+  }
+}
+
+@media (pointer: coarse) {
+  .notifications-item {
+    min-height: var(--tap-target);
+  }
+
+  .notifications-buttons .btn {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+}
+
+/* ---- Packages: the name and version first, the install command under it, the details at the side ---- */
+.packages .issue-title-header {
+  margin-bottom: var(--space-6);
+}
+
+h2.hanzo-package-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.packages-content {
+  gap: var(--space-6);
+}
+
+.packages-content-left {
+  min-width: 0;
+}
+
+.packages-content-right.ui.segment {
+  min-width: 0;
+  padding: var(--space-4);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* The install command is the point of the page: a terminal block with the copy button Forge puts on every code block. */
+.packages-content-left .ui.attached.segment .markup pre.code-block {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  background: var(--background);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+  overflow-x: auto;
+}
+
+/* The install command comes first and reads as the one thing to do: a stronger edge, a larger mono line, and its copy
+   button always shown (elsewhere it waits for hover), because copying it is the task. */
+.packages-content-left .hanzo-install > label {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.packages-content-left .ui.form .field.hanzo-install pre.code-block {
+  padding-inline-end: var(--space-12);
+  border-color: var(--ring);
+  font-size: var(--font-size-lg);
+}
+
+.packages-content-left .field.hanzo-install .markup .auto-hide-control {
+  visibility: visible;
+  opacity: 1;
+}
+
+.packages-content-left .ui.form .field:not(.hanzo-install) pre.code-block {
+  font-size: var(--font-size-sm);
+}
+
+/* A command is copied whole, so it never breaks inside a word: a long one scrolls in its own box. */
+.packages-content-left .ui.form .field pre.code-block,
+.packages-content-left .ui.form .field pre.code-block code {
+  white-space: pre;
+}
+
+@media (max-width: 767.98px) {
+  .packages-content-left .ui.form .field.hanzo-install pre.code-block {
+    font-size: var(--font-size-md);
+  }
+
+  /* On a phone the person is a compact header (avatar beside the name), so what they build starts on the first screen. */
+  .user.profile #profile-avatar-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .user.profile #profile-avatar-card > .content {
+    border-top: 0;
+  }
+
+  .user.profile #profile-avatar-card > .content:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+  }
+
+  .user.profile #profile-avatar-card > .extra.content > ul {
+    width: 100%;
+  }
+
+  .user.profile #profile-avatar-card #profile-avatar {
+    padding-inline-end: 0;
+  }
+
+  .user.profile .ui.card #profile-avatar .avatar {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  .user.profile #profile-avatar-card .profile-avatar-name,
+  .user.profile #profile-avatar-card .profile-avatar-name .text.center {
+    text-align: start;
+  }
+
+  .page-content.organization .hanzo-identity {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .hanzo-identity .avatar {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  h1.hanzo-identity-name {
+    font-size: var(--font-size-2xl);
+  }
+
+  #readme_profile {
+    padding: var(--space-4);
+  }
+
+  .packages-content {
+    gap: var(--space-4);
+  }
+}
+
+/* ---- Design review (session D) ---- */
+@media (max-width: 767.98px) {
+  /* members and teams: the sentence takes the row and its button follows, instead of a word-per-line column beside it */
+  .page-content.organization:is(.members, .teams) .ui.container > .flex-text-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* the signed-in home answers "what happened" first: the feed leads and the repository list follows it */
+  .page-content.dashboard.feeds .flex-container-sidebar {
+    order: 1;
+  }
+
+  /* a package page leads with the package and its install command; the owner's card follows */
+  .page-content.user.profile.packages .ui.stackable.grid > .four.wide.column {
+    order: 1;
+  }
+
+  /* the heatmap keeps a readable cell and scrolls in its own box, opening on the latest months (an rtl scroller
+     starts at its right edge, so no script is needed) */
+  .activity-heatmap-container {
+    direction: rtl;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .activity-heatmap-container #user-heatmap {
+    direction: ltr;
+    width: var(--prose-width);
+    height: calc(var(--prose-width) / 5 - var(--prose-width) / 25 + var(--space-5));
+  }
+}

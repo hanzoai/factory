@@ -1,0 +1,90 @@
+/* Card: a surface with a hairline. It never lifts, scales or glows: on hover the border brightens. */
+.ui.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  color: var(--foreground);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+/* In a grid or a flow the card takes its column; elsewhere (profile, migrate) it keeps its own width. */
+.hanzo-grid > .ui.card,
+.ui.card.hanzo-flow {
+  width: auto;
+  margin: 0;
+}
+
+.ui.card:hover {
+  border-color: var(--border-strong);
+}
+
+.ui.card > .image {
+  display: block;
+  aspect-ratio: 3 / 1;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.ui.card > .image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui.card > .content {
+  display: flex;
+  border-top: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.ui.card .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui.card .description {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  line-height: var(--space-5);
+}
+
+.ui.card .extra {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.ui.card .extra.meta {
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* The whole card opens its main link. */
+.ui.card a.hanzo-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* FEATURED sits on half the cards, so it isolates nothing: a quiet label, not an emphasis. */
+.ui.card .ui.label.hanzo-label-strong {
+  border-color: var(--border);
+  color: var(--muted-foreground);
+}

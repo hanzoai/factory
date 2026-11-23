@@ -1,0 +1,191 @@
+/* R5: issues and pull requests (list, thread, new, labels, milestones). Open, closed, merged and draft keep their
+   state colours; label colours are the repository's own data. Everything else is the shared components. */
+
+/* the list: toolbar, then rows on one surface (the row itself is list-row.css) */
+.issue-list-toolbar {
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.list-item-secondary-bar,
+.list-item-secondary-bar a {
+  color: var(--muted-foreground);
+}
+
+.list-item-secondary-bar {
+  font-size: var(--font-size-sm);
+}
+
+/* the thread: a title, its state, then the timeline beside its metadata column */
+.repository.view.issue .issue-title h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-display);
+}
+
+.repository.view.issue .issue-title-buttons > .ui.button {
+  height: var(--control-height);
+}
+
+.issue-state-label {
+  font-size: var(--font-size-sm);
+}
+
+.issue-content {
+  gap: var(--space-6);
+}
+
+.issue-content-right {
+  width: 296px;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.issue-content-left {
+  width: calc(100% - 320px);
+  min-width: 0;
+}
+
+.repository.view.issue .comment-list .comment .comment-container {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.repository.view.issue .comment-list .comment > .content > div:first-child {
+  border-top-left-radius: var(--border-radius-medium);
+  border-top-right-radius: var(--border-radius-medium);
+}
+
+.repository.view.issue .comment-list .comment > .content > div:last-child {
+  border-bottom-left-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
+}
+
+.repository.view.issue .comment-list .timeline-item .comment-text-line {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.repository.view.issue .comment-list .timeline-item .badge {
+  background-color: var(--muted);
+}
+
+.repository.view.issue .comment-list .comment-body,
+.issue-content-left .markup {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* the thread reads as a conversation: who said it and when sits on the message itself, not on a filled bar above it */
+.repository.view.issue .comment-list .comment .comment-header {
+  padding: var(--space-3) var(--space-4) 0;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.repository.view.issue .comment-list .comment .comment-header-left {
+  color: var(--muted-foreground);
+}
+
+.repository.view.issue .comment-list .comment .comment-header-left .author {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.repository.view.issue .comment-list .comment .comment-body {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+/* replies follow one another closely; events between them are quieter still */
+.repository.view.issue .comment-list .timeline-item.comment {
+  padding: var(--space-2) 0;
+}
+
+/* the opening post leads: it is the one message with a raised edge */
+.repository.view.issue .comment-list .issue-content-comment .comment-container {
+  border-color: var(--border-strong);
+}
+
+/* the metadata column reads as one list of small facts */
+.issue-content-right .ui.dropdown > .menu {
+  max-width: min(270px, 100vw - var(--space-8));
+}
+
+/* labels page and milestones */
+.issue-label-list > .item {
+  border-bottom-color: var(--border);
+  padding: var(--space-4) 0;
+}
+
+.issue-label-list > .item .label-operation a {
+  font-size: var(--font-size-xs);
+}
+
+.milestone-progress-big {
+  height: var(--space-2);
+  border-radius: var(--border-radius-full);
+}
+
+@media (max-width: 767.98px) {
+  /* triage on a phone: open and closed come first, then the filters in two tight rows, then the list */
+  .issue-list-toolbar {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .issue-list-toolbar-right .ui.secondary.filter.menu {
+    flex-wrap: wrap;
+    gap: 0 var(--space-1);
+  }
+
+  .issue-list-toolbar-right .ui.secondary.filter.menu > .item {
+    padding-inline: var(--space-2);
+  }
+
+  /* a row's facts (number, who opened it, milestone, branches) wrap as whole facts, never letter by letter */
+
+  /* "opened 9 minutes ago by …" is one sentence: it wraps as text, not as a row of shrinking flex pieces */
+
+  /* reviewing starts from these tabs, so on a phone all of them show, wrapped, instead of scrolling out of sight */
+  .repository .ui.pull.tabular.menu {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .issue-content-left,
+  .issue-content-right {
+    width: 100%;
+  }
+
+  .repository.view.issue .issue-title h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .issue-label-list > .item {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .issue-label-list > .item .label-title,
+  .issue-label-list > .item .label-issues,
+  .issue-label-list > .item .label-operation {
+    width: 100%;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+}
+
+@media (pointer: coarse) {
+  .repository.view.issue .issue-title-buttons > .ui.button {
+    height: var(--tap-target);
+  }
+}
+
+/* the Write and Preview tabs of every comment box: menu.css states a more specific active fill for tabs inside a
+   segment, which turns the shared pill's ink text into black on black. Delete this once that rule is removed upstream. */
+.repository .ui.segment .ui.tabular.menu .active.item,
+.repository .ui.segment .ui.tabular.menu .active.item:hover {
+  background: var(--primary);
+}

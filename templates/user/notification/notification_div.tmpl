@@ -5,11 +5,11 @@
 		{{$pageTypeIsRead := eq $.PageType "read"}}
 		<div class="flex-left-right tw-mb-[--page-spacing]">
 			<div class="small-menu-items ui compact tiny menu">
-				<a class="{{if not $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=unread">
+				<a class="{{if not $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=unread" {{if not $pageTypeIsRead}}aria-current="page"{{end}}>
 					{{ctx.Locale.Tr "notification.unread"}}
 					<div class="notifications-unread-count ui label {{if not $notificationUnreadCount}}tw-hidden{{end}}">{{$notificationUnreadCount}}</div>
 				</a>
-				<a class="{{if $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=read">
+				<a class="{{if $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=read" {{if $pageTypeIsRead}}aria-current="page"{{end}}>
 					{{ctx.Locale.Tr "notification.read"}}
 				</a>
 			</div>
@@ -35,7 +35,7 @@
 						<div class="flex-text-block tw-text-[0.95em]">
 							{{$one.Repository.FullName}} {{if $one.Issue}}<span class="tw-text-text-light-3">#{{$one.Issue.Index}}</span>{{end}}
 							{{if eq $one.Status $statusPinned}}
-								{{svg "octicon-pin" 13 "tw-text-blue"}}
+								{{svg "octicon-pin" 13 "tw-text-text"}}
 							{{end}}
 						</div>
 						<div class="tw-text-16 tw-py-0.5">

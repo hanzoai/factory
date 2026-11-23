@@ -18,10 +18,6 @@
   text-decoration: none;
 }
 
-.markup .absent {
-  color: var(--color-red);
-}
-
 .markup .anchor {
   float: left;
   padding-inline-end: 4px;
@@ -169,7 +165,6 @@ In markup content, we always use bottom margin for all elements */
 .markup .task-list-item input[type="checkbox"] {
   margin-bottom: 0.25em;
   margin-inline: -1.4em 0.6em;
-  vertical-align: middle;
   padding: 0;
 }
 
@@ -289,11 +284,6 @@ html[data-hanzo-theme-dark="true"] .markup img[src*="#gh-light-mode-only"],
 html[data-hanzo-theme-dark="false"] .markup a[href*="#gh-dark-mode-only"],
 html[data-hanzo-theme-dark="false"] .markup img[src*="#gh-dark-mode-only"] {
   display: none;
-}
-
-.file-view.markup {
-  padding: 1em 2em;
-  font-size: 16px;
 }
 
 .file-view.markup:has(.file-not-rendered-prompt) {

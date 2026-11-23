@@ -1,0 +1,263 @@
+/* R7: wiki, projects (boards), insights, people lists, repository packages.
+   R8: repository forms (create, migrate, fork, editor, upload): a single column, one task.
+   Chart and bar colours are the semantic ones the templates already name (tw-bg-green and the like). */
+
+/* ---- R7 ---- */
+
+/* wiki: the page reads at prose width, its parts sit in one card each */
+.repository.wiki .wiki-content-parts .markup {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* the card keeps its column; the lines inside it stop at reading width (the element carries both classes) */
+.repository.wiki .wiki-content-main.markup {
+  padding: var(--space-6) var(--space-8);
+  font-size: var(--font-size-md);
+}
+
+.repository.wiki .wiki-content-main.markup > * {
+  max-width: var(--prose-width);
+}
+
+.repository.wiki .wiki-content-toc ul ul {
+  border-left: 1px solid var(--border);
+}
+
+.repository.wiki .wiki-content-footer {
+  margin-top: var(--space-4);
+}
+
+/* projects: the search row clears the list under it; columns are cards on the page, the board scrolls inside itself and never widens the page */
+.repository.projects .list-header {
+  margin-bottom: var(--space-4);
+}
+
+#project-board {
+  max-width: 100%;
+  margin: 0;
+}
+
+.project-column {
+  margin: 0 var(--space-2);
+  padding: var(--space-2);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+}
+
+.project-column:first-child {
+  margin-left: 0;
+}
+
+.project-header h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ui.label.project-column-issue-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* insights: the period menu and the summary are the shared header and card */
+.repository .activity-header {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.stats-table {
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+}
+
+.stats-table .table-cell:first-child,
+.stats-table .table-cell:last-child {
+  border-radius: 0;
+}
+
+/* the person card (repo/user_cards): stargazers, watchers and forks, and a profile's followers, following and
+   organizations. One equal grid that never squeezes a name; the name truncates, the full name is the link's target. */
+.user-cards .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.user-cards .list .item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-3);
+  width: auto;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  float: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.user-cards .list .item:hover {
+  border-color: var(--border-strong);
+}
+
+.user-cards .list .item > a:first-child {
+  grid-row: 1 / span 2;
+}
+
+.user-cards .list .item .name {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-cards .list .item .meta {
+  min-width: 0;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- R8 ---- */
+
+/* migrate: choosing a source is a list, so each source is a compact row with its mark beside its name and its line */
+.migrate-entries {
+  gap: var(--space-3);
+}
+
+.ui.cards > .card.migrate-entry {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.migrate-entry > .svg {
+  flex: none;
+}
+
+.ui.cards > .card.migrate-entry > .content {
+  padding: 0;
+  border-top: 0;
+}
+
+.migrate-entry > .content > .header {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.migrate-entry > .content > .description {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* one column at prose width */
+
+.repository.new-repo .ui.form .help,
+.repository.migrate .ui.form .help {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* forms are one column: the label sits over its field at every width, not beside it, so the eye runs down one edge to the one primary action */
+
+/* the editor: path field, then the commit form on one card */
+.repo-editor-header {
+  margin: var(--space-2) 0;
+  gap: var(--space-2);
+}
+
+.repository.file.editor .commit-form-wrapper .commit-form {
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.repository.file.editor .avatar-content-left-arrow::before,
+.repository.file.editor .avatar-content-left-arrow::after {
+  display: none;
+}
+
+.repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .branch-name {
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-small);
+}
+
+/* upload: the drop area is a card with a dashed edge, the one empty-state look */
+.repository .ui.dropzone {
+  border-color: var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 767.98px) {
+  .repository.wiki .wiki-content-main.markup {
+    padding: var(--space-4);
+  }
+
+  /* the editor's header controls wrap instead of widening the page */
+  .repository.file.editor .ui.top.attached.header > .flex-left-right {
+    flex-wrap: wrap;
+  }
+
+  /* Edit File, Preview and Preview Changes stay one pill row, never wider than the header: what does not fit scrolls
+     inside it (a pill wrapped onto two lines reads as a blob, not as tabs) */
+  .repository.file.editor .repo-editor-menu {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .repository.file.editor .repo-editor-menu > .item {
+    flex: none;
+  }
+
+  /* insights: the four counts sit two by two, so a label wraps between words, never inside one */
+  .repository .ui.attached.horizontal.segments:has(> a.segment) {
+    flex-wrap: wrap;
+  }
+
+  .repository .ui.attached.horizontal.segments:has(> a.segment) > a.segment {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+
+  .repository.file.editor .commit-form-wrapper {
+    padding-left: 0;
+  }
+
+  .repository.file.editor .commit-form-wrapper .commit-avatar {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .repository.new-repo .ui.form input,
+  .repository.migrate .ui.form input,
+  .repository.file.editor .ui.form input {
+    font-size: var(--font-size-lg);
+  }
+}

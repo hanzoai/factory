@@ -79,7 +79,7 @@ img.ui.avatar,
   font-weight: var(--font-weight-semibold);
   overflow: hidden;
   opacity: 0;
-  transition: all 0.15s ease;
+  transition: opacity var(--duration-fast) var(--ease-out); /* the width and margin change at once; only the fade is animated */
 }
 
 .avatar-stack:hover .avatar-stack-overflow-chip {

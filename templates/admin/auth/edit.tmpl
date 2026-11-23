@@ -1,8 +1,8 @@
 {{template "admin/layout_head" (dict "pageClass" "admin edit authentication")}}
 	<div class="admin-setting-content">
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "admin.auths.edit"}}
-		</h4>
+		</h2>
 		<div class="ui attached segment">
 			<form class="ui form" action="{{.Link}}" method="post">
 				{{template "base/disable_form_autofill"}}
@@ -429,17 +429,19 @@
 
 				<div class="field">
 					<button class="ui primary button">{{ctx.Locale.Tr "admin.auths.update"}}</button>
-					<button class="ui red button link-action" data-url="{{$.Link}}/delete?id={{.Source.ID}}"
-						data-modal-confirm-header="{{ctx.Locale.Tr "admin.auths.delete_auth_title"}}"
-						data-modal-confirm-content="{{ctx.Locale.Tr "admin.auths.delete_auth_desc"}}"
-					>{{ctx.Locale.Tr "admin.auths.delete"}}</button>
 				</div>
 			</form>
 		</div>
+		<div class="ui segment hanzo-danger-zone">
+			<button class="ui red button link-action" data-url="{{$.Link}}/delete?id={{.Source.ID}}"
+				data-modal-confirm-header="{{ctx.Locale.Tr "admin.auths.delete_auth_title"}}"
+				data-modal-confirm-content="{{ctx.Locale.Tr "admin.auths.delete_auth_desc"}}"
+			>{{ctx.Locale.Tr "admin.auths.delete"}}</button>
+		</div>
 
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "admin.auths.tips"}}
-		</h4>
+		</h2>
 		<div class="ui attached segment">
 			<h5>GMail Settings:</h5>
 			<p>Host: smtp.gmail.com, Port: 587, Enable TLS Encryption: true</p>

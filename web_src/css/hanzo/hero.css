@@ -1,0 +1,121 @@
+/* Hero art: one hub that syncs many git hosts. The plot is drawn once on a 560 by 480 sheet and scales as a whole;
+   the three labels are real text laid over it by percentage, so they keep the 12px floor at every width. */
+.hanzo-sync {
+  --sync-step: calc(var(--duration-slow) * 1.5); /* the gap between one pulse starting and the next */
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  aspect-ratio: 560 / 480;
+  color: var(--foreground);
+}
+
+/* A faint dot field that fades out from the centre. The mask reads alpha only, so the colour is irrelevant. */
+.hanzo-sync::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 1px at 1px 1px, var(--border-strong) 98%, transparent) 0 0 / var(--space-5) var(--space-5);
+  mask-image: radial-gradient(closest-side, var(--foreground), transparent);
+}
+
+.hanzo-sync-plot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hanzo-sync-track {
+  fill: none;
+  stroke: var(--border-strong);
+  vector-effect: non-scaling-stroke; /* a hairline stays one pixel at every size */
+}
+
+.hanzo-sync-ring {
+  fill: none;
+  stroke: var(--border);
+}
+
+.hanzo-sync-node,
+.hanzo-sync-hub {
+  stroke: var(--border-strong);
+  rx: calc(var(--border-radius-medium) * 1.5);
+}
+
+.hanzo-sync-node {
+  fill: var(--card);
+}
+
+.hanzo-sync-hub {
+  fill: var(--muted);
+  rx: calc(var(--border-radius-medium) * 2);
+}
+
+.hanzo-sync-mark,
+.hanzo-sync-edge circle {
+  fill: currentcolor;
+}
+
+/* The third-party marks, in one flat ink: octicons already follow the colour; the GitLab file carries its own, so it is overridden. */
+.hanzo-sync .svg {
+  color: var(--foreground);
+}
+
+.hanzo-sync .svg.hanzo-gitlab path {
+  fill: currentcolor;
+}
+
+/* Labels: the eyebrow style, centred under their node. */
+.hanzo-sync-label {
+  position: absolute;
+  width: 26%;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  transform: translateX(-50%);
+}
+
+[data-label="github"] { left: 16.07%; top: 34.2%; }
+[data-label="gitlab"] { left: 16.07%; top: 84.2%; }
+[data-label="edge"] { left: 84.64%; top: 78.5%; } /* centred under the column of three dots */
+
+/* Sync: a small round light travels each path, staggered, then fades at the end; every still frame shows dots on paths.
+   pathLength="100" on each pulse makes one dash pattern fit every path. Hidden outright when motion is reduced. */
+.hanzo-sync-pulse {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 200; /* a zero-length dash with round caps: a 6px dot */
+  opacity: 0;
+  animation: hanzo-flow calc(var(--duration-slow) * 9) var(--ease-out) infinite;
+  animation-delay: calc(var(--sync-step) * var(--i, 0));
+}
+
+/* The glow is the same dot again, wider, blurred and faint. */
+.hanzo-sync-glow {
+  stroke-width: 14;
+  filter: url("#hanzo-sync-blur");
+}
+
+/* The three edge dots are one column: a hairline joins them. */
+.hanzo-sync-column {
+  stroke-dasharray: 2 6;
+}
+
+.hanzo-sync-pulse[data-step="1"] { --i: 3; } /* the edges light as the sources arrive at the hub */
+
+@keyframes hanzo-flow {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  10% { opacity: 1; }
+  60% { stroke-dashoffset: -100; opacity: 1; }
+  70%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanzo-sync-pulse {
+    display: none;
+  }
+}

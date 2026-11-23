@@ -1,0 +1,121 @@
+{
+  "removed": [
+    {
+      "text": "412",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "391",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "618",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "803",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "287",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "314",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in count on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "TypeScript",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in language on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "Python",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in language on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "Go",
+      "pages": [
+        "/"
+      ],
+      "reason": "D2: a typed-in language on a landing card, not read from Forge's data"
+    },
+    {
+      "text": "All Systems Operational",
+      "pages": [
+        "/",
+        "/explore",
+        "/acme-labs",
+        "/alice",
+        "/open-models",
+        "/swagger",
+        "/this-page-does-not-exist"
+      ],
+      "reason": "D2: a status light in the footer with no data source behind it"
+    }
+  ],
+  "added": [
+    {
+      "text": "Recommended",
+      "pages": [
+        "/",
+        "/explore"
+      ],
+      "reason": "D1: one tab row on the landing and on every explore page, in this order"
+    },
+    {
+      "text": "Trending",
+      "pages": [
+        "/",
+        "/explore"
+      ],
+      "reason": "D1: one tab row on the landing and on every explore page, in this order"
+    },
+    {
+      "text": "Topics",
+      "pages": [
+        "/",
+        "/explore"
+      ],
+      "reason": "D1: one tab row on the landing and on every explore page, in this order"
+    },
+    {
+      "text": "Code",
+      "pages": [
+        "/",
+        "/explore"
+      ],
+      "reason": "D1: one tab row on the landing and on every explore page, in this order"
+    },
+    {
+      "text": "Go Back",
+      "pages": [
+        "/this-page-does-not-exist"
+      ],
+      "reason": "status page: a way back, using the existing go_back string"
+    }
+  ]
+}

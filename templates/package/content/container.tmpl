@@ -1,8 +1,8 @@
 {{if eq .PackageDescriptor.Package.Type "container"}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
-			<div class="field">
+			<div class="field hanzo-install">
 				<label>{{svg "octicon-terminal"}} {{ctx.Locale.Tr "packages.container.pull"}}</label>
 				{{if eq .PackageDescriptor.Metadata.Type "helm"}}
 				<div class="markup"><pre class="code-block"><code>helm pull oci://{{.PackageRegistryHost}}/{{.PackageDescriptor.Owner.LowerName}}/{{.PackageDescriptor.Package.LowerName}} --version {{.PackageDescriptor.Version.LowerVersion}}</code></pre></div>
@@ -34,7 +34,7 @@
 		</div>
 	</div>
 	{{if .PackageDescriptor.Metadata.Manifests}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.container.images"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.container.images"}}</h3>
 		<div class="ui attached segment">
 			<table class="ui very basic compact table">
 				<thead>
@@ -64,7 +64,7 @@
 		</div>
 	{{end}}
 	{{if .PackageDescriptor.Metadata.Description}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h3>
 		<div class="ui attached segment">
 			{{.PackageDescriptor.Metadata.Description}}
 		</div>
@@ -74,7 +74,7 @@
 		not perfect, just better than before */}}
 	{{$imageMetadata := .ContainerImageMetadata}}
 	{{if $imageMetadata.ImageLayers}}
-		<h4 class="ui top attached header flex-text-block">
+		<h3 class="ui top attached header flex-text-block">
 			{{ctx.Locale.Tr "packages.container.layers"}}
 			{{/* only show the platform if the image metadata is not the package's, which means that it is a sub manifest */}}
 			{{if ne .ContainerImageMetadata .PackageDescriptor.Metadata}}
@@ -82,7 +82,7 @@
 					({{svg "octicon-cpu" 12}} {{.ContainerImageMetadata.Platform}})
 				</span>
 			{{end}}
-		</h4>
+		</h3>
 		<div class="ui attached segment tw-break-anywhere">
 			<table class="ui very basic compact table tw-font-mono">
 				<tbody>
@@ -96,7 +96,7 @@
 		</div>
 	{{end}}
 	{{if $imageMetadata.Labels}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.container.labels"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.container.labels"}}</h3>
 		<div class="ui attached segment">
 			<table class="ui very basic compact table tw-font-mono">
 				<thead>

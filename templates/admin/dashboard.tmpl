@@ -5,9 +5,9 @@
 				<p>{{ctx.Locale.Tr "admin.dashboard.new_version_hint" .RemoteVersion AppVer "https://hanzo.ai/blog"}}</p>
 			</div>
 		{{end}}
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "admin.dashboard.maintenance_operations"}}
-		</h4>
+		</h2>
 		<div class="ui attached table segment">
 			<form method="post" action="{{AppSubUrl}}/-/admin">
 				<table class="ui very basic table tw-mt-0 tw-px-4">
@@ -71,9 +71,9 @@
 			</form>
 		</div>
 
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "admin.dashboard.system_status"}}
-		</h4>
+		</h2>
 		{{/* TODO: make these stats work in multi-server deployments, likely needs per-server stats in DB */}}
 		<div class="ui attached table segment">
 			{{template "admin/system_status" .}}

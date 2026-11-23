@@ -35,10 +35,6 @@
 }
 
 /* ".code-view" is always used with ".file-view", to show the code of a file */
-.file-view.code-view {
-  background: var(--color-code-bg);
-  border-radius: var(--border-radius);
-}
 
 .file-view.code-view table {
   width: 100%;
@@ -46,10 +42,6 @@
 
 .file-view.code-view .lines-num span::after {
   cursor: pointer;
-}
-
-.file-view.code-view .lines-num:hover {
-  color: var(--color-text-dark);
 }
 
 .file-view.code-view .ui.button.code-line-button {

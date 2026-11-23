@@ -1,13 +1,10 @@
 #release-list {
   display: flex;
   flex-direction: column;
-  gap: var(--page-spacing);
   padding-left: 0;
 }
 
 #release-list .release-list-title {
-  font-size: 2rem;
-  font-weight: var(--font-weight-normal);
   display: flex;
   align-items: center;
   gap: 0.25em;
@@ -16,16 +13,13 @@
 
 #release-list .release-entry {
   display: flex;
-  gap: var(--page-spacing);
 }
 
 #release-list .release-entry .meta {
   flex: 0 0 150px;
   position: relative;
-  text-align: right;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 #release-list .release-entry .detail {
@@ -37,12 +31,9 @@
 @media (max-width: 767.98px) {
   #release-list .release-entry {
     flex-direction: column;
-    gap: var(--page-spacing);
   }
   #release-list .release-entry .meta {
-    margin-left: 6px;
     flex-direction: row;
-    flex-basis: auto;
     display: flex;
     align-items: center;
   }
@@ -61,22 +52,15 @@
 
 #release-list .release-entry .attachment-list {
   border: 1px solid var(--color-secondary);
-  border-radius: var(--border-radius);
 }
 
 #release-list .release-entry .attachment-list > .item {
   display: flex;
-  padding: 8px;
   flex-wrap: wrap;
-}
-
-#release-list .release-entry .attachment-list > .item a {
-  min-width: 300px;
 }
 
 #release-list .release-entry .attachment-list .attachment-right-info {
   flex-shrink: 0;
-  min-width: 300px;
 }
 
 #release-list .release-entry .detail .download[open] summary {
@@ -89,9 +73,4 @@
 
 #release-list .release-entry .detail .download .list li:last-child {
   border-bottom: none;
-}
-
-#tags-table .tag-list-row-title {
-  font-size: 18px;
-  font-weight: var(--font-weight-normal);
 }

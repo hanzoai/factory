@@ -5,6 +5,7 @@ import {fomanticQuery} from '../modules/fomantic/base.ts';
 export function initRepoGraphGit() {
   const graphContainer = document.querySelector<HTMLElement>('#git-graph-container');
   if (!graphContainer) return;
+  void import('../../css/features/gitgraph.css'); // only the graph page pays for these styles
 
   const elColorMonochrome = document.querySelector<HTMLElement>('#flow-color-monochrome')!;
   const elColorColored = document.querySelector<HTMLElement>('#flow-color-colored')!;

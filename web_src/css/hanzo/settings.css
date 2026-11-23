@@ -1,0 +1,438 @@
+/* Settings: one layout for user, organization, repository and admin settings and for the issue and pull request dashboards.
+   A section nav at the side, one column of sections beside it. On a phone the settings nav folds into one control that names the
+   current section and opens the full menu (a native details element, so it works without script); the dashboards' flat nav is
+   one scrolling row of pills.
+   Fomantic's attached header and segment pair is one section card; a table inside one scrolls in its own box. */
+
+/* ---- Section nav ---- */
+.flex-container-nav {
+  flex: none;
+  min-width: 0;
+}
+
+.flex-container-nav .ui.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.flex-container-nav .ui.menu .item {
+  border-radius: var(--border-radius-small);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.flex-container-nav .ui.menu .item::before {
+  display: none;
+}
+
+/* Fomantic gives a secondary vertical menu's items a bottom margin; the menu's gap is the one spacing. */
+.flex-container-nav .ui.vertical.menu > a.item {
+  margin: 0;
+}
+
+/* Fomantic rounds only the first and last item of a vertical menu; here every item is its own pill. */
+.flex-container-nav .ui.vertical.menu > .item:first-child,
+.flex-container-nav .ui.vertical.menu > .item:last-child,
+.flex-container-nav .ui.vertical.menu > .active.item:first-child {
+  border-radius: var(--border-radius-small);
+}
+
+.flex-container-nav .ui.menu > a.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  align-self: stretch;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.flex-container-nav .ui.menu > a.item:hover,
+.flex-container-nav .ui.menu .menu a.item:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.flex-container-nav .ui.menu > a.item:active,
+.flex-container-nav .ui.menu .menu a.item:active {
+  background: var(--color-active);
+}
+
+.flex-container-nav .ui.menu .active.item,
+.flex-container-nav .ui.menu .active.item:hover,
+.flex-container-nav .ui.vertical.menu .menu .active.item {
+  border-color: var(--border-strong);
+  border-radius: var(--border-radius-small);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The menu's own title (Settings, Administration): an eyebrow, and the page's heading. */
+.flex-container-nav .header.item {
+  display: block;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: var(--space-4);
+  text-transform: uppercase;
+}
+
+/* A group (Actions, Maintenance...) opens in place; its links sit one step in. */
+.flex-container-nav .ui.vertical.menu > details.item {
+  display: block;
+  padding: 0;
+  color: var(--muted-foreground);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > summary {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > summary:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > .menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.flex-container-nav .ui.vertical.menu .menu .item {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0 var(--space-3) 0 var(--space-6);
+  border: 1px solid transparent;
+  font-size: var(--font-size-sm);
+  text-indent: 0;
+}
+
+.flex-container-nav .ui.menu > a.item strong {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .flex-container-nav .ui.menu > a.item,
+  .flex-container-nav .ui.vertical.menu .menu .item,
+  .flex-container-nav .ui.vertical.menu > details.item > summary {
+    min-height: var(--tap-target);
+  }
+}
+
+/* The settings nav's fold. On a wide screen it is always open and its summary is not drawn, so the nav is the list above. */
+.hanzo-section-nav {
+  margin-top: var(--space-1);
+}
+
+.hanzo-section-nav > .ui.menu {
+  margin: 0;
+}
+
+.hanzo-section-nav > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-full);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.hanzo-section-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hanzo-section-nav > summary:hover {
+  background: var(--color-hover);
+}
+
+.hanzo-section-nav-chevron {
+  flex: none;
+  color: var(--muted-foreground);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hanzo-section-nav[open] .hanzo-section-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.hanzo-section-nav[open] > .ui.menu {
+  margin-top: var(--space-2);
+}
+
+/* where a browser cannot show a closed details element's content, the summary stays: the fold still works there */
+@supports selector(::details-content) {
+  @media (min-width: 768px) {
+    .hanzo-section-nav > summary {
+      display: none;
+    }
+
+    .hanzo-section-nav::details-content {
+      content-visibility: visible;
+    }
+
+    .hanzo-section-nav[open] > .ui.menu {
+      margin-top: 0;
+    }
+  }
+}
+
+/* A row that is not a link (the milestones dashboard's "In your repositories 3"): spaced like the links, its count at the end. */
+.flex-container-nav .ui.menu > div.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+}
+
+@media (max-width: 767.98px) {
+  /* in the pill row a divider is a stray line */
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) > .divider {
+    display: none;
+  }
+
+  /* A flat nav (the issue and pull request dashboards) is one row of pills that scrolls sideways. */
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) {
+    flex-flow: row nowrap;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) > a.item {
+    flex: none;
+    align-self: center;
+    border-color: var(--border);
+    border-radius: var(--border-radius-full);
+    white-space: nowrap;
+  }
+
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) .header.item {
+    flex: none;
+    align-self: center;
+  }
+}
+
+/* ---- Section card: an attached header and its segments ---- */
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header {
+  padding: var(--space-3) var(--space-4);
+  border-color: var(--border);
+  background: var(--muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  line-height: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.top.attached.header {
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment {
+  padding: var(--space-4);
+  border-color: var(--border);
+  background: var(--card);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment:last-child,
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment:has(+ .ui[class*="top attached"].header),
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.bottom.attached.segment {
+  border-bottom-left-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment + .ui.top.attached.header {
+  margin-top: var(--space-6);
+}
+
+/* A title and its action share one row and wrap on a narrow screen; Fomantic pins the action to the right edge. */
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header:has(> .ui.right) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header > .ui.right {
+  position: static;
+}
+
+/* ---- Danger zone: set apart from everything safe ----
+   It keeps its red (red is state), sits a full section gap below the last safe section, and its destructive buttons are
+   never beside a save button: on the admin edit pages they sit in their own box under the form. */
+:is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.top.attached.error.header {
+  border-color: var(--color-red);
+  background: transparent;
+  color: var(--color-red);
+}
+
+:is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.attached.segment + .ui.top.attached.error.header {
+  margin-top: var(--space-12);
+}
+
+.flex-container-main .ui.segment.hanzo-danger-zone {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--color-red);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+@media (max-width: 767.98px) {
+  .flex-container-main .ui.segment.hanzo-danger-zone .ui.button {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---- Forms: one column, labels above, a line no wider than prose ---- */
+.flex-container-main .ui.form .field > label {
+  margin-bottom: var(--space-2);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.flex-container-main .ui.form > .field:not(.inline),
+.flex-container-main .ui.form > .fields:not(.inline) {
+  max-width: var(--prose-width);
+}
+
+.flex-container-main .ui.form input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flex-container-main .ui.form .help {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* ---- Tables: ledger rows, a row action is an outline button ---- */
+.flex-container-main .ui.table th {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.flex-container-main .ui.table td {
+  border-top-color: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.flex-container-main .ui.table tbody tr:hover > td {
+  background: var(--color-hover);
+}
+
+/* Fifteen "Run" buttons on one screen cannot all be the one primary action. */
+.flex-container-main .ui.table .ui.primary.button {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.flex-container-main .ui.table .ui.primary.button:hover {
+  border-color: var(--ring);
+  background: var(--color-hover);
+}
+
+@media (max-width: 767.98px) {
+  .flex-container-main .ui.table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* a token's permissions: the scope's name on one line, its three choices on the next */
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--space-2) 0;
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) td {
+    padding: var(--space-1) var(--space-3);
+    border-top: 0;
+    white-space: nowrap;
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) td:first-child {
+    flex-basis: 100%;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* admin maintenance: the card, the table and the cell each padded the row; one inset lines it up with the heading */
+  .admin-setting-content .ui.attached.table.segment:has(> form > .ui.very.basic.table) {
+    padding-inline: var(--space-1);
+  }
+
+  .admin-setting-content .ui.attached.table.segment > form > .ui.very.basic.table td {
+    padding-inline: 0;
+  }
+
+  /* admin summaries: each entry is its name over its value, so a path keeps the width to read */
+  .admin dl.admin-dl-horizontal {
+    display: block;
+  }
+
+  .admin dl.admin-dl-horizontal dt,
+  .admin dl.admin-dl-horizontal dd {
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .admin dl.admin-dl-horizontal dt {
+    padding-bottom: 0;
+  }
+
+  .admin dl.admin-dl-horizontal dd {
+    padding-top: 0;
+    padding-bottom: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+}

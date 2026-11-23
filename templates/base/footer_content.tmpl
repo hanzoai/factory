@@ -1,167 +1,24 @@
-<style>
-.hanzo-footer {
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
-	background: #080a0c;
-	color: #a4a9ad;
-	padding: 64px 24px 32px;
-	margin-top: 64px;
-	font-family: var(--fonts-regular);
-}
-.hanzo-footer-container {
-	max-width: 1280px;
-	margin: 0 auto;
-}
-.hanzo-footer-grid {
-	display: grid;
-	grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-	gap: 40px;
-	margin-bottom: 48px;
-}
-@media (max-width: 900px) {
-	.hanzo-footer-grid {
-		grid-template-columns: 1fr 1fr;
-	}
-	.hanzo-footer-brand {
-		grid-column: 1 / -1;
-	}
-}
-@media (max-width: 600px) {
-	.hanzo-footer-grid {
-		grid-template-columns: 1fr;
-	}
-}
-.hanzo-footer-logo {
-	display: inline-block;
-	color: #f5f6f5;
-	margin-bottom: 16px;
-}
-.hanzo-footer-logo .wordmark {
-	display: block;
-	height: 20px;
-	width: auto;
-}
-.hanzo-footer-tagline {
-	font-size: 13px;
-	line-height: 1.6;
-	color: #7b858a;
-	max-width: 320px;
-	margin-bottom: 20px;
-}
-.hanzo-footer-social {
-	display: flex;
-	gap: 12px;
-	align-items: center;
-}
-.hanzo-footer-social a {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	color: #8f989d;
-	transition: all 0.15s ease;
-}
-.hanzo-footer-social a:hover {
-	color: #ffffff;
-	background: rgba(255, 255, 255, 0.1);
-	border-color: rgba(255, 255, 255, 0.2);
-}
-.hanzo-footer-col h4 {
-	font-size: 13px;
-	font-weight: 650;
-	color: #f5f6f5;
-	letter-spacing: -0.01em;
-	margin: 0 0 16px;
-}
-.hanzo-footer-col ul {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-.hanzo-footer-col li {
-	margin-bottom: 10px;
-}
-.hanzo-footer-col a {
-	font-size: 13px;
-	color: #7b858a;
-	text-decoration: none;
-	transition: color 0.15s ease;
-}
-.hanzo-footer-col a:hover {
-	color: #ffffff;
-}
-.hanzo-footer-bottom {
-	padding-top: 24px;
-	border-top: 1px solid rgba(255, 255, 255, 0.06);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 16px;
-	font-size: 12px;
-	color: #60676c;
-}
-.hanzo-footer-copy {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	flex-wrap: wrap;
-}
-.hanzo-footer-badge {
-	display: inline-flex;
-	align-items: center;
-	font-size: 10px;
-	padding: 2px 8px;
-	border-radius: 9999px;
-	background: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	color: #8a9195;
-}
-.hanzo-footer-right {
-	display: flex;
-	align-items: center;
-	gap: 20px;
-}
-.hanzo-footer-status {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	font-size: 11px;
-	color: #8b949e;
-}
-.status-beacon {
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: #10b981;
-	box-shadow: 0 0 8px #10b981;
-	display: inline-block;
-}
-</style>
-<footer class="hanzo-footer">
-	<div class="hanzo-footer-container">
-		<div class="hanzo-footer-grid">
-			<div class="hanzo-footer-brand">
-				<a href="https://hanzo.ai" class="hanzo-footer-logo" aria-label="Hanzo">
+<footer class="site-footer">
+	<div class="site-footer-container">
+		<div class="site-footer-grid">
+			<div class="site-footer-brand">
+				<a href="https://hanzo.ai" class="site-footer-logo" aria-label="Hanzo">
 					{{template "base/wordmark"}}
 				</a>
-				<p class="hanzo-footer-tagline">
+				<p class="site-footer-tagline">
 					Sovereign AI engineering overlay across all your repositories. Fluid multi-git sync, high-velocity parallel CI/CD, and autonomous agent fleets.
 				</p>
-				<div class="hanzo-footer-social">
+				<div class="site-footer-social">
 					<a href="https://github.com/hanzoai" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{{svg "octicon-mark-github" 16}}</a>
 					<a href="https://discord.gg/hanzo" target="_blank" rel="noopener noreferrer" aria-label="Discord">{{svg "hanzo-discord" 16}}</a>
 					<a href="https://x.com/hanzoai" target="_blank" rel="noopener noreferrer" aria-label="X">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
 					</a>
 				</div>
 			</div>
 
-			<div class="hanzo-footer-col">
-				<h4>Ecosystem</h4>
+			<div class="site-footer-col">
+				<h2>Ecosystem</h2>
 				<ul>
 					<li><a href="https://hanzo.ai/enso">Enso Platform</a></li>
 					<li><a href="https://hanzo.ai/kai">Kai Models</a></li>
@@ -172,8 +29,8 @@
 				</ul>
 			</div>
 
-			<div class="hanzo-footer-col">
-				<h4>Forge</h4>
+			<div class="site-footer-col">
+				<h2>Forge</h2>
 				<ul>
 					<li><a href="{{AppSubUrl}}/explore/repos">Repositories</a></li>
 					<li><a href="{{AppSubUrl}}/explore/organizations">Organizations</a></li>
@@ -186,8 +43,8 @@
 				</ul>
 			</div>
 
-			<div class="hanzo-footer-col">
-				<h4>Developers</h4>
+			<div class="site-footer-col">
+				<h2>Developers</h2>
 				<ul>
 					<li><a href="https://docs.hanzo.ai">Documentation</a></li>
 					<li><a href="{{AppSubUrl}}/swagger">API Reference</a></li>
@@ -197,8 +54,8 @@
 				</ul>
 			</div>
 
-			<div class="hanzo-footer-col">
-				<h4>Platform</h4>
+			<div class="site-footer-col">
+				<h2>Platform</h2>
 				<ul>
 					<li><a href="https://hanzo.ai/about">About Hanzo</a></li>
 					<li><a href="https://hanzo.ai/careers">Careers</a></li>
@@ -209,16 +66,12 @@
 			</div>
 		</div>
 
-		<div class="hanzo-footer-bottom">
-			<div class="hanzo-footer-copy">
-				<span>&copy; 2026 Hanzo AI, Inc. All rights reserved.</span>
-				<span class="hanzo-footer-badge">Hanzo Forge Sovereign Edition</span>
+		<div class="site-footer-bottom">
+			<div class="site-footer-copy">
+				<span>© 2026 Hanzo AI, Inc. All rights reserved.</span>
+				<span class="ui label">Hanzo Forge Sovereign Edition</span>
 			</div>
-			<div class="hanzo-footer-right">
-				<div class="hanzo-footer-status">
-					<span class="status-beacon"></span>
-					<span>All Systems Operational</span>
-				</div>
+			<div class="site-footer-right">
 				<a href="https://hanzo.ai/privacy">Privacy</a>
 				<a href="https://hanzo.ai/terms">Terms</a>
 			</div>

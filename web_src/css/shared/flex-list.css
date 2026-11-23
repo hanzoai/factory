@@ -21,7 +21,6 @@
 }
 
 .flex-divided-list > .item {
-  padding: 10px 0;
   flex-shrink: 0;
 }
 

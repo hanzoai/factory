@@ -1,0 +1,13 @@
+/* Stat: the number first, then its label; tabular figures. A zero is the quietest text rank so a real count stands out. */
+.hanzo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.hanzo-stat.is-zero {
+  color: var(--color-text-light-3);
+}

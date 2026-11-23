@@ -31,8 +31,10 @@ export function initGlobalShortcut() {
   // When Escape is pressed inside such an input, the input is cleared and blurred.
   // The <kbd> element is shown/hidden automatically based on input focus and value.
   document.addEventListener('keydown', (e: KeyboardEvent) => {
-    // Modifier keys are not supported yet
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.altKey) return;
+    // "mod" is Cmd on a Mac and Ctrl elsewhere; a "mod+k" shortcut also works while typing in another field
+    const isMod = e.ctrlKey || e.metaKey;
+    if (isMod && e.key.length !== 1) return;
 
     const target = e.target as HTMLElement;
 
@@ -46,14 +48,13 @@ export function initGlobalShortcut() {
       return;
     }
 
-    // Don't trigger shortcuts when typing in input fields or contenteditable areas
-    if (target.matches('input, textarea, select') || target.isContentEditable) {
+    // Don't trigger plain-key shortcuts when typing in input fields or contenteditable areas
+    if (!isMod && (target.matches('input, textarea, select') || target.isContentEditable)) {
       return;
     }
 
     // Find kbd element with matching shortcut (case-insensitive), then focus its sibling input
-    const key = e.key.toLowerCase();
-    // At the moment, only a simple match. In the future, it can be extended to support modifiers and key combinations
+    const key = (isMod ? 'mod+' : '') + e.key.toLowerCase();
     const kbd = document.querySelector<HTMLElement>(`.global-shortcut-wrapper > kbd[data-shortcut-keys="${CSS.escape(key)}"]`);
     if (!kbd) return;
     e.preventDefault();

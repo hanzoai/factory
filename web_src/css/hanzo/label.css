@@ -1,0 +1,33 @@
+/* Label: static, so it must not look clickable. A clickable label (a.ui.label) is a filled chip with a hover; a static one is an outline. */
+.ui.label {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--space-4);
+  cursor: default;
+}
+
+a.ui.label {
+  border-color: var(--border-strong);
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+a.ui.label:hover {
+  border-color: var(--ring);
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+/* A label that carries the one thing that differs (FEATURED) is quiet but legible. */
+.ui.label.hanzo-label-strong {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.ui.label .svg {
+  flex-shrink: 0;
+}

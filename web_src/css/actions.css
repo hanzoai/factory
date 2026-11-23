@@ -33,7 +33,6 @@
   flex-direction: column;
   flex-shrink: 0;
   gap: 3px;
-  color: var(--color-text-light);
 }
 
 .run-list-item-right .run-list-meta {
@@ -55,7 +54,6 @@
 
 .ui.label.run-list-ref {
   display: inline-block;
-  max-width: 110px;
 }
 
 @media (max-width: 767.98px) {

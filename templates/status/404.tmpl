@@ -4,12 +4,10 @@
 	<div class="ui container">
 		{{template "base/alert" .}}
 		<div class="status-page-error">
-			<div class="status-page-error-title">404 Not Found</div>
-			<div class="tw-text-center">
-				<div class="tw-my-4">{{if .NotFoundPrompt}}{{.NotFoundPrompt}}{{else}}{{ctx.Locale.Tr "error404"}}{{end}}</div>
-				{{if .NotFoundGoBackURL}}
-					<a class="tw-block tw-my-4" href="{{.NotFoundGoBackURL}}">{{ctx.Locale.Tr "go_back"}}</a>
-				{{end}}
+			<h1 class="status-page-error-title">404 Not Found</h1>
+			<p class="status-page-error-text">{{if .NotFoundPrompt}}{{.NotFoundPrompt}}{{else}}{{ctx.Locale.Tr "error404"}}{{end}}</p>
+			<div class="status-page-error-actions">
+				<a class="ui primary button" href="{{if .NotFoundGoBackURL}}{{.NotFoundGoBackURL}}{{else}}{{AppSubUrl}}/{{end}}">{{ctx.Locale.Tr "go_back"}}</a>
 			</div>
 		</div>
 	</div>

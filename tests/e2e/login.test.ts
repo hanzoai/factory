@@ -221,7 +221,10 @@ test('controls are pills and avatars circles, dark and light, on pages alice mad
     expect(await corners(select)).toEqual(round);
     await select.click();
     await expect(select.locator('.menu')).toBeVisible();
-    expect(await corners(select)).toEqual(['4px', '4px', flat, flat]);
+    // open, its top takes the corners of the menu it meets (the --border-radius token), and its bottom is flat
+    const [, , menuBottomRight, menuBottomLeft] = await corners(select.locator('.menu'));
+    expect(menuBottomRight).not.toBe(flat);
+    expect(await corners(select)).toEqual([menuBottomLeft, menuBottomRight, flat, flat]);
     await select.locator(`.item[data-value="${theme}"]`).click();
     await page.getByRole('button', {name: 'Update Theme'}).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
@@ -251,7 +254,10 @@ test('controls are pills and avatars circles, dark and light, on pages alice mad
     await page.locator('#navbar-expand-toggle').click();
     await account.click();
     await expect(page.locator('#navbar .user-menu')).toBeVisible();
-    expect(await corners(account)).toEqual(['4px', '4px', '4px', '4px']);
+    // a row's corners are the radius token, read from the page rather than typed in, and never the pill
+    const row = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--border-radius'))).trim();
+    expect(await corners(account)).toEqual([row, row, row, row]);
+    expect(await corners(account)).not.toEqual(round);
     expect(await corners(account.locator('img.ui.avatar'))).toEqual(round);
     await page.screenshot({path: `${dir}/${theme}-user-menu-390.png`, fullPage: true});
     await page.setViewportSize({width: 1440, height: 900});

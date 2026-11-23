@@ -235,7 +235,7 @@ hanzo-theme-meta-info {
   --color-text-light: #30363b;
   --color-text-light-1: #40474d;
   --color-text-light-2: #5b6167;
-  --color-text-light-3: #747c84;
+  --color-text-light-3: #60676c;
   --color-footer: var(--color-nav-bg);
   --color-timeline: #d0d7de;
   --color-input-text: var(--color-text-dark);
@@ -329,4 +329,3 @@ hanzo-theme-meta-info {
   accent-color: var(--color-accent);
   color-scheme: light;
 }
-

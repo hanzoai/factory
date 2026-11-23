@@ -1,0 +1,67 @@
+/* Status page (404, 500, 503): what happened, in one line, and a way back. Supersedes the two .status-page-error rules in base.css. */
+.status-page-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--prose-width);
+  margin: max(30vh - var(--space-16), var(--space-16)) auto var(--space-20);
+  text-align: center;
+}
+
+.status-page-error-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.status-page-error-text {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.status-page-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* The 500 page also shows a log line and the version for an admin: left-aligned, in its own scrolling box. */
+.status-page-error pre {
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  color: var(--color-text);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-sm);
+  overflow-x: auto;
+  text-align: left;
+}
+
+@media (max-width: 767.98px) {
+  .status-page-error {
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+
+  .status-page-error-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .status-page-error-actions .ui.button {
+    flex: 1 1 100%;
+  }
+}

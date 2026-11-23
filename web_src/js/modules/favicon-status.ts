@@ -10,7 +10,7 @@ const [, , faviconViewBoxWidth, faviconViewBoxHeight] = faviconViewBox.split(/\s
 // the status badge is rendered in the bottom-right corner, following GitHub Actions favicon proportions
 const badgeIconSize = 16;
 const badgeSizeRatio = 340 / 640;
-const badgeMargin = 6;
+const badgeMargin = faviconViewBoxWidth * (6 / 64); // 6px on a 64px icon, whatever the icon's viewBox
 const badgeDrawSize = faviconViewBoxWidth * badgeSizeRatio;
 const badgeX = faviconViewBoxWidth - badgeDrawSize - badgeMargin;
 const badgeY = faviconViewBoxHeight - badgeDrawSize - badgeMargin;

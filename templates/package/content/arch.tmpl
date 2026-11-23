@@ -1,5 +1,5 @@
 {{if eq .PackageDescriptor.Package.Type "arch"}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
 			<div class="field">
@@ -20,7 +20,7 @@ Server = {{ctx.AppFullLink}}/v1/packages/{{$.PackageDescriptor.Owner.Name}}/arch
 		</div>
 	</div>
 
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.arch.repository"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.arch.repository"}}</h3>
 	<div class="ui attached segment">
 		<table class="ui single line very basic table">
 			<tbody>
@@ -37,7 +37,7 @@ Server = {{ctx.AppFullLink}}/v1/packages/{{$.PackageDescriptor.Owner.Name}}/arch
 	</div>
 
 	{{if .PackageDescriptor.Metadata.Description}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h3>
 		<div class="ui attached segment">{{.PackageDescriptor.Metadata.Description}}</div>
 	{{end}}
 {{end}}

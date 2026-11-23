@@ -35,7 +35,6 @@
 @import "./modules/toast.css";
 @import "./modules/svg.css";
 @import "./modules/flexcontainer.css";
-@import "./modules/codeeditor.css";
 @import "./modules/chroma.css";
 @import "./modules/charescape.css";
 
@@ -43,13 +42,11 @@
 @import "./shared/settings.css";
 
 @import "./features/dropzone.css";
-@import "./features/gitgraph.css";
 @import "./features/heatmap.css";
 @import "./features/imagediff.css";
 @import "./features/projects.css";
 @import "./features/expander.css";
 @import "./features/cropper.css";
-@import "./features/console.css";
 @import "./features/captcha.css";
 
 @import "./markup/content.css";
@@ -57,24 +54,15 @@
 @import "./markup/codepreview.css";
 @import "./markup/jupyter.css";
 
-@import "./font_i18n.css";
 @import "./base.css";
 @import "./avatar.css";
 @import "./home.css";
 @import "./install.css";
 
-@import "./repo.css";
-@import "./repo/release-tag.css";
 @import "./repo/issue-card.css";
 @import "./repo/issue-label.css";
 @import "./repo/issue-list.css";
 @import "./repo/list-header.css";
-@import "./repo/file-view.css";
-@import "./repo/wiki.css";
-@import "./repo/home.css";
-@import "./repo/home-file-list.css";
-@import "./repo/reactions.css";
-@import "./repo/clone.css";
 @import "./repo/commit-sign.css";
 @import "./repo/packages.css";
 
@@ -85,9 +73,30 @@
 @import "./dashboard.css";
 @import "./admin.css";
 @import "./explore.css";
-@import "./review.css";
 @import "./actions.css";
 
 @import "./helpers.css";
 
-@tailwind utilities;
+/* The Hanzo component layer: one file per component, over Forge's own primitives, tokens only. Keep this block last. */
+@import "./hanzo/focus.css";
+@import "./hanzo/motion.css";
+@import "./hanzo/button.css";
+@import "./hanzo/tab.css";
+@import "./hanzo/label.css";
+@import "./hanzo/kbd.css";
+@import "./hanzo/search.css";
+@import "./hanzo/list-row.css";
+@import "./hanzo/card.css";
+@import "./hanzo/section-head.css";
+@import "./hanzo/stat.css";
+@import "./hanzo/chip.css";
+@import "./hanzo/empty.css";
+@import "./hanzo/footer.css";
+@import "./hanzo/landing.css";
+@import "./hanzo/hero.css";
+@import "./hanzo/activity.css";
+@import "./hanzo/explore.css";
+@import "./hanzo/repo-shared.css";
+@import "./hanzo/people.css";
+@import "./hanzo/settings.css";
+@import "./hanzo/status.css";
