@@ -1,0 +1,17 @@
+{{/* Section head: an eyebrow, a title and one line, with a link to the whole list at the end.
+Attributes:
+* Title - the section title (an h2)
+* Eyebrow (optional)
+* Line (optional) - one line under the title
+* MoreHref, More (optional) - a link to the whole list and its text
+*/}}
+<div class="hanzo-section-head">
+	<div>
+		{{with .Eyebrow}}<div class="hanzo-eyebrow">{{.}}</div>{{end}}
+		<h2 class="hanzo-section-title">{{.Title}}</h2>
+		{{with .Line}}<p class="hanzo-section-line">{{.}}</p>{{end}}
+	</div>
+	{{if .MoreHref}}
+		<a class="hanzo-section-more" href="{{.MoreHref}}"><span>{{.More}}</span>{{svg "octicon-arrow-right" 14}}</a>
+	{{end}}
+</div>

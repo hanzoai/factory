@@ -90,4 +90,21 @@
 
 @import "./helpers.css";
 
+/* The Hanzo component layer: one file per component, over Forge's own primitives, tokens only. Keep this block last. */
+@import "./hanzo/focus.css";
+@import "./hanzo/motion.css";
+@import "./hanzo/button.css";
+@import "./hanzo/tab.css";
+@import "./hanzo/label.css";
+@import "./hanzo/kbd.css";
+@import "./hanzo/search.css";
+@import "./hanzo/list-row.css";
+@import "./hanzo/card.css";
+@import "./hanzo/section-head.css";
+@import "./hanzo/stat.css";
+@import "./hanzo/chip.css";
+@import "./hanzo/empty.css";
+@import "./hanzo/footer.css";
+@import "./hanzo/landing.css";
+
 @tailwind utilities;

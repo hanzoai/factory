@@ -1,0 +1,44 @@
+/* Between pages: a 150ms cross-fade where the browser supports cross-document view transitions; others navigate as before. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: var(--duration-fast);
+}
+
+/* Arrival: once, on the landing's first screen. The HTML is the end state, so the page is usable from first paint. */
+@keyframes hanzo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--entry-rise));
+  }
+}
+
+.hanzo-arrive {
+  animation: hanzo-rise var(--duration-slow) var(--ease-emphasis) backwards;
+  animation-delay: calc(var(--arrive-index, 0) * var(--stagger));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanzo-arrive {
+    animation: none;
+  }
+
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  .ui.button,
+  .ui.card,
+  .ui.label,
+  .flex-divided-list > .item,
+  .ui.secondary.pointing.menu .item {
+    transition: none;
+  }
+
+  .ui.button:active,
+  .ui.secondary.pointing.menu a.item:active {
+    transform: none;
+  }
+}

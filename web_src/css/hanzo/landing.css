@@ -1,0 +1,212 @@
+/* The landing: the only marketing page. It arranges components and holds no colour, size or duration of its own. */
+.hanzo-landing {
+  padding: 0 var(--page-margin-x) var(--space-8);
+}
+
+.hanzo-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-block: var(--space-12) 0;
+}
+
+/* What it is: the h1, one lede, one primary action. The art follows the text, so on a phone the action is in the first screen. */
+.hanzo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.hanzo-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.hanzo-hero-text .hanzo-eyebrow {
+  margin: 0;
+}
+
+.hanzo-hero-title {
+  margin: 0;
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-display);
+}
+
+.hanzo-hero-lede {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-lg);
+  line-height: var(--space-8);
+}
+
+.hanzo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hanzo-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Arrival: once, on the first screen. Five elements, 60ms apart; the HTML is already the end state. */
+.hanzo-arrive[data-step="1"] { --arrive-index: 0; }
+.hanzo-arrive[data-step="2"] { --arrive-index: 1; }
+.hanzo-arrive[data-step="3"] { --arrive-index: 2; }
+.hanzo-arrive[data-step="4"] { --arrive-index: 3; }
+.hanzo-arrive[data-step="5"] { --arrive-index: 4; }
+
+/* Search, with the tabs directly under it, on one surface. */
+.hanzo-find {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hanzo-find .hanzo-explore-head {
+  padding: 0;
+}
+
+/* Proof. */
+.hanzo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.hanzo-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+.hanzo-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-full);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hanzo-avatar svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+/* How it works: two sources lead into Forge, the title above, the paragraph beside it as secondary text. */
+.hanzo-multigit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.hanzo-multigit-desc {
+  max-width: var(--prose-width);
+  margin: var(--space-4) 0 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+}
+
+.ui.card.hanzo-flow {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.hanzo-flow-sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.hanzo-flow .ui.label {
+  min-height: var(--control-height);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.hanzo-flow-arrow {
+  display: flex;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 1023.98px) {
+  .hanzo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hanzo-hero-title {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* A phone: grids become lists, side-by-side becomes stacked, actions fill the row. */
+@media (max-width: 767.98px) {
+  .hanzo-container {
+    gap: var(--space-12);
+    padding-block: var(--space-6) 0;
+  }
+
+  .hanzo-hero,
+  .hanzo-columns,
+  .hanzo-multigit,
+  .hanzo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hanzo-hero {
+    gap: var(--space-8);
+  }
+
+  .hanzo-hero-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .hanzo-hero-lede {
+    font-size: var(--font-size-md);
+    line-height: var(--space-6);
+  }
+
+  .hanzo-hero-actions {
+    width: 100%;
+  }
+
+  .hanzo-hero-actions .ui.button {
+    flex: 1 1 100%;
+  }
+
+  .hanzo-columns {
+    gap: var(--space-12);
+  }
+
+  .hanzo-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hanzo-flow-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+}

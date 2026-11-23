@@ -1,0 +1,14 @@
+/* Empty state: one treatment for "no results" everywhere. */
+.empty-placeholder,
+.hanzo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+  text-align: center;
+}

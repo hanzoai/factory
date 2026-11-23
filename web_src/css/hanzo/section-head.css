@@ -1,0 +1,54 @@
+/* Section head: eyebrow, title, one line; a link to the whole list at the end. */
+.hanzo-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.hanzo-section-head > div {
+  min-width: 0;
+  max-width: var(--prose-width);
+}
+
+.hanzo-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.hanzo-section-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+
+.hanzo-section-line {
+  margin: var(--space-2) 0 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+}
+
+.hanzo-section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.hanzo-section-more:hover {
+  color: var(--foreground);
+}
