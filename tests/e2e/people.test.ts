@@ -2,16 +2,30 @@
 // Seeds what those pages need to show their states: an organization and a person with very long names, a second person
 // who follows, stars and comments (so the signed-in user has a notification), and the npm package forge-demo at 1.0.0 and 1.1.0.
 import {test, expect} from '@playwright/test';
-import type {APIRequestContext, Page} from '@playwright/test';
+import type {APIRequestContext, Browser, Page} from '@playwright/test';
 import {env} from 'node:process';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {
-  apiCreateIssue, apiCreateOrg, apiCreateRepo, apiCreateUser, apiDeleteOrg, apiDeleteRepo, apiDeleteUser, apiHeaders,
-  apiUserHeaders, baseUrl, login, randomString,
+  apiCreateOrg, apiCreateUser, apiDeleteOrg, apiDeleteUser, apiHeaders, baseUrl, randomString,
 } from './utils.ts';
 
 const owner = env.GIT_TEST_E2E_USER!;
+// the person the IAM stub signs in (tests/e2e/iam.ts)
+const alice = 'alice';
+const as = (user: string) => ({...apiHeaders(), Sudo: user});
+
+/** Signs the browser in the way Forge does it: through IAM, which signs alice in and comes straight back. */
+async function signIn(page: Page) {
+  await page.goto('/user/login');
+  await page.waitForURL((url) => !url.pathname.startsWith('/user/login') && !url.pathname.includes('/oauth2/'), {waitUntil: 'commit'});
+}
+
+async function ensureAlice(browser: Browser) {
+  const page = await browser.newPage({baseURL: baseUrl()});
+  await signIn(page);
+  await page.close();
+}
 
 /** A one-file npm tarball (package/package.json), built here so its hashes are real. */
 function npmTarball(name: string, version: string): Buffer {
@@ -53,50 +67,53 @@ async function apiPublishNpm(request: APIRequestContext, name: string, version: 
       _attachments: {[`${name}-${version}.tgz`]: {data: tarball.toString('base64')}},
     },
   });
-  expect(response.ok(), `publish ${name}@${version}: ${response.status()}`).toBe(true);
+  // 409: an earlier run already published this version, which is what the pages need
+  expect(response.ok() || response.status() === 409, `publish ${name}@${version}: ${response.status()}`).toBe(true);
 }
 
 async function noSidewaysScroll(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState('networkidle');
+  // a signed-in page holds an event stream open, so it never goes network-idle
+  await page.waitForLoadState('load');
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(wide, `${path} at ${page.viewportSize()!.width}px is ${wide}px too wide`).toBeLessThanOrEqual(0);
 }
 
 test.describe('people pages', () => {
+  test.describe.configure({mode: 'serial'});
   // 40 characters, the longest name Forge accepts
   const org = `org-with-a-very-long-name-${randomString(14)}`;
   const friend = `friend-with-a-long-name-${randomString(8)}`;
   const repo = `people-${randomString(8)}`;
   const pkg = 'forge-demo';
 
-  test.beforeAll(async ({request}) => {
+  test.beforeAll(async ({browser, request}) => {
+    await ensureAlice(browser);
+    // alice reaches the admin pages
+    expect((await request.patch(`${baseUrl()}/v1/admin/users/${alice}`, {headers: apiHeaders(), data: {admin: true, login_name: 'iam-alice', source_id: 0}})).ok()).toBe(true);
     await apiCreateOrg(request, org);
     await apiCreateUser(request, friend);
-    await apiCreateRepo(request, {name: repo});
-    const {index} = await apiCreateIssue(request, {owner, repo, title: 'a thread for the inbox'});
-    const friendHeaders = apiUserHeaders(friend);
-    expect((await request.put(`${baseUrl()}/v1/user/starred/${owner}/${repo}`, {headers: friendHeaders})).ok()).toBe(true);
-    expect((await request.put(`${baseUrl()}/v1/user/following/${owner}`, {headers: friendHeaders})).ok()).toBe(true);
-    // the owner watches their own repository, so a comment by someone else is a notification for them
-    expect((await request.post(`${baseUrl()}/v1/repos/${owner}/${repo}/issues/${index}/comments`, {headers: friendHeaders, data: {body: 'a reply'}})).ok()).toBe(true);
-    for (const version of ['1.0.0', '1.1.0']) {
-      const exists = await request.get(`${baseUrl()}/v1/packages/${owner}/npm/${pkg}/${version}`, {headers: apiHeaders()});
-      if (!exists.ok()) await apiPublishNpm(request, pkg, version);
-    }
+    expect((await request.post(`${baseUrl()}/v1/user/repos`, {headers: as(alice), data: {name: repo, auto_init: true}})).ok()).toBe(true);
+    const issue = await (await request.post(`${baseUrl()}/v1/repos/${alice}/${repo}/issues`, {headers: as(alice), data: {title: 'a thread for the inbox'}})).json();
+    expect((await request.put(`${baseUrl()}/v1/user/starred/${alice}/${repo}`, {headers: as(friend)})).ok()).toBe(true);
+    expect((await request.put(`${baseUrl()}/v1/user/following/${alice}`, {headers: as(friend)})).ok()).toBe(true);
+    // alice watches her own repository, so a comment by someone else is a notification for her
+    expect((await request.post(`${baseUrl()}/v1/repos/${alice}/${repo}/issues/${issue.number}/comments`, {headers: as(friend), data: {body: 'a reply'}})).ok()).toBe(true);
+    for (const version of ['1.0.0', '1.1.0']) await apiPublishNpm(request, pkg, version);
   });
 
   test.afterAll(async ({request}) => {
-    await apiDeleteRepo(request, owner, repo);
+    await request.delete(`${baseUrl()}/v1/repos/${alice}/${repo}`, {headers: apiHeaders()});
     await apiDeleteUser(request, friend);
     await apiDeleteOrg(request, org);
   });
 
   test('nothing scrolls sideways at 360px', async ({page}) => {
-    await login(page);
+    test.setTimeout(120_000);
+    await signIn(page);
     await page.setViewportSize({width: 360, height: 800});
     for (const path of [
-      `/${org}`, `/${friend}`, `/${friend}?tab=stars`, `/${owner}?tab=followers`, '/', '/notifications', '/issues',
+      `/${org}`, `/${friend}`, `/${friend}?tab=stars`, `/${alice}?tab=followers`, '/', '/notifications', '/issues',
       '/user/settings', '/user/settings/account', `/org/${org}/settings`, '/-/admin', '/-/admin/users',
       `/${owner}/-/packages`, `/${owner}/-/packages/npm/${pkg}/1.1.0`, '/this-page-does-not-exist',
     ]) await noSidewaysScroll(page, path);
@@ -112,7 +129,7 @@ test.describe('people pages', () => {
   });
 
   test('a notification row can be marked read with the keyboard alone', async ({page}) => {
-    await login(page);
+    await signIn(page);
     await page.goto('/notifications');
     const row = page.locator('.notifications-item').filter({hasText: 'a thread for the inbox'});
     await expect(row).toHaveAttribute('data-status', '1');
@@ -124,7 +141,7 @@ test.describe('people pages', () => {
 
   test('the admin delete button is apart from the save button', async ({page, request}) => {
     const {id} = await (await request.get(`${baseUrl()}/v1/users/${friend}`, {headers: apiHeaders()})).json();
-    await login(page);
+    await signIn(page);
     await page.goto(`/-/admin/users/${id}/edit`);
     const save = page.getByRole('button', {name: 'Update User Account'});
     const remove = page.locator('.hanzo-danger-zone').getByRole('button', {name: 'Delete User Account'});
