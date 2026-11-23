@@ -355,6 +355,7 @@
 }
 
 .file-view.code-view {
+  padding: var(--space-2) 0;
   background: var(--card);
   border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
 }
@@ -366,6 +367,11 @@
 
 .file-view.code-view .lines-num:hover {
   color: var(--foreground);
+}
+
+/* blame: the commit column clears the card's edge */
+.lines-commit .blame-info {
+  padding-left: var(--space-3);
 }
 
 /* a long line never widens the page: code scrolls inside its box */
@@ -391,6 +397,26 @@
   .file-view.plain-text,
   .file-view.markup {
     padding: var(--space-4);
+  }
+
+  /* the file table: the name gets the room the commit message would waste; cells tighten to the 8-point step */
+  #repo-files-table .repo-file-line,
+  #repo-files-table .repo-file-cell {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  #repo-files-table .repo-file-cell.name {
+    max-width: 50vw;
+  }
+
+  /* the file actions wrap onto a second row instead of being clipped by the card; each is its own pill */
+  .file-header .file-actions .ui.buttons {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .file-header .file-actions .ui.buttons > .ui.button {
+    border-radius: var(--border-radius-full);
   }
 }
 

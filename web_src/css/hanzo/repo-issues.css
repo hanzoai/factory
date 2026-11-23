@@ -149,3 +149,10 @@
     height: var(--tap-target);
   }
 }
+
+/* the Write and Preview tabs of every comment box: menu.css states a more specific active fill for tabs inside a
+   segment, which turns the shared pill's ink text into black on black. Delete this once that rule is removed upstream. */
+.repository .ui.segment .ui.tabular.menu .active.item,
+.repository .ui.segment .ui.tabular.menu .active.item:hover {
+  background: var(--primary);
+}

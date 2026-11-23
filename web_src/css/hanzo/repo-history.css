@@ -64,9 +64,10 @@
   white-space: nowrap;
 }
 
+/* break-word, not anywhere: "anywhere" lets the column shrink to one letter on a phone */
 #commits-table .message {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* the row actions are icon buttons: one size, a 44px target on coarse pointers */
@@ -161,6 +162,17 @@
 }
 
 @media (max-width: 767.98px) {
+  /* the table tightens to the 8-point step and the date wraps; what still does not fit scrolls inside its card */
+  .repository .ui.attached.table.segment .ui.table td,
+  .repository .ui.attached.table.segment .ui.table thead th {
+    padding: var(--space-2);
+  }
+
+  #commits-table td.tw-text-right,
+  #commits-table th.tw-text-right {
+    white-space: normal;
+  }
+
   #release-list .release-entry {
     gap: var(--space-3);
   }

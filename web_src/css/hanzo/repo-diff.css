@@ -13,7 +13,13 @@
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-heading);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+/* the title takes the line and the buttons drop under it when there is no room beside it */
+.commit-header > .tw-flex {
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .commit-header .commit-summary {
@@ -31,6 +37,12 @@
 .commit-header .commit-id-short {
   font-family: var(--fonts-monospace);
   font-size: var(--font-size-xs);
+}
+
+/* parent and commit hashes sit on one line when they fit and wrap together when they do not */
+.commit-header-refs {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
 }
 
 /* change totals: files, additions and deletions as one tabular line */

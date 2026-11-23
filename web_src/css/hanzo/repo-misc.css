@@ -25,7 +25,11 @@
   margin-top: var(--space-4);
 }
 
-/* projects: columns are cards on the page, the board scrolls inside itself and never widens the page */
+/* projects: the search row clears the list under it; columns are cards on the page, the board scrolls inside itself and never widens the page */
+.repository.projects .list-header {
+  margin-bottom: var(--space-4);
+}
+
 #project-board {
   max-width: 100%;
   margin: 0;
@@ -74,7 +78,7 @@
 /* stargazers, watchers and forks: the person row, in an equal grid */
 .repository .user-cards .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
   gap: var(--space-4);
   margin: 0;
 }
@@ -154,6 +158,23 @@
   font-size: var(--font-size-sm);
 }
 
+/* forms are one column: the label sits over its field at every width, not beside it, so the eye runs down one edge to the one primary action */
+.repository .ui.form.left-right-form .inline.field > label {
+  width: 100%;
+  margin: 0 0 var(--space-1);
+  text-align: left;
+}
+
+.repository .ui.form.left-right-form .inline.field > .help {
+  margin: var(--space-1) 0 0;
+}
+
+.repository .ui.form.left-right-form .inline.field input:not([type="checkbox"], [type="radio"]),
+.repository .ui.form.left-right-form .inline.field .ui.dropdown,
+.repository .ui.form.left-right-form .inline.field textarea {
+  width: 100%;
+}
+
 /* the editor: path field, then the commit form on one card */
 .repo-editor-header {
   margin: var(--space-2) 0;
@@ -189,6 +210,12 @@
 @media (max-width: 767.98px) {
   .page-content.repository .ui.container.medium-width {
     width: 100%;
+  }
+
+  /* Edit File, Preview and Preview Changes wrap instead of widening the page */
+  .repository.file.editor .ui.top.attached.header > .flex-left-right,
+  .repository.file.editor .repo-editor-menu {
+    flex-wrap: wrap;
   }
 
   .repository.file.editor .commit-form-wrapper {
