@@ -7,7 +7,6 @@ kbd {
   align-items: center;
   justify-content: center;
   line-height: 1;
-  background-color: var(--color-box-body);
   border: 1px solid var(--color-secondary);
   box-shadow: var(--box-shadow-kbd);
 }

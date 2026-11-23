@@ -5,12 +5,6 @@
   border: 1px solid var(--color-secondary); /* match the "clone-panel-popup" margin to avoid "visual double-border" */
 }
 
-@media (max-width: 767.98px) {
-  #repo-files-table {
-    grid-template-columns: auto 1fr auto;
-  }
-}
-
 #repo-files-table .repo-file-item {
   display: contents;
 }
@@ -60,12 +54,6 @@
 #repo-files-table .repo-file-cell.name .entry-name {
   flex-shrink: 1;
   min-width: 1ch; /* leave about one letter space when shrinking, need to fine tune the "shrinks" in this grid in the future */
-}
-
-@media (max-width: 767.98px) {
-  #repo-files-table .repo-file-cell.name {
-    max-width: 35vw;
-  }
 }
 
 #repo-files-table .repo-file-cell.message {

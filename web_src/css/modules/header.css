@@ -107,10 +107,6 @@ h4.ui.header .sub.header {
   border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
-.ui.bottom.attached.header {
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
-}
-
 .ui.attached.header:not(h1,h2,h3,h4,h5,h6) {
   font-size: 1em;
 }

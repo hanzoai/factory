@@ -118,7 +118,6 @@
 .ui.basic.buttons .button,
 .ui.basic.button {
   border-radius: var(--border-radius-full);
-  background: none;
 }
 .ui.basic.buttons {
   border: 1px solid var(--color-secondary);
@@ -324,7 +323,6 @@ It needs some tricks to tweak the left/right borders with active state */
   margin: 0;
 }
 .ui.buttons .button:first-child {
-  border-left: none;
   margin-left: 0;
   border-top-left-radius: var(--border-radius-full);
   border-bottom-left-radius: var(--border-radius-full);
