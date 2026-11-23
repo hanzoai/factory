@@ -1,0 +1,29 @@
+{{/* The head of every explore page: the heading that says what is shown, the search, then the tabs directly under it.
+On the landing (PageIsHome) the search is the landing's own, so only the tabs are drawn. */}}
+{{if not .PageIsHome}}
+	{{$onRepos := .PageIsExploreRepositories}}
+	{{$topics := and $onRepos .TopicOnly}}
+	{{$recommended := and $onRepos .OnlyShowRelevant (not .TopicOnly)}}
+	{{$plain := and $onRepos (not .TopicOnly) (not .OnlyShowRelevant)}}
+	{{$trending := and $plain (StringUtils.Contains .CurrentURL "sort=recentupdate")}}
+	<div class="hanzo-explore-head">
+		<h1 class="hanzo-explore-title">
+			{{if $recommended}}Recommended
+			{{else if $topics}}Topics
+			{{else if $trending}}Trending
+			{{else if $onRepos}}{{ctx.Locale.Tr "explore.repos"}}
+			{{else if .PageIsExploreOrganizations}}{{ctx.Locale.Tr "explore.organizations"}}
+			{{else if .PageIsExploreUsers}}{{ctx.Locale.Tr "explore.users"}}
+			{{else}}{{ctx.Locale.Tr "explore.code"}}
+			{{end}}
+		</h1>
+		{{if $onRepos}}
+			{{template "shared/repo/search" .}}
+		{{else if or .PageIsExploreUsers .PageIsExploreOrganizations}}
+			{{template "explore/search" .}}
+		{{end}}
+		{{template "explore/navbar" .}}
+	</div>
+{{else}}
+	{{template "explore/navbar" .}}
+{{end}}

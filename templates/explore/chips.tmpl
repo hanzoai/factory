@@ -1,0 +1,55 @@
+{{/* What is active on the repository list, as removable chips. Each chip mirrors one address parameter; its close link is the address without it. */}}
+{{$hasSort := StringUtils.Contains .CurrentURL "sort="}}
+{{if or $hasSort .Language .IsArchived.Has .IsFork.Has .IsMirror.Has .IsTemplate.Has .IsPrivate.Has}}
+	<ul class="hanzo-chips">
+		{{if $hasSort}}
+			<li class="ui label hanzo-chip">
+				<span>{{template "explore/sort_label" .SortType}}</span>
+				<a href="{{QueryBuild .CurrentURL "sort" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .Language}}
+			<li class="ui label hanzo-chip">
+				<span>{{.Language}}</span>
+				<a href="{{QueryBuild .CurrentURL "language" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .IsArchived.Has}}
+			<li class="ui label hanzo-chip">
+				<span>{{if .IsArchived.Value}}{{ctx.Locale.Tr "filter.is_archived"}}{{else}}{{ctx.Locale.Tr "filter.not_archived"}}{{end}}</span>
+				<a href="{{QueryBuild .CurrentURL "archived" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .IsFork.Has}}
+			<li class="ui label hanzo-chip">
+				<span>{{if .IsFork.Value}}{{ctx.Locale.Tr "filter.is_fork"}}{{else}}{{ctx.Locale.Tr "filter.not_fork"}}{{end}}</span>
+				<a href="{{QueryBuild .CurrentURL "fork" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .IsMirror.Has}}
+			<li class="ui label hanzo-chip">
+				<span>{{if .IsMirror.Value}}{{ctx.Locale.Tr "filter.is_mirror"}}{{else}}{{ctx.Locale.Tr "filter.not_mirror"}}{{end}}</span>
+				<a href="{{QueryBuild .CurrentURL "mirror" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .IsTemplate.Has}}
+			<li class="ui label hanzo-chip">
+				<span>{{if .IsTemplate.Value}}{{ctx.Locale.Tr "filter.is_template"}}{{else}}{{ctx.Locale.Tr "filter.not_template"}}{{end}}</span>
+				<a href="{{QueryBuild .CurrentURL "template" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+		{{if .IsPrivate.Has}}
+			<li class="ui label hanzo-chip">
+				<span>{{if .IsPrivate.Value}}{{ctx.Locale.Tr "filter.private"}}{{else}}{{ctx.Locale.Tr "filter.public"}}{{end}}</span>
+				<a href="{{QueryBuild .CurrentURL "private" "" "page" ""}}" aria-label="{{ctx.Locale.Tr "filter.clear"}}" data-tooltip-content="{{ctx.Locale.Tr "filter.clear"}}">{{svg "octicon-x" 12}}</a>
+			</li>
+		{{end}}
+	</ul>
+{{end}}
+{{if and .PageIsExploreRepositories .OnlyShowRelevant}}
+	<div class="ui message">
+		<span data-tooltip-content="{{ctx.Locale.Tr "explore.relevant_repositories_tooltip"}}">
+			{{ctx.Locale.Tr "explore.relevant_repositories" (printf "?only_show_relevant=0&sort=%s&q=%s&language=%s" $.SortType (QueryEscape $.Keyword) (QueryEscape $.Language))}}
+		</span>
+	</div>
+{{end}}
