@@ -19,7 +19,11 @@
 		sign-out; every other visit goes straight to Hanzo IAM. */}}
 		<section class="login-card" aria-label="{{ctx.Locale.Tr "auth.login.title"}}">
 			<p class="login-error" role="alert">{{if .Ready}}{{with .Flash}}{{.ErrorMsg}}{{end}}{{else}}{{ctx.Locale.Tr "auth.login.error.unconfigured"}}{{end}}</p>
-			{{if .Ready}}<a class="login-submit" href="{{.Href}}">{{ctx.Locale.Tr "auth.login.submit"}}</a>{{end}}
+			{{if .Ready}}
+				<a class="login-submit" href="{{.Href}}">{{ctx.Locale.Tr "auth.login.submit"}}</a>
+				<a class="login-secondary" href="{{.SwitchHref}}">{{ctx.Locale.Tr "auth.login.switch_account"}}</a>
+				<a class="login-signout" href="{{.SignOutHref}}">{{ctx.Locale.Tr "auth.login.sign_out"}}</a>
+			{{end}}
 		</section>
 	</main>
 </body>

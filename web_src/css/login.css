@@ -116,3 +116,41 @@
 .login-submit:hover {
   opacity: 0.92;
 }
+
+.login a.login-secondary,
+.login-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.login-secondary:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.login a.login-signout,
+.login-signout {
+  display: block;
+  margin-top: 2px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  transition: color 0.15s;
+}
+
+.login-signout:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}

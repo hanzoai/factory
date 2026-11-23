@@ -15,11 +15,14 @@ package auth
 
 import (
 	stdCtx "context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 
 	auth_model "github.com/hanzoai/git/models/auth"
@@ -47,21 +50,24 @@ const keyAttempts = "iam.attempts"
 // oldest goes first.
 const keep = 4
 
-// SignIn sends the browser to Hanzo IAM. It draws a page, with one button, only
-// when a sign-in ended without a session (the reason is in the flash) or the person
-// just signed out: sending them back at once would sign them in again.
+// SignIn sends the browser to Hanzo IAM. It draws a page only when a sign-in
+// ended without a session (the reason is in the flash) or the person just signed
+// out: sending them back at once would sign them in again.
 func SignIn(ctx *context.Context) {
 	to := destination(ctx, ctx.FormString("redirect_to"), middleware.GetRedirectToCookie(ctx.Req))
+	prompt := promptParam(ctx.FormString("prompt"))
 	flash, _ := ctx.Data["Flash"].(*middleware.Flash)
 	failed := flash != nil && flash.ErrorMsg != ""
 	if auth_service.Configured() && !failed && ctx.FormString("from") != "logout" {
 		middleware.DeleteRedirectToCookie(ctx.Resp)
-		authorize(ctx, to)
+		authorize(ctx, to, prompt)
 		return
 	}
 	ctx.Data["Title"] = ctx.Tr("auth.login.title")
 	ctx.Data["Ready"] = auth_service.Configured()
 	ctx.Data["Href"] = authorizePath(url.Values{"redirect_to": {to}})
+	ctx.Data["SwitchHref"] = authorizePath(url.Values{"redirect_to": {to}, "prompt": {"select_account"}})
+	ctx.Data["SignOutHref"] = setting.AppSubURL + "/user/logout"
 	middleware.DeleteRedirectToCookie(ctx.Resp)
 	ctx.HTML(http.StatusOK, tplSignIn)
 }
@@ -72,15 +78,37 @@ func SignUp(ctx *context.Context) {
 		http.Redirect(ctx.Resp, ctx.Req, setting.IAM.SignUp, http.StatusSeeOther)
 		return
 	}
-	authorize(ctx, destination(ctx, ctx.FormString("redirect_to"), middleware.GetRedirectToCookie(ctx.Req)))
+	authorize(ctx, destination(ctx, ctx.FormString("redirect_to"), middleware.GetRedirectToCookie(ctx.Req)), "")
 }
 
 // Authorize sends the browser to IAM's authorize page with a new attempt.
+// When prompt=select_account or prompt=login is given by a signed-in user, it
+// clears the local Forge session first so they can switch Hanzo accounts without
+// signing out of Hanzo everywhere.
 func Authorize(ctx *context.Context) {
-	authorize(ctx, destination(ctx, ctx.FormString("redirect_to")))
+	to := destination(ctx, ctx.FormString("redirect_to"))
+	prompt := promptParam(ctx.FormString("prompt"))
+	if ctx.IsSigned {
+		if prompt == "" {
+			ctx.RedirectToCurrentSite(to)
+			return
+		}
+		_ = ctx.Session.Delete(session.KeyUID)
+		_ = ctx.Session.Delete(session.KeyUname)
+	}
+	authorize(ctx, to, prompt)
 }
 
-func authorize(ctx *context.Context, to string) {
+func promptParam(raw string) string {
+	switch raw {
+	case "select_account", "login":
+		return raw
+	default:
+		return ""
+	}
+}
+
+func authorize(ctx *context.Context, to, prompt string) {
 	if !auth_service.Configured() {
 		fail(ctx, "auth.login.error.unconfigured", to)
 		return
@@ -90,7 +118,11 @@ func authorize(ctx *context.Context, to string) {
 		ctx.ServerError("open sign-in", err)
 		return
 	}
-	target, err := auth_service.AuthorizeURL(ctx, a, nil)
+	var extra url.Values
+	if prompt != "" {
+		extra = url.Values{"prompt": {prompt}}
+	}
+	target, err := auth_service.AuthorizeURL(ctx, a, extra)
 	if err != nil {
 		fail(ctx, "auth.login.error.unavailable", to)
 		return
@@ -205,39 +237,117 @@ func linkByVerifiedEmail(ctx *context.Context, id *auth_service.Identity) (*user
 // register makes the account a new identity signs in to, when this instance makes
 // accounts at sign-in ([oauth2_client] ENABLE_AUTO_REGISTRATION). The account is
 // provisioned for the subject — login_name is the `sub` — which is how every later
-// sign-in and every IAM token finds it (auth_service.Account). A name or address
-// another account holds is refused when not linked above: username-only matches
-// or unverified addresses never land on somebody else's account.
+// sign-in and every IAM token finds it (auth_service.Account). When a derived
+// username is already held by another user/org or reserved, a suffixed username is
+// chosen so any new Hanzo user can sign in without colliding with or linking to an
+// existing account. An email already held by another account (and not linked above)
+// is still refused.
 func register(ctx *context.Context, id *auth_service.Identity) (*user_model.User, error) {
 	if setting.Service.AllowOnlyInternalRegistration || !setting.OAuth2Client.EnableAutoRegistration {
 		return nil, refusal("auth.login.error.unknown")
 	}
-	name, err := username(id)
-	if err != nil || name == "" || id.Email == "" {
-		log.Warn("IAM sign-in: subject %s carries no usable name or address", id.Subject)
+	candidates := candidateUsernames(id)
+	if len(candidates) == 0 {
+		log.Warn("IAM sign-in: subject %s carries no usable name", id.Subject)
 		return nil, refusal("auth.login.error.incomplete")
 	}
-	u := &user_model.User{
-		Name:      name,
-		FullName:  id.Name,
-		Email:     id.Email,
-		LoginType: auth_model.OAuth2,
-		LoginName: id.Subject,
-	}
+	email := strings.TrimSpace(id.Email)
 	active := !setting.OAuth2Client.RegisterEmailConfirm && !setting.Service.RegisterManualConfirm
 	meta := &user_model.Meta{InitialIP: ctx.RemoteAddr(), InitialUserAgent: ctx.Req.UserAgent()}
-	err = user_model.CreateUser(ctx, u, meta, &user_model.CreateUserOverwriteOptions{IsActive: optional.Some(active)})
-	switch {
-	case err == nil:
-		log.Info("IAM sign-in: account %s created for subject %s", u.Name, id.Subject)
-		return u, nil
-	case user_model.IsErrUserAlreadyExist(err), user_model.IsErrEmailAlreadyUsed(err):
-		return nil, refusal("auth.login.error.taken")
-	case user_model.IsErrEmailInvalid(err), user_model.IsErrEmailCharIsNotSupported(err),
-		db.IsErrNameReserved(err), db.IsErrNamePatternNotAllowed(err), db.IsErrNameCharsNotAllowed(err):
-		return nil, refusal("auth.login.error.incomplete")
+
+	for _, name := range candidates {
+		addr := email
+		if addr == "" {
+			addr = syntheticNoReplyEmail(name)
+		}
+		u := &user_model.User{
+			Name:      name,
+			FullName:  id.Name,
+			Email:     addr,
+			LoginType: auth_model.OAuth2,
+			LoginName: id.Subject,
+		}
+		err := user_model.CreateUser(ctx, u, meta, &user_model.CreateUserOverwriteOptions{IsActive: optional.Some(active)})
+		switch {
+		case err == nil:
+			log.Info("IAM sign-in: account %s created for subject %s", u.Name, id.Subject)
+			return u, nil
+		case user_model.IsErrEmailAlreadyUsed(err):
+			return nil, refusal("auth.login.error.taken")
+		case user_model.IsErrEmailInvalid(err), user_model.IsErrEmailCharIsNotSupported(err):
+			return nil, refusal("auth.login.error.incomplete")
+		case user_model.IsErrUserAlreadyExist(err),
+			db.IsErrNameReserved(err), db.IsErrNamePatternNotAllowed(err), db.IsErrNameCharsNotAllowed(err):
+			continue
+		default:
+			return nil, err
+		}
 	}
-	return nil, err
+	return nil, refusal("auth.login.error.taken")
+}
+
+// candidateUsernames returns ordered unique Forge username candidates for id,
+// starting with the configured claim and falling back to numbered and subject-hashed
+// suffixes so username/org collisions or reserved words never block a new user.
+func candidateUsernames(id *auth_service.Identity) []string {
+	var out []string
+	seen := map[string]bool{}
+	add := func(raw string) {
+		n, err := user_model.NormalizeUserName(raw)
+		if err != nil || n == "" {
+			return
+		}
+		key := strings.ToLower(n)
+		if seen[key] {
+			return
+		}
+		seen[key] = true
+		out = append(out, n)
+	}
+	if primary, err := username(id); err == nil && primary != "" {
+		add(primary)
+	}
+	add(id.PreferredUsername)
+	add(id.Nickname)
+	if id.Email != "" {
+		local, _, _ := strings.Cut(id.Email, "@")
+		add(local)
+	}
+
+	base := "u"
+	if len(out) > 0 {
+		base = out[0]
+	}
+	// Truncate base so suffixes fit comfortably inside Forge's 40-char username limit.
+	shortBase := base
+	if len(shortBase) > 30 {
+		shortBase = strings.TrimRight(shortBase[:30], "-_.")
+		if shortBase == "" {
+			shortBase = "u"
+		}
+	}
+	for i := 2; i <= 9; i++ {
+		add(shortBase + "-" + strconv.Itoa(i))
+	}
+	if id.Subject != "" {
+		sum := sha256.Sum256([]byte(id.Subject))
+		tag := hex.EncodeToString(sum[:4])
+		add(shortBase + "-" + tag)
+		add("u-" + tag)
+	}
+	return out
+}
+
+func syntheticNoReplyEmail(name string) string {
+	domain := strings.TrimSpace(setting.Service.NoReplyAddress)
+	if domain == "" {
+		if d := strings.TrimSpace(setting.Domain); d != "" {
+			domain = "users.noreply." + d
+		} else {
+			domain = "users.noreply.hanzo.ai"
+		}
+	}
+	return name + "@" + domain
 }
 
 // username is the name a new account takes, from the claim [oauth2_client]

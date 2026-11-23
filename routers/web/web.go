@@ -647,7 +647,7 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 	m.Group("/user", func() {
 		m.Get("/login", reqSignOut, auth.SignIn)
 		m.Get("/sign_up", reqSignOut, auth.SignUp)
-		m.Get("/oauth2/hanzo", reqSignOut, auth.Authorize)
+		m.Get("/oauth2/hanzo", auth.Authorize)
 		m.Get("/oauth2/hanzo/callback", auth.Callback)
 		m.Get("/avatar/{username}/{size}", user.AvatarByUsernameSize)
 		m.Get("/logout", auth.SignOut)

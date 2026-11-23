@@ -74,8 +74,10 @@ test('after a sign-out the page is one button to Hanzo, and nothing else', async
 
   // Not sent back at once, which would sign the person in again.
   await expect(page.getByRole('link', {name: 'Sign in with Hanzo', exact: true})).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Use another account', exact: true})).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Sign out of Hanzo', exact: true})).toBeVisible();
   await expect(page.locator('form, input, button[type="submit"]')).toHaveCount(0);
-  await expect(page.locator('a[href*="oauth2"]')).toHaveCount(1);
+  await expect(page.locator('a[href*="oauth2"]')).toHaveCount(2);
   await expect(page.getByText(/sign up|create an account|google|github|password/i)).toHaveCount(0);
   await shoot(page, '2-signed-out');
 

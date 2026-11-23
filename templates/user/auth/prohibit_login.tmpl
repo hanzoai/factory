@@ -8,6 +8,10 @@
 				</h2>
 				<div class="ui attached segment">
 					<p>{{ctx.Locale.Tr "auth.prohibit_login_desc"}}</p>
+					<div class="tw-flex tw-gap-3 tw-mt-4">
+						<a class="ui primary button" href="{{AppSubUrl}}/user/oauth2/hanzo?prompt=select_account">{{ctx.Locale.Tr "auth.login.switch_account"}}</a>
+						<a class="ui button" href="{{AppSubUrl}}/user/logout">{{ctx.Locale.Tr "auth.login.sign_out"}}</a>
+					</div>
 				</div>
 			</form>
 		</div>

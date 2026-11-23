@@ -55,6 +55,10 @@
 						{{ctx.Locale.Tr "signed_in_as"}} <strong>{{.SignedUser.Name}}</strong>
 					</div>
 					<div class="divider"></div>
+					<a class="item" href="{{AppSubUrl}}/user/oauth2/hanzo?prompt=select_account">
+						{{svg "octicon-arrow-switch"}}
+						{{ctx.Locale.Tr "switch_account"}}
+					</a>
 					<a class="item" href="{{AppSubUrl}}/user/logout">
 						{{svg "octicon-sign-out"}}
 						{{ctx.Locale.Tr "sign_out"}}
@@ -126,6 +130,10 @@
 					</a>
 					{{end}}
 					<div class="divider"></div>
+					<a class="item" href="{{AppSubUrl}}/user/oauth2/hanzo?prompt=select_account">
+						{{svg "octicon-arrow-switch"}}
+						{{ctx.Locale.Tr "switch_account"}}
+					</a>
 					<a class="item" href="{{AppSubUrl}}/user/logout">
 						{{svg "octicon-sign-out"}}
 						{{ctx.Locale.Tr "sign_out"}}

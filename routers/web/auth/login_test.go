@@ -221,7 +221,7 @@ func TestSignInComesBackToTheNameItBeganOn(t *testing.T) {
 	assert.Equal(t, back, s.redeemed[0].Get("redirect_uri"))
 }
 
-func TestSignInAfterASignOutDrawsOneButton(t *testing.T) {
+func TestSignInAfterASignOutDrawsSignInSwitchAndSignOut(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
 	signInAt(t, newIAM(t))
 	store := session.NewMockMemStore("sid")
@@ -232,10 +232,51 @@ func TestSignInAfterASignOutDrawsOneButton(t *testing.T) {
 	body := resp.Body.String()
 	assert.Contains(t, body, "auth.login.submit")
 	assert.Contains(t, body, `href="/user/oauth2/hanzo"`)
+	assert.Contains(t, body, "auth.login.switch_account")
+	assert.Contains(t, body, `href="/user/oauth2/hanzo?prompt=select_account"`)
+	assert.Contains(t, body, "auth.login.sign_out")
+	assert.Contains(t, body, `href="/user/logout"`)
 	assert.Empty(t, held(t, store), "no attempt is opened for a page nobody followed")
 	for _, gone := range []string{"<form", "<input", `type="password"`, "<script", "signup", "provider", "login-bar", "login-mark"} {
 		assert.NotContains(t, body, gone, "no form, credential field, top-left wordmark, or second way in")
 	}
+}
+
+func TestAuthorizeForwardsPromptAndAllowsAccountSwitchWhenSignedIn(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+
+	// Signed-in user clicking "Switch Account" clears local Forge session and asks IAM to pick an account.
+	store := session.NewMockMemStore("sid")
+	require.NoError(t, store.Set(session.KeyUID, int64(4)))
+	require.NoError(t, store.Set(session.KeyUname, "user4"))
+	ctx, resp := page(t, "/user/oauth2/hanzo?prompt=select_account&redirect_to=%2Fexplore", store)
+	ctx.IsSigned = true
+	Authorize(ctx)
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	to, err := url.Parse(resp.Header().Get("Location"))
+	require.NoError(t, err)
+	assert.Equal(t, "select_account", to.Query().Get("prompt"))
+	assert.Nil(t, store.Get(session.KeyUID), "local Forge session cleared for account switch")
+
+	// Signed-in user visiting plain /user/oauth2/hanzo without prompt redirects back to site.
+	store2 := session.NewMockMemStore("sid2")
+	require.NoError(t, store2.Set(session.KeyUID, int64(4)))
+	ctx2, resp2 := page(t, "/user/oauth2/hanzo?redirect_to=%2Fexplore", store2)
+	ctx2.IsSigned = true
+	Authorize(ctx2)
+	require.Equal(t, http.StatusSeeOther, resp2.Code)
+	assert.Equal(t, "/explore", resp2.Header().Get("Location"))
+
+	// Unrecognized prompt values are ignored.
+	store3 := session.NewMockMemStore("sid3")
+	ctx3, resp3 := page(t, "/user/oauth2/hanzo?prompt=evil", store3)
+	Authorize(ctx3)
+	require.Equal(t, http.StatusSeeOther, resp3.Code)
+	to3, err := url.Parse(resp3.Header().Get("Location"))
+	require.NoError(t, err)
+	assert.Empty(t, to3.Query().Get("prompt"))
 }
 
 func TestSignInSignUpGoesStraightToHanzoAI(t *testing.T) {
@@ -368,7 +409,8 @@ func TestCallbackRegistersANewIdentity(t *testing.T) {
 	assert.Equal(t, u.ID, store.Get(session.KeyUID))
 }
 
-// A first sign-in whose name another account holds is refused, never linked to it.
+// A first sign-in whose derived username another account holds never links to
+// that account; it provisions a separate account under a free suffixed username.
 func TestCallbackNeverLinksByNameOrAddress(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
 	s := newIAM(t)
@@ -380,9 +422,40 @@ func TestCallbackNeverLinksByNameOrAddress(t *testing.T) {
 	code := s.mint(a, map[string]any{"sub": "iam-impostor", "email": "user2@somewhere.else"})
 	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
 	Callback(ctx)
-	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
-	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
-	assert.Nil(t, store.Get(session.KeyUID))
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "/", resp.Header().Get("Location"))
+	assert.NotEqual(t, int64(2), store.Get(session.KeyUID), "must never sign into existing user2")
+	created := unittest.AssertExistsAndLoadBean(t, &user_model.User{LoginName: "iam-impostor"})
+	assert.Equal(t, "user2-2", created.Name)
+	assert.Equal(t, "user2@somewhere.else", created.Email)
+	assert.Equal(t, "user2", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}).LoginName)
+}
+
+func TestCallbackProvisionsReservedNamesAndWalletIdentities(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+
+	// Reserved email prefix ("api") gets a clean suffixed username.
+	store, a := sessionOf(t, "/")
+	code := s.mint(a, map[string]any{"sub": "iam-reserved-api", "email": "api@external.example", "name": "External API"})
+	resp := callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{LoginName: "iam-reserved-api"})
+	assert.Equal(t, "api-2", u.Name)
+	assert.Equal(t, u.ID, store.Get(session.KeyUID))
+
+	// Email-less account (e.g. Web3 wallet) provisions with a synthetic noreply email.
+	store2, a2 := sessionOf(t, "/")
+	code2 := s.mint(a2, map[string]any{"sub": "iam-wallet-0xabc", "preferred_username": "walletuser"})
+	resp2 := callback(t, store2, url.Values{"code": {code2}, "state": {a2.State}})
+	require.Equal(t, http.StatusSeeOther, resp2.Code)
+	w := unittest.AssertExistsAndLoadBean(t, &user_model.User{LoginName: "iam-wallet-0xabc"})
+	assert.Equal(t, "walletuser", w.Name)
+	assert.Contains(t, w.Email, "walletuser@")
+	assert.Equal(t, w.ID, store2.Get(session.KeyUID))
 }
 
 func TestCallbackAutoLinksExistingAccountByVerifiedEmail(t *testing.T) {
@@ -502,12 +575,15 @@ func TestCallbackRefusesAutoLinkOnUsernameCollisionWithDifferentEmail(t *testing
 	})
 	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
 	Callback(ctx)
-	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
-	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
-	assert.Nil(t, store.Get(session.KeyUID))
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.Equal(t, "/", resp.Header().Get("Location"))
+	assert.NotEqual(t, int64(2), store.Get(session.KeyUID), "must never sign into user2")
 
 	u := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
 	assert.Equal(t, "user2", u.LoginName, "different email with colliding username must never link")
+	created := unittest.AssertExistsAndLoadBean(t, &user_model.User{LoginName: "iam-impostor"})
+	assert.Equal(t, "user2-2", created.Name)
+	assert.Equal(t, "user2@somewhere.else", created.Email)
 }
 
 func TestCallbackRefusesAutoLinkWhenDisabledOrLogin(t *testing.T) {
@@ -559,9 +635,8 @@ func TestCallbackRefusesAutoLinkForProhibitedAccountAndNoReplyEmail(t *testing.T
 	})
 	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
 	Callback(ctx)
-	assert.Equal(t, "/user/login?redirect_to=%2F", resp.Header().Get("Location"))
-	assert.Equal(t, "auth.login.error.taken", ctx.Flash.ErrorMsg)
-	assert.Nil(t, store.Get(session.KeyUID))
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+	assert.NotEqual(t, int64(2), store.Get(session.KeyUID), "synthetic noreply email must never link to user2")
 	assert.Equal(t, "user2", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}).LoginName)
 
 	// A prohibited account is refused without mutating its login_name.
