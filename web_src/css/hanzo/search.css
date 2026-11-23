@@ -95,7 +95,12 @@
 
 /* A phone: the search field takes the whole row; Filter and Sort wrap beneath it. */
 @media (max-width: 767.98px) {
-  .hanzo-explore-head .ui.action.input {
+  .hanzo-explore-head .ui.action.input,
+  .hanzo-explore-head .filter.menu > form {
     min-width: 100%;
+  }
+
+  .hanzo-explore-head .filter.menu {
+    flex-wrap: wrap;
   }
 }
