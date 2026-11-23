@@ -138,3 +138,10 @@ describe('notifications', () => {
     expect(page).not.toContain('tw-text-blue');
   });
 });
+
+describe('the 500 page', () => {
+  test('carries no control that does nothing', () => {
+    // it showed a disabled menu button "to make the UI look better"; a control with no action is fake
+    expect(read('templates/status/500.tmpl')).not.toMatch(/button disabled/);
+  });
+});
