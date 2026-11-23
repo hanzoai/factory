@@ -65,6 +65,15 @@ test.describe('layout', () => {
     }
   });
 
+  test('on a phone the explore search field takes the whole row', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    for (const path of ['/explore/repos', '/explore/users', '/explore/organizations']) {
+      await page.goto(path);
+      const field = await page.locator('.hanzo-explore-head .ui.action.input').boundingBox();
+      expect(field!.width, `${path}: the search field is ${Math.round(field!.width)}px wide`).toBeGreaterThan(300);
+    }
+  });
+
   test('bug 9: the landing and the footer take their colours from the theme tokens', async ({page}) => {
     await page.goto('/');
     // Swap the tokens as another theme would; whatever is hard-coded would stay as it was.
