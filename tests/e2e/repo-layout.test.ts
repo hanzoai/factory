@@ -92,4 +92,13 @@ test.describe('repository pages at 360px', () => {
       expect(box.x + box.width).toBeLessThanOrEqual(360);
     }
   });
+
+  test('code home: at 360px a file name has the row, not a third of it', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto(`/${owner}/${repo}`);
+    const name = (await page.locator('#repo-files-table .repo-file-cell.name').first().boundingBox())!;
+    const table = (await page.locator('#repo-files-table').boundingBox())!;
+    expect(name.width).toBeGreaterThan(table.width / 2);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
 });
