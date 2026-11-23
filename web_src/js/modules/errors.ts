@@ -1,6 +1,7 @@
 // keep this file lightweight, it's imported into IIFE chunk in bootstrap
 import {html} from '../utils/html.ts';
 import type {Intent} from '../types.ts';
+import {reportForgeError} from './error-reporter.ts';
 
 /** Extract a message string from an unknown caught value. */
 export function errorMessage(err: unknown): string {
@@ -71,6 +72,12 @@ export function processWindowErrorEvent({error, reason, message, type, filename,
   const renderedType = type === 'unhandledrejection' ? 'promise rejection' : type;
   let msg = err?.message ?? message;
   if (!err?.stack && lineno) msg += ` (${filename} @ ${lineno}:${colno})`;
+  reportForgeError({
+    eventType: type,
+    name: err?.name,
+    message: msg,
+    stack: err?.stack,
+  });
   const dot = msg.endsWith('.') ? '' : '.';
   showGlobalErrorMessage(`JavaScript ${renderedType}: ${msg}${dot} Open browser console to see more details.`, 'error', err?.stack);
 }
