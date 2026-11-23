@@ -149,6 +149,7 @@ function togglePreviewDisplay(previewable: boolean): void {
 }
 
 export async function createCodeEditor(textarea: HTMLTextAreaElement, filenameInput?: HTMLInputElement): Promise<CodemirrorEditor> {
+  await import('../../../css/modules/codeeditor.css'); // only the pages that edit code pay for these styles
   const config: CodeEditorConfig = {
     ...codeEditorConfigDefault,
     ...JSON.parse(textarea.getAttribute('data-code-editor-config')!),

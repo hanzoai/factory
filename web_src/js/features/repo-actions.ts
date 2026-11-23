@@ -36,6 +36,7 @@ export function initRepositoryActions() {
 function initRepositoryActionsView() {
   const el = document.querySelector('#repo-action-view');
   if (!el) return;
+  void import('../../css/features/console.css'); // the log's terminal styles, only on the page that shows a log
 
   // TODO: the parent element's full height doesn't work well now,
   // but we can not pollute the global style at the moment, only fix the height problem for pages with this component
