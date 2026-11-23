@@ -3,6 +3,9 @@
    A static label never looks like a clickable one, and a long name truncates instead of scrolling the page. */
 @import "./repo-history.css";
 @import "./repo-diff.css";
+@import "./repo-issues.css";
+@import "./repo-actions.css";
+@import "./repo-misc.css";
 
 /* ---- Shell: owner/name, labels, mirror status, Watch, Star, Fork, then the tab bar ---- */
 .repo-header {
