@@ -112,11 +112,9 @@
   flex-wrap: wrap;
   gap: var(--gap-block);
   justify-content: space-between;
-  color: var(--color-text-light-2);
 }
 
 .list-item-secondary-bar a {
-  color: var(--color-text-light-2);
   text-decoration: none;
 }
 
