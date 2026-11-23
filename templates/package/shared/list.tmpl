@@ -15,8 +15,9 @@
 </form>
 {{end}}
 <div>
-	{{range .PackageDescriptors}}
+	{{if .PackageDescriptors}}
 	<div class="flex-divided-list items-with-main">
+		{{range .PackageDescriptors}}
 		<div class="item">
 			<div class="item-main">
 				<div class="item-title">
@@ -40,21 +41,20 @@
 				</div>
 			</div>
 		</div>
-	</div>
-	{{else}}
-		{{if not .HasPackages}}
-			<div class="empty-placeholder">
-				{{svg "octicon-package" 48}}
-				<h2>{{ctx.Locale.Tr "packages.empty"}}</h2>
-				{{if and .Repository .CanWritePackages}}
-					{{$packagesUrl := print .Owner.HomeLink "/-/packages"}}
-					<p>{{ctx.Locale.Tr "packages.empty.repo" $packagesUrl}}</p>
-				{{end}}
-				<p>{{ctx.Locale.Tr "packages.empty.documentation" "https://docs.hanzo.ai/usage/packages/overview/"}}</p>
-			</div>
-		{{else}}
-			<p class="tw-py-4">{{ctx.Locale.Tr "packages.filter.no_result"}}</p>
 		{{end}}
+	</div>
+	{{else if not .HasPackages}}
+		<div class="empty-placeholder">
+			{{svg "octicon-package" 48}}
+			<h2>{{ctx.Locale.Tr "packages.empty"}}</h2>
+			{{if and .Repository .CanWritePackages}}
+				{{$packagesUrl := print .Owner.HomeLink "/-/packages"}}
+				<p>{{ctx.Locale.Tr "packages.empty.repo" $packagesUrl}}</p>
+			{{end}}
+			<p>{{ctx.Locale.Tr "packages.empty.documentation" "https://docs.hanzo.ai/usage/packages/overview/"}}</p>
+		</div>
+	{{else}}
+		<p class="tw-py-4">{{ctx.Locale.Tr "packages.filter.no_result"}}</p>
 	{{end}}
 	{{template "base/paginate" .}}
 </div>

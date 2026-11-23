@@ -1,5 +1,5 @@
 {{if eq .PackageDescriptor.Package.Type "npm"}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
 			<div class="field">
@@ -21,13 +21,13 @@
 	</div>
 
 	{{if or .PackageDescriptor.Metadata.Description .PackageDescriptor.Metadata.Readme}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h3>
 		{{if .PackageDescriptor.Metadata.Description}}<div class="ui attached segment">{{.PackageDescriptor.Metadata.Description}}</div>{{end}}
 		{{if .PackageDescriptor.Metadata.Readme}}<div class="ui attached segment">{{ctx.RenderUtils.RenderPackageMarkdown .PackageDescriptor.Metadata.Readme .PackageDescriptor.Repository .PackageDescriptor.Metadata.Repository.Directory}}</div>{{end}}
 	{{end}}
 
 	{{if or .PackageDescriptor.Metadata.Dependencies .PackageDescriptor.Metadata.DevelopmentDependencies .PackageDescriptor.Metadata.PeerDependencies .PackageDescriptor.Metadata.OptionalDependencies}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.dependencies"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.dependencies"}}</h3>
 		<div class="ui attached segment">
 			<div class="ui list">
 				{{template "package/content/npm_dependencies" dict "root" $ "dependencies" .PackageDescriptor.Metadata.Dependencies "title" (ctx.Locale.Tr "packages.npm.dependencies")}}
@@ -39,7 +39,7 @@
 	{{end}}
 
 	{{if .PackageDescriptor.Metadata.BundleDependencies}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.npm.dependencies.bundle"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.npm.dependencies.bundle"}}</h3>
 		<div class="ui attached segment">
 			{{range .PackageDescriptor.Metadata.BundleDependencies}}
 				{{.}}
@@ -48,7 +48,7 @@
 	{{end}}
 
 	{{if .PackageDescriptor.Metadata.Keywords}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.keywords"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.keywords"}}</h3>
 		<div class="ui attached segment">
 			{{range .PackageDescriptor.Metadata.Keywords}}
 				{{.}}

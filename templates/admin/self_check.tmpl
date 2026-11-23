@@ -1,9 +1,9 @@
 {{template "admin/layout_head" (dict "pageClass" "admin")}}
 
 <div class="admin-setting-content">
-	<h4 class="ui top attached header">
+	<h2 class="ui top attached header">
 		{{ctx.Locale.Tr "admin.self_check"}}
-	</h4>
+	</h2>
 
 	{{if .StartupProblems}}
 	<div class="ui attached segment self-check-problem">

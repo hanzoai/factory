@@ -1,5 +1,5 @@
 {{if .AllowPrincipals}}
-	<h4 class="ui top attached header">
+	<h2 class="ui top attached header">
 		{{ctx.Locale.Tr "settings.manage_ssh_principals"}}
 		<div class="ui right">
 		{{if not .DisableSSH}}
@@ -8,7 +8,7 @@
 			<button class="ui primary tiny button disabled">{{ctx.Locale.Tr "settings.ssh_disabled"}}</button>
 		{{end}}
 		</div>
-	</h4>
+	</h2>
 	<div class="ui attached segment">
 		<div class="flex-divided-list items-with-main">
 			<div class="item">
@@ -37,9 +37,9 @@
 	<br>
 
 	<div {{if not .HasPrincipalError}}class="tw-hidden"{{end}} id="add-ssh-principal-panel">
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "settings.add_new_principal"}}
-		</h4>
+		</h2>
 		<div class="ui attached segment">
 			<form class="ui form" action="{{.Link}}" method="post">
 				<div class="field {{if .Err_Content}}error{{end}}">

@@ -1,11 +1,11 @@
-<h4 class="ui top attached header">
+<h2 class="ui top attached header">
 	{{ctx.Locale.Tr "settings.manage_ssh_keys"}}
 	<div class="ui right">
 		<button id="add-ssh-button" class="ui primary tiny show-panel toggle button" data-panel="#add-ssh-key-panel">
 			{{ctx.Locale.Tr "settings.add_key"}}
 		</button>
 	</div>
-</h4>
+</h2>
 <div class="ui attached segment">
 	<div class="{{if not .HasSSHError}}tw-hidden{{end}} tw-mb-4" id="add-ssh-key-panel">
 		<form class="ui form" action="{{.Link}}" method="post">

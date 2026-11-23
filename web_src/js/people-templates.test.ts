@@ -1,0 +1,74 @@
+import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {join} from 'node:path';
+import {describe, expect, test} from 'vitest';
+
+const root = join(import.meta.dirname, '../..');
+const walk = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
+  const path = join(dir, name);
+  return statSync(path).isDirectory() ? walk(path) : path.endsWith('.tmpl') ? [path] : [];
+});
+const read = (path: string) => readFileSync(join(root, path), 'utf8');
+const rel = (path: string) => path.slice(root.length + 1);
+
+describe('settings, admin and organization settings', () => {
+  // every settings page shares one outline: an h1 (user, admin) or the organization's h1 above an h2 (organization), then
+  // sections one level down, so no heading level is skipped.
+  const sectionHeadings = (dir: string, level: number) => walk(join(root, dir)).flatMap((file) => {
+    return [...readFileSync(file, 'utf8').matchAll(/<h(\d)[^>]*class="ui top attached[^"]*header/g)]
+      .filter((m) => Number(m[1]) !== level).map(() => rel(file));
+  });
+
+  test('user and admin sections are h2 under the nav title h1', () => {
+    expect(sectionHeadings('templates/user/settings', 2)).toEqual([]);
+    expect(sectionHeadings('templates/admin', 2)).toEqual([]);
+    expect(read('templates/user/settings/navbar.tmpl')).toContain('<h1 class="header item">');
+    expect(read('templates/admin/navbar.tmpl')).toContain('<h1 class="header item">');
+  });
+
+  test('organization sections are h3 under the nav title h2 under the organization name h1', () => {
+    expect(sectionHeadings('templates/org/settings', 3)).toEqual([]);
+    expect(read('templates/org/settings/navbar.tmpl')).toContain('<h2 class="header item">');
+    expect(read('templates/org/header.tmpl')).toContain('<h1 class="hanzo-identity-name">');
+  });
+
+  test('the section nav is in the same container on user, organization, repository and admin settings', () => {
+    for (const file of ['user/settings', 'org/settings', 'repo/settings', 'admin']) {
+      expect(read(`templates/${file}/layout_head.tmpl`)).toContain('<div class="ui container flex-container">');
+    }
+  });
+
+  test('a nav marks the page it is on for assistive technology, not by colour alone', () => {
+    for (const file of ['user/settings', 'org/settings', 'admin']) {
+      const nav = read(`templates/${file}/navbar.tmpl`);
+      expect(nav.match(/class="\{\{if [^}]*\}\}active /g)?.length).toBe(nav.match(/aria-current="page"/g)?.length);
+    }
+  });
+});
+
+describe('status pages', () => {
+  test('404, 500 and 503 each have one h1 and a styled title', () => {
+    for (const file of ['404', '500', '503']) {
+      const page = read(`templates/status/${file}.tmpl`);
+      expect(page.match(/<h1\b/g)).toHaveLength(1);
+      expect(page).toContain('<h1 class="status-page-error-title">');
+    }
+  });
+
+  test('404 and 500 offer a way back with the existing go_back string', () => {
+    for (const file of ['404', '500']) expect(read(`templates/status/${file}.tmpl`)).toContain('{{ctx.Locale.Tr "go_back"}}');
+  });
+});
+
+describe('packages', () => {
+  test('a package list is one list, so its rows divide and the empty state stands alone', () => {
+    for (const file of ['list', 'versionlist']) {
+      const page = read(`templates/package/shared/${file}.tmpl`);
+      expect(page.match(/class="flex-divided-list items-with-main"/g)).toHaveLength(1);
+      expect(page.indexOf('class="flex-divided-list')).toBeLessThan(page.indexOf('{{range .PackageDescriptors}}'));
+    }
+  });
+
+  test('the package name is an h2 under the owner h1', () => {
+    expect(read('templates/package/shared/view.tmpl')).toContain('<h2 class="hanzo-package-title">');
+  });
+});
