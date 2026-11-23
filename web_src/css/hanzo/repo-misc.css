@@ -81,15 +81,16 @@
   border-radius: 0;
 }
 
-/* stargazers, watchers and forks: the person row, in an equal grid */
-.repository .user-cards .list {
+/* the person card (repo/user_cards): stargazers, watchers and forks, and a profile's followers, following and
+   organizations. One equal grid that never squeezes a name; the name truncates, the full name is the link's target. */
+.user-cards .list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
   gap: var(--space-4);
   margin: 0;
 }
 
-.repository .user-cards .list .item {
+.user-cards .list .item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -104,15 +105,15 @@
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.repository .user-cards .list .item:hover {
+.user-cards .list .item:hover {
   border-color: var(--border-strong);
 }
 
-.repository .user-cards .list .item > a:first-child {
+.user-cards .list .item > a:first-child {
   grid-row: 1 / span 2;
 }
 
-.repository .user-cards .list .item .name {
+.user-cards .list .item .name {
   margin: 0;
   min-width: 0;
   font-size: var(--font-size-md);
@@ -122,7 +123,7 @@
   white-space: nowrap;
 }
 
-.repository .user-cards .list .item .meta {
+.user-cards .list .item .meta {
   min-width: 0;
   margin: 0;
   color: var(--muted-foreground);

@@ -145,3 +145,16 @@ describe('the 500 page', () => {
     expect(read('templates/status/500.tmpl')).not.toMatch(/button disabled/);
   });
 });
+
+describe('person card', () => {
+  test('one rule set styles repo/user_cards on a profile and on a repository', () => {
+    // the profile's followers and the repository's stargazers render the same partial: a page-scoped copy is a second way
+    const dir = join(root, 'web_src/css/hanzo');
+    const rules = readdirSync(dir).flatMap((name) => {
+      const css = readFileSync(join(dir, name), 'utf8');
+      return [...css.matchAll(/^([^\n{}]*\.user-cards[^\n{}]*)\{/gm)].map((m) => `${name}: ${m[1].trim()}`);
+    });
+    expect(rules.length).toBeGreaterThan(0);
+    expect(rules.filter((rule) => !/^repo-misc\.css: \.user-cards /.test(rule))).toEqual([]);
+  });
+});
