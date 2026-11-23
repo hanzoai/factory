@@ -1,1 +1,417 @@
-/* owned by the repo builder */
+/* Repository family (R): GitHub's skeleton, restyled through the tokens and the shared components.
+   This file is the shell, the code home (R1) and the file view (R2); the other sub-families are imported below.
+   A static label never looks like a clickable one, and a long name truncates instead of scrolling the page. */
+
+/* ---- Shell: owner/name, labels, mirror status, Watch, Star, Fork, then the tab bar ---- */
+.repo-header {
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.repo-header > .flex-text-block {
+  min-width: 0;
+}
+
+/* owner / name: the name carries the weight, the owner the quiet */
+.repo-header .tw-text-18 {
+  min-width: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.repo-header .tw-text-18 > a:first-child {
+  color: var(--muted-foreground);
+  font-weight: var(--font-weight-normal);
+}
+
+/* the visibility labels are static and monochrome: state is the words, not a hue */
+.repo-header .ui.basic.label {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+/* Watch, Star, Fork: one size, and the count reads as part of its button */
+.repo-header .ui.compact.small.button,
+.repo-header .ui.labeled.button > .label {
+  min-height: var(--control-height-sm);
+}
+
+.repo-header .ui.labeled.button > .label {
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* mirror, fork and template status: stated once, under the name */
+.secondary-nav .secondary-info {
+  margin-top: var(--space-1);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* the tab bar sits on one hairline: the tabs' own bottom border yields to the divider */
+.secondary-nav .ui.secondary.pointing.menu {
+  border-bottom: 0;
+}
+
+.secondary-nav .ui.tabs.divider {
+  margin: 0 0 var(--space-4);
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+/* ---- R1: code home ---- */
+.repo-button-row {
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.repo-button-row-left,
+.repo-button-row-right {
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.repo-button-row .ui.button,
+.repo-view-container .ui.button.repo-view-file-tree-toggle {
+  min-height: var(--control-height);
+}
+
+.repo-button-row .repo-file-search-container .ui.input {
+  height: var(--control-height);
+}
+
+.repo-button-row .repo-file-search-container .ui.input > input {
+  min-width: 0;
+  border-radius: var(--border-radius-full);
+}
+
+.repo-button-row .ui.dropdown > .menu {
+  margin-top: var(--space-1);
+}
+
+/* path breadcrumb: a path, so it is monospace like code */
+.repo-button-row .breadcrumb {
+  min-width: 0;
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-sm);
+}
+
+.repo-button-row .breadcrumb .active.section {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* the file table: one bordered surface, rows on the 8-point rhythm, the age in tabular figures */
+#repo-files-table {
+  margin: var(--space-2) 0 var(--space-4);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  overflow: hidden;
+}
+
+#repo-files-table .repo-file-line,
+#repo-files-table .repo-file-cell {
+  padding: var(--space-2) var(--space-4);
+  border-top-color: var(--border);
+}
+
+#repo-files-table .repo-file-last-commit {
+  min-width: 0;
+  background: var(--muted);
+}
+
+#repo-files-table .repo-file-item:hover > .repo-file-cell,
+#repo-files-table .parent-link:hover {
+  background: var(--color-hover);
+}
+
+#repo-files-table .repo-file-cell.name {
+  gap: var(--space-2);
+}
+
+#repo-files-table .repo-file-cell.message {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+#repo-files-table .repo-file-cell.age {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the latest-commit line: the message truncates, the age does not */
+.latest-commit {
+  min-width: 0;
+  gap: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* the side: description, links, topics, release, languages */
+.repo-grid-filelist-sidebar {
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: var(--space-4) var(--space-8);
+}
+
+.repo-home-sidebar-top,
+.repo-home-sidebar-bottom {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.repo-home-sidebar-header {
+  margin-top: var(--space-2);
+  color: var(--foreground);
+  font-size: var(--font-size-md);
+  letter-spacing: var(--tracking-heading);
+}
+
+.repo-home-sidebar-top .repo-description {
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+/* topics are clickable chips */
+#repo-topics .repo-topic {
+  max-width: 100%;
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.language-stats {
+  gap: var(--space-1);
+  height: var(--space-2);
+  margin: var(--space-2) 0;
+  border-radius: var(--border-radius-full);
+}
+
+.language-stats-details {
+  gap: 0 var(--space-3);
+}
+
+.language-stats-details .item {
+  height: auto;
+  min-height: var(--space-6);
+  padding: 0;
+  justify-content: flex-start;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the three stats: commits, branches, tags, one equal row */
+.repository .repository-summary {
+  margin-bottom: var(--space-2);
+}
+
+.repository .repository-summary .segment.sub-menu {
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.repository .repository-summary .sub-menu .item {
+  height: var(--control-height-lg);
+  min-width: 0;
+  gap: var(--space-1);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.repository .repository-summary .sub-menu .item + .item {
+  border-left: 1px solid var(--border);
+}
+
+.repository .repository-summary .sub-menu .item b {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.repository .repository-summary .sub-menu .item:hover {
+  background: var(--color-hover);
+}
+
+.repository .repository-summary .sub-menu .item.active {
+  background: var(--color-active);
+}
+
+/* the clone panel: its tabs are the one pill tab */
+.clone-panel-tab {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+}
+
+.clone-panel-tab .item {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-full);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.clone-panel-tab .item:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.clone-panel-tab .item.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--color-primary-contrast);
+}
+
+.clone-panel-field,
+.clone-panel-list {
+  margin: var(--space-3);
+}
+
+.clone-panel-tab + .divider {
+  margin: var(--space-2) 0 0;
+}
+
+/* ---- R2: file view and blame ---- */
+.non-diff-file-content > .ui.top.attached.header,
+#repo-file-commit-box {
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.non-diff-file-content > .ui.top.attached.header {
+  min-height: var(--control-height-xl);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+}
+
+.non-diff-file-content > .ui.bottom.attached.segment {
+  border-color: var(--border);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+  background: var(--card);
+}
+
+#repo-file-commit-box {
+  border-radius: var(--border-radius-medium);
+}
+
+/* "120 lines, 4 KB" is a statement, not code */
+.file-header .file-info {
+  font-family: var(--fonts-proportional);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.file-header .file-info .file-info-entry {
+  color: var(--muted-foreground);
+}
+
+.file-header .file-actions .ui.button {
+  min-height: var(--control-height-sm);
+}
+
+.non-diff-file-content .header .file-actions .btn-octicon {
+  padding: var(--space-2);
+  border-radius: var(--border-radius-full);
+  color: var(--muted-foreground);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.non-diff-file-content .header .file-actions .btn-octicon:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.non-diff-file-content .header .file-actions .btn-octicon-danger:hover {
+  color: var(--color-red);
+}
+
+/* markdown reads at prose width; code takes the full width */
+.file-view.markup {
+  max-width: var(--prose-width);
+  font-size: var(--font-size-md);
+}
+
+.file-view.plain-text,
+.file-view.markup {
+  padding: var(--space-6) var(--space-8);
+}
+
+.file-view.code-view {
+  background: var(--card);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+}
+
+.file-view.code-view .lines-num {
+  color: var(--color-text-light-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.file-view.code-view .lines-num:hover {
+  color: var(--foreground);
+}
+
+/* a long line never widens the page: code scrolls inside its box */
+.file-view-container,
+.repo-view-content {
+  min-width: 0;
+}
+
+.file-view.code-view,
+.file-view .markup pre {
+  overflow-x: auto;
+}
+
+@media (max-width: 767.98px) {
+  .repo-grid-filelist-sidebar {
+    grid-template-columns: minmax(0, 100%);
+  }
+
+  .repo-header {
+    padding-top: var(--space-3);
+  }
+
+  .file-view.plain-text,
+  .file-view.markup {
+    padding: var(--space-4);
+  }
+}
+
+@media (pointer: coarse) {
+  .repo-button-row .ui.button,
+  .repo-view-container .ui.button.repo-view-file-tree-toggle,
+  .repo-header .ui.compact.small.button,
+  .repo-header .ui.labeled.button > .label,
+  .file-header .file-actions .ui.button,
+  .clone-panel-tab .item {
+    min-height: var(--tap-target);
+  }
+
+  .repo-button-row .repo-file-search-container .ui.input {
+    height: var(--tap-target);
+  }
+
+  .repo-button-row .repo-file-search-container .ui.input > input {
+    font-size: var(--font-size-lg);
+  }
+
+  .repository .repository-summary .sub-menu .item {
+    height: var(--tap-target);
+  }
+
+  .non-diff-file-content .header .file-actions .btn-octicon {
+    padding: var(--space-3);
+  }
+}
