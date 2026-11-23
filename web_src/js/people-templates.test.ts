@@ -117,3 +117,24 @@ describe('api reference', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
   });
 });
+
+describe('notifications', () => {
+  const css = read('web_src/css/hanzo/people.css');
+
+  test('a row\'s buttons show when a key reaches them and where there is no hover, not on hover alone', () => {
+    // upstream user.css hides .notifications-buttons until :hover, so a keyboard or a touch screen never saw them
+    expect(css).toMatch(/\.notifications-item:focus-within \.notifications-buttons \{\s*display: flex;/);
+    expect(css).toMatch(/@media \(hover: none\) \{\s*\.notifications-buttons \{\s*display: flex;/);
+  });
+
+  test('unread and pinned rows carry a mark and a weight, read rows step back', () => {
+    expect(css).toMatch(/\.notifications-item\[data-status="1"\],\s*\.notifications-item\[data-status="3"\] \{\s*box-shadow: inset/);
+    expect(css).toMatch(/\[data-status="2"\] \.notifications-link \{\s*color: var\(--muted-foreground\)/);
+  });
+
+  test('the unread and read tabs mark the current one, and the pin is not tinted', () => {
+    const page = read('templates/user/notification/notification_div.tmpl');
+    expect(page.match(/aria-current="page"/g)).toHaveLength(2);
+    expect(page).not.toContain('tw-text-blue');
+  });
+});
