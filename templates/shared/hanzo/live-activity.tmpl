@@ -1,0 +1,33 @@
+{{/* Live activity: the most recently updated repositories, and the site's real totals. Every figure is read at render time
+by loadLandingData (routers/web/home.go); nothing here is typed in. Renders nothing when there are no repositories.
+Reads: .LiveRepos, .LiveRepoCount, .LiveOrgCount, .LiveUserCount (a count is shown only when it is above zero).
+*/}}
+{{if .LiveRepos}}
+<section class="hanzo-section hanzo-live">
+	{{template "shared/hanzo/section_head" dict "Title" (ctx.Locale.Tr "repo.issues.filter_sort.recentupdate") "MoreHref" (printf "%s/explore/repos" AppSubUrl) "More" (ctx.Locale.Tr "explore.repos")}}
+	<ul class="hanzo-live-stats">
+		<li class="hanzo-stat"><span class="hanzo-stat-number" {{if ge .LiveRepoCount 1000}}data-tooltip-content="{{.LiveRepoCount}}"{{end}}>{{CountFmt .LiveRepoCount}}</span> <span>{{ctx.Locale.Tr "explore.repos"}}</span></li>
+		{{if .LiveOrgCount}}<li class="hanzo-stat"><span class="hanzo-stat-number" {{if ge .LiveOrgCount 1000}}data-tooltip-content="{{.LiveOrgCount}}"{{end}}>{{CountFmt .LiveOrgCount}}</span> <span>{{ctx.Locale.Tr "explore.organizations"}}</span></li>{{end}}
+		{{if .LiveUserCount}}<li class="hanzo-stat"><span class="hanzo-stat-number" {{if ge .LiveUserCount 1000}}data-tooltip-content="{{.LiveUserCount}}"{{end}}>{{CountFmt .LiveUserCount}}</span> <span>{{ctx.Locale.Tr "explore.users"}}</span></li>{{end}}
+	</ul>
+	<div class="flex-divided-list hanzo-live-list">
+		{{range .LiveRepos}}
+			<div class="item">
+				<div class="item-main">
+					<div class="item-header">
+						<div class="item-title">
+							<a class="tw-text-primary name" href="{{.Owner.HomeLink}}">{{.Owner.Name}}</a>/<a class="tw-text-primary name" href="{{.Link}}">{{.Name}}</a>
+						</div>
+						<div class="item-trailing muted-links">
+							{{with .PrimaryLanguage}}
+								<a class="flex-text-block" href="{{AppSubUrl}}/explore/repos?language={{.Language}}"><i class="color-icon" style="background-color: {{.Color}}"></i>{{.Language}}</a>
+							{{end}}
+							<span>{{ctx.Locale.Tr "org.repo_updated"}} {{DateUtils.TimeSince .UpdatedUnix}}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		{{end}}
+	</div>
+</section>
+{{end}}
