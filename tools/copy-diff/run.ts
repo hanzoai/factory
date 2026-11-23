@@ -14,7 +14,7 @@ if (!base || !head) {
 const allow = JSON.parse(readFileSync(new URL('allowlist.json', import.meta.url), 'utf8')) as Allowlist;
 
 const fetchStrings = async (origin: string, path: string) => {
-  const response = await fetch(origin + path, {redirect: 'follow'});
+  const response = await fetch(origin + path, {redirect: 'follow', headers: {Accept: 'text/html'}});
   const html = await response.text();
   return {status: response.status, strings: extractStrings(html), html};
 };

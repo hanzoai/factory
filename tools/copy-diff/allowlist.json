@@ -109,6 +109,13 @@
         "/explore"
       ],
       "reason": "D1: one tab row on the landing and on every explore page, in this order"
+    },
+    {
+      "text": "Go Back",
+      "pages": [
+        "/this-page-does-not-exist"
+      ],
+      "reason": "status page: a way back, using the existing go_back string"
     }
   ]
 }
