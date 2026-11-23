@@ -100,3 +100,20 @@ describe('packages', () => {
     expect(read('templates/package/shared/view.tmpl')).toContain('<h2 class="hanzo-package-title">');
   });
 });
+
+describe('api reference', () => {
+  const css = read('web_src/css/swagger-standalone.css');
+
+  test('the shell is set in Zen, and code in Zen Mono', () => {
+    expect(css).toContain('@import "font.css";');
+    expect(css).toMatch(/font-family: Zen, "Zen Fallback"/);
+    expect(css).toMatch(/font-family: "Zen Mono", "Zen Mono Fallback"/);
+  });
+
+  test('the shell is monochrome: every colour is a theme token', () => {
+    const colours = [...css.matchAll(/(?:^|[\s;{])(?:color|background(?:-color)?|border(?:-[a-z]+)*-color|fill): ([^;]+);/gm)].map((m) => m[1]);
+    expect(colours.length).toBeGreaterThan(10);
+    expect(colours.filter((value) => !/^(?:var\(--[a-z-]+\)|transparent|currentcolor|inherit)$/.test(value))).toEqual([]);
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+  });
+});
