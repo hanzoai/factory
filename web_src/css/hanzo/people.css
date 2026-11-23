@@ -251,7 +251,33 @@ h2.hanzo-package-title {
   overflow-x: auto;
 }
 
+/* The install command comes first and reads as the one thing to do: a stronger edge, a larger mono line, and its copy
+   button always shown (elsewhere it waits for hover), because copying it is the task. */
+.packages-content-left .hanzo-install > label {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.packages-content-left .ui.form .field.hanzo-install pre.code-block {
+  padding-inline-end: var(--space-12);
+  border-color: var(--ring);
+  font-size: var(--font-size-lg);
+}
+
+.packages-content-left .field.hanzo-install .markup .auto-hide-control {
+  visibility: visible;
+  opacity: 1;
+}
+
+.packages-content-left .ui.form .field:not(.hanzo-install) pre.code-block {
+  font-size: var(--font-size-sm);
+}
+
 @media (max-width: 767.98px) {
+  .packages-content-left .ui.form .field.hanzo-install pre.code-block {
+    font-size: var(--font-size-md);
+  }
+
   .page-content.organization .hanzo-identity {
     padding: var(--space-4);
     gap: var(--space-4);
