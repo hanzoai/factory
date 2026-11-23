@@ -1,8 +1,9 @@
+import {svgParseOuterInner} from '../svg.ts';
 import {buildStatusFaviconSvg, resetActionFavicon, syncActionRunFavicon} from './favicon-status.ts';
 
 test('buildStatusFaviconSvg uses action status icons', () => {
   const success = buildStatusFaviconSvg('success');
-  expect(success).toContain('viewBox="0 0 64 64"');
+  expect(success).toContain(`viewBox="${svgParseOuterInner('hanzo-favicon').svgOuter.getAttribute('viewBox')}"`);
   expect(success).toContain('#000000');
   expect(success).toContain('data-actions-status-name="success"');
 
