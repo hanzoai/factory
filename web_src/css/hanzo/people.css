@@ -372,3 +372,23 @@ h2.hanzo-package-title {
     gap: var(--space-4);
   }
 }
+
+/* Followers, following and organizations on a profile: the person row in an equal grid that never squeezes a name.
+   (The repository's stargazers use the same row in repo-misc.css; one selector there could serve both.) */
+.user.profile .user-cards .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 288px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.user.profile .user-cards .list .item {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  float: none;
+  overflow-wrap: anywhere;
+}

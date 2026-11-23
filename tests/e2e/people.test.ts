@@ -158,6 +158,13 @@ test.describe('people pages', () => {
     expect((await row.boundingBox())!.y).toBeLessThan(800);
   });
 
+  test('on a phone, a follower card is wide enough to read the name', async ({page}) => {
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto(`/${alice}?tab=followers`);
+    const card = page.locator('.user-cards .list .item').first();
+    expect((await card.boundingBox())!.width).toBeGreaterThan(280);
+  });
+
   test('on a phone, the install command stays on one line', async ({page}) => {
     await page.setViewportSize({width: 360, height: 800});
     await page.goto(`/${owner}/-/packages/npm/${pkg}/1.1.0`);
