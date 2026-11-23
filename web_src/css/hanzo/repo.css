@@ -1,6 +1,8 @@
 /* Repository family (R): GitHub's skeleton, restyled through the tokens and the shared components.
    This file is the shell, the code home (R1) and the file view (R2); the other sub-families are imported below.
    A static label never looks like a clickable one, and a long name truncates instead of scrolling the page. */
+@import "./repo-history.css";
+@import "./repo-diff.css";
 
 /* ---- Shell: owner/name, labels, mirror status, Watch, Star, Fork, then the tab bar ---- */
 .repo-header {
