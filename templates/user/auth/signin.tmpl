@@ -3,6 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="{{if eq ctx.CurrentWebTheme.ColorScheme "light"}}light{{else if eq ctx.CurrentWebTheme.ColorScheme "dark"}}dark{{else}}dark light{{end}}">
 	<meta name="referrer" content="same-origin">
 	<title>{{.Title}} - {{AppName}}</title>
 	<link rel="icon" href="{{AssetUrlPrefix}}/img/favicon.svg" type="image/svg+xml">

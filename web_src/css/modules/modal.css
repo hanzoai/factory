@@ -5,24 +5,24 @@
   display: none;
   z-index: var(--z-index-modal);
   text-align: left;
-  background: var(--color-body);
-  border: none;
-  box-shadow: 1px 3px 3px 0 var(--color-shadow), 1px 3px 15px 2px var(--color-shadow);
+  background: var(--color-card);
+  border: 1px solid var(--color-secondary);
+  box-shadow: 0 24px 48px -12px var(--color-shadow);
   transform-origin: 50% 25%;
   flex: 0 0 auto;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-medium);
   user-select: text;
   will-change: top, left, margin, transform, opacity;
 }
 
 .ui.modal > :first-child:not(.icon) {
-  border-top-left-radius: var(--border-radius);
-  border-top-right-radius: var(--border-radius);
+  border-top-left-radius: var(--border-radius-medium);
+  border-top-right-radius: var(--border-radius-medium);
 }
 
 .ui.modal > :last-child {
-  border-bottom-left-radius: var(--border-radius);
-  border-bottom-right-radius: var(--border-radius);
+  border-bottom-left-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
 }
 
 .ui.modal > .close {
@@ -46,14 +46,14 @@
 .ui.modal > .header {
   display: block;
   font-family: var(--fonts-regular);
-  background: var(--color-body);
+  background: var(--color-card);
   margin: 0;
   padding: 1.25rem 1.5rem;
   box-shadow: none;
   color: var(--color-text-dark);
   border-bottom: 1px solid var(--color-secondary);
-  border-top-left-radius: var(--border-radius);
-  border-top-right-radius: var(--border-radius);
+  border-top-left-radius: var(--border-radius-medium);
+  border-top-right-radius: var(--border-radius-medium);
 }
 
 .ui.modal > .header:not(.ui) {
@@ -74,18 +74,18 @@
   font-size: 1em;
   line-height: 1.4;
   padding: 1.5em;
-  background: var(--color-body);
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  background: var(--color-card);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
 }
 
 .ui.modal > .actions,
 .ui.modal .content + .actions,
 .ui.modal .content + form > .actions {
-  background: var(--color-secondary-bg);
+  background: var(--color-box-header);
   padding: 1rem;
   border-top: 1px solid var(--color-secondary);
   text-align: right;
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
 }
 
 .ui.modal .actions > .button {

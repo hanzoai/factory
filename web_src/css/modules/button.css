@@ -216,18 +216,21 @@
 .ui.primary.button,
 .ui.primary.buttons .button {
   background: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-primary-contrast);
 }
 
 .ui.primary.button:hover,
 .ui.primary.buttons .button:hover {
   background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   color: var(--color-primary-contrast);
 }
 
 .ui.primary.button:active,
 .ui.primary.buttons .button:active {
   background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
 }
 
 .ui.basic.primary.buttons .button,

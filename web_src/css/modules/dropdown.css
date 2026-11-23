@@ -22,9 +22,9 @@
   background: var(--color-menu);
   font-size: 1em;
   text-align: left;
-  box-shadow: 0 6px 18px var(--color-shadow);
+  box-shadow: 0 12px 32px var(--color-shadow);
   border: 1px solid var(--color-secondary);
-  border-radius: 0.28571429rem;
+  border-radius: var(--border-radius);
   z-index: 11;
   left: 0;
 }
@@ -218,8 +218,8 @@ select.ui.dropdown {
   margin: 0 -1px;
   min-width: calc(100% + 2px);
   width: calc(100% + 2px);
-  border-radius: 0 0 0.28571429rem 0.28571429rem;
-  box-shadow: 0 6px 18px var(--color-shadow);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  box-shadow: 0 12px 32px var(--color-shadow);
 }
 
 .ui.selection.dropdown .menu::after,
@@ -283,8 +283,8 @@ select.ui.dropdown {
 
 /* open, the pill's top takes the corners of the menu it meets; :where leaves an action input's joins in charge */
 .ui.selection.dropdown:where(.active) {
-  border-top-left-radius: 0.28571429rem;
-  border-top-right-radius: 0.28571429rem;
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
 }
 
 .ui.selection.active.dropdown .menu {
@@ -323,7 +323,7 @@ select.ui.dropdown {
 }
 
 .ui.active.empty.selection.dropdown {
-  border-radius: 0.28571429rem !important;
+  border-radius: var(--border-radius) !important;
   box-shadow: none !important;
 }
 
@@ -440,7 +440,7 @@ select.ui.dropdown {
 
 .ui.ui.multiple.dropdown {
   padding: 0.22619048em 3.2em 0.22619048em 0.35714286em;
-  border-radius: 0.28571429rem; /* its labels wrap onto more lines, so it keeps the box */
+  border-radius: var(--border-radius-small); /* its labels wrap onto more lines, so it keeps the box */
 }
 
 .ui.multiple.dropdown .menu {
@@ -453,7 +453,7 @@ select.ui.dropdown {
   font-size: 1em;
   padding: 0.35714286em 0.78571429em;
   margin: 0.14285714rem 0.28571429rem 0.14285714rem 0;
-  box-shadow: 0 0 0 1px var(--color-secondary) inset;
+  border: 1px solid var(--color-secondary);
 }
 
 /* Text */
@@ -616,8 +616,8 @@ select.ui.dropdown {
 .ui.upward.dropdown > .menu {
   top: auto;
   bottom: 100%;
-  box-shadow: 0 6px 18px var(--color-shadow);
-  border-radius: 0.28571429rem 0.28571429rem 0 0;
+  box-shadow: 0 12px 32px var(--color-shadow);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
 .ui.dropdown .upward.menu {
@@ -628,7 +628,7 @@ select.ui.dropdown {
 .ui.upward.selection.dropdown .menu {
   border-top-width: 1px !important;
   border-bottom-width: 0 !important;
-  box-shadow: 0 6px 18px var(--color-shadow);
+  box-shadow: 0 12px 32px var(--color-shadow);
 }
 
 .ui.upward.selection.dropdown:hover {
@@ -636,12 +636,12 @@ select.ui.dropdown {
 }
 
 .ui.active.upward.selection.dropdown {
-  border-radius: 0 0 0.28571429rem 0.28571429rem !important;
+  border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
 }
 
 .ui.upward.selection.dropdown.visible {
   box-shadow: 0 0 3px 0 var(--color-shadow);
-  border-radius: 0 0 0.28571429rem 0.28571429rem !important;
+  border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
 }
 
 .ui.upward.active.selection.dropdown:hover {
@@ -735,12 +735,12 @@ select.ui.dropdown {
 .ui.floating.dropdown .menu {
   left: 0;
   right: auto;
-  box-shadow: 0 6px 18px var(--color-shadow) !important;
-  border-radius: 0.28571429rem !important;
+  box-shadow: 0 12px 32px var(--color-shadow) !important;
+  border-radius: var(--border-radius) !important;
 }
 
 .ui.floating.dropdown > .menu {
-  border-radius: 0.28571429rem !important;
+  border-radius: var(--border-radius) !important;
 }
 
 .ui:not(.upward).floating.dropdown > .menu {
@@ -754,7 +754,7 @@ select.ui.dropdown {
 .ui.pointing.dropdown > .menu {
   top: 100%;
   margin-top: 0.78571429rem;
-  border-radius: 0.28571429rem;
+  border-radius: var(--border-radius);
 }
 
 .ui.pointing.dropdown > .menu:not(.hidden)::after {

@@ -5,7 +5,7 @@
   width: 100%;
   margin: 1em 0;
   border: 1px solid var(--color-secondary);
-  border-radius: 0.28571429rem;
+  border-radius: var(--border-radius);
   vertical-align: middle;
   border-collapse: separate;
   border-spacing: 0;
@@ -41,13 +41,13 @@
   border-left: none;
 }
 .ui.table > thead > tr:first-child > th:first-child {
-  border-radius: 0.28571429rem 0 0;
+  border-radius: var(--border-radius) 0 0;
 }
 .ui.table > thead > tr:first-child > th:last-child {
-  border-radius: 0 0.28571429rem 0 0;
+  border-radius: 0 var(--border-radius) 0 0;
 }
 .ui.table > thead > tr:first-child > th:only-child {
-  border-radius: 0.28571429rem 0.28571429rem 0 0;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
 .ui.table > tfoot > tr > th,
@@ -66,15 +66,22 @@
 }
 .ui.table > tfoot > tr:first-child > th:first-child,
 .ui.table > tfoot > tr:first-child > td:first-child {
-  border-radius: 0 0 0 0.28571429rem;
+  border-radius: 0 0 0 var(--border-radius);
 }
 .ui.table > tfoot > tr:first-child > th:last-child,
 .ui.table > tfoot > tr:first-child > td:last-child {
-  border-radius: 0 0 0.28571429rem;
+  border-radius: 0 0 var(--border-radius);
 }
 .ui.table > tfoot > tr:first-child > th:only-child,
 .ui.table > tfoot > tr:first-child > td:only-child {
-  border-radius: 0 0 0.28571429rem 0.28571429rem;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui.table > tbody:last-child > tr:last-child > td:first-child {
+  border-bottom-left-radius: var(--border-radius);
+}
+.ui.table > tbody:last-child > tr:last-child > td:last-child {
+  border-bottom-right-radius: var(--border-radius);
 }
 
 .ui.table > tr > td,
@@ -176,9 +183,9 @@
   top: 0;
   bottom: 0;
   border-radius: 0;
-  margin: 0 -1px;
-  width: calc(100% + 2px);
-  max-width: calc(100% + 2px);
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
   border: 1px solid var(--color-secondary);
 }
 .ui.attached + .ui.attached.table:not(.top) {
@@ -190,7 +197,7 @@
   margin-top: 0;
   top: 0;
   margin-bottom: 1em;
-  border-radius: 0 0 0.28571429rem 0.28571429rem;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 .ui[class*="bottom attached"].table:last-child {
   margin-bottom: 0;

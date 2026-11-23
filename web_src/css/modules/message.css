@@ -45,19 +45,17 @@ details.ui.message:not(:has(pre)) summary {
 }
 
 .ui.attached.message {
-  margin-bottom: -1px;
+  margin: 0;
   border-radius: var(--border-radius) var(--border-radius) 0 0;
-  margin-left: -1px;
-  margin-right: -1px;
 }
 
 .ui.attached + .ui.attached.message:not(.top):not(.bottom) {
-  margin-top: -1px;
+  border-top: none;
   border-radius: 0;
 }
 
 .ui.bottom.attached.message {
-  margin-top: -1px;
+  border-top: none;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 

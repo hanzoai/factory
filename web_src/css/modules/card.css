@@ -21,7 +21,7 @@
   border: 1px solid var(--color-secondary);
   box-shadow: none;
   overflow-wrap: break-word;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-medium);
 }
 
 .ui.card {
@@ -66,17 +66,17 @@
 .ui.cards > .card > .content:first-child,
 .ui.card > .content:first-child {
   border-top: none;
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
 }
 
 .ui.cards > .card > :last-child,
 .ui.card > :last-child {
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
 }
 
 .ui.cards > .card > :only-child,
 .ui.card > :only-child {
-  border-radius: var(--border-radius) !important;
+  border-radius: var(--border-radius-medium) !important;
 }
 
 .ui.cards > .card > .extra,
@@ -113,7 +113,7 @@
 
 .ui.cards a.card:hover,
 a.ui.card:hover {
-  border: 1px solid var(--color-secondary);
+  border: 1px solid var(--color-secondary-dark-2);
   background: var(--color-card);
 }
 

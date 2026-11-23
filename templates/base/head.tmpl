@@ -3,6 +3,7 @@
 <head>
 	{{ctx.HeadMetaContentSecurityPolicy}}
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="{{if eq ctx.CurrentWebTheme.ColorScheme "light"}}light{{else if eq ctx.CurrentWebTheme.ColorScheme "dark"}}dark{{else}}dark light{{end}}">
 	<title>{{if .Title}}{{.Title}} - {{end}}{{.PageTitleCommon}}</title>
 	<link rel="manifest" href="{{AssetUrlPrefix}}/site-manifest.json">
 	<meta name="author" content="{{if .Repository}}{{.Owner.Name}}{{else}}{{MetaAuthor}}{{end}}">
