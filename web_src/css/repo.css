@@ -1,12 +1,3 @@
-.repo-header {
-  padding: 1em 0 0.25em;
-}
-
-.secondary-nav .secondary-info {
-  margin-top: 0.25em;
-  font-size: 12px;
-}
-
 .repository .data-table .line-num,
 .repository .diff-file-box .file-body.file-code .lines-num,
 .repository .diff-file-box .code-diff tbody tr .lines-type-marker {
@@ -20,7 +11,6 @@
 .issue-content {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
 }
 
 @media (max-width: 767.98px) {
@@ -31,12 +21,10 @@
 
 .issue-content-left {
   margin: 0 !important;
-  width: calc(100% - 316px);
 }
 
 .issue-content-right {
   margin: 0 !important;
-  width: 300px;
 }
 
 .issue-content-right .ui.dropdown.full-width {
@@ -50,7 +38,6 @@
 }
 
 .issue-content-right .ui.dropdown > .menu {
-  max-width: 270px;
   min-width: 0;
   max-height: 500px;
   overflow-x: auto;
@@ -93,13 +80,6 @@
 
 .issue-content-right .empty-list {
   font-size: 12px;
-}
-
-@media (max-width: 767.98px) {
-  .issue-content-left,
-  .issue-content-right {
-    width: 100%;
-  }
 }
 
 /* make all issue filter dropdown (user dashboard, repo issue list) menus popup leftward, to avoid go out the viewport (right side) */
@@ -150,7 +130,6 @@ td .commit-summary {
   align-items: center;
   overflow: hidden;
   text-overflow: ellipsis;
-  gap: 0.5em;
 }
 
 @media (max-width: 767.98px) {
@@ -173,17 +152,7 @@ td .commit-summary {
 
 .non-diff-file-content .header .file-actions .btn-octicon {
   line-height: var(--line-height-default);
-  padding: 8px;
   vertical-align: middle;
-  color: var(--color-text);
-}
-
-.non-diff-file-content .header .file-actions .btn-octicon:hover {
-  color: var(--color-primary);
-}
-
-.non-diff-file-content .header .file-actions .btn-octicon-danger:hover {
-  color: var(--color-red);
 }
 
 .non-diff-file-content .header .file-actions .btn-octicon.disabled {
@@ -212,10 +181,8 @@ td .commit-summary {
 
 .repo-editor-header {
   /* it should match ".repo-button-row" so the tree toggle button stays aligned */
-  margin: 8px 0;
   display: flex;
   align-items: center;
-  gap: 8px;
   width: 100%;
 }
 
@@ -238,11 +205,7 @@ td .commit-summary {
 
 .repository.file.editor .commit-form-wrapper .commit-form {
   position: relative;
-  padding: 15px;
-  margin-bottom: 10px;
   border: 1px solid var(--color-secondary);
-  background: var(--color-box-body);
-  border-radius: var(--border-radius);
 }
 
 .avatar-content-left-arrow::before,
@@ -281,7 +244,6 @@ td .commit-summary {
   font: 12px var(--fonts-monospace);
   color: var(--color-text);
   background: var(--color-secondary);
-  border-radius: var(--border-radius);
   margin: 0 2px;
 }
 
@@ -326,7 +288,6 @@ td .commit-summary {
 
 .repository.view.issue .issue-title-buttons > .ui.button {
   margin: 0;
-  height: 35px;
 }
 
 .repository.view.issue .issue-title {
@@ -338,10 +299,7 @@ td .commit-summary {
 
 .repository.view.issue .issue-title h1 {
   flex: 1;
-  width: 100%;
-  font-weight: var(--font-weight-normal);
-  font-size: 32px;
-  line-height: 36px; /* vertically center single-line text with .issue-title-buttons */
+  width: 100%; /* vertically center single-line text with .issue-title-buttons */
   margin: 0;
   padding-right: 0.25rem;
   overflow-wrap: anywhere;
@@ -484,7 +442,6 @@ td .commit-summary {
 .repository.view.issue .comment-list .timeline-item .badge {
   width: 34px;
   height: 34px;
-  background-color: var(--color-timeline);
   border-radius: var(--border-radius-full);
   display: flex;
   flex-shrink: 0;
@@ -511,7 +468,6 @@ td .commit-summary {
 }
 
 .repository.view.issue .comment-list .timeline-item .comment-text-line {
-  color: var(--color-text-light);
   flex: 1;
   min-width: 0;
 }
@@ -548,20 +504,8 @@ td .commit-summary {
   gap: 3px;
 }
 
-.repository.view.issue .comment-list .comment > .content > div:first-child {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
-}
-
-.repository.view.issue .comment-list .comment > .content > div:last-child {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
-}
-
 .repository.view.issue .comment-list .comment .comment-container {
   border: 1px solid var(--color-secondary);
-  border-radius: var(--border-radius);
-  background: var(--color-box-body);
 }
 
 .repository.view.issue .comment-list .conversation-holder .comment .comment-container {
@@ -658,7 +602,6 @@ td .commit-summary {
 
 .milestone-progress-big {
   width: min(420px, 96vw);
-  height: 10px;
 }
 
 .repository .choose.branch {
@@ -814,7 +757,6 @@ td .commit-summary {
   padding: 7px 5px;
   margin: 0 -5px; /* negative margin so it covers active file shadow */
   height: 44px; /* this height should match sticky-2nd-row */
-  background: var(--color-body);
 }
 
 @media (max-width: 480px) {
@@ -886,15 +828,9 @@ td .commit-summary {
 
 .repository .diff-detail-box .ui.button {
   padding: 0 12px;
-  height: 30px;
-}
-
-.repository .diff-file-box .header {
-  background-color: var(--color-box-header);
 }
 
 .repository .diff-file-box .file-body.file-code {
-  background: var(--color-code-bg);
   border-radius: var(--border-radius);
 }
 
@@ -1065,7 +1001,6 @@ td .commit-summary {
 }
 
 .repository .repository-summary .segment.sub-menu {
-  border: none;
   display: flex;
   align-items: center;
   padding: 0;
@@ -1073,19 +1008,13 @@ td .commit-summary {
 }
 
 .repository .repository-summary .sub-menu .item {
-  flex: 1;
-  height: 33px; /* match search bar height, need to be improved in the future to use some consistent methods */
+  flex: 1; /* match search bar height, need to be improved in the future to use some consistent methods */
   line-height: var(--line-height-default);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25em;
   padding: 0 0.5em; /* make the UI look better for narrow (mobile) view */
   text-decoration: none;
-}
-
-.repository .repository-summary .sub-menu .item.active {
-  background: var(--color-secondary);
 }
 
 #cite-repo-modal #citation-panel {
@@ -1307,10 +1236,8 @@ td .commit-summary {
 }
 
 .repo-button-row {
-  margin: 8px 0;
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -1318,7 +1245,6 @@ td .commit-summary {
 .repo-button-row-right {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -1330,19 +1256,10 @@ td .commit-summary {
 .repo-view-container .ui.button.repo-view-file-tree-toggle {
   flex-shrink: 0;
   margin: 0;
-  min-height: 30px;
 }
 
 .repo-view-container .ui.button.repo-view-file-tree-toggle {
   padding: 0 6px;
-}
-
-.repo-button-row .repo-file-search-container .ui.input {
-  height: 30px;
-}
-
-.repo-button-row .ui.dropdown > .menu {
-  margin-top: 4px;
 }
 
 tbody.commit-list {
@@ -1431,7 +1348,6 @@ tbody.commit-list {
 #repo-topics .repo-topic {
   font-weight: var(--font-weight-normal);
   cursor: pointer;
-  margin: 0;
   display: inline-block !important;
 }
 
@@ -1618,7 +1534,6 @@ tbody.commit-list {
   padding: 0 12px;
   flex: 0 0 auto;
   margin-right: 0;
-  height: 30px;
 }
 
 @media (max-width: 767.98px) {
@@ -1645,7 +1560,6 @@ tbody.commit-list {
 
 .diff-file-name {
   flex: auto;
-  min-width: 100px;
 }
 
 .diff-file-name .ui.label {

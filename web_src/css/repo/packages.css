@@ -1,7 +1,6 @@
 .packages-content {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
 }
 
 .packages-content-left {

@@ -293,7 +293,6 @@ html[data-hanzo-theme-dark="false"] .markup img[src*="#gh-dark-mode-only"] {
 
 .file-view.markup {
   padding: 1em 2em;
-  font-size: 16px;
 }
 
 .file-view.markup:has(.file-not-rendered-prompt) {

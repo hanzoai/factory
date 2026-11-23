@@ -628,12 +628,7 @@ overflow-menu .overflow-menu-button {
   border: none;
   color: inherit;
   text-align: center;
-  width: 32px;
   padding: 0;
-}
-
-overflow-menu .overflow-menu-button:hover {
-  color: var(--color-text-dark);
 }
 
 overflow-menu .ui.label {

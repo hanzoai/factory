@@ -14,24 +14,13 @@
 }
 
 /* used by the clone-panel popup */
-.clone-panel-field,
-.clone-panel-list {
-  margin: 10px;
-}
 
 .clone-panel-tab .item {
-  padding: 5px 10px;
   background: none;
-  color: var(--color-text-light-2);
 }
 
 .clone-panel-tab .item.active {
-  color: var(--color-text-dark);
   border-bottom: 3px solid currentcolor;
-}
-
-.clone-panel-tab + .divider {
-  margin: -1px 0 0;
 }
 
 .clone-panel-list .item {
