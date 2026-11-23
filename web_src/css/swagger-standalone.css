@@ -185,6 +185,11 @@ body {
   color: var(--background);
 }
 
+/* the arrow that opens a tag or an operation is its only cue, so it is drawn in the secondary ink, not swagger-ui's black */
+#swagger-ui :is(.expand-operation, .opblock-control-arrow) {
+  color: var(--muted-foreground);
+}
+
 #swagger-ui .btn.authorize svg,
 #swagger-ui :is(.expand-operation, .opblock-control-arrow, .models-control) svg {
   color: inherit;

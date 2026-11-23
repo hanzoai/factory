@@ -204,7 +204,22 @@
   }
 }
 
+/* A row that is not a link (the milestones dashboard's "In your repositories 3"): spaced like the links, its count at the end. */
+.flex-container-nav .ui.menu > div.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+}
+
 @media (max-width: 767.98px) {
+  /* in the pill row a divider is a stray line */
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) > .divider {
+    display: none;
+  }
+
   /* A flat nav (the issue and pull request dashboards) is one row of pills that scrolls sideways. */
   .flex-container-nav > .ui.menu:not(:has(> details.item)) {
     flex-flow: row nowrap;
@@ -361,5 +376,60 @@
     display: block;
     max-width: 100%;
     overflow-x: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* a token's permissions: the scope's name on one line, its three choices on the next */
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--space-2) 0;
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) td {
+    padding: var(--space-1) var(--space-3);
+    border-top: 0;
+    white-space: nowrap;
+  }
+
+  .flex-container-main table.ui.table:has(input[name^="scope-"]) td:first-child {
+    flex-basis: 100%;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* admin maintenance: the card, the table and the cell each padded the row; one inset lines it up with the heading */
+  .admin-setting-content .ui.attached.table.segment:has(> form > .ui.very.basic.table) {
+    padding-inline: var(--space-1);
+  }
+
+  .admin-setting-content .ui.attached.table.segment > form > .ui.very.basic.table td {
+    padding-inline: 0;
+  }
+
+  /* admin summaries: each entry is its name over its value, so a path keeps the width to read */
+  .admin dl.admin-dl-horizontal {
+    display: block;
+  }
+
+  .admin dl.admin-dl-horizontal dt,
+  .admin dl.admin-dl-horizontal dd {
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .admin dl.admin-dl-horizontal dt {
+    padding-bottom: 0;
+  }
+
+  .admin dl.admin-dl-horizontal dd {
+    padding-top: 0;
+    padding-bottom: var(--space-2);
+    overflow-wrap: anywhere;
   }
 }
