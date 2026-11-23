@@ -252,7 +252,10 @@ test('controls are pills and avatars circles, dark and light, on pages alice mad
     await page.locator('#navbar-expand-toggle').click();
     await account.click();
     await expect(page.locator('#navbar .user-menu')).toBeVisible();
-    expect(await corners(account)).toEqual(['4px', '4px', '4px', '4px']);
+    // a row's corners are the radius token, read from the page rather than typed in, and never the pill
+    const row = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--border-radius'))).trim();
+    expect(await corners(account)).toEqual([row, row, row, row]);
+    expect(await corners(account)).not.toEqual(round);
     expect(await corners(account.locator('img.ui.avatar'))).toEqual(round);
     await page.screenshot({path: `${dir}/${theme}-user-menu-390.png`, fullPage: true});
     await page.setViewportSize({width: 1440, height: 900});

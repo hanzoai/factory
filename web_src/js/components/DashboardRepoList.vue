@@ -450,7 +450,7 @@ export default defineComponent({
           </div>
         </div>
         <overflow-menu class="ui secondary pointing tabular borderless menu repos-filter">
-          <div class="overflow-menu-items tw-justify-center">
+          <div class="overflow-menu-items">
             <a class="item" tabindex="0" :class="{active: reposFilter === 'all'}" @click="changeReposFilter('all')">
               {{ textAll }}
               <div v-show="reposFilter === 'all'" class="ui circular mini grey label">{{ repoTypeCount }}</div>

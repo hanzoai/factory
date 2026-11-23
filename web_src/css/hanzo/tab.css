@@ -51,8 +51,7 @@
 .ui.secondary.pointing.menu .active.item,
 .ui.secondary.pointing.menu .active.item:hover,
 .ui.tabular.menu .active.item,
-.ui.tabular.menu .active.item:hover,
-overflow-menu.ui.secondary.pointing.menu .overflow-menu-button.active {
+.ui.tabular.menu .active.item:hover {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--color-primary-contrast);
@@ -83,6 +82,18 @@ overflow-menu .overflow-menu-button {
 overflow-menu .overflow-menu-button:hover {
   background: var(--color-hover);
   color: var(--foreground);
+}
+
+/* When the current tab sits in the overflow, the button is marked current with an outline: the ink fill is the primary action's. */
+overflow-menu.ui.secondary.pointing.menu .overflow-menu-button.active {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--foreground);
+}
+
+/* The dashboard's repository filter: centred when it fits, start-aligned when it does not, so no end is clipped. */
+overflow-menu.repos-filter .overflow-menu-items {
+  justify-content: safe center;
 }
 
 /* Before the overflow-menu script has moved the extra tabs into its popup, they are clipped, not scrolled to. */
