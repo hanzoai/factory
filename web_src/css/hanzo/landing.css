@@ -15,9 +15,10 @@
 /* What it is: the h1, one lede, one primary action. The art follows the text, so on a phone the action is in the first screen. */
 .hanzo-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); /* the art takes 58% of the hero */
   align-items: center;
-  gap: var(--space-10);
+  gap: var(--space-8);
+  min-height: 560px;
 }
 
 .hanzo-hero-text {
@@ -54,10 +55,8 @@
   gap: var(--space-3);
 }
 
-.hanzo-hero-art img {
-  display: block;
-  width: 100%;
-  height: auto;
+.hanzo-hero-art {
+  min-width: 0;
 }
 
 /* Arrival: once, on the first screen. Five elements, 60ms apart; the HTML is already the end state. */
@@ -110,35 +109,43 @@
   height: var(--space-5);
 }
 
-/* How it works: two sources lead into Forge, the title above, the paragraph beside it as secondary text. */
+/* How it works: the hero already draws the diagram, so here the words lead: a centred statement band,
+   the three provider labels on one line beneath it in reading order (sources, then Forge). */
 .hanzo-multigit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-10);
+  gap: var(--space-6);
+  padding: var(--space-16) var(--space-8);
+  border-block: 1px solid var(--border);
+  text-align: center;
+}
+
+.hanzo-multigit-text {
+  max-width: var(--prose-width);
+}
+
+.hanzo-multigit .hanzo-section-title {
+  font-size: var(--font-size-3xl);
 }
 
 .hanzo-multigit-desc {
-  max-width: var(--prose-width);
-  margin: var(--space-4) 0 0;
+  margin: var(--space-4) auto 0;
   color: var(--muted-foreground);
   font-size: var(--font-size-md);
   line-height: var(--space-6);
 }
 
-.ui.card.hanzo-flow {
-  flex-direction: row;
+.hanzo-flow {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-6);
+  justify-content: center;
+  gap: var(--space-3);
 }
 
 .hanzo-flow-sources {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
+  display: contents;
 }
 
 .hanzo-flow .ui.label {
@@ -152,9 +159,35 @@
   color: var(--muted-foreground);
 }
 
+/* Getting started: four tiles, the last word on the page. */
+.flex-divided-list.hanzo-start {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.flex-divided-list.hanzo-start > .item {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.flex-divided-list.hanzo-start > .item .item-trailing {
+  display: none;
+}
+
 @media (max-width: 1023.98px) {
-  .hanzo-grid {
+  .hanzo-grid,
+  .flex-divided-list.hanzo-start {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hanzo-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
   }
 
   .hanzo-hero-title {
@@ -172,8 +205,13 @@
   .hanzo-hero,
   .hanzo-columns,
   .hanzo-multigit,
-  .hanzo-grid {
+  .hanzo-grid,
+  .flex-divided-list.hanzo-start {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hanzo-multigit {
+    padding: var(--space-12) 0;
   }
 
   .hanzo-hero {
@@ -201,13 +239,4 @@
     gap: var(--space-12);
   }
 
-  .hanzo-flow {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hanzo-flow-arrow {
-    justify-content: center;
-    transform: rotate(90deg);
-  }
 }

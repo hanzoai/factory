@@ -28,3 +28,37 @@
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
 }
+
+/* The live section: totals stacked large on the left, the latest repositories beside them. */
+.hanzo-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4) var(--space-12);
+}
+
+.hanzo-live > .hanzo-section-head {
+  grid-column: 1 / -1;
+}
+
+.hanzo-live > .hanzo-live-stats {
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.hanzo-live > .hanzo-live-stats .hanzo-stat-number {
+  font-size: var(--font-size-4xl);
+}
+
+@media (max-width: 767.98px) {
+  .hanzo-live {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hanzo-live > .hanzo-live-stats {
+    flex-direction: row;
+  }
+
+  .hanzo-live > .hanzo-live-stats .hanzo-stat-number {
+    font-size: var(--font-size-xl);
+  }
+}

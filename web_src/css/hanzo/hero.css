@@ -55,7 +55,7 @@
 
 .hanzo-sync-mark,
 .hanzo-sync-edge circle:not(.hanzo-sync-ring) {
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 /* The third-party marks, in one flat ink: octicons already follow the colour; the GitLab file carries its own, so it is overridden. */
@@ -64,7 +64,7 @@
 }
 
 .hanzo-sync .svg.hanzo-gitlab path {
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 /* Labels: the eyebrow style, centred under their node. */
@@ -99,7 +99,7 @@
 .hanzo-sync-glow {
   stroke-width: 6;
   opacity: 0.35;
-  filter: url(#hanzo-sync-blur);
+  filter: url("#hanzo-sync-blur");
 }
 
 .hanzo-sync-breath {
