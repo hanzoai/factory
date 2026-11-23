@@ -9,6 +9,11 @@ const skipped = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'RELATIVE-TIME', 'SVG', 
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
+// The landing's live regions print only what Forge reads at render time (routers/web/home.go): names, counts, languages and
+// existing locale strings. They hold no copy of their own, which web_src/js/live-activity-templates.test.ts proves, so the
+// copy lock does not read them; their figures change with the data, not with the wording.
+const dataOnly = ['hanzo-live', 'hanzo-facts'];
+
 export function extractStrings(html: string): Set<string> {
   const window = new Window();
   const doc = new window.DOMParser().parseFromString(html, 'text/html');
@@ -20,6 +25,7 @@ export function extractStrings(html: string): Set<string> {
   const walk = (node: any) => {
     if (node.nodeType === 3) return add(node.textContent);
     if (node.nodeType !== 1 || skipped.has(node.tagName.toUpperCase())) return;
+    if (dataOnly.some((c) => node.classList?.contains(c))) return;
     for (const name of attributes) add(node.getAttribute(name));
     for (const child of node.childNodes) walk(child);
   };

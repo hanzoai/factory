@@ -20,7 +20,7 @@ Reads: .LiveRepos, .LiveRepoCount, .LiveOrgCount, .LiveUserCount (a count is sho
 						</div>
 						<div class="item-trailing muted-links">
 							{{with .PrimaryLanguage}}
-								<a class="flex-text-block" href="{{AppSubUrl}}/explore/repos?language={{.Language}}"><i class="color-icon" style="background-color: {{.Color}}"></i>{{.Language}}</a>
+								<a class="flex-text-block" href="{{AppSubUrl}}/explore/repos?language={{.Language}}"><svg class="color-icon" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1" fill="{{.Color}}"/></svg>{{.Language}}</a>
 							{{end}}
 							<span>{{ctx.Locale.Tr "org.repo_updated"}} {{DateUtils.TimeSince .UpdatedUnix}}</span>
 						</div>
