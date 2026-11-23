@@ -4,6 +4,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-width: 0;
+  margin: 0 var(--space-1) 0 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-align: center;
+  font-family: var(--fonts-regular);
   min-height: var(--control-height);
   padding: 0 var(--space-4);
   border: 1px solid var(--border-strong);
@@ -55,6 +62,13 @@
 .ui.button:disabled {
   opacity: var(--opacity-disabled);
   pointer-events: none;
+}
+
+/* Active (a toggled button) reads like a press. */
+.ui.active.button,
+.ui.active.button:hover {
+  background: var(--color-active);
+  color: var(--foreground);
 }
 
 @media (pointer: coarse) {

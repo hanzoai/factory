@@ -12,7 +12,9 @@ const walk = (dir: string, ext: string): string[] => readdirSync(dir).flatMap((n
 });
 
 const built = (prefix: string) => {
-  const name = readdirSync('public/assets/css').find((f) => f.startsWith(prefix) && f.endsWith('.css'));
+  // several builds leave several hashed files: the newest is the current one
+  const name = readdirSync('public/assets/css').filter((f) => f.startsWith(prefix) && f.endsWith('.css'))
+    .sort((a, b) => statSync(join('public/assets/css', b)).mtimeMs - statSync(join('public/assets/css', a)).mtimeMs)[0];
   if (!name) throw new Error(`no built file for ${prefix}: run pnpm exec vite build`);
   const buf = readFileSync(join('public/assets/css', name));
   return {raw: buf.length, gzip: gzipSync(buf).length};
