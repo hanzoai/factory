@@ -21,6 +21,8 @@
 	<link rel="icon" href="{{AssetUrlPrefix}}/img/favicon.svg" type="image/svg+xml">
 	<link rel="alternate icon" href="{{AssetUrlPrefix}}/img/favicon.png" type="image/png">
 	{{template "base/head_opengraph" .}}
+	<link rel="canonical" href="{{ctx.AppFullLink .Link}}">
+	<meta name="twitter:card" content="summary_large_image">
 	{{template "base/head_style" .}}
 	{{template "base/head_script" .}}
 	{{template "custom/header" .}}
