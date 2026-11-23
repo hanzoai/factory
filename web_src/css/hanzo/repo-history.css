@@ -219,6 +219,18 @@
     white-space: nowrap;
   }
 
+  /* the "commits from … into …" line under the pickers wraps; a long branch name breaks rather than widening the page */
+  .repository.compare .ui.top.attached.header .flex-text-inline {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .repository.compare .ui.top.attached.header strong,
+  .repository.compare .ui.top.attached.header .ui.label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .repository.compare .choose.branch .ui.dropdown > .button > .dropdown.icon {
     flex-shrink: 0;
   }

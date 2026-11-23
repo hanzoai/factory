@@ -1,7 +1,7 @@
 // Repository pages (family R) at phone width: each page's own controls fit the screen, and each page leads with its task.
 import {test, expect} from '@playwright/test';
 import type {Page} from '@playwright/test';
-import {apiCreateBranch, apiCreateFile, apiCreateRepo, apiDeleteRepo, apiHeaders, login, randomString} from './utils.ts';
+import {apiCreateBranch, apiCreateFile, apiCreateRepo, apiDeleteRepo, apiHeaders, randomString} from './utils.ts';
 import {env} from 'node:process';
 
 async function overflow(page: Page) {
@@ -25,14 +25,19 @@ test.describe('repository pages at 360px', () => {
     await apiDeleteRepo(request, owner, repo);
   });
 
-  test('the editor tab row wraps instead of widening the page', async ({page}) => {
-    await login(page);
+  test('the editor tab row wraps instead of widening the page', async ({page, request}) => {
+    // sign-in is Hanzo IAM's: the stub signs alice in, and the editor needs a repository she can write to
+    await page.goto('/user/login?redirect_to=%2F');
+    await page.waitForURL((url) => !url.pathname.startsWith('/user/login'));
+    const mine = `rl-edit-${randomString(8)}`;
+    await request.post('/v1/user/repos', {headers: {...apiHeaders(), Sudo: 'alice'}, data: {name: mine, auto_init: true}});
     await page.setViewportSize({width: 360, height: 800});
-    await page.goto(`/${owner}/${repo}/_edit/main/README.md`);
+    await page.goto(`/alice/${mine}/_edit/main/README.md`);
     await expect(page.locator('.repo-editor-menu')).toBeVisible();
     expect(await overflow(page)).toBeLessThanOrEqual(0);
     const menu = await page.locator('.repo-editor-menu').boundingBox();
     expect(menu!.x + menu!.width).toBeLessThanOrEqual(360);
+    await request.delete(`/v1/repos/alice/${mine}`, {headers: apiHeaders()});
   });
 
   test('compare: the branch pickers and the commit table stay inside the screen', async ({page}) => {
@@ -43,7 +48,6 @@ test.describe('repository pages at 360px', () => {
   });
 
   test('wiki: the page text stops at reading width on a wide screen', async ({page, request}) => {
-    await login(page);
     await request.post(`/v1/repos/${owner}/${repo}/wiki/new`, {
       headers: apiHeaders(),
       data: {title: 'Home', content_base64: Buffer.from(`# Home\n\n${'A long line of wiki prose. '.repeat(40)}\n`).toString('base64')},
@@ -54,13 +58,28 @@ test.describe('repository pages at 360px', () => {
     expect(paragraph!.width).toBeLessThanOrEqual(768);
   });
 
-  test('issues: a row\'s "opened … by …" line wraps as words, not one letter per line', async ({page, request}) => {
-    await request.post(`/v1/repos/${owner}/${repo}/issues`, {headers: apiHeaders(), data: {title: 'A row with a long author line'}});
+  test('issues: a row\'s "opened … by …" line wraps as words, never splitting one', async ({page, request}) => {
+    // a milestone adds a third fact to the row, which is what squeezed the sentence
+    const milestone = await (await request.post(`/v1/repos/${owner}/${repo}/milestones`, {headers: apiHeaders(), data: {title: 'v1.2'}})).json();
+    await request.post(`/v1/repos/${owner}/${repo}/issues`, {headers: apiHeaders(), data: {title: 'Add a --json flag', milestone: milestone.id}});
     await page.setViewportSize({width: 360, height: 800});
     await page.goto(`/${owner}/${repo}/issues`);
-    const line = page.locator('#issue-list .item-body > .flex-text-inline:not(.index)').first();
-    // the sentence keeps at least most of the row's width: when it was squeezed it stood about two letters wide
-    expect((await line.boundingBox())!.width).toBeGreaterThan(120);
+    const split = await page.evaluate(() => {
+      const words: string[] = [];
+      for (const body of document.querySelectorAll('#issue-list .item-body')) {
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.textContent!.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) words.push(match[0]);
+        }
+      }
+      }
+      return words;
+    });
+    expect(split).toEqual([]);
   });
 
   test('pull request: every tab, Files Changed included, is on screen at 360px', async ({page, request}) => {
