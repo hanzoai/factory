@@ -3,7 +3,12 @@
 	<div class="ui container">
 		{{template "explore/head" .}}
 		{{template "explore/chips" .}}
-		{{template "shared/repo/list" .}}
+		{{/* Each tab lays the same rows out for what it shows: Recommended as cards, Trending leads with the update time, Topics with the topics. */}}
+		{{$tab := "repos"}}
+		{{if .TopicOnly}}{{$tab = "topics"}}{{else if .OnlyShowRelevant}}{{$tab = "recommended"}}{{else if StringUtils.Contains .CurrentURL "sort=recentupdate"}}{{$tab = "trending"}}{{end}}
+		<div class="hanzo-explore-body" data-tab="{{$tab}}">
+			{{template "shared/repo/list" .}}
+		</div>
 		{{template "base/paginate" .}}
 	</div>
 </div>

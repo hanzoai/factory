@@ -627,11 +627,6 @@
   font-size: 0.92857143rem;
 }
 
-.ui.segment .ui.tabular.menu .active.item,
-.ui.segment .ui.tabular.menu .active.item:hover {
-  background: var(--color-box-body);
-}
-
 .small-menu-items {
   min-height: 35.4px !important; /* match .small.button in height */
   background: none !important; /* fomantic sets a color here which does not play well with active transparent color on the item, so unset and set the colors on the item */

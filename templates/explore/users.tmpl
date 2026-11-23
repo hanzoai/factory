@@ -2,7 +2,10 @@
 <div role="main" aria-label="{{.Title}}" class="page-content explore users">
 	<div class="ui container">
 		{{template "explore/head" .}}
-		{{template "explore/user_list" .}}
+		{{/* People as rows of two; organizations as a grid of tiles. */}}
+		<div class="hanzo-explore-body" data-tab="{{if .PageIsExploreOrganizations}}organizations{{else}}users{{end}}">
+			{{template "explore/user_list" .}}
+		</div>
 		{{template "base/paginate" .}}
 	</div>
 </div>

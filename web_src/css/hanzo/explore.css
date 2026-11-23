@@ -1,0 +1,82 @@
+/* Explore: one shell, and a body per tab. The rows are the shared list row; only their arrangement changes here. */
+
+/* Recommended: a curated set, so each repository is a card in a two-column grid. */
+.hanzo-explore-body[data-tab="recommended"] > .flex-divided-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.hanzo-explore-body[data-tab="recommended"] > .flex-divided-list > .item {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.hanzo-explore-body[data-tab="recommended"] > .flex-divided-list > .item:hover {
+  border-color: var(--border-strong);
+}
+
+/* Trending: what changed most recently, so the update time leads each row. */
+.hanzo-explore-body[data-tab="trending"] .item-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hanzo-explore-body[data-tab="trending"] .item-main > .item-body:last-child {
+  order: -1;
+  color: var(--foreground);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Topics: the topics lead each row, larger, and the description steps back. */
+.hanzo-explore-body[data-tab="topics"] .item-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hanzo-explore-body[data-tab="topics"] .item-main > .label-list {
+  order: -1;
+  margin-block-end: var(--space-2);
+}
+
+.hanzo-explore-body[data-tab="topics"] .item-main > .label-list .ui.label {
+  font-size: var(--font-size-sm);
+}
+
+/* Users: people in two columns, avatar first. */
+.hanzo-explore-body[data-tab="users"] > .flex-divided-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-8);
+}
+
+/* Organizations: a grid of tiles, the avatar above the name. */
+.hanzo-explore-body[data-tab="organizations"] > .flex-divided-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.hanzo-explore-body[data-tab="organizations"] > .flex-divided-list > .item {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.hanzo-explore-body[data-tab="organizations"] > .flex-divided-list > .item:hover {
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 767.98px) {
+  .hanzo-explore-body[data-tab] > .flex-divided-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
