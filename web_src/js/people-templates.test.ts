@@ -198,3 +198,14 @@ describe('destructive buttons', () => {
     }
   });
 });
+
+describe('settings section nav', () => {
+  test('the wide-screen rule that hides the fold is guarded by support for ::details-content', () => {
+    // without the guard, a browser that cannot show a closed details element's content would lose the whole nav
+    const css = read('web_src/css/hanzo/settings.css');
+    const guard = css.indexOf('@supports selector(::details-content)');
+    const hide = css.search(/\.hanzo-section-nav > summary \{\s*display: none;/);
+    expect(guard).toBeGreaterThan(-1);
+    expect(hide).toBeGreaterThan(guard);
+  });
+});
