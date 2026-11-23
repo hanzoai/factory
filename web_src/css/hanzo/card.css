@@ -82,3 +82,9 @@
   position: absolute;
   inset: 0;
 }
+
+/* FEATURED sits on half the cards, so it isolates nothing: a quiet label, not an emphasis. */
+.ui.card .ui.label.hanzo-label-strong {
+  border-color: var(--border);
+  color: var(--muted-foreground);
+}
