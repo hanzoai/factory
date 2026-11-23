@@ -1,1 +1,245 @@
-/* owned by the settings builder */
+/* Settings: one layout for user, organization, repository and admin settings and for the issue and pull request dashboards.
+   A section nav at the side, one column of sections beside it. On a phone the nav is a wrapped row of pills above the sections.
+   Fomantic's attached header and segment pair is one section card; a table inside one scrolls in its own box. */
+
+/* ---- Section nav ---- */
+.flex-container-nav {
+  flex: none;
+  min-width: 0;
+}
+
+.flex-container-nav .ui.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.flex-container-nav .ui.menu .item {
+  border-radius: var(--border-radius-small);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.flex-container-nav .ui.menu .item::before {
+  display: none;
+}
+
+/* Fomantic rounds only the first and last item of a vertical menu; here every item is its own pill. */
+.flex-container-nav .ui.vertical.menu > .item:first-child,
+.flex-container-nav .ui.vertical.menu > .item:last-child,
+.flex-container-nav .ui.vertical.menu > .active.item:first-child {
+  border-radius: var(--border-radius-small);
+}
+
+.flex-container-nav .ui.menu > a.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.flex-container-nav .ui.menu > a.item:hover,
+.flex-container-nav .ui.menu .menu a.item:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.flex-container-nav .ui.menu > a.item:active,
+.flex-container-nav .ui.menu .menu a.item:active {
+  background: var(--color-active);
+}
+
+.flex-container-nav .ui.menu .active.item,
+.flex-container-nav .ui.menu .active.item:hover,
+.flex-container-nav .ui.vertical.menu .menu .active.item {
+  border-color: var(--border-strong);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The menu's own title (Settings, Administration): an eyebrow, and the page's heading. */
+.flex-container-nav .ui.menu .header.item {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: var(--space-4);
+  text-transform: uppercase;
+}
+
+/* A group (Actions, Maintenance...) opens in place; its links sit one step in. */
+.flex-container-nav .ui.vertical.menu > details.item {
+  display: block;
+  padding: 0;
+  color: var(--muted-foreground);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > summary {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > summary:hover {
+  background: var(--color-hover);
+  color: var(--foreground);
+}
+
+.flex-container-nav .ui.vertical.menu > details.item > .menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.flex-container-nav .ui.vertical.menu .menu .item {
+  padding: 0 var(--space-3) 0 var(--space-6);
+  font-size: var(--font-size-sm);
+  text-indent: 0;
+}
+
+.flex-container-nav .ui.menu > a.item strong {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .flex-container-nav .ui.menu > a.item,
+  .flex-container-nav .ui.vertical.menu > details.item > summary {
+    min-height: var(--tap-target);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .flex-container-nav .ui.menu {
+    flex-flow: row wrap;
+    gap: var(--space-2);
+  }
+
+  .flex-container-nav .ui.menu > a.item {
+    flex: none;
+    border-color: var(--border);
+    border-radius: var(--border-radius-full);
+  }
+
+  .flex-container-nav .ui.menu .header.item,
+  .flex-container-nav .ui.vertical.menu > details.item {
+    flex: 1 0 100%;
+  }
+
+  .flex-container-nav .ui.vertical.menu > a.item:first-child,
+  .flex-container-nav .ui.vertical.menu > a.item:last-child {
+    border-radius: var(--border-radius-full);
+  }
+}
+
+/* ---- Section card: an attached header and its segments ---- */
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header {
+  padding: var(--space-3) var(--space-4);
+  border-color: var(--border);
+  background: var(--muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  line-height: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.top.attached.header {
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment {
+  padding: var(--space-4);
+  border-color: var(--border);
+  background: var(--card);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment:last-child,
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment:has(+ .ui[class*="top attached"].header),
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.bottom.attached.segment {
+  border-bottom-left-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.segment + .ui.top.attached.header {
+  margin-top: var(--space-6);
+}
+
+/* A danger section keeps its red: red is state. */
+:is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.top.attached.error.header {
+  border-color: var(--color-red);
+  background: transparent;
+  color: var(--color-red);
+}
+
+/* ---- Forms: one column, labels above, a line no wider than prose ---- */
+.flex-container-main .ui.form .field > label {
+  margin-bottom: var(--space-2);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.flex-container-main .ui.form > .field:not(.inline),
+.flex-container-main .ui.form > .fields:not(.inline) {
+  max-width: var(--prose-width);
+}
+
+.flex-container-main .ui.form .help {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* ---- Tables: ledger rows, a row action is an outline button ---- */
+.flex-container-main .ui.table th {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.flex-container-main .ui.table td {
+  border-top-color: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.flex-container-main .ui.table tbody tr:hover > td {
+  background: var(--color-hover);
+}
+
+/* Fifteen "Run" buttons on one screen cannot all be the one primary action. */
+.flex-container-main .ui.table .ui.primary.button {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.flex-container-main .ui.table .ui.primary.button:hover {
+  border-color: var(--ring);
+  background: var(--color-hover);
+}
+
+@media (max-width: 767.98px) {
+  .flex-container-main .ui.table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

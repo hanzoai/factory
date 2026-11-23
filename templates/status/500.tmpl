@@ -34,16 +34,15 @@
 			<div class="ui container" >
 				{{template "base/alert" .}}
 				<div class="status-page-error">
-					<div class="status-page-error-title">500 Internal Server Error</div>
+					<h1 class="status-page-error-title">500 Internal Server Error</h1>
 					{{if .ErrorMsg}}
-					<div class="tw-mt-8">
-						<p>{{ctx.Locale.Tr "error.occurred"}}:</p>
-						<pre class="tw-whitespace-pre-wrap tw-wrap-anywhere">{{.ErrorMsg}}</pre>
-					</div>
+					<p class="status-page-error-text">{{ctx.Locale.Tr "error.occurred"}}:</p>
+					<pre class="tw-whitespace-pre-wrap tw-wrap-anywhere">{{.ErrorMsg}}</pre>
 					{{end}}
-					<div class="tw-mt-8 tw-text-center">
-						{{if or .SignedUser.IsAdmin .ShowFooterVersion}}<p>{{ctx.Locale.Tr "admin.config.app_ver"}}: {{AppVer}}</p>{{end}}
-						{{if .SignedUser.IsAdmin}}<p>{{ctx.Locale.Tr "error.report_message" "https://github.com/hanzoai/git/issues"}}</p>{{end}}
+					{{if or .SignedUser.IsAdmin .ShowFooterVersion}}<p class="status-page-error-text">{{ctx.Locale.Tr "admin.config.app_ver"}}: {{AppVer}}</p>{{end}}
+					{{if .SignedUser.IsAdmin}}<p class="status-page-error-text">{{ctx.Locale.Tr "error.report_message" "https://github.com/hanzoai/git/issues"}}</p>{{end}}
+					<div class="status-page-error-actions">
+						<a class="ui primary button" href="{{AppSubUrl}}/">{{ctx.Locale.Tr "go_back"}}</a>
 					</div>
 				</div>
 			</div>

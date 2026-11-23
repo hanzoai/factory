@@ -1,8 +1,8 @@
 {{template "admin/layout_head" (dict "pageClass" "admin monitor")}}
 <div class="admin-setting-content">
-	<h4 class="ui top attached header">
+	<h2 class="ui top attached header">
 		{{ctx.Locale.Tr "admin.dashboard.statistic"}}
-	</h4>
+	</h2>
 	<div class="ui attached table segment">
 		<table class="ui very basic table unstackable">
 			{{range $statsKey := .StatsKeys}}

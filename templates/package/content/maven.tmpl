@@ -1,9 +1,9 @@
 {{if and (eq .PackageDescriptor.Package.Type "maven") (not .PackageDescriptor.Metadata)}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">{{ctx.Locale.Tr "packages.no_metadata"}}</div>
 {{end}}
 {{if and (eq .PackageDescriptor.Package.Type "maven") .PackageDescriptor.Metadata}}
-	<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h4>
+	<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.installation"}}</h3>
 	<div class="ui attached segment">
 		<div class="ui form">
 			<div class="field">
@@ -50,14 +50,14 @@
 	</div>
 
 	{{if .PackageDescriptor.Metadata.Description}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.about"}}</h3>
 		<div class="ui attached segment">
 			{{.PackageDescriptor.Metadata.Description}}
 		</div>
 	{{end}}
 
 	{{if .PackageDescriptor.Metadata.Dependencies}}
-		<h4 class="ui top attached header">{{ctx.Locale.Tr "packages.dependencies"}}</h4>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "packages.dependencies"}}</h3>
 		<div class="ui attached segment">
 			<div class="ui list">
 				{{range .PackageDescriptor.Metadata.Dependencies}}

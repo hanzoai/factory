@@ -1,7 +1,7 @@
 <div class="issue-title-header">
 	{{$packageVersionLink := print $.PackageDescriptor.PackageWebLink "/" (PathEscape .PackageDescriptor.Version.LowerVersion)}}
 	<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
-		<h1 class="tw-mb-0">{{.PackageDescriptor.Package.Name}} ({{.PackageDescriptor.Version.Version}})</h1>
+		<h2 class="hanzo-package-title">{{.PackageDescriptor.Package.Name}} ({{.PackageDescriptor.Version.Version}})</h2>
 		<span class="label-list">
 			{{template "package/shared/visibility_badge" dict "Package" .PackageDescriptor.Package "Owner" .PackageDescriptor.Owner}}
 		</span>

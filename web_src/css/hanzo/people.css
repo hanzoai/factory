@@ -1,1 +1,198 @@
-/* owned by the people builder */
+/* People: organization, user profile, dashboard, notifications and packages.
+   Organization and user share the tab and the list row; they differ in the header: an organization's identity runs across
+   the page, a person's is a card at the side. */
+
+/* ---- Identity ---- */
+.hanzo-identity {
+  align-items: flex-start;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.hanzo-identity .avatar {
+  border-radius: var(--border-radius-full);
+}
+
+h1.hanzo-identity-name {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.hanzo-identity .render-content {
+  max-width: var(--prose-width);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-md);
+}
+
+.hanzo-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* The person's identity is a card; its name is the page's heading, the username is the quieter second line. */
+.user.profile #profile-avatar-card {
+  width: 100%;
+}
+
+.user.profile #profile-avatar-card h1.hanzo-identity-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: normal;
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .header {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .username {
+  display: block;
+  color: var(--muted-foreground);
+}
+
+.user.profile #profile-avatar-card .hanzo-identity-name .username:only-child {
+  color: var(--foreground);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+}
+
+.user.profile .ui.card .extra.content > ul > li {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.user.profile .ui.card .extra.content > ul > li:not(:last-child) {
+  border-bottom-color: var(--border);
+}
+
+.user.profile .ui.card .extra.content > ul > li > .svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.user.profile .ui.card #profile-avatar .avatar {
+  border-radius: var(--border-radius-full);
+}
+
+/* The tab row sits on the content, with room before what it opens. */
+.page-content.user.profile overflow-menu.ui.secondary.pointing.menu {
+  margin-bottom: var(--space-4);
+}
+
+/* The profile README is a card at reading width, whatever column it sits in. */
+#readme_profile {
+  min-width: 0;
+  padding: var(--space-6) var(--space-8);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+.page-content.organization #readme_profile {
+  margin-bottom: var(--space-6);
+}
+
+/* ---- Dashboard ---- */
+.dashboard .secondary-nav {
+  padding: 0 var(--page-margin-x);
+}
+
+.dashboard .secondary-nav .ui.menu {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.dashboard .secondary-nav .ui.menu .right.menu {
+  align-items: center;
+}
+
+#notification_table {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.notifications-item {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.notifications-item + .notifications-item {
+  border-top: 1px solid var(--border);
+}
+
+@media (pointer: coarse) {
+  .notifications-item {
+    min-height: var(--tap-target);
+  }
+}
+
+/* ---- Packages: the name and version first, the install command under it, the details at the side ---- */
+.packages .issue-title-header {
+  margin-bottom: var(--space-6);
+}
+
+h2.hanzo-package-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.packages-content {
+  gap: var(--space-6);
+}
+
+.packages-content-left {
+  min-width: 0;
+}
+
+.packages-content-right.ui.segment {
+  min-width: 0;
+  padding: var(--space-4);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .hanzo-identity .avatar {
+    width: var(--space-16);
+    height: var(--space-16);
+  }
+
+  h1.hanzo-identity-name {
+    font-size: var(--font-size-2xl);
+  }
+
+  #readme_profile {
+    padding: var(--space-4);
+  }
+
+  .packages-content {
+    gap: var(--space-4);
+  }
+}

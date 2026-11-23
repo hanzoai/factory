@@ -1,8 +1,8 @@
 {{template "user/settings/layout_head" (dict "pageClass" "user settings profile")}}
 	<div class="user-setting-content">
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "settings.public_profile"}}
-		</h4>
+		</h2>
 		<div class="ui attached segment">
 			<p>{{ctx.Locale.Tr "settings.profile_desc"}}</p>
 			<form class="ui form" action="{{.Link}}" method="post">
@@ -96,9 +96,9 @@
 			</form>
 		</div>
 
-		<h4 class="ui top attached header">
+		<h2 class="ui top attached header">
 			{{ctx.Locale.Tr "settings.avatar"}}
-		</h4>
+		</h2>
 		<div class="ui attached segment">
 			<form class="ui form" action="{{.Link}}/avatar" method="post" enctype="multipart/form-data">
 				{{if not .DisableGravatar}}

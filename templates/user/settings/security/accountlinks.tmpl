@@ -1,6 +1,6 @@
 {{/* No account links, no way to add account links: Menu will not be shown. */}}
 {{if or .AccountLinks .OrderedOAuth2Names}}
-<h4 class="ui top attached header">
+<h2 class="ui top attached header">
 	{{ctx.Locale.Tr "settings.manage_account_links"}}
 	{{if .OrderedOAuth2Names}}
 		<div class="ui right">
@@ -18,7 +18,7 @@
 			</div>
 		</div>
 	{{end}}
-</h4>
+</h2>
 
 <div class="ui attached segment">
 	<div class="flex-divided-list items-with-main">
