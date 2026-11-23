@@ -62,3 +62,18 @@
 .runner-container .ui.table.segment {
   border-color: var(--border);
 }
+
+/* pass or fail is the first thing read: the status mark is the largest thing in the row, and a failed or running
+   run also carries its state on the row's leading edge (shape plus word in the tooltip, never colour alone) */
+.run-list > .item > .item-leading .svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.run-list > .item[data-status="failure"] {
+  box-shadow: inset 2px 0 0 var(--color-red);
+}
+
+.run-list > .item[data-status="running"] {
+  box-shadow: inset 2px 0 0 var(--color-yellow);
+}

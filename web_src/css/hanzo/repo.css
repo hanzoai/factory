@@ -405,8 +405,29 @@
     padding: var(--space-2) var(--space-3);
   }
 
+  /* on a phone the file list answers "what is here, and how fresh": a message cut to "do…" says nothing, so it
+     goes, and the name takes the room (the latest-commit row above still names the change) */
+  #repo-files-table {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #repo-files-table .repo-file-cell.message {
+    display: none;
+  }
+
+  #repo-files-table .repo-file-line {
+    grid-column: 1 / -1;
+  }
+
   #repo-files-table .repo-file-cell.name {
-    max-width: 50vw;
+    max-width: none;
+  }
+
+  /* a long name ends in an ellipsis inside its cell; the age keeps its place */
+  #repo-files-table .repo-file-cell.name > a,
+  #repo-files-table .repo-file-cell.name > span {
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   /* the file actions wrap onto a second row instead of being clipped by the card; each is its own pill */

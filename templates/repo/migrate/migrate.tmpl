@@ -12,6 +12,8 @@
 							{{svg "hanzo-gitlab" 184 "tw-p-4"}}
 						{{else if eq .Name "gitbucket"}}
 							{{svg "hanzo-gitbucket" 184 "tw-p-4"}}
+						{{else if eq .Name "gitea"}}{{/* its mark left the icon set with the rebrand; a neutral repository mark stands in */}}
+							{{svg "octicon-repo" 184 "tw-p-4"}}
 						{{else}}
 							{{svg (printf "hanzo-%s" .Name) 184}}
 						{{end}}

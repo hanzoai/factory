@@ -13,7 +13,13 @@
   margin-top: var(--space-4);
 }
 
-.repository.wiki .wiki-content-main .markup {
+/* the card keeps its column; the lines inside it stop at reading width (the element carries both classes) */
+.repository.wiki .wiki-content-main.markup {
+  padding: var(--space-6) var(--space-8);
+  font-size: var(--font-size-md);
+}
+
+.repository.wiki .wiki-content-main.markup > * {
   max-width: var(--prose-width);
 }
 
@@ -208,6 +214,10 @@
 }
 
 @media (max-width: 767.98px) {
+  .repository.wiki .wiki-content-main.markup {
+    padding: var(--space-4);
+  }
+
   .page-content.repository .ui.container.medium-width {
     width: 100%;
   }
@@ -216,6 +226,11 @@
   .repository.file.editor .ui.top.attached.header > .flex-left-right,
   .repository.file.editor .repo-editor-menu {
     flex-wrap: wrap;
+  }
+
+  /* the tab row is never wider than its header, so its tabs wrap rather than push the page */
+  .repository.file.editor .repo-editor-menu {
+    max-width: 100%;
   }
 
   .repository.file.editor .commit-form-wrapper {

@@ -64,6 +64,17 @@
   white-space: nowrap;
 }
 
+/* finding a change means scanning messages: the message carries the ink, the author steps back */
+#commits-table td.author {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+#commits-table td.message .commit-summary:not(.grey) {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+}
+
 /* break-word, not anywhere: "anywhere" lets the column shrink to one letter on a phone */
 #commits-table .message {
   min-width: 0;
@@ -171,6 +182,57 @@
   #commits-table td.tw-text-right,
   #commits-table th.tw-text-right {
     white-space: normal;
+  }
+
+  /* releases and tags: the count tabs take their own line, RSS and New Release share the next */
+  .release-tag-header {
+    flex-wrap: wrap;
+  }
+
+  .release-tag-header > .tw-flex-1 {
+    flex-basis: 100%;
+  }
+
+  .repository .ui.attached.table.segment.commit-table {
+    overflow-x: auto;
+  }
+
+  /* compare: the base and head pickers wrap onto their own lines instead of widening the page */
+  .repository.compare .choose.branch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .repository.compare .choose.branch .ui.dropdown,
+  .repository.compare .choose.branch .ui.dropdown > .button {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* a long "owner:branch" truncates inside its button; the menu still names it in full */
+  .repository.compare .choose.branch .ui.dropdown > .button > .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* the "commits from … into …" line under the pickers wraps; a long branch name breaks rather than widening the page */
+  .repository.compare .ui.top.attached.header .flex-text-inline {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .repository.compare .ui.top.attached.header strong,
+  .repository.compare .ui.top.attached.header .ui.label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .repository.compare .choose.branch .ui.dropdown > .button > .dropdown.icon {
+    flex-shrink: 0;
   }
 
   #release-list .release-entry {
