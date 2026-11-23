@@ -21,6 +21,7 @@
 
 .site-footer-logo {
   display: inline-block;
+  min-height: var(--space-6);
   margin-bottom: var(--space-4);
   color: var(--foreground);
 }
@@ -135,8 +136,4 @@
   .site-footer-bottom a {
     min-height: var(--tap-target);
   }
-}
-
-.site-footer-logo {
-  min-height: var(--space-6);
 }
