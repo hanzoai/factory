@@ -209,11 +209,35 @@
   position: static;
 }
 
-/* A danger section keeps its red: red is state. */
+/* ---- Danger zone: set apart from everything safe ----
+   It keeps its red (red is state), sits a full section gap below the last safe section, and its destructive buttons are
+   never beside a save button: on the admin edit pages they sit in their own box under the form. */
 :is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.top.attached.error.header {
   border-color: var(--color-red);
   background: transparent;
   color: var(--color-red);
+}
+
+:is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.attached.segment + .ui.top.attached.error.header {
+  margin-top: var(--space-12);
+}
+
+.flex-container-main .ui.segment.hanzo-danger-zone {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--color-red);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+@media (max-width: 767.98px) {
+  .flex-container-main .ui.segment.hanzo-danger-zone .ui.button {
+    flex: 1 1 100%;
+  }
 }
 
 /* ---- Forms: one column, labels above, a line no wider than prose ---- */

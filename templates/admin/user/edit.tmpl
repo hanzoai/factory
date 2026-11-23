@@ -162,9 +162,11 @@
 
 				<div class="field">
 					<button class="ui primary button">{{ctx.Locale.Tr "admin.users.update_profile"}}</button>
-					<button class="ui red button show-modal" data-modal="#delete-user-modal">{{ctx.Locale.Tr "admin.users.delete_account"}}</button>
 				</div>
 			</form>
+		</div>
+		<div class="ui segment hanzo-danger-zone">
+			<button class="ui red button show-modal" data-modal="#delete-user-modal">{{ctx.Locale.Tr "admin.users.delete_account"}}</button>
 		</div>
 
 		<h2 class="ui top attached header">

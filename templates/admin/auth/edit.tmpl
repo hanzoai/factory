@@ -429,12 +429,14 @@
 
 				<div class="field">
 					<button class="ui primary button">{{ctx.Locale.Tr "admin.auths.update"}}</button>
-					<button class="ui red button link-action" data-url="{{$.Link}}/delete?id={{.Source.ID}}"
-						data-modal-confirm-header="{{ctx.Locale.Tr "admin.auths.delete_auth_title"}}"
-						data-modal-confirm-content="{{ctx.Locale.Tr "admin.auths.delete_auth_desc"}}"
-					>{{ctx.Locale.Tr "admin.auths.delete"}}</button>
 				</div>
 			</form>
+		</div>
+		<div class="ui segment hanzo-danger-zone">
+			<button class="ui red button link-action" data-url="{{$.Link}}/delete?id={{.Source.ID}}"
+				data-modal-confirm-header="{{ctx.Locale.Tr "admin.auths.delete_auth_title"}}"
+				data-modal-confirm-content="{{ctx.Locale.Tr "admin.auths.delete_auth_desc"}}"
+			>{{ctx.Locale.Tr "admin.auths.delete"}}</button>
 		</div>
 
 		<h2 class="ui top attached header">

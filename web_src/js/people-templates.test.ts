@@ -37,6 +37,20 @@ describe('settings, admin and organization settings', () => {
     }
   });
 
+  test('a destructive button never shares a row with the save button', () => {
+    // removing the current avatar is the one exception: it loses nothing that uploading again does not restore.
+    for (const dir of ['templates/admin', 'templates/user/settings', 'templates/org/settings']) {
+      for (const file of walk(join(root, dir))) {
+        const rows = readFileSync(file, 'utf8').split(/<div class="(?:inline )?field">/).slice(1).map((row) => row.slice(0, row.indexOf('</div>')));
+        const mixed = rows.filter((row) => row.includes('ui primary button') && /class="ui (?:basic )?red\b/.test(row) && !row.includes('avatar/delete'));
+        expect(mixed, rel(file)).toEqual([]);
+      }
+    }
+    for (const file of ['user', 'auth', 'badge']) {
+      expect(read(`templates/admin/${file}/edit.tmpl`)).toMatch(/<div class="ui segment hanzo-danger-zone">\s*<button class="ui red button/);
+    }
+  });
+
   test('a nav marks the page it is on for assistive technology, not by colour alone', () => {
     for (const file of ['user/settings', 'org/settings', 'admin']) {
       const nav = read(`templates/${file}/navbar.tmpl`);
