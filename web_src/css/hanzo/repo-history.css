@@ -184,6 +184,15 @@
     white-space: normal;
   }
 
+  /* releases and tags: the count tabs take their own line, RSS and New Release share the next */
+  .release-tag-header {
+    flex-wrap: wrap;
+  }
+
+  .release-tag-header > .tw-flex-1 {
+    flex-basis: 100%;
+  }
+
   .repository .ui.attached.table.segment.commit-table {
     overflow-x: auto;
   }
