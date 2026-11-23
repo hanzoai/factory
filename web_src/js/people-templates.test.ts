@@ -171,3 +171,30 @@ describe('person card', () => {
     expect(rules.filter((rule) => !/^repo-misc\.css: \.user-cards /.test(rule))).toEqual([]);
   });
 });
+
+describe('destructive buttons', () => {
+  // a filled red block is the final confirmation (a modal, a danger zone); a row's remove, leave or delete-avatar is
+  // a red outline, and a Cancel destroys nothing so it is a plain button
+  const classesOf = (file: string, pattern: RegExp) => [...read(file).matchAll(pattern)].map((m) => m[1]);
+
+  test('every delete-avatar button is a red outline', () => {
+    for (const file of ['templates/user/settings/profile.tmpl', 'templates/org/settings/options.tmpl', 'templates/repo/settings/options.tmpl', 'templates/admin/user/edit.tmpl']) {
+      const classes = classesOf(file, /<button class="([^"]*)"[^>]*data-url="[^"]*avatar\/delete"/g);
+      expect(classes, file).toHaveLength(1);
+      expect(classes[0], file).toMatch(/\bbasic red\b/);
+    }
+  });
+
+  test('member, team and protected-tag rows remove with a red outline', () => {
+    for (const file of ['templates/org/member/members.tmpl', 'templates/org/team/teams.tmpl', 'templates/org/team/sidebar.tmpl', 'templates/org/team/members.tmpl', 'templates/org/team/repositories.tmpl', 'templates/repo/settings/tags.tmpl', 'templates/repo/settings/actions_general.tmpl', 'templates/repo/wiki/view.tmpl']) {
+      const filled = classesOf(file, /<(?:button|a) [^>]*class="(ui [^"]*\bred\b[^"]*button[^"]*)"/g).filter((c) => !/\bbasic\b/.test(c));
+      expect(filled, file).toEqual([]);
+    }
+  });
+
+  test('cancelling a form is a plain button', () => {
+    for (const file of ['templates/user/settings/keys_ssh.tmpl', 'templates/user/settings/keys_gpg.tmpl', 'templates/repo/editor/commit_form.tmpl']) {
+      expect(read(file), file).not.toMatch(/class="ui (?:button red|red button)"[^>]*>\s*\{\{ctx\.Locale\.Tr "(?:settings|repo\.editor)\.cancel"/);
+    }
+  });
+});

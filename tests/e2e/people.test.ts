@@ -190,4 +190,103 @@ test.describe('people pages', () => {
     await page.addStyleTag({content: ':root { --card: rgb(250, 251, 252); }'});
     await expect(page.locator('#profile-avatar-card')).toHaveCSS('background-color', 'rgb(250, 251, 252)');
   });
+
+  // ---- design review (session D): each defect below fails on the commit before its fix ----
+
+  test('members on a phone: the sentence takes the row and its button follows; row actions are red outlines', async ({page, request}) => {
+    const own = `members-${randomString(8)}`;
+    expect((await request.post(`${baseUrl()}/v1/orgs`, {headers: as(alice), data: {username: own}})).ok()).toBe(true);
+    await signIn(page);
+    await page.setViewportSize({width: 360, height: 800});
+    for (const path of [`/org/${own}/members`, `/org/${own}/teams`]) {
+      await page.goto(path);
+      const row = page.locator('.page-content .ui.container > .flex-text-block').first();
+      const text = await row.locator('> .tw-flex-1').boundingBox();
+      const button = await row.locator('> .ui.button').boundingBox();
+      expect(text!.width, path).toBeGreaterThan(280);
+      expect(button!.y, path).toBeGreaterThanOrEqual(text!.y + text!.height);
+      for (const red of await page.locator('.page-content .ui.red.button:visible').all()) await expect(red, path).toHaveClass(/\bbasic\b/);
+    }
+    await apiDeleteOrg(request, own);
+  });
+
+  test('the primary email is a static label, not a filled pill', async ({page}) => {
+    await signIn(page);
+    await page.goto('/user/settings/account');
+    const label = page.locator('.ui.label', {hasText: 'Primary'}).first();
+    await expect(label).toBeVisible();
+    await expect(label).not.toHaveClass(/\bprimary\b/);
+  });
+
+  test('on a phone the heatmap keeps readable cells and opens on the latest months', async ({page}) => {
+    await signIn(page);
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto(`/${alice}?tab=activity`);
+    const legend = page.locator('#user-heatmap .heatmap-legend');
+    await expect(legend).toBeVisible();
+    expect((await page.locator('#user-heatmap .heatmap-svg').boundingBox())!.width).toBeGreaterThan(600);
+    const box = await legend.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+    await noSidewaysScroll(page, `/${alice}?tab=activity`);
+  });
+
+  test('on a phone the signed-in home leads with the feed, and a package page with its install command', async ({page}) => {
+    await signIn(page);
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto('/');
+    const feed = await page.locator('.flex-container-main').boundingBox();
+    const repos = await page.locator('.flex-container-sidebar').boundingBox();
+    expect(feed!.y).toBeLessThan(repos!.y);
+    await page.goto(`/${owner}/-/packages/npm/${pkg}/1.1.0`);
+    expect((await page.locator('.hanzo-install').first().boundingBox())!.y).toBeLessThan(800);
+  });
+
+  test('the milestones dashboard keeps its count apart from its label', async ({page, request}) => {
+    expect((await request.post(`${baseUrl()}/v1/repos/${alice}/${repo}/milestones`, {headers: as(alice), data: {title: 'v1'}})).ok()).toBe(true);
+    await signIn(page);
+    await page.goto('/milestones');
+    const item = page.locator('.flex-container-nav .ui.menu > div.item').first();
+    const label = await item.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el.firstChild!);
+      return range.getBoundingClientRect().right;
+    });
+    const count = (await item.locator('strong').boundingBox())!.x;
+    expect(count - label).toBeGreaterThanOrEqual(8);
+  });
+
+  test('on a phone each token permission keeps its three choices inside the form', async ({page}) => {
+    await signIn(page);
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto('/user/settings/applications');
+    const table = page.locator('table:has(input[name^="scope-"])');
+    const right = (await table.boundingBox())!.x + (await table.boundingBox())!.width;
+    for (const choice of await table.locator('label.gt-checkbox').all()) {
+      const box = await choice.boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(right);
+      // one line each: "Read and Write" never breaks word by word
+      expect(box!.height).toBeLessThan(32);
+    }
+  });
+
+  test('admin on a phone: maintenance rows line up with their heading, and a summary entry is its name over its value', async ({page}) => {
+    await signIn(page);
+    await page.setViewportSize({width: 360, height: 800});
+    await page.goto('/-/admin');
+    const heading = await page.locator('.admin-setting-content .ui.attached.header').first().boundingBox();
+    const cell = await page.locator('.admin-setting-content .ui.very.basic.table td').first().boundingBox();
+    expect(Math.abs(cell!.x - heading!.x)).toBeLessThan(24);
+    await page.goto('/-/admin/config');
+    const term = await page.locator('dl.admin-dl-horizontal dt').first().boundingBox();
+    const value = await page.locator('dl.admin-dl-horizontal dd').first().boundingBox();
+    expect(value!.y).toBeGreaterThanOrEqual(term!.y + term!.height - 1);
+    expect(value!.width).toBeGreaterThan(250);
+  });
+
+  test('the API reference draws the arrow that opens a tag in the secondary ink', async ({page}) => {
+    await page.goto('/swagger');
+    const arrow = page.locator('#swagger-ui .opblock-tag .expand-operation svg').first();
+    await expect(arrow).toBeVisible();
+    expect(await arrow.evaluate((el) => getComputedStyle(el).fill)).not.toBe('rgb(0, 0, 0)');
+  });
 });
