@@ -66,9 +66,15 @@
   flex-direction: column;
   align-items: flex-start;
   padding: var(--space-6);
+  text-align: start;
   border: 1px solid var(--border);
   border-radius: var(--border-radius-medium);
   background: var(--card);
+}
+
+.hanzo-explore-body[data-tab="organizations"] .item-main {
+  align-items: flex-start;
+  text-align: start;
 }
 
 .hanzo-explore-body[data-tab="organizations"] > .flex-divided-list > .item:hover {

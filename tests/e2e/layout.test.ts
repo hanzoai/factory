@@ -2,8 +2,7 @@
 // 24px, and the landing reads its colours from the theme tokens (so every theme, light included, restyles it).
 import {test, expect} from '@playwright/test';
 import type {Page} from '@playwright/test';
-import {apiCreateOrg, apiCreateRepo, apiDeleteOrg, apiDeleteRepo, randomString} from './utils.ts';
-import {env} from 'node:process';
+import {randomString} from './utils.ts';
 
 const phones = [320, 360, 390];
 
@@ -18,21 +17,29 @@ test.describe('layout', () => {
   const repo = `lay-repo-${randomString(8)}`;
   let pages: string[] = [];
 
-  test.beforeAll(async ({request}) => {
-    await apiCreateOrg(request, org);
-    await apiCreateRepo(request, {name: repo});
+  // An organization and a repository made as a person makes them: signed in through IAM (the stub signs alice in), through the forms.
+  test.beforeAll(async ({browser}, info) => {
+    info.setTimeout(info.timeout * 4); // an organization and a repository are each written before the page answers
+    const page = await browser.newPage({baseURL: info.project.use.baseURL});
+    await page.goto('/user/login?redirect_to=%2Forg%2Fcreate');
+    await page.waitForURL('**/org/create');
+    await page.locator('input[name="org_name"]').fill(org);
+    await page.getByRole('button', {name: 'Create Organization'}).click();
+    await page.waitForURL(`**/org/${org}/dashboard`);
+    await page.goto('/repo/create');
+    await page.locator('input[name="repo_name"]').fill(repo);
+    await page.locator('#auto-init').click();
+    await page.getByRole('button', {name: 'Create Repository'}).click();
+    await page.waitForURL(`**/alice/${repo}`);
+    await page.close();
     pages = [
       '/', '/explore/repos', '/explore/repos?only_show_relevant=true', '/explore/repos?sort=recentupdate', '/explore/repos?topic=1',
-      '/explore/organizations', '/explore/users', `/${org}`, `/${env.GIT_TEST_E2E_USER}`, `/${env.GIT_TEST_E2E_USER}/${repo}`,
+      '/explore/organizations', '/explore/users', `/${org}`, '/alice', `/alice/${repo}`,
     ];
   });
 
-  test.afterAll(async ({request}) => {
-    await apiDeleteRepo(request, env.GIT_TEST_E2E_USER!, repo);
-    await apiDeleteOrg(request, org);
-  });
-
-  test('bug 1: nothing scrolls sideways at 320, 360 and 390px', async ({page}) => {
+  test('bug 1: nothing scrolls sideways at 320, 360 and 390px', async ({page}, info) => {
+    info.setTimeout(info.timeout * 6); // thirty page loads
     for (const width of phones) {
       await page.setViewportSize({width, height: 800});
       for (const path of pages) {

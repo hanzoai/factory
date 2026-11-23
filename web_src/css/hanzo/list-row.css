@@ -62,11 +62,12 @@
   }
 }
 
-/* Every link in a row or card is at least 24px tall (WCAG 2.2 target size). */
+/* Every link in a row or card is at least 24px tall and wide (WCAG 2.2 target size), so a three-letter name is too. */
 .flex-divided-list > .item a:not(.ui.button, .ui.label),
 .ui.card a.hanzo-card-link {
   display: inline-flex;
   align-items: center;
+  min-width: var(--space-6);
   min-height: var(--space-6);
 }
 

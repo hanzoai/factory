@@ -62,3 +62,8 @@
     font-size: var(--font-size-xl);
   }
 }
+
+/* Each fact is a link: at least 24px tall, like every other target. */
+.hanzo-facts a {
+  min-height: var(--space-6);
+}
