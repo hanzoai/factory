@@ -1,29 +1,231 @@
+@import "font.css";
 @import "swagger-render.css";
+
+/* The API reference (/swagger): swagger-ui's content, in Forge's shell. Zen for prose, Zen Mono for paths, methods and
+   code; monochrome, so a method is told by its word, as colour is kept for state. This page loads the theme (the colour
+   tokens) but not index.css, so the font stacks are named here. The #swagger-ui id outranks swagger-ui's own
+   class selectors without !important. */
 
 body {
   margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Zen, "Zen Fallback", system-ui, sans-serif;
 }
 
+/* The way back sits in its own row above the reference, on the reference's left edge. */
 .swagger-back-link {
-  color: var(--color-primary);
-  text-decoration: none;
-  position: absolute;
-  top: 1rem;
-  right: 1.5rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 24px 32px 0;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-full);
+  color: var(--foreground);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1), border-color 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 .swagger-back-link:hover {
-  text-decoration: underline;
+  border-color: var(--ring);
+  background: var(--color-hover);
+}
+
+.swagger-back-link:focus-visible,
+#swagger-ui :is(a, button, select, input, textarea, .opblock-summary-control):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .swagger-back-link svg {
   color: inherit;
   fill: currentcolor;
-  margin-right: 0.5rem;
 }
 
 .swagger-spec-content {
   display: none;
+}
+
+#swagger-ui,
+#swagger-ui :where(h1, h2, h3, h4, h5, p, span, div, label, button, a, td, th, li, select, input):not(pre *, code *) {
+  font-family: Zen, "Zen Fallback", system-ui, sans-serif;
+}
+
+#swagger-ui :is(code, pre, textarea, .opblock-summary-path, .opblock-summary-path a, .opblock-summary-method, .model, .prop-type, .parameter__type, .response-col_status) {
+  font-family: "Zen Mono", "Zen Mono Fallback", ui-monospace, monospace;
+}
+
+#swagger-ui .wrapper {
+  max-width: 1280px;
+  padding: 0 32px;
+}
+
+#swagger-ui .info {
+  margin: 32px 0;
+}
+
+#swagger-ui .info .title {
+  color: var(--foreground);
+  font-size: 32px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+#swagger-ui .info :is(a, .link) {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#swagger-ui :is(.info p, .info li, .opblock-description-wrapper p, .opblock-summary-description, .parameter__in, .response-col_description) {
+  color: var(--muted-foreground);
+}
+
+#swagger-ui .scheme-container {
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* A tag is a section head: a hairline under it, no tint. */
+#swagger-ui .opblock-tag {
+  border-bottom-color: var(--border);
+  color: var(--foreground);
+  font-size: 21px;
+}
+
+#swagger-ui .opblock-tag:hover {
+  background: var(--color-hover);
+}
+
+#swagger-ui .opblock-tag small {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+/* An operation is a card; open, its edge brightens. Every method shares one look. */
+#swagger-ui .opblock {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  box-shadow: none;
+}
+
+#swagger-ui .opblock.is-open {
+  border-color: var(--border-strong);
+}
+
+#swagger-ui .opblock .opblock-summary {
+  border-color: var(--border);
+}
+
+#swagger-ui .opblock .opblock-summary-method {
+  min-width: 72px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-full);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 12px;
+  text-shadow: none;
+}
+
+#swagger-ui .opblock .opblock-summary-path {
+  color: var(--foreground);
+  word-break: break-all;
+}
+
+#swagger-ui .opblock .opblock-section-header {
+  background: var(--muted);
+  box-shadow: none;
+}
+
+#swagger-ui .opblock .opblock-section-header h4,
+#swagger-ui .opblock-body :is(.tab li, .parameter__name, .response-col_status, table thead tr th, table thead tr td) {
+  color: var(--foreground);
+}
+
+#swagger-ui .opblock.opblock-deprecated {
+  opacity: 0.6;
+}
+
+/* Controls: one outline button, the one filled action is Execute. */
+#swagger-ui .btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-full);
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+#swagger-ui .btn:hover {
+  border-color: var(--ring);
+  background: var(--color-hover);
+}
+
+#swagger-ui .btn.execute {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--background);
+}
+
+#swagger-ui .btn.authorize svg,
+#swagger-ui :is(.expand-operation, .opblock-control-arrow, .models-control) svg {
+  fill: currentcolor;
+}
+
+#swagger-ui :is(input[type="text"], input[type="password"], input[type="search"], input[type="email"], input[type="file"], textarea, select) {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-small);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+#swagger-ui :is(.highlight-code, .microlight, .model-box) {
+  border-radius: var(--border-radius-small);
+}
+
+#swagger-ui section.models {
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+}
+
+#swagger-ui section.models h4 {
+  color: var(--foreground);
+}
+
+#swagger-ui section.models .model-container {
+  background: var(--muted);
+}
+
+#swagger-ui :is(.model, .prop-type, .model-title) {
+  color: var(--foreground);
+}
+
+@media (max-width: 767.98px) {
+  .swagger-back-link {
+    margin: 16px 16px 0;
+  }
+
+  #swagger-ui .wrapper {
+    padding: 0 16px;
+  }
+
+  #swagger-ui .info .title {
+    font-size: 26px;
+  }
+
+  #swagger-ui .opblock .opblock-summary {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swagger-back-link {
+    transition: none;
+  }
 }

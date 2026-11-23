@@ -37,6 +37,20 @@ describe('settings, admin and organization settings', () => {
     }
   });
 
+  test('a destructive button never shares a row with the save button', () => {
+    // removing the current avatar is the one exception: it loses nothing that uploading again does not restore.
+    for (const dir of ['templates/admin', 'templates/user/settings', 'templates/org/settings']) {
+      for (const file of walk(join(root, dir))) {
+        const rows = readFileSync(file, 'utf8').split(/<div class="(?:inline )?field">/).slice(1).map((row) => row.slice(0, row.indexOf('</div>')));
+        const mixed = rows.filter((row) => row.includes('ui primary button') && /class="ui (?:basic )?red\b/.test(row) && !row.includes('avatar/delete'));
+        expect(mixed, rel(file)).toEqual([]);
+      }
+    }
+    for (const file of ['user', 'auth', 'badge']) {
+      expect(read(`templates/admin/${file}/edit.tmpl`)).toMatch(/<div class="ui segment hanzo-danger-zone">\s*<button class="ui red button/);
+    }
+  });
+
   test('a nav marks the page it is on for assistive technology, not by colour alone', () => {
     for (const file of ['user/settings', 'org/settings', 'admin']) {
       const nav = read(`templates/${file}/navbar.tmpl`);
@@ -84,5 +98,50 @@ describe('packages', () => {
 
   test('the package name is an h2 under the owner h1', () => {
     expect(read('templates/package/shared/view.tmpl')).toContain('<h2 class="hanzo-package-title">');
+  });
+});
+
+describe('api reference', () => {
+  const css = read('web_src/css/swagger-standalone.css');
+
+  test('the shell is set in Zen, and code in Zen Mono', () => {
+    expect(css).toContain('@import "font.css";');
+    expect(css).toMatch(/font-family: Zen, "Zen Fallback"/);
+    expect(css).toMatch(/font-family: "Zen Mono", "Zen Mono Fallback"/);
+  });
+
+  test('the shell is monochrome: every colour is a theme token', () => {
+    const colours = [...css.matchAll(/(?:^|[\s;{])(?:color|background(?:-color)?|border(?:-[a-z]+)*-color|fill): ([^;]+);/gm)].map((m) => m[1]);
+    expect(colours.length).toBeGreaterThan(10);
+    expect(colours.filter((value) => !/^(?:var\(--[a-z-]+\)|transparent|currentcolor|inherit)$/.test(value))).toEqual([]);
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+  });
+});
+
+describe('notifications', () => {
+  const css = read('web_src/css/hanzo/people.css');
+
+  test('a row\'s buttons show when a key reaches them and where there is no hover, not on hover alone', () => {
+    // upstream user.css hides .notifications-buttons until :hover, so a keyboard or a touch screen never saw them
+    expect(css).toMatch(/\.notifications-item:focus-within \.notifications-buttons \{\s*display: flex;/);
+    expect(css).toMatch(/@media \(hover: none\) \{\s*\.notifications-buttons \{\s*display: flex;/);
+  });
+
+  test('unread and pinned rows carry a mark and a weight, read rows step back', () => {
+    expect(css).toMatch(/\.notifications-item\[data-status="1"\],\s*\.notifications-item\[data-status="3"\] \{\s*box-shadow: inset/);
+    expect(css).toMatch(/\[data-status="2"\] \.notifications-link \{\s*color: var\(--muted-foreground\)/);
+  });
+
+  test('the unread and read tabs mark the current one, and the pin is not tinted', () => {
+    const page = read('templates/user/notification/notification_div.tmpl');
+    expect(page.match(/aria-current="page"/g)).toHaveLength(2);
+    expect(page).not.toContain('tw-text-blue');
+  });
+});
+
+describe('the 500 page', () => {
+  test('carries no control that does nothing', () => {
+    // it showed a disabled menu button "to make the UI look better"; a control with no action is fake
+    expect(read('templates/status/500.tmpl')).not.toMatch(/button disabled/);
   });
 });

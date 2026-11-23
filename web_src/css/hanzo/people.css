@@ -200,8 +200,40 @@ h1.hanzo-identity-name {
   white-space: nowrap;
 }
 
+/* An unread row also carries a mark at its start edge, so it is told by shape and weight, never by colour alone. */
+.notifications-item[data-status="1"],
+.notifications-item[data-status="3"] {
+  box-shadow: inset var(--space-1) 0 0 var(--foreground);
+}
+
+/* A row's actions show on hover; they also show when a key reaches them, and always where there is no hover. */
+.notifications-item:focus-within .notifications-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--space-1);
+}
+
+.notifications-item:focus-within .notifications-updated {
+  display: none;
+}
+
+@media (hover: none) {
+  .notifications-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: var(--space-1);
+  }
+}
+
 @media (pointer: coarse) {
   .notifications-item {
+    min-height: var(--tap-target);
+  }
+
+  .notifications-buttons .btn {
+    min-width: var(--tap-target);
     min-height: var(--tap-target);
   }
 }
