@@ -28,6 +28,16 @@ export default {
       files: ['**/*.vue'],
       customSyntax: 'postcss-html',
     },
+    {
+      // the fork's component layer reads tokens only: a colour, size, radius or duration typed here is a second source of truth
+      files: ['web_src/css/hanzo/**/*.css'],
+      rules: {
+        'scale-unlimited/declaration-strict-value': [
+          ['/color$/', 'fill', 'stroke', 'font-weight', 'font-size', '/radius$/', '/^transition(-duration)?$/', '/^animation(-duration)?$/'],
+          {ignoreValues: '/^(inherit|transparent|unset|initial|currentcolor|none|0)$/', ignoreFunctions: true, disableFix: true, expandShorthand: true},
+        ],
+      },
+    },
   ],
   rules: {
     '@stylistic/at-rule-name-case': null,

@@ -2,8 +2,8 @@
 
 :root {
   /* fonts */
-  --fonts-proportional: "Zen", -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial;
-  --fonts-monospace: "Zen Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace, var(--fonts-emoji);
+  --fonts-proportional: "Zen", "Zen Fallback", -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial;
+  --fonts-monospace: "Zen Mono", "Zen Mono Fallback", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace, var(--fonts-emoji);
   /* GitHub explicitly sets font names like: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla";
   Actually "Twemoji Mozilla" emoji font is widely used by browsers like Firefox, Pale Moon, and it is more likely up-to-dated than the system emoji font.
   So not setting emoji font seems to be the best choice, here we just use a non-existing dummy font name and let browsers choose. */
@@ -23,6 +23,55 @@
   --octicon-chevron-right: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"></path></svg>');
   --octicon-x: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.75.75 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215L8 9.06l-3.22 3.22a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06"/></svg>');
   --select-arrows: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="m4.074 9.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.043 9H4.251a.25.25 0 0 0-.177.427m0-1.957L7.47 4.073a.25.25 0 0 1 .354 0L11.22 7.47a.25.25 0 0 1-.177.426H4.251a.25.25 0 0 1-.177-.426"/></svg>');
+  /* type ramp, from @hanzo/design/tokens/typography.css at its 16px root, declared in px because Forge's root is 14px
+     (a rem value would render 12.5% smaller here than on hanzo.ai). Tailwind's named sizes read these (tailwind.config.ts). */
+  --font-size-xs: 12px; /* the floor: eyebrows, labels, meta */
+  --font-size-sm: 13px;
+  --font-size-base: 14px; /* body */
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 21px;
+  --font-size-2xl: 26px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 52px;
+  --tracking-heading: -0.025em;
+  --tracking-eyebrow: 0.1em;
+  --leading-display: 1.05;
+
+  /* space: the 4px ramp from @hanzo/design/tokens/spacing.css in px. Between components and sections use 8, 16, 24, 32, 48, 64, 96;
+     4 and 12 are for inside a component. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --page-width: 1280px;
+  --prose-width: 768px;
+  --tap-target: 44px; /* the smallest a coarse pointer may aim at */
+  --control-height-sm: 32px;
+  --control-height: 36px;
+  --control-height-lg: 40px;
+  --control-height-xl: 48px; /* a field that is the point of the page: the search */
+
+  /* motion, from @hanzo/design/tokens/motion.css. Animate opacity and transform only; hover never moves anything. */
+  --duration-press: 90ms;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --stagger: 60ms;
+  --entry-rise: 16px;
+
   /* other variables */
   --border-radius: 10px;
   --border-radius-small: 8px;
@@ -36,13 +85,13 @@
   --page-spacing: 16px; /* space between page elements */
   --page-margin-x: 32px; /* minimum space on left and right side of page */
   --page-space-bottom: 64px; /* space between last page element and footer */
-  --transition-hover-fade: opacity 0.2s ease; /* fade transition for elements that show on hover */
+  --transition-hover-fade: opacity var(--duration-fast) var(--ease-out); /* fade transition for elements that show on hover */
 
   /* z-index */
   --z-index-modal: 1001; /* modal dialog */
   --z-index-toast: 1002; /* should be larger than modal */
 
-  --font-size-label: 12px; /* font size of individual labels */
+  --font-size-label: var(--font-size-xs); /* font size of individual labels */
 
   --gap-inline: 0.25rem; /* gap for inline texts and elements, for example: the spaces for sentence with labels, button text, etc */
   --gap-block: 0.5rem; /* gap for element blocks, for example: spaces between buttons, menu image & title, header icon & title etc */
@@ -59,7 +108,7 @@
 
 @media (max-width: 767.98px) {
   :root {
-    --page-margin-x: 8px;
+    --page-margin-x: var(--space-4);
   }
 }
 

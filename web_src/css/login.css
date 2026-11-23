@@ -11,7 +11,7 @@
   flex-direction: column;
   background: var(--background);
   color: var(--foreground);
-  font-family: "Zen", -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Zen, -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -45,7 +45,7 @@
 .login-eyebrow {
   margin: 0 0 16px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted-foreground);
@@ -54,7 +54,7 @@
 .login-title {
   margin: 0;
   font-size: clamp(40px, 9vw, 56px);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
@@ -89,7 +89,7 @@
 .login-error {
   margin: 0;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   text-align: center;
   color: var(--foreground);
 }
@@ -107,7 +107,7 @@
   color: var(--color-primary-contrast, #000000);
   font: inherit;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
   box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--primary) 70%, transparent);
   transition: opacity 0.15s;
