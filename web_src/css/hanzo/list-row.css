@@ -61,3 +61,15 @@
     min-height: var(--tap-target);
   }
 }
+
+/* Every link in a row or card is at least 24px tall (WCAG 2.2 target size). */
+.flex-divided-list > .item a:not(.ui.button, .ui.label),
+.ui.card a.hanzo-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
+}
+
+.flex-divided-list > .item a.ui.label {
+  min-height: var(--space-6);
+}
