@@ -41,3 +41,54 @@ export function diffStrings(base: Set<string>, head: Set<string>, allow: Allowli
   const added = [...head].filter((s) => !base.has(s) && !allowed(allow.added, s, page));
   return {removed, added};
 }
+
+// Structure checks on the branch's HTML, one per fixed defect (the bug list in the redesign brief). Returns what is wrong.
+const retired = /\b(portal-|oss-|contrib-|multi-git-|platform-chip|source-tag|hanzo-footer-)/;
+
+export function structureProblems(html: string, page: string): string[] {
+  const window = new Window();
+  const doc = new window.DOMParser().parseFromString(html, 'text/html');
+  const problems: string[] = [];
+  const isLanding = page === '/';
+  const isExplore = page.startsWith('/explore/');
+  const isPage = !page.startsWith('/this-page') && !page.startsWith('/swagger');
+
+  if (isPage && doc.querySelectorAll('link[rel="canonical"]').length !== 1) problems.push('needs exactly one canonical link');
+  if (isPage && !doc.querySelector('meta[name="twitter:card"]')) problems.push('needs a twitter card');
+  const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '';
+  if (isLanding || isExplore) {
+    if (!/^https?:\/\//.test(ogImage)) problems.push(`og:image must be absolute, got "${ogImage}"`);
+  }
+  if (isLanding || isExplore) {
+    const h1s = doc.querySelectorAll('h1');
+    if (h1s.length !== 1) problems.push(`needs exactly one h1, has ${h1s.length}`);
+    let level = 0;
+    for (const h of doc.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+      const n = Number(h.tagName[1]);
+      if (level && n > level + 1) problems.push(`heading level jumps from h${level} to h${n}: "${clean(h.textContent ?? '')}"`);
+      level = n;
+    }
+  }
+  if (isLanding) {
+    if (doc.querySelectorAll('style').length) problems.push('the landing must hold no inline <style>');
+    if (doc.querySelector('[style]')) problems.push('the landing must hold no inline style attribute');
+    if ([...doc.querySelectorAll('script:not([src])')].some((s: any) => !s.getAttribute('nonce'))) problems.push('an inline <script> has no nonce');
+    const search = doc.querySelector('form[role="search"] input[name="q"]');
+    if (!search || !(search.getAttribute('aria-label') || '').trim()) problems.push('the landing search needs a search landmark and an accessible name');
+    if (retired.test(doc.documentElement.outerHTML)) problems.push('a retired class (portal-, oss-, contrib-, multi-git-, platform-chip, source-tag, hanzo-footer-) is still used');
+    if (doc.querySelectorAll('.hanzo-stat:not(a *)').length && /\b(412|391|618|803|287|314)\b/.test(doc.body.textContent ?? '')) problems.push('a typed-in count is on the page');
+    if (doc.querySelector('.site-footer [class*="pulse"], .site-footer [class*="status-dot"]')) problems.push('the footer shows a status light with no data behind it');
+  }
+  if (isExplore) {
+    const active = [...doc.querySelectorAll('.hanzo-tabs a.item.active')];
+    if (active.length !== 1 || active[0].getAttribute('aria-current') !== 'page') problems.push(`exactly one explore tab must be active and current, found ${active.length}`);
+    const [path, query = ''] = page.split('?');
+    const wanted = path === '/explore/repos'
+      ? (query.includes('topic=1') ? 'Topics' : query.includes('only_show_relevant=true') ? 'Recommended' : query.includes('sort=recentupdate') ? 'Trending' : 'Repositories')
+      : ({'/explore/users': 'Users', '/explore/organizations': 'Organizations', '/explore/code': 'Code'} as Record<string, string>)[path];
+    if (wanted && clean(active[0]?.textContent ?? '') !== wanted) problems.push(`active tab should be "${wanted}", is "${clean(active[0]?.textContent ?? '')}"`);
+    if (wanted && clean(doc.querySelector('h1')?.textContent ?? '') !== wanted) problems.push(`h1 should be "${wanted}"`);
+  }
+  window.close();
+  return problems;
+}

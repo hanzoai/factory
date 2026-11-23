@@ -79,3 +79,16 @@
   min-height: var(--control-height);
   border-radius: var(--border-radius-full);
 }
+
+/* On an explore page the repository search is the point of the page: the same 48px field. */
+.hanzo-explore-head .ui.action.input > input {
+  min-height: var(--control-height-xl);
+  padding-inline: var(--space-5);
+  border-radius: var(--border-radius-full) 0 0 var(--border-radius-full);
+  font-size: var(--font-size-md);
+}
+
+.hanzo-explore-head .ui.action.input > .button {
+  min-height: var(--control-height-xl);
+  border-radius: 0 var(--border-radius-full) var(--border-radius-full) 0;
+}
