@@ -64,6 +64,17 @@
   white-space: nowrap;
 }
 
+/* finding a change means scanning messages: the message carries the ink, the author steps back */
+#commits-table td.author {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+#commits-table td.message .commit-summary:not(.grey) {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+}
+
 /* break-word, not anywhere: "anywhere" lets the column shrink to one letter on a phone */
 #commits-table .message {
   min-width: 0;
