@@ -1,0 +1,209 @@
+/* R7: wiki, projects (boards), insights, people lists, repository packages.
+   R8: repository forms (create, migrate, fork, editor, upload): a single column, one task.
+   Chart and bar colours are the semantic ones the templates already name (tw-bg-green and the like). */
+
+/* ---- R7 ---- */
+
+/* wiki: the page reads at prose width, its parts sit in one card each */
+.repository.wiki .wiki-content-parts .markup {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.repository.wiki .wiki-content-main .markup {
+  max-width: var(--prose-width);
+}
+
+.repository.wiki .wiki-content-toc ul ul {
+  border-left: 1px solid var(--border);
+}
+
+.repository.wiki .wiki-content-footer {
+  margin-top: var(--space-4);
+}
+
+/* projects: columns are cards on the page, the board scrolls inside itself and never widens the page */
+#project-board {
+  max-width: 100%;
+  margin: 0;
+}
+
+.project-column {
+  margin: 0 var(--space-2);
+  padding: var(--space-2);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+}
+
+.project-column:first-child {
+  margin-left: 0;
+}
+
+.project-header h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ui.label.project-column-issue-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* insights: the period menu and the summary are the shared header and card */
+.repository .activity-header {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.stats-table {
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+}
+
+.stats-table .table-cell:first-child,
+.stats-table .table-cell:last-child {
+  border-radius: 0;
+}
+
+/* stargazers, watchers and forks: the person row, in an equal grid */
+.repository .user-cards .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.repository .user-cards .list .item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-3);
+  width: auto;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  float: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.repository .user-cards .list .item:hover {
+  border-color: var(--border-strong);
+}
+
+.repository .user-cards .list .item > a:first-child {
+  grid-row: 1 / span 2;
+}
+
+.repository .user-cards .list .item .name {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository .user-cards .list .item .meta {
+  min-width: 0;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- R8 ---- */
+
+/* one column at prose width */
+.page-content.repository .ui.container.medium-width {
+  width: var(--prose-width);
+}
+
+.page-content.repository .ui.container.medium-width > .ui.top.attached.header {
+  min-height: var(--control-height-xl);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+  background: var(--muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.page-content.repository .ui.container.medium-width > .ui.attached.segment {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.page-content.repository .ui.container.medium-width > .ui.attached.segment:last-child {
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+}
+
+.repository.new-repo .ui.form .help,
+.repository.migrate .ui.form .help {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+/* the editor: path field, then the commit form on one card */
+.repo-editor-header {
+  margin: var(--space-2) 0;
+  gap: var(--space-2);
+}
+
+.repository.file.editor .commit-form-wrapper .commit-form {
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.repository.file.editor .avatar-content-left-arrow::before,
+.repository.file.editor .avatar-content-left-arrow::after {
+  display: none;
+}
+
+.repository.file.editor .commit-form-wrapper .commit-form .quick-pull-choice .branch-name {
+  font-size: var(--font-size-xs);
+  border-radius: var(--border-radius-small);
+}
+
+/* upload: the drop area is a card with a dashed edge, the one empty-state look */
+.repository .ui.dropzone {
+  border-color: var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 767.98px) {
+  .page-content.repository .ui.container.medium-width {
+    width: 100%;
+  }
+
+  .repository.file.editor .commit-form-wrapper {
+    padding-left: 0;
+  }
+
+  .repository.file.editor .commit-form-wrapper .commit-avatar {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .repository.new-repo .ui.form input,
+  .repository.migrate .ui.form input,
+  .repository.file.editor .ui.form input {
+    font-size: var(--font-size-lg);
+  }
+}

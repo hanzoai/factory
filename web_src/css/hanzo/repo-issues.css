@@ -1,0 +1,151 @@
+/* R5: issues and pull requests (list, thread, new, labels, milestones). Open, closed, merged and draft keep their
+   state colours; label colours are the repository's own data. Everything else is the shared components. */
+
+/* the list: toolbar, then rows on one surface (the row itself is list-row.css) */
+.issue-list-toolbar {
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.list-header {
+  gap: var(--space-2);
+}
+
+.list-item-large-title {
+  font-size: var(--font-size-md);
+  letter-spacing: var(--tracking-heading);
+}
+
+.list-item-secondary-bar,
+.list-item-secondary-bar a {
+  color: var(--muted-foreground);
+}
+
+.list-item-secondary-bar {
+  font-size: var(--font-size-sm);
+}
+
+#issue-list .item-body,
+#issue-list .item-trailing {
+  font-variant-numeric: tabular-nums;
+}
+
+#issue-list .branches .branch {
+  border-radius: var(--border-radius-small);
+}
+
+#issue-list .branches .truncated-name {
+  max-width: min(200px, 40vw);
+}
+
+/* the thread: a title, its state, then the timeline beside its metadata column */
+.repository.view.issue .issue-title h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-display);
+}
+
+.repository.view.issue .issue-title-buttons > .ui.button {
+  height: var(--control-height);
+}
+
+.issue-state-label {
+  font-size: var(--font-size-sm);
+}
+
+.issue-content {
+  gap: var(--space-6);
+}
+
+.issue-content-right {
+  width: 296px;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.issue-content-left {
+  width: calc(100% - 320px);
+  min-width: 0;
+}
+
+.repository.view.issue .comment-list .comment .comment-container {
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.repository.view.issue .comment-list .comment > .content > div:first-child {
+  border-top-left-radius: var(--border-radius-medium);
+  border-top-right-radius: var(--border-radius-medium);
+}
+
+.repository.view.issue .comment-list .comment > .content > div:last-child {
+  border-bottom-left-radius: var(--border-radius-medium);
+  border-bottom-right-radius: var(--border-radius-medium);
+}
+
+.repository.view.issue .comment-list .timeline-item .comment-text-line {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
+.repository.view.issue .comment-list .timeline-item .badge {
+  background-color: var(--muted);
+}
+
+.repository.view.issue .comment-list .comment-body,
+.issue-content-left .markup {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* the metadata column reads as one list of small facts */
+.issue-content-right .ui.dropdown > .menu {
+  max-width: min(270px, 100vw - var(--space-8));
+}
+
+/* labels page and milestones */
+.issue-label-list > .item {
+  border-bottom-color: var(--border);
+  padding: var(--space-4) 0;
+}
+
+.issue-label-list > .item .label-operation a {
+  font-size: var(--font-size-xs);
+}
+
+.milestone-progress-big {
+  height: var(--space-2);
+  border-radius: var(--border-radius-full);
+}
+
+@media (max-width: 767.98px) {
+  .issue-content-left,
+  .issue-content-right {
+    width: 100%;
+  }
+
+  .repository.view.issue .issue-title h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .issue-label-list > .item {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .issue-label-list > .item .label-title,
+  .issue-label-list > .item .label-issues,
+  .issue-label-list > .item .label-operation {
+    width: 100%;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+}
+
+@media (pointer: coarse) {
+  .repository.view.issue .issue-title-buttons > .ui.button {
+    height: var(--tap-target);
+  }
+}
