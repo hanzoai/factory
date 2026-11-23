@@ -394,6 +394,42 @@
     padding-top: var(--space-3);
   }
 
+  /* a long owner/name flows as one run of text, so the slash never sits alone on a line; the mark aligns to its first line */
+  .repo-header > .flex-text-block {
+    align-items: flex-start;
+  }
+
+  .repo-header .tw-text-18 {
+    display: block;
+  }
+
+  .repo-header .tw-text-18 > a:first-child {
+    margin-inline-end: var(--space-1);
+  }
+
+  .repo-header .tw-text-18 > a:last-child {
+    margin-inline-start: var(--space-1);
+  }
+
+  /* the code home says what the repository is, then hands over the code: the code search, a second way in, follows
+     the files instead of standing between the visitor and them */
+  .repo-home-sidebar-top {
+    display: contents;
+  }
+
+  .repo-home-sidebar-top > .flex-relaxed-list {
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .repo-home-sidebar-top > form {
+    grid-row: 3;
+  }
+
+  .repo-home-sidebar-bottom {
+    grid-row: 4;
+  }
+
   .file-view.plain-text,
   .file-view.markup {
     padding: var(--space-4);

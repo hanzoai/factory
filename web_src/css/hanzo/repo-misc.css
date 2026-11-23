@@ -135,6 +135,41 @@
 
 /* ---- R8 ---- */
 
+/* migrate: choosing a source is a list, so each source is a compact row with its mark beside its name and its line */
+.migrate-entries {
+  gap: var(--space-3);
+}
+
+.ui.cards > .card.migrate-entry {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-color: var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+}
+
+.migrate-entry > .svg {
+  flex: none;
+}
+
+.ui.cards > .card.migrate-entry > .content {
+  padding: 0;
+  border-top: 0;
+}
+
+.migrate-entry > .content > .header {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.migrate-entry > .content > .description {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+}
+
 /* one column at prose width */
 .page-content.repository .ui.container.medium-width {
   width: var(--prose-width);
@@ -223,15 +258,32 @@
     width: 100%;
   }
 
-  /* Edit File, Preview and Preview Changes wrap instead of widening the page */
-  .repository.file.editor .ui.top.attached.header > .flex-left-right,
-  .repository.file.editor .repo-editor-menu {
+  /* the editor's header controls wrap instead of widening the page */
+  .repository.file.editor .ui.top.attached.header > .flex-left-right {
     flex-wrap: wrap;
   }
 
-  /* the tab row is never wider than its header, so its tabs wrap rather than push the page */
+  /* Edit File, Preview and Preview Changes stay one pill row, never wider than the header: what does not fit scrolls
+     inside it (a pill wrapped onto two lines reads as a blob, not as tabs) */
   .repository.file.editor .repo-editor-menu {
+    flex-wrap: nowrap;
     max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .repository.file.editor .repo-editor-menu > .item {
+    flex: none;
+  }
+
+  /* insights: the four counts sit two by two, so a label wraps between words, never inside one */
+  .repository .ui.attached.horizontal.segments:has(> a.segment) {
+    flex-wrap: wrap;
+  }
+
+  .repository .ui.attached.horizontal.segments:has(> a.segment) > a.segment {
+    flex: 1 1 50%;
+    min-width: 0;
   }
 
   .repository.file.editor .commit-form-wrapper {
