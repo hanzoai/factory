@@ -37,6 +37,19 @@ describe('settings, admin and organization settings', () => {
     }
   });
 
+  test('on a phone the section nav folds into a details whose summary names the current section, for every link', () => {
+    // the summary is computed from the same flags that mark a link current: a link added without its branch would fold
+    // under the nav's title instead of its own name
+    for (const file of ['user/settings', 'org/settings', 'repo/settings', 'admin']) {
+      const nav = read(`templates/${file}/navbar.tmpl`);
+      expect(nav, file).toContain('<details class="hanzo-section-nav">\n\t\t<summary>{{$current}}');
+      const chain = nav.split('\n').find((line) => line.trim().startsWith('{{$current := '))!;
+      const flags = [...nav.matchAll(/\{\{if ([^}]+)\}\}aria-current="page"/g)].map((m) => m[1]);
+      expect(flags.length, file).toBeGreaterThan(3);
+      for (const flag of new Set(flags)) expect(chain, `${file}: ${flag}`).toContain(`if ${flag}}}{{$current = `);
+    }
+  });
+
   test('a destructive button never shares a row with the save button', () => {
     // removing the current avatar is the one exception: it loses nothing that uploading again does not restore.
     for (const dir of ['templates/admin', 'templates/user/settings', 'templates/org/settings']) {

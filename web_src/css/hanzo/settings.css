@@ -1,6 +1,7 @@
 /* Settings: one layout for user, organization, repository and admin settings and for the issue and pull request dashboards.
-   A section nav at the side, one column of sections beside it. On a phone a flat nav is one scrolling row of pills above the sections;
-   a grouped nav (admin) stays a list.
+   A section nav at the side, one column of sections beside it. On a phone the settings nav folds into one control that names the
+   current section and opens the full menu (a native details element, so it works without script); the dashboards' flat nav is
+   one scrolling row of pills.
    Fomantic's attached header and segment pair is one section card; a table inside one scrolls in its own box. */
 
 /* ---- Section nav ---- */
@@ -77,7 +78,8 @@
 }
 
 /* The menu's own title (Settings, Administration): an eyebrow, and the page's heading. */
-.flex-container-nav .ui.menu .header.item {
+.flex-container-nav .header.item {
+  display: block;
   margin: 0;
   padding: var(--space-2) var(--space-3);
   background: transparent;
@@ -140,16 +142,78 @@
   }
 }
 
+/* The settings nav's fold. On a wide screen it is always open and its summary is not drawn, so the nav is the list above. */
+.hanzo-section-nav {
+  margin-top: var(--space-1);
+}
+
+.hanzo-section-nav > .ui.menu {
+  margin: 0;
+}
+
+.hanzo-section-nav > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-full);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.hanzo-section-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hanzo-section-nav > summary:hover {
+  background: var(--color-hover);
+}
+
+.hanzo-section-nav-chevron {
+  flex: none;
+  color: var(--muted-foreground);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hanzo-section-nav[open] .hanzo-section-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.hanzo-section-nav[open] > .ui.menu {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .hanzo-section-nav > summary {
+    display: none;
+  }
+
+  .hanzo-section-nav::details-content {
+    content-visibility: visible;
+  }
+
+  .hanzo-section-nav[open] > .ui.menu {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 767.98px) {
-  /* A flat nav (user, organization, repository settings) is one row of pills that scrolls sideways. */
-  .flex-container-nav .ui.menu:not(:has(> details.item)) {
+  /* A flat nav (the issue and pull request dashboards) is one row of pills that scrolls sideways. */
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) {
     flex-flow: row nowrap;
     gap: var(--space-2);
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .flex-container-nav .ui.menu:not(:has(> details.item)) > a.item {
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) > a.item {
     flex: none;
     align-self: center;
     border-color: var(--border);
@@ -157,7 +221,7 @@
     white-space: nowrap;
   }
 
-  .flex-container-nav .ui.menu:not(:has(> details.item)) .header.item {
+  .flex-container-nav > .ui.menu:not(:has(> details.item)) .header.item {
     flex: none;
     align-self: center;
   }
