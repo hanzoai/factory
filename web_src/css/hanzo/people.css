@@ -4,9 +4,17 @@
 
 /* ---- Identity ---- */
 .hanzo-identity {
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-6);
   margin-bottom: var(--space-6);
+}
+
+/* An organization's identity is a band across the page: what it is first, then its tabs and its repositories. */
+.page-content.organization .hanzo-identity {
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
 }
 
 .hanzo-identity .avatar {
@@ -88,7 +96,18 @@ h1.hanzo-identity-name {
 }
 
 .user.profile .ui.card #profile-avatar .avatar {
+  width: 160px;
+  max-width: 100%;
+  height: 160px;
   border-radius: var(--border-radius-full);
+}
+
+/* The person stays in view while their repositories or activity scroll. */
+@media (min-width: 768px) {
+  .user.profile #profile-avatar-card {
+    position: sticky;
+    top: var(--space-4);
+  }
 }
 
 /* The tab row sits on the content, with room before what it opens. */
@@ -111,8 +130,16 @@ h1.hanzo-identity-name {
 }
 
 /* ---- Dashboard ---- */
+/* The context switcher sits on the same left edge as the page below it. */
 .dashboard .secondary-nav {
-  padding: 0 var(--page-margin-x);
+  width: var(--page-width);
+  max-width: calc(100% - 2 * var(--page-margin-x));
+  margin-inline: auto;
+  padding-top: var(--space-4);
+}
+
+.dashboard .secondary-nav > .ui.menu > .item:first-child {
+  padding-left: 0;
 }
 
 .dashboard .secondary-nav .ui.menu {
@@ -122,6 +149,23 @@ h1.hanzo-identity-name {
 
 .dashboard .secondary-nav .ui.menu .right.menu {
   align-items: center;
+}
+
+/* A tab inside a segment (the repository filter) is the same pill; Fomantic's segment rule would paint its active item as the box. */
+.dashboard .ui.segment .ui.tabular.menu .active.item,
+.dashboard .ui.segment .ui.tabular.menu .active.item:hover {
+  background: var(--primary);
+}
+
+/* The heatmap closes the feed instead of opening the page: what happened comes first. */
+.dashboard .activity-heatmap-container {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.dashboard .activity-heatmap-container + .divider {
+  display: none;
 }
 
 #notification_table {
@@ -138,6 +182,22 @@ h1.hanzo-identity-name {
 
 .notifications-item + .notifications-item {
   border-top: 1px solid var(--border);
+}
+
+/* An unread row is set in ink and a heavier weight; a read one steps back. Weight carries it, so it needs no colour. */
+.notifications-item[data-status="1"] .notifications-link,
+.notifications-item[data-status="3"] .notifications-link {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.notifications-item[data-status="2"] .notifications-link {
+  color: var(--muted-foreground);
+}
+
+.notifications-updated {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (pointer: coarse) {
@@ -178,7 +238,25 @@ h2.hanzo-package-title {
   overflow-wrap: anywhere;
 }
 
+/* The install command is the point of the page: a terminal block with the copy button Forge puts on every code block. */
+.packages-content-left .ui.attached.segment .markup pre.code-block {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  background: var(--background);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-md);
+  line-height: var(--space-6);
+  overflow-x: auto;
+}
+
 @media (max-width: 767.98px) {
+  .page-content.organization .hanzo-identity {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
   .hanzo-identity .avatar {
     width: var(--space-16);
     height: var(--space-16);

@@ -1,5 +1,6 @@
 /* Settings: one layout for user, organization, repository and admin settings and for the issue and pull request dashboards.
-   A section nav at the side, one column of sections beside it. On a phone the nav is a wrapped row of pills above the sections.
+   A section nav at the side, one column of sections beside it. On a phone a flat nav is one scrolling row of pills above the sections;
+   a grouped nav (admin) stays a list.
    Fomantic's attached header and segment pair is one section card; a table inside one scrolls in its own box. */
 
 /* ---- Section nav ---- */
@@ -30,6 +31,11 @@
   display: none;
 }
 
+/* Fomantic gives a secondary vertical menu's items a bottom margin; the menu's gap is the one spacing. */
+.flex-container-nav .ui.vertical.menu > a.item {
+  margin: 0;
+}
+
 /* Fomantic rounds only the first and last item of a vertical menu; here every item is its own pill. */
 .flex-container-nav .ui.vertical.menu > .item:first-child,
 .flex-container-nav .ui.vertical.menu > .item:last-child,
@@ -42,6 +48,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  align-self: stretch;
   min-height: var(--control-height);
   padding: 0 var(--space-3);
   border: 1px solid transparent;
@@ -63,6 +70,7 @@
 .flex-container-nav .ui.menu .active.item:hover,
 .flex-container-nav .ui.vertical.menu .menu .active.item {
   border-color: var(--border-strong);
+  border-radius: var(--border-radius-small);
   background: var(--muted);
   color: var(--foreground);
   font-weight: var(--font-weight-semibold);
@@ -109,7 +117,12 @@
 }
 
 .flex-container-nav .ui.vertical.menu .menu .item {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin: 0;
   padding: 0 var(--space-3) 0 var(--space-6);
+  border: 1px solid transparent;
   font-size: var(--font-size-sm);
   text-indent: 0;
 }
@@ -121,31 +134,32 @@
 
 @media (pointer: coarse) {
   .flex-container-nav .ui.menu > a.item,
+  .flex-container-nav .ui.vertical.menu .menu .item,
   .flex-container-nav .ui.vertical.menu > details.item > summary {
     min-height: var(--tap-target);
   }
 }
 
 @media (max-width: 767.98px) {
-  .flex-container-nav .ui.menu {
-    flex-flow: row wrap;
+  /* A flat nav (user, organization, repository settings) is one row of pills that scrolls sideways. */
+  .flex-container-nav .ui.menu:not(:has(> details.item)) {
+    flex-flow: row nowrap;
     gap: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .flex-container-nav .ui.menu > a.item {
+  .flex-container-nav .ui.menu:not(:has(> details.item)) > a.item {
     flex: none;
+    align-self: center;
     border-color: var(--border);
     border-radius: var(--border-radius-full);
+    white-space: nowrap;
   }
 
-  .flex-container-nav .ui.menu .header.item,
-  .flex-container-nav .ui.vertical.menu > details.item {
-    flex: 1 0 100%;
-  }
-
-  .flex-container-nav .ui.vertical.menu > a.item:first-child,
-  .flex-container-nav .ui.vertical.menu > a.item:last-child {
-    border-radius: var(--border-radius-full);
+  .flex-container-nav .ui.menu:not(:has(> details.item)) .header.item {
+    flex: none;
+    align-self: center;
   }
 }
 
@@ -182,6 +196,19 @@
   margin-top: var(--space-6);
 }
 
+/* A title and its action share one row and wrap on a narrow screen; Fomantic pins the action to the right edge. */
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header:has(> .ui.right) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+:is(.flex-container-main, .flex-container-sidebar, .packages-content-left, .page-content.organization) .ui.attached.header > .ui.right {
+  position: static;
+}
+
 /* A danger section keeps its red: red is state. */
 :is(.flex-container-main, .packages-content-left, .page-content.organization) .ui.top.attached.error.header {
   border-color: var(--color-red);
@@ -200,6 +227,11 @@
 .flex-container-main .ui.form > .field:not(.inline),
 .flex-container-main .ui.form > .fields:not(.inline) {
   max-width: var(--prose-width);
+}
+
+.flex-container-main .ui.form input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .flex-container-main .ui.form .help {
