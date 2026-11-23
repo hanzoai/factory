@@ -52,6 +52,29 @@
   z-index: 1;
 }
 
+/* A row's own action stays quiet until the row is in play, so a list of eight is not eight equal buttons. */
+.flex-divided-list > .item .ui.button.hanzo-row-action:not(:hover, :focus-visible) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.flex-divided-list > .item:hover .ui.button.hanzo-row-action {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+/* A phone: the meta line always sits under the name, on one edge, never inline on some rows and wrapped on others. */
+@media (max-width: 767.98px) {
+  .flex-divided-list .item-header {
+    flex-wrap: wrap;
+  }
+
+  .flex-divided-list .item-header > .item-trailing {
+    flex-basis: 100%;
+  }
+}
+
 .flex-divided-list > .item.hanzo-row-static:hover {
   background: transparent;
 }

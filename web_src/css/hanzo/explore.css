@@ -55,26 +55,26 @@
   column-gap: var(--space-8);
 }
 
-/* Organizations: a grid of tiles, the avatar above the name. */
+/* Organizations: compact tiles, avatar beside the name on one left edge, as many columns as fit. */
 .hanzo-explore-body[data-tab="organizations"] > .flex-divided-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: var(--space-4);
 }
 
 .hanzo-explore-body[data-tab="organizations"] > .flex-divided-list > .item {
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--space-6);
-  text-align: start;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--border-radius-medium);
   background: var(--card);
+  text-align: start;
 }
 
 .hanzo-explore-body[data-tab="organizations"] .item-main {
   align-items: flex-start;
-  text-align: start;
+  min-width: 0;
 }
 
 .hanzo-explore-body[data-tab="organizations"] > .flex-divided-list > .item:hover {

@@ -56,8 +56,8 @@
 .hanzo-explore-head {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-block: var(--space-6) var(--space-4);
+  gap: var(--space-3); /* search and tabs read as one region */
+  padding-block: var(--space-6) var(--space-2);
 }
 
 .hanzo-explore-title {
