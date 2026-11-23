@@ -35,7 +35,7 @@
 
 .hanzo-sync-ring {
   fill: none;
-  stroke: var(--border-strong);
+  stroke: var(--border);
 }
 
 .hanzo-sync-node,
@@ -54,7 +54,7 @@
 }
 
 .hanzo-sync-mark,
-.hanzo-sync-edge circle:not(.hanzo-sync-ring) {
+.hanzo-sync-edge circle {
   fill: currentcolor;
 }
 
@@ -79,60 +79,43 @@
 
 [data-label="github"] { left: 16.07%; top: 34.2%; }
 [data-label="gitlab"] { left: 16.07%; top: 84.2%; }
-[data-label="edge"] { left: 84.64%; top: 77.5%; }
+[data-label="edge"] { left: 84.64%; top: 78.5%; } /* centred under the column of three dots */
 
-/* Sync: a short light crosses each track on the emphasis easing, staggered; a ring breathes out from the hub.
-   Pulses and ring are hidden outright when motion is reduced, which leaves the diagram complete. */
+/* Sync: a small round light travels each path, staggered, then fades at the end; every still frame shows dots on paths.
+   pathLength="100" on each pulse makes one dash pattern fit every path. Hidden outright when motion is reduced. */
 .hanzo-sync-pulse {
   fill: none;
   stroke: var(--foreground);
-  stroke-width: 2;
+  stroke-width: 6;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke; /* a 2px light and a 28px dash at every size */
-  stroke-dasharray: 28 600;
-  stroke-dashoffset: 628;
-  animation: hanzo-flow calc(var(--duration-slow) * 9) var(--ease-emphasis) infinite;
+  stroke-dasharray: 0 200; /* a zero-length dash with round caps: a 6px dot */
+  opacity: 0;
+  animation: hanzo-flow calc(var(--duration-slow) * 9) var(--ease-out) infinite;
   animation-delay: calc(var(--sync-step) * var(--i, 0));
 }
 
-/* The glow is the same pulse again, wider, blurred and faint. */
+/* The glow is the same dot again, wider, blurred and faint. */
 .hanzo-sync-glow {
-  stroke-width: 6;
-  opacity: 0.35;
+  stroke-width: 14;
   filter: url("#hanzo-sync-blur");
 }
 
-.hanzo-sync-breath {
-  fill: none;
-  stroke: var(--ring);
-  transform-origin: 300px 240px;
-  animation: hanzo-breath calc(var(--duration-slow) * 12) var(--ease-out) infinite;
+/* The three edge dots are one column: a hairline joins them. */
+.hanzo-sync-column {
+  stroke-dasharray: 2 6;
 }
 
-.hanzo-sync-pulse[data-step="1"] { --i: 1; }
-.hanzo-sync-pulse[data-step="2"] { --i: 2; }
-.hanzo-sync-pulse[data-step="3"] { --i: 3; }
-.hanzo-sync-pulse[data-step="4"] { --i: 4; }
+.hanzo-sync-pulse[data-step="1"] { --i: 3; } /* the edges light as the sources arrive at the hub */
 
 @keyframes hanzo-flow {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes hanzo-breath {
-  from {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.35);
-  }
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  10% { opacity: 1; }
+  60% { stroke-dashoffset: -100; opacity: 1; }
+  70%, 100% { stroke-dashoffset: -100; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hanzo-sync-pulse,
-  .hanzo-sync-breath {
+  .hanzo-sync-pulse {
     display: none;
   }
 }

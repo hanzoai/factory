@@ -4,24 +4,23 @@
 		<defs>
 			<filter id="hanzo-sync-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="480"><feGaussianBlur stdDeviation="3"/></filter>
 		</defs>
-		<path class="hanzo-sync-track" d="M126 120 C 200 120, 200 240, 244 240"/>
-		<path class="hanzo-sync-track" d="M126 360 C 200 360, 200 240, 244 240"/>
-		<path class="hanzo-sync-track" d="M356 240 C 410 240, 420 130, 474 130"/>
+		<circle class="hanzo-sync-ring" cx="300" cy="240" r="150"/>
+		<path class="hanzo-sync-track hanzo-sync-column" d="M474 130 L 474 350"/>
+		<path class="hanzo-sync-track" d="M126 120 C 196 120, 196 216, 244 216"/>
+		<path class="hanzo-sync-track" d="M126 360 C 196 360, 196 264, 244 264"/>
+		<path class="hanzo-sync-track" d="M356 216 C 412 216, 418 130, 474 130"/>
 		<path class="hanzo-sync-track" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-track" d="M356 240 C 410 240, 420 350, 474 350"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="0" d="M126 120 C 200 120, 200 240, 244 240"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="2" d="M126 360 C 200 360, 200 240, 244 240"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="4" d="M356 240 C 410 240, 420 130, 474 130"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="3" d="M356 240 C 410 240, 420 350, 474 350"/>
-		<path class="hanzo-sync-pulse" data-step="0" d="M126 120 C 200 120, 200 240, 244 240"/>
-		<path class="hanzo-sync-pulse" data-step="2" d="M126 360 C 200 360, 200 240, 244 240"/>
-		<path class="hanzo-sync-pulse" data-step="4" d="M356 240 C 410 240, 420 130, 474 130"/>
-		<path class="hanzo-sync-pulse" data-step="1" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-pulse" data-step="3" d="M356 240 C 410 240, 420 350, 474 350"/>
-		<circle class="hanzo-sync-ring" cx="300" cy="240" r="124"/>
-		<circle class="hanzo-sync-ring" cx="300" cy="240" r="176"/>
-		<circle class="hanzo-sync-breath" cx="300" cy="240" r="60"/>
+		<path class="hanzo-sync-track" d="M356 264 C 412 264, 418 350, 474 350"/>
+		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="0" pathLength="100" d="M126 120 C 196 120, 196 216, 244 216"/>
+		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="0" pathLength="100" d="M126 360 C 196 360, 196 264, 244 264"/>
+		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 216 C 412 216, 418 130, 474 130"/>
+		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 240 L 474 240"/>
+		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 264 C 412 264, 418 350, 474 350"/>
+		<path class="hanzo-sync-pulse" data-step="0" pathLength="100" d="M126 120 C 196 120, 196 216, 244 216"/>
+		<path class="hanzo-sync-pulse" data-step="0" pathLength="100" d="M126 360 C 196 360, 196 264, 244 264"/>
+		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 216 C 412 216, 418 130, 474 130"/>
+		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 240 L 474 240"/>
+		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 264 C 412 264, 418 350, 474 350"/>
 		<rect class="hanzo-sync-hub" x="244" y="184" width="112" height="112"/>
 		<g class="hanzo-sync-mark" transform="translate(276 216) scale(.72)">
 			<path d="M22.21 67V44.6369H0V67H22.21Z"/>
@@ -35,8 +34,7 @@
 		<rect class="hanzo-sync-node" x="54" y="324" width="72" height="72"/>
 		<g transform="translate(74 344)">{{svg "hanzo-gitlab" 32}}</g>
 		<g class="hanzo-sync-edge">
-			<circle cx="474" cy="130" r="5"/><circle cx="474" cy="240" r="5"/><circle cx="474" cy="350" r="5"/>
-			<circle class="hanzo-sync-ring" cx="474" cy="130" r="12"/><circle class="hanzo-sync-ring" cx="474" cy="240" r="12"/><circle class="hanzo-sync-ring" cx="474" cy="350" r="12"/>
+			<circle cx="474" cy="130" r="6"/><circle cx="474" cy="240" r="6"/><circle cx="474" cy="350" r="6"/>
 		</g>
 	</svg>
 	<span class="hanzo-eyebrow hanzo-sync-label" data-label="github">GitHub Canonical</span>
