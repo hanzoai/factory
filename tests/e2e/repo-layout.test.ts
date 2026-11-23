@@ -101,4 +101,13 @@ test.describe('repository pages at 360px', () => {
     expect(name.width).toBeGreaterThan(table.width / 2);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
   });
+
+  test('migrate: every source shows a mark, none an icon-not-found string', async ({page}) => {
+    await page.goto('/user/login?redirect_to=%2Frepo%2Fmigrate');
+    await page.waitForURL('**/repo/migrate');
+    const cards = page.locator('.migrate-entries > a');
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const card of await cards.all()) await expect(card.locator('svg').first()).toBeVisible();
+    await expect(page.locator('.migrate-entries')).not.toContainText('hanzo-');
+  });
 });
