@@ -106,5 +106,9 @@
 @import "./hanzo/empty.css";
 @import "./hanzo/footer.css";
 @import "./hanzo/landing.css";
+@import "./hanzo/repo.css";
+@import "./hanzo/people.css";
+@import "./hanzo/settings.css";
+@import "./hanzo/status.css";
 
 @tailwind utilities;
