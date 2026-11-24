@@ -1,121 +1,353 @@
-/* Hero art: one hub that syncs many git hosts. The plot is drawn once on a 560 by 480 sheet and scales as a whole;
-   the three labels are real text laid over it by percentage, so they keep the 12px floor at every width. */
-.hanzo-sync {
-  --sync-step: calc(var(--duration-slow) * 1.5); /* the gap between one pulse starting and the next */
+/* Interactive Hero Stage: Hanzo Forge workspace mockup in the hero (Merge Queue / Actions CI / Deploy CD).
+   Uses only Hanzo estate design tokens so both dark and light themes render cleanly with zero raw colors. */
+.hanzo-stage {
+  --stage-cycle: calc(var(--duration-slow) * 11);
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 720px;
+  max-width: 640px;
   margin-inline: auto;
-  aspect-ratio: 560 / 480;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--border-radius-medium);
+  background: var(--card);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+.hanzo-stage-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.hanzo-stage-repo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.hanzo-stage-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--foreground);
 }
 
-/* A faint dot field that fades out from the centre. The mask reads alpha only, so the colour is irrelevant. */
-.hanzo-sync::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 1px at 1px 1px, var(--border-strong) 98%, transparent) 0 0 / var(--space-5) var(--space-5);
-  mask-image: radial-gradient(closest-side, var(--foreground), transparent);
+.hanzo-stage-path {
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
 }
 
-.hanzo-sync-plot {
+.hanzo-stage-path strong {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hanzo-stage-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-full);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+.hanzo-stage-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.hanzo-stage-dot,
+.hanzo-stage-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-green);
+}
+
+.hanzo-stage-dot {
+  animation: hanzo-stage-blink calc(var(--duration-slow) * 5) var(--ease-out) infinite;
+}
+
+.hanzo-stage-pulse {
+  background: var(--foreground);
+  animation: hanzo-stage-blink calc(var(--duration-slow) * 3.5) var(--ease-out) infinite;
+}
+
+.hanzo-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.hanzo-stage-tab {
   position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height-lg);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 }
 
-.hanzo-sync-track {
-  fill: none;
-  stroke: var(--border-strong);
-  vector-effect: non-scaling-stroke; /* a hairline stays one pixel at every size */
+.hanzo-stage-tab:hover {
+  color: var(--foreground);
+  background: var(--muted);
 }
 
-.hanzo-sync-ring {
-  fill: none;
-  stroke: var(--border);
+.hanzo-stage-tab.is-active {
+  color: var(--foreground);
+  background: var(--card);
 }
 
-.hanzo-sync-node,
-.hanzo-sync-hub {
-  stroke: var(--border-strong);
-  rx: calc(var(--border-radius-medium) * 1.5);
+.hanzo-stage-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
 }
 
-.hanzo-sync-node {
-  fill: var(--card);
+.hanzo-stage-tab.is-active .hanzo-stage-bar {
+  opacity: 1;
+  animation: hanzo-stage-progress var(--stage-cycle) linear forwards;
 }
 
-.hanzo-sync-hub {
-  fill: var(--muted);
-  rx: calc(var(--border-radius-medium) * 2);
+.hanzo-stage[data-paused="true"] .hanzo-stage-tab.is-active .hanzo-stage-bar {
+  animation: none;
+  transform: scaleX(1);
 }
 
-.hanzo-sync-mark,
-.hanzo-sync-edge circle {
-  fill: currentcolor;
+.hanzo-stage-body {
+  padding: var(--space-4);
 }
 
-/* The third-party marks, in one flat ink: octicons already follow the colour; the GitLab file carries its own, so it is overridden. */
-.hanzo-sync .svg {
+.hanzo-stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: hanzo-stage-fade var(--duration-base) var(--ease-emphasis);
+}
+
+.hanzo-stage-panel[hidden] {
+  display: none;
+}
+
+.hanzo-stage-release {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hanzo-stage-sha {
+  margin-right: auto;
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+.hanzo-stage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hanzo-stage-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-small);
+  background: var(--background);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.hanzo-stage-row:hover,
+.hanzo-stage-row.is-active-row {
+  border-color: var(--border-strong);
+}
+
+.hanzo-stage-row.is-active-row {
+  background: var(--muted);
+}
+
+.hanzo-stage-id {
+  flex: none;
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+.hanzo-stage-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-4);
+  flex: none;
+  color: var(--muted-foreground);
+}
+
+.hanzo-stage-check.is-ok {
+  color: var(--color-green);
+}
+
+.hanzo-stage-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hanzo-stage-title {
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hanzo-stage-meta {
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hanzo-stage-meta .is-add {
+  color: var(--color-green);
+}
+
+.hanzo-stage-meta .is-del {
+  color: var(--color-red);
+}
+
+.hanzo-stage-time {
+  flex: none;
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+}
+
+.hanzo-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-full);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.hanzo-stage-pill.is-done {
+  border-color: var(--border-strong);
   color: var(--foreground);
 }
 
-.hanzo-sync .svg.hanzo-gitlab path {
-  fill: currentcolor;
+.hanzo-stage-pill.is-live {
+  border-color: var(--border-strong);
+  background: var(--secondary);
+  color: var(--foreground);
 }
 
-/* Labels: the eyebrow style, centred under their node. */
-.hanzo-sync-label {
-  position: absolute;
-  width: 26%;
-  margin: 0;
-  text-align: center;
-  text-wrap: balance;
-  transform: translateX(-50%);
+.hanzo-stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-family: var(--fonts-monospace);
+  font-size: var(--font-size-xs);
 }
 
-[data-label="github"] { left: 16.07%; top: 34.2%; }
-[data-label="gitlab"] { left: 16.07%; top: 84.2%; }
-[data-label="edge"] { left: 84.64%; top: 78.5%; } /* centred under the column of three dots */
-
-/* Sync: a small round light travels each path, staggered, then fades at the end; every still frame shows dots on paths.
-   pathLength="100" on each pulse makes one dash pattern fit every path. Hidden outright when motion is reduced. */
-.hanzo-sync-pulse {
-  fill: none;
-  stroke: var(--foreground);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 0 200; /* a zero-length dash with round caps: a 6px dot */
-  opacity: 0;
-  animation: hanzo-flow calc(var(--duration-slow) * 9) var(--ease-out) infinite;
-  animation-delay: calc(var(--sync-step) * var(--i, 0));
+@keyframes hanzo-stage-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
-/* The glow is the same dot again, wider, blurred and faint. */
-.hanzo-sync-glow {
-  stroke-width: 14;
-  filter: url("#hanzo-sync-blur");
+@keyframes hanzo-stage-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-/* The three edge dots are one column: a hairline joins them. */
-.hanzo-sync-column {
-  stroke-dasharray: 2 6;
+@keyframes hanzo-stage-fade {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hanzo-sync-pulse[data-step="1"] { --i: 3; } /* the edges light as the sources arrive at the hub */
+@media (max-width: 639.98px) {
+  .hanzo-stage-tab span {
+    font-size: var(--font-size-xs);
+  }
 
-@keyframes hanzo-flow {
-  0% { stroke-dashoffset: 0; opacity: 0; }
-  10% { opacity: 1; }
-  60% { stroke-dashoffset: -100; opacity: 1; }
-  70%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  .hanzo-stage-body {
+    padding: var(--space-3);
+  }
+
+  .hanzo-stage-row {
+    padding: var(--space-2) var(--space-3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hanzo-sync-pulse {
-    display: none;
+  .hanzo-stage-dot,
+  .hanzo-stage-pulse,
+  .hanzo-stage-panel,
+  .hanzo-stage-tab.is-active .hanzo-stage-bar {
+    animation: none;
+  }
+
+  .hanzo-stage-tab.is-active .hanzo-stage-bar {
+    transform: scaleX(1);
   }
 }

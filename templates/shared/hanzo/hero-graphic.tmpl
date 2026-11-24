@@ -1,43 +1,160 @@
-{{/* The landing's hero art: agent fleets and engineers merging into canonical Hanzo Forge, shipping through native CI/CD. Marks are the real ones; the words are real text so they hold the 12px floor at any width. */}}
-<div class="hanzo-sync" role="img" aria-label="Hanzo Forge: Agent fleets and human pull requests merging through canonical Git into native CI/CD">
-	<svg class="hanzo-sync-plot" viewBox="0 0 560 480" aria-hidden="true" focusable="false">
-		<defs>
-			<filter id="hanzo-sync-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="480"><feGaussianBlur stdDeviation="3"/></filter>
-		</defs>
-		<circle class="hanzo-sync-ring" cx="300" cy="240" r="150"/>
-		<path class="hanzo-sync-track hanzo-sync-column" d="M474 130 L 474 350"/>
-		<path class="hanzo-sync-track" d="M126 120 C 196 120, 196 216, 244 216"/>
-		<path class="hanzo-sync-track" d="M126 360 C 196 360, 196 264, 244 264"/>
-		<path class="hanzo-sync-track" d="M356 216 C 412 216, 418 130, 474 130"/>
-		<path class="hanzo-sync-track" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-track" d="M356 264 C 412 264, 418 350, 474 350"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="0" pathLength="100" d="M126 120 C 196 120, 196 216, 244 216"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="0" pathLength="100" d="M126 360 C 196 360, 196 264, 244 264"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 216 C 412 216, 418 130, 474 130"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-pulse hanzo-sync-glow" data-step="1" pathLength="100" d="M356 264 C 412 264, 418 350, 474 350"/>
-		<path class="hanzo-sync-pulse" data-step="0" pathLength="100" d="M126 120 C 196 120, 196 216, 244 216"/>
-		<path class="hanzo-sync-pulse" data-step="0" pathLength="100" d="M126 360 C 196 360, 196 264, 244 264"/>
-		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 216 C 412 216, 418 130, 474 130"/>
-		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 240 L 474 240"/>
-		<path class="hanzo-sync-pulse" data-step="1" pathLength="100" d="M356 264 C 412 264, 418 350, 474 350"/>
-		<rect class="hanzo-sync-hub" x="244" y="184" width="112" height="112"/>
-		<g class="hanzo-sync-mark" transform="translate(276 216) scale(.72)">
-			<path d="M22.21 67V44.6369H0V67H22.21Z"/>
-			<path d="M66.7038 22.3184H22.2534L0.0878906 44.6367H44.4634L66.7038 22.3184Z"/>
-			<path d="M22.21 0H0V22.3184H22.21V0Z"/>
-			<path d="M66.7198 0H44.5098V22.3184H66.7198V0Z"/>
-			<path d="M66.7198 67V44.6369H44.5098V67H66.7198Z"/>
-		</g>
-		<rect class="hanzo-sync-node" x="54" y="84" width="72" height="72"/>
-		<g transform="translate(74 104)">{{svg "octicon-cpu" 32}}</g>
-		<rect class="hanzo-sync-node" x="54" y="324" width="72" height="72"/>
-		<g transform="translate(74 344)">{{svg "octicon-git-pull-request" 32}}</g>
-		<g class="hanzo-sync-edge">
-			<circle cx="474" cy="130" r="6"/><circle cx="474" cy="240" r="6"/><circle cx="474" cy="350" r="6"/>
-		</g>
-	</svg>
-	<span class="hanzo-eyebrow hanzo-sync-label" data-label="github">Agent Fleets</span>
-	<span class="hanzo-eyebrow hanzo-sync-label" data-label="gitlab">Engineers &amp; PRs</span>
-	<span class="hanzo-eyebrow hanzo-sync-label" data-label="edge">Native CI/CD</span>
+{{/* Interactive Hero Stage: live Hanzo Forge workspace preview with clickable Merge Queue / Actions CI / Deploy CD tabs.
+   Rendered with full end-state HTML for instant first paint; web_src/js/features/hanzo-landing.ts wires tab switching and gentle auto-cycle. */}}
+<div class="hanzo-stage" data-hanzo-stage>
+	<div class="hanzo-stage-chrome">
+		<div class="hanzo-stage-repo">
+			<span class="hanzo-stage-mark" aria-hidden="true">
+				<svg viewBox="0 0 67 67" width="14" height="14" fill="currentColor">
+					<path d="M22.21 67V44.6369H0V67H22.21Z"/>
+					<path d="M66.7038 22.3184H22.2534L0.0878906 44.6367H44.4634L66.7038 22.3184Z"/>
+					<path d="M22.21 0H0V22.3184H22.21V0Z"/>
+					<path d="M66.7198 0H44.5098V22.3184H66.7198V0Z"/>
+					<path d="M66.7198 67V44.6369H44.5098V67H66.7198Z"/>
+				</svg>
+			</span>
+			<span class="hanzo-stage-path">hanzoai <span>/</span> <strong>cloud</strong></span>
+			<span class="hanzo-stage-branch">{{svg "octicon-git-branch" 12}} main</span>
+		</div>
+		<span class="hanzo-stage-live"><i class="hanzo-stage-dot" aria-hidden="true"></i>Live</span>
+	</div>
+
+	<div class="hanzo-stage-tabs" role="tablist" aria-label="Hanzo Forge workflows">
+		<button type="button" class="hanzo-stage-tab is-active" role="tab" aria-selected="true" aria-controls="hz-panel-queue" id="hz-tab-queue" data-stage-tab="queue">
+			{{svg "octicon-git-merge-queue" 13}}
+			<span>Merge Queue</span>
+			<i class="hanzo-stage-bar" aria-hidden="true"></i>
+		</button>
+		<button type="button" class="hanzo-stage-tab" role="tab" aria-selected="false" aria-controls="hz-panel-ci" id="hz-tab-ci" data-stage-tab="ci">
+			{{svg "octicon-zap" 13}}
+			<span>Actions CI</span>
+			<i class="hanzo-stage-bar" aria-hidden="true"></i>
+		</button>
+		<button type="button" class="hanzo-stage-tab" role="tab" aria-selected="false" aria-controls="hz-panel-cd" id="hz-tab-cd" data-stage-tab="cd">
+			{{svg "octicon-check-circle" 13}}
+			<span>Deploy CD</span>
+			<i class="hanzo-stage-bar" aria-hidden="true"></i>
+		</button>
+	</div>
+
+	<div class="hanzo-stage-body">
+		<div class="hanzo-stage-panel is-active" role="tabpanel" id="hz-panel-queue" aria-labelledby="hz-tab-queue" data-stage-panel="queue">
+			<div class="hanzo-stage-rows">
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-id">#418</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">gateway: lock-free rate limiter</span>
+						<span class="hanzo-stage-meta">agent/zen6-coder · <span class="is-add">+142</span> <span class="is-del">-18</span></span>
+					</div>
+					<span class="hanzo-stage-pill is-done">{{svg "octicon-git-merge" 12}} Merged</span>
+				</div>
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-id">#419</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">auth: tighten OIDC callback guard</span>
+						<span class="hanzo-stage-meta">zeekay · <span class="is-add">+64</span> <span class="is-del">-9</span></span>
+					</div>
+					<span class="hanzo-stage-pill is-done">{{svg "octicon-git-merge" 12}} Merged</span>
+				</div>
+				<div class="hanzo-stage-row is-active-row">
+					<span class="hanzo-stage-id">#420</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">runners: share buildkit layer cache</span>
+						<span class="hanzo-stage-meta">agent/ci-fleet · <span class="is-add">+98</span> <span class="is-del">-12</span></span>
+					</div>
+					<span class="hanzo-stage-pill is-live"><i class="hanzo-stage-pulse" aria-hidden="true"></i> Merging</span>
+				</div>
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-id">#421</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">kms: rotate ephemeral signing keys</span>
+						<span class="hanzo-stage-meta">agent/sec-audit · <span class="is-add">+41</span> <span class="is-del">-6</span></span>
+					</div>
+					<span class="hanzo-stage-pill">Queued</span>
+				</div>
+			</div>
+			<div class="hanzo-stage-foot">
+				<span>4 checks passing</span>
+				<span>0 conflicts · atomic queue</span>
+			</div>
+		</div>
+
+		<div class="hanzo-stage-panel" role="tabpanel" id="hz-panel-ci" aria-labelledby="hz-tab-ci" data-stage-panel="ci" hidden>
+			<div class="hanzo-stage-rows">
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-check is-ok" aria-hidden="true">{{svg "octicon-check-circle" 14}}</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">lint &amp; typecheck</span>
+						<span class="hanzo-stage-meta">hanzo.yml · amd64</span>
+					</div>
+					<span class="hanzo-stage-time">8s</span>
+				</div>
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-check is-ok" aria-hidden="true">{{svg "octicon-check-circle" 14}}</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">build-oci (amd64 + arm64)</span>
+						<span class="hanzo-stage-meta">buildkit · 94% cache hit</span>
+					</div>
+					<span class="hanzo-stage-time">19s</span>
+				</div>
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-check is-ok" aria-hidden="true">{{svg "octicon-check-circle" 14}}</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">unit &amp; integration</span>
+						<span class="hanzo-stage-meta">12 parallel shards</span>
+					</div>
+					<span class="hanzo-stage-time">14s</span>
+				</div>
+				<div class="hanzo-stage-row is-active-row">
+					<span class="hanzo-stage-check" aria-hidden="true"><i class="hanzo-stage-pulse"></i></span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">gpu-eval · zen6-coder</span>
+						<span class="hanzo-stage-meta">h100-runner · signed attestation</span>
+					</div>
+					<span class="hanzo-stage-pill is-live">Running</span>
+				</div>
+			</div>
+			<div class="hanzo-stage-foot">
+				<span>hanzo.yml</span>
+				<span>BuildKit + GPU runners</span>
+			</div>
+		</div>
+
+		<div class="hanzo-stage-panel" role="tabpanel" id="hz-panel-cd" aria-labelledby="hz-tab-cd" data-stage-panel="cd" hidden>
+			<div class="hanzo-stage-release">
+				<span class="hanzo-stage-pill is-done">{{svg "octicon-tag" 12}} v8.5.1404</span>
+				<span class="hanzo-stage-sha">sha256:2cc0eaa</span>
+				<span class="hanzo-stage-pill">Rollback ready</span>
+			</div>
+			<div class="hanzo-stage-rows">
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-check is-ok" aria-hidden="true">{{svg "octicon-check-circle" 14}}</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">hanzo-prod-us</span>
+						<span class="hanzo-stage-meta">3/3 pods · 0 errors</span>
+					</div>
+					<span class="hanzo-stage-pill is-done">Healthy</span>
+				</div>
+				<div class="hanzo-stage-row">
+					<span class="hanzo-stage-check is-ok" aria-hidden="true">{{svg "octicon-check-circle" 14}}</span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">hanzo-prod-eu</span>
+						<span class="hanzo-stage-meta">3/3 pods · 0 errors</span>
+					</div>
+					<span class="hanzo-stage-pill is-done">Healthy</span>
+				</div>
+				<div class="hanzo-stage-row is-active-row">
+					<span class="hanzo-stage-check" aria-hidden="true"><i class="hanzo-stage-pulse"></i></span>
+					<div class="hanzo-stage-main">
+						<span class="hanzo-stage-title">hanzo-edge</span>
+						<span class="hanzo-stage-meta">reconciling · zero downtime</span>
+					</div>
+					<span class="hanzo-stage-pill is-live">Syncing</span>
+				</div>
+			</div>
+			<div class="hanzo-stage-foot">
+				<span>cd.hanzo.ai</span>
+				<span>Synced on merge</span>
+			</div>
+		</div>
+	</div>
 </div>

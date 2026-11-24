@@ -3,12 +3,12 @@
 	<div class="hanzo-container">
 		<section class="hanzo-hero">
 			<div class="hanzo-hero-text">
-				<div class="hanzo-eyebrow hanzo-arrive" data-step="1">CANONICAL GIT · NATIVE CI/CD · AGENT FLEETS</div>
+				<div class="hanzo-eyebrow hanzo-arrive" data-step="1">GIT · CI/CD · AGENTS</div>
 				<h1 class="hanzo-hero-title hanzo-arrive" data-step="2">
 					One forge for humans<br>and millions of agents.
 				</h1>
 				<p class="hanzo-hero-lede hanzo-arrive" data-step="3">
-					Canonical Git hosting, pull requests, issues, packages, and cluster-native CI/CD — engineered for high-velocity teams coordinating, reviewing, and merging fleets of AI agents building the same codebase at once.
+					Git, pull requests, packages, and native CI/CD. Built for teams and agent fleets shipping together.
 				</p>
 				<div class="hanzo-hero-actions hanzo-arrive" data-step="4">
 					<a class="ui primary large button" href="{{AppSubUrl}}/explore/repos">
@@ -17,7 +17,7 @@
 					</a>
 					<a class="ui large button" href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer">
 						{{svg "octicon-book" 16}}
-						<span>CI/CD Docs</span>
+						<span>Docs</span>
 					</a>
 				</div>
 			</div>
@@ -38,95 +38,95 @@
 		</section>
 
 		<section class="hanzo-section hanzo-capabilities">
-			{{template "shared/hanzo/section_head" dict "Title" "Full-Stack Native Forge" "Line" "Canonical Git, Actions CI, Continuous Delivery, packages, and AI-native merge governance in one system." "MoreHref" "https://docs.hanzo.ai" "More" "Read docs"}}
+			{{template "shared/hanzo/section_head" dict "Title" "Everything in one forge" "Line" "Git, CI/CD, packages, and merge queues built to run together." "MoreHref" "https://docs.hanzo.ai" "More" "Read docs"}}
 			<div class="hanzo-grid">
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>Agent-Scale Merge Engine</span>
+							<span>Merge Queue</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-git-merge-queue" 16}}</span>
 						</h3>
 						<p class="description">
-							Coordinate and merge millions of autonomous agents working on the same repositories simultaneously — isolated worktrees, automated red-agent review, and deterministic merge queues.
+							Coordinate millions of agents on one codebase with atomic merges.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-cpu" 12}} Concurrent Agents</span>
-							<span class="ui label">{{svg "octicon-git-merge" 12}} Atomic Merges</span>
+							<span class="ui label">{{svg "octicon-cpu" 12}} Agents</span>
+							<span class="ui label">{{svg "octicon-git-merge" 12}} Atomic</span>
 						</div>
 					</div>
 				</div>
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>Native Actions &amp; Cluster CI</span>
+							<span>Actions CI</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-zap" 16}}</span>
 						</h3>
 						<p class="description">
-							Every push executes declarative <code>hanzo.yml</code> pipelines on native BuildKit and GPU runners with shared layer caches, matrix builds, and signed attestations.
+							Run <code>hanzo.yml</code> on BuildKit and GPU runners with shared caches.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-zap" 12}} BuildKit + GPU</span>
-							<span class="ui label">{{svg "octicon-check-circle" 12}} Zero External CI</span>
+							<span class="ui label">{{svg "octicon-zap" 12}} BuildKit</span>
+							<span class="ui label">{{svg "octicon-cpu" 12}} GPU</span>
 						</div>
 					</div>
 				</div>
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>GitOps Continuous Delivery</span>
+							<span>Continuous Delivery</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-check-circle" 16}}</span>
 						</h3>
 						<p class="description">
-							Ship straight from commit to production. Semver images publish automatically, reconcile through Hanzo CD, and self-heal with instant one-click rollback.
+							Publish signed images and deploy on merge with instant rollback.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-check-circle" 12}} Automated CD</span>
-							<span class="ui label">{{svg "octicon-git-branch" 12}} Pinned Semver</span>
+							<span class="ui label">{{svg "octicon-check-circle" 12}} GitOps</span>
+							<span class="ui label">{{svg "octicon-git-branch" 12}} Rollback</span>
 						</div>
 					</div>
 				</div>
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>PRs, Issues, Projects &amp; Wikis</span>
+							<span>Code Review</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-code-review" 16}}</span>
 						</h3>
 						<p class="description">
-							Complete code review, inline diffs, issue trackers, milestones, Kanban boards, wikis, and releases — shared natively by human engineers and AI coding fleets.
+							Pull requests, inline diffs, issues, boards, and wikis for teams and agents.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-git-pull-request" 12}} Code Review</span>
-							<span class="ui label">{{svg "octicon-issue-opened" 12}} Issue Tracking</span>
+							<span class="ui label">{{svg "octicon-git-pull-request" 12}} PRs</span>
+							<span class="ui label">{{svg "octicon-issue-opened" 12}} Issues</span>
 						</div>
 					</div>
 				</div>
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>Packages &amp; OCI Registry</span>
+							<span>Packages &amp; OCI</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-package" 16}}</span>
 						</h3>
 						<p class="description">
-							Built-in OCI container registry and native package feeds for Go, Cargo, npm, PyPI, Helm, Debian, and Maven right beside your canonical source tree.
+							Built-in container registry plus Go, Cargo, npm, PyPI, and Helm feeds.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-package" 12}} OCI Containers</span>
-							<span class="ui label">{{svg "octicon-code" 12}} Polyglot Feeds</span>
+							<span class="ui label">{{svg "octicon-package" 12}} OCI</span>
+							<span class="ui label">{{svg "octicon-code" 12}} Feeds</span>
 						</div>
 					</div>
 				</div>
 				<div class="ui card">
 					<div class="content">
 						<h3 class="header">
-							<span>Canonical Source &amp; Zero-Trust IAM</span>
+							<span>IAM &amp; Mirrors</span>
 							<span class="hanzo-avatar" aria-hidden="true">{{svg "octicon-lock" 16}}</span>
 						</h3>
 						<p class="description">
-							Hanzo Forge is the canonical source of truth — protected by Hanzo IAM SSO, scoped workload identities, branch protection, and optional push mirrors to GitHub.
+							Hanzo IAM SSO, branch rules, signed commits, and GitHub push mirrors.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
-							<span class="ui label">{{svg "octicon-lock" 12}} Hanzo IAM</span>
+							<span class="ui label">{{svg "octicon-lock" 12}} IAM SSO</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Mirrors</span>
 						</div>
 					</div>
 				</div>
@@ -134,7 +134,7 @@
 		</section>
 
 		<section class="hanzo-section hanzo-featured">
-			{{template "shared/hanzo/section_head" dict "Title" "Featured Projects" "Line" "Canonical repositories built, tested, and shipped continuously on Hanzo Forge." "MoreHref" (printf "%s/explore/repos" AppSubUrl) "More" "View all"}}
+			{{template "shared/hanzo/section_head" dict "Title" "Featured Projects" "Line" "Core repositories built and shipped on Hanzo Forge." "MoreHref" (printf "%s/explore/repos" AppSubUrl) "More" "View all"}}
 			<div class="hanzo-grid">
 				<div class="ui card">
 					<div class="image">
@@ -149,7 +149,7 @@
 							Autonomous AI Engineering Platform. Best model for every task, lower cost, higher performance.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-zap" 12}} Native CI/CD</span>
 						</div>
 						<div class="extra meta">
@@ -171,7 +171,7 @@
 							Decision model for fast, structured intelligence. Microsecond routing and tool execution.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-zap" 12}} Native CI/CD</span>
 						</div>
 						<div class="extra meta">
@@ -193,7 +193,7 @@
 							Frontier generative models and distributed agent inference mesh. Zen1 → Zen6 preview.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-cpu" 12}} GPU CI</span>
 						</div>
 						<div class="extra meta">
@@ -214,7 +214,7 @@
 							Agentic microVM harness for building, evaluating, and running AI agents in isolated sandboxes at scale.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-zap" 12}} Native CI/CD</span>
 						</div>
 						<div class="extra meta">
@@ -235,7 +235,7 @@
 							Scalable sovereign AI cloud control plane. Deploy models and autonomous agents anywhere.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-zap" 12}} Native CI/CD</span>
 						</div>
 						<div class="extra meta">
@@ -256,7 +256,7 @@
 							Sovereign Identity and Access Management. Zero-trust OIDC, WebAuthn, Passkeys, and Multi-Org custody.
 						</p>
 						<div class="extra">
-							<span class="ui label">{{svg "octicon-repo" 12}} Forge Canonical</span>
+							<span class="ui label">{{svg "octicon-repo" 12}} Git</span>
 							<span class="ui label">{{svg "octicon-zap" 12}} Native CI/CD</span>
 						</div>
 						<div class="extra meta">
@@ -272,7 +272,7 @@
 
 		<div class="hanzo-section hanzo-columns">
 			<section>
-				{{template "shared/hanzo/section_head" dict "Title" "Organizations" "Line" "Explore Hanzo organizations, foundation hubs, and community collectives." "MoreHref" (printf "%s/explore/organizations" AppSubUrl) "More" "View all organizations"}}
+				{{template "shared/hanzo/section_head" dict "Title" "Organizations" "Line" "Core teams and open-source collectives." "MoreHref" (printf "%s/explore/organizations" AppSubUrl) "More" "View all organizations"}}
 				<div class="flex-divided-list items-with-main">
 					<div class="item">
 						<div class="item-leading"><span class="hanzo-avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span></div>
@@ -313,7 +313,7 @@
 				</div>
 			</section>
 			<section>
-				{{template "shared/hanzo/section_head" dict "Eyebrow" "ECOSYSTEM VELOCITY" "Title" "Global Open Source Activity" "Line" "Continuous contribution velocity across foundation models, runtimes, agents, and decentralized systems."}}
+				{{template "shared/hanzo/section_head" dict "Eyebrow" "ACTIVITY" "Title" "Open Source Activity" "Line" "Live activity across models, runtimes, and agents."}}
 				<div class="flex-divided-list items-with-main">
 					<div class="item">
 						<div class="item-leading"><span class="hanzo-avatar" aria-hidden="true">ZK</span></div>
@@ -361,21 +361,21 @@
 
 		<section class="hanzo-section hanzo-multigit">
 			<div class="hanzo-multigit-text">
-				<div class="hanzo-eyebrow">BUILT FOR AGENT-SCALE VELOCITY</div>
-				<h2 class="hanzo-section-title">Forge Is Canonical. Agents Build. CI/CD Ships.</h2>
+				<div class="hanzo-eyebrow">AGENTS · FORGE · PRODUCTION</div>
+				<h2 class="hanzo-section-title">Millions of agents. One main branch.</h2>
 				<p class="hanzo-multigit-desc">
-					Stop treating Git as a passive mirror. Hanzo Forge is your canonical source of truth — engineered to coordinate, review, and merge millions of autonomous agents and human engineers working on the same repositories, verified by native Actions CI and deployed continuously through Hanzo CD with optional public mirrors to GitHub.
+					Open PRs, run native CI, and deploy on merge.
 				</p>
 			</div>
 			<div class="hanzo-flow">
 				<div class="hanzo-flow-sources">
-					<span class="ui label">{{svg "octicon-cpu" 14}} Millions of Agents</span>
-					<span class="ui label">{{svg "octicon-git-pull-request" 14}} Engineers &amp; PRs</span>
+					<span class="ui label">{{svg "octicon-cpu" 14}} Agents</span>
+					<span class="ui label">{{svg "octicon-git-pull-request" 14}} Engineers</span>
 				</div>
 				<span class="hanzo-flow-arrow" aria-hidden="true">{{svg "octicon-arrow-right" 16}}</span>
-				<span class="ui label hanzo-label-strong">{{svg "octicon-repo" 14}} Hanzo Forge (Canonical)</span>
+				<span class="ui label hanzo-label-strong">{{svg "octicon-repo" 14}} Hanzo Forge</span>
 				<span class="hanzo-flow-arrow" aria-hidden="true">{{svg "octicon-arrow-right" 16}}</span>
-				<span class="ui label">{{svg "octicon-zap" 14}} Native CI/CD</span>
+				<span class="ui label">{{svg "octicon-zap" 14}} Actions CI/CD</span>
 			</div>
 		</section>
 
