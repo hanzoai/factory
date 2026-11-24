@@ -656,6 +656,61 @@ func TestCallbackRefusesAutoLinkForProhibitedAccountAndNoReplyEmail(t *testing.T
 	assert.Equal(t, "user2", unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2}).LoginName)
 }
 
+func TestCallbackReclaimsEmailFromOwnPre725Seat(t *testing.T) {
+	require.NoError(t, unittest.PrepareTestDatabase())
+	s := newIAM(t)
+	signInAt(t, s)
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.EnableAutoRegistration, true))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.AccountLinking, setting.OAuth2AccountLinkingAuto))
+	t.Cleanup(test.MockVariableValue(&setting.OAuth2Client.Username, setting.OAuth2UsernameEmail))
+
+	// A pre-cloud#725 platform seat holds the person's real email with login_name="seat:<sub>"
+	// and prohibit_login=true.
+	seat := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: 2})
+	seat.LoginName = "seat:iam-sub-james"
+	seat.ProhibitLogin = true
+	require.NoError(t, user_model.UpdateUserCols(t.Context(), seat, "login_name", "prohibit_login"))
+
+	// A different subject claiming the same email must still be refused (cannot touch someone else's seat).
+	store, a := sessionOf(t, "/")
+	code := s.mint(a, map[string]any{
+		"sub":            "iam-sub-other",
+		"email":          seat.Email,
+		"email_verified": true,
+	})
+	resp := callback(t, store, url.Values{"code": {code}, "state": {a.State}})
+	assert.Equal(t, http.StatusOK, resp.Code)
+	assert.Nil(t, store.Get(session.KeyUID))
+
+	// The seat's own subject signs in: seat moves to a synthetic noreply address (staying prohibited),
+	// and a fresh interactive account is created and signed in with the real email.
+	store, a = sessionOf(t, "/")
+	code = s.mint(a, map[string]any{
+		"sub":            "iam-sub-james",
+		"email":          seat.Email,
+		"email_verified": true,
+		"name":           "James Burns",
+	})
+	ctx, resp := page(t, "/user/oauth2/hanzo/callback?"+url.Values{"code": {code}, "state": {a.State}}.Encode(), store)
+	Callback(ctx)
+	require.Equal(t, http.StatusSeeOther, resp.Code)
+
+	uid, ok := store.Get(session.KeyUID).(int64)
+	require.True(t, ok)
+	assert.NotEqual(t, seat.ID, uid)
+
+	reloadedSeat := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: seat.ID})
+	assert.True(t, reloadedSeat.ProhibitLogin)
+	assert.Equal(t, "seat:iam-sub-james", reloadedSeat.LoginName)
+	assert.Contains(t, reloadedSeat.Email, "seat-")
+	assert.NotEqual(t, seat.Email, reloadedSeat.Email)
+
+	created := unittest.AssertExistsAndLoadBean(t, &user_model.User{ID: uid})
+	assert.Equal(t, "iam-sub-james", created.LoginName)
+	assert.Equal(t, seat.Email, created.Email)
+	assert.False(t, created.ProhibitLogin)
+}
+
 func TestCallbackWithoutRegistrationNamesNobody(t *testing.T) {
 	require.NoError(t, unittest.PrepareTestDatabase())
 	s := newIAM(t)

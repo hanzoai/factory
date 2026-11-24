@@ -216,6 +216,19 @@ func linkByVerifiedEmail(ctx *context.Context, id *auth_service.Identity) (*user
 	if u == nil || !u.IsIndividual() {
 		return nil, nil //nolint:nilnil // only individual accounts may sign in
 	}
+	if u.ProhibitLogin && id.Subject != "" && u.LoginName == "seat:"+id.Subject {
+		// Pre-cloud#725 platform seats were created with the person's real email
+		// and prohibit_login=true. Move this person's own seat onto a synthetic
+		// noreply address so register() can create their real interactive account
+		// while keeping the seat intact, restricted, and prohibited from sign-in.
+		sum := sha256.Sum256([]byte(id.Subject))
+		seatEmail := syntheticNoReplyEmail("seat-" + hex.EncodeToString(sum[:8]))
+		if err := user_service.ReplacePrimaryEmailAddress(ctx, u, seatEmail); err != nil {
+			return nil, err
+		}
+		log.Info("IAM sign-in: moved pre-725 seat %s (id=%d) for subject %s off real email onto %s", u.Name, u.ID, id.Subject, seatEmail)
+		return nil, nil //nolint:nilnil // fall through to register()
+	}
 	if !u.IsActive || u.ProhibitLogin {
 		return u, nil
 	}
