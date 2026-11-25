@@ -423,6 +423,7 @@ func prepareMigrationTasks() []*migration {
 		newMigration(344, "Add Drops column to ActionRunJob", v1_27.AddDropsToActionRunJob),
 		newMigration(345, "Make push mirror last_update NOT NULL DEFAULT 0", v1_27.MakePushMirrorLastUpdateNotNull),
 		newMigration(346, "Delete login sources, which Hanzo IAM replaced", v1_27.DropLoginSources),
+		newMigration(347, "Add inbound sync columns to push_mirror table", v1_27.AddInboundSyncToPushMirror),
 	}
 	return preparedMigrations
 }

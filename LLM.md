@@ -261,6 +261,91 @@ provider (`services/auth/source/oauth2/providers_custom.go`, persisted in
 a live volume migration, not a branding change. `/app/git/gitd` and
 `/usr/local/bin/gitd` (the binary) are already ours.
 
+## Sync with GitHub, both ways
+
+An estate repo lives at the same `<org>/<name>` here and on GitHub, and a push to
+either side reaches the other. There is no mode to set.
+
+- **Out (forge to GitHub):** a push mirror with `sync_on_commit`. It pushes
+  `refs/heads/*` and `refs/tags/*` without `+`, so a diverged GitHub ref is
+  refused, never overwritten (`services/mirror/mirror_push.go`). It takes no lock.
+  Where the inbound sync is on, a successful push out also records the tips it
+  put there under `refs/upstream`, so a branch pushed out and then deleted here
+  is not brought back and the resulting GitHub webhook echo is a no-op.
+- **Webhook loop prevention:** when `SyncInboundMirror` pushes commits locally as
+  `[mirror] SYNC_USER`, `mirrorNotifier.PushCommits` skips re-queueing the
+  originating `github.com/<owner>/<name>` push mirror while still fanning out to
+  any secondary push mirrors. Conversely, outbound pushes record pushed tips under
+  `refs/upstream` so the webhook echo back from GitHub produces zero local pushes.
+- **In, pull mirror:** the GitHub org webhook reaches `/v1/sync`
+  (`routers/web/misc/sync.go`, HMAC under `[mirror] SYNC_SECRET`) and queues a
+  pull on `mirror_event`. Only `X-GitHub-Event: push`, `create`, `delete` queue
+  ref syncs (and `repository` manages pull-mirror lifecycle below); any other
+  event is answered `ok` and ignored. The whole payload (up to 25 MiB) goes
+  through the HMAC as it is read, and only the first MiB is held to read the
+  repository from.
+- **In, regular repo:** with no pull mirror row, the same event finds the push
+  mirror whose address is `github.com/<owner>/<name>` (`IsGitHubRepo`: `https://`
+  or ssh (`git@github.com:` / `ssh://`) only, any credentials, `.git`, case; no
+  `http://`, `git://`, port, query, fragment or odd path) and
+  queues `InboundMirrorType`. `SyncInboundMirror` (`services/mirror/mirror_inbound.go`):
+  - takes the pull lock (`repo_pull_mirror_<id>`) and re-checks that the repo is not
+    archived (before each ref, too), has no pull mirror, and still mirrors to the
+    GitHub repository of its own name (a forge rename turns it off, with a warning),
+    and that `[mirror] SYNC_USER` is set and can write; otherwise it does nothing;
+  - hides `refs/upstream` (`uploadpack.hideRefs`, `receive.hideRefs`; pre-receive
+    refuses any push there, `GetRefsFiltered` never lists it, and the dumb HTTP
+    protocol, which lists every ref and serves any object, is refused whole:
+    `info/refs` without a service, `HEAD`, `objects/...`). Only the sync's own pushes
+    are told of `refs/upstream/staging`, by
+    `git push --receive-pack='git -c receive.hideRefs=!refs/upstream/staging receive-pack'`.
+    `uploadpack.allowAnySHA1InWant` is set false on the repo. It fetches into
+    `refs/upstream/staging/{heads,tags}/` with forced refspecs and `--prune`, and
+    acts only on names whose staged tip is not recorded in `refs/upstream/{heads,tags}/`.
+  - enters through the normal push path: one non-force `git push` per ref, from
+    the repo to itself, under `PushingEnvironment` of the sync user. The source of
+    each refspec is `<id>^{object}` (`git.ObjectName(id)`). Pre-receive refuses to
+    make a branch or tag named like a full object id, or `refs/<id>`, or anything
+    under `refs/remotes/` (deleting one is allowed). Where no hook runs, the service
+    refuses the name itself (`ErrInvalidTagName`, `ErrBranchNameLikeObject`, 422 on
+    the API and flash on the UI).
+  - creates an absent ref, and fast-forwards a branch the forge holds an ancestor
+    of. A branch the forge is ahead of is left. A diverged branch, a tag that
+    differs (tags are create-only), and a ref the push refuses each raise a
+    repository notice (deduplicated per `(repo, ref, reason)` for 7 days) and
+    record `push_mirror.inbound_status` (`ok`, `diverged`, `refused`, `error`,
+    `skipped`) and `push_mirror.last_inbound_error`, also exposed via `GET /v1/repos/{o}/{r}/push_mirrors`.
+  - on the first sync of a repo that has content, only records upstream's branches
+    (tags the forge lacks are still created). `hanzo.inboundprimed` marks completion.
+  - on an empty repo, sets the default branch to GitHub's (`ls-remote --symref`,
+    else `main`, `master`, the first), pushes it alone, then the other branches in
+    one push, then tags in one push without hooks (applying protected tag rules in
+    Go first via `IsUserAllowedToControlTag`, then `SyncReleasesWithTags`).
+  - never brings in bot branches (`dependabot/`, `renovate/`, `gh-readonly-queue/`,
+    `copilot/`, `release-please--`, `changeset-release/`) by negative refspec and
+    cleanup. `deps/` is not a bot prefix.
+  - Not carried in: LFS objects and wikis.
+- **Converting a pull mirror (no mode, no recreate).** In place, per repo (preserving
+  ownership, stars, watches, forks, issues, PRs, releases, teams, and protections):
+  `DELETE /v1/repos/{o}/{r}/pull-mirror`; `POST /v1/repos/{o}/{r}/push_mirrors`
+  with `{"remote_address": "https://github.com/{o}/{r}.git", "sync_on_commit": true, "interval": "0"}`
+  and no credentials; then `POST /v1/repos/{o}/{r}/mirror-sync`, which queues the
+  inbound sync and primes where GitHub stands.
+- **Recovery:** the scheduled sweep (`Update`) queues an inbound sync for each push
+  mirror of a regular repo that mirrors to GitHub when none has run for
+  `[mirror] DEFAULT_INTERVAL`, when `SYNC_USER` is set, on its own clock
+  `push_mirror.last_inbound_unix`.
+- **Queues:** `mirror` carries the scheduled sweep; `mirror_event` carries
+  event-driven syncs (`/v1/sync`, `POST mirror-sync`, push out on commit). Tune in
+  `[queue.mirror]` and `[queue.mirror_event]`.
+- **Rolling back.** Migration 347 adds `push_mirror.last_inbound_unix` (`NOT NULL DEFAULT 0`),
+  `push_mirror.inbound_status` (`VARCHAR(32) NOT NULL DEFAULT ''`), and
+  `push_mirror.last_inbound_error` (`TEXT`) and moves the `version` row to 348. A
+  binary whose last migration is 346 (DB version 347) refuses to start on 348, so
+  rolling back past it needs `UPDATE version SET version = 347 WHERE id = 1;` first.
+  The added columns all have safe defaults or allow NULL, so the older binary inserts
+  push mirrors without mentioning them and leaves them untouched.
+
 ## Image / release lane
 
 - Published as **`ghcr.io/hanzoai/git`** — v1-only, semver-pinned, never `:latest`.
@@ -538,6 +623,8 @@ places for a rule to live, and a rule that exists twice drifts.
 - Include authorship attribution in issue and pull request comments
 - Always add `Assisted-By` trailers to commit messages in format `Assisted-by: AGENT_NAME:MODEL_VERSION`
 - Never add `Co-Authored-By` `Signed-off-by` trailer to commit messages. Sign off must be done by a human.
+- Work that must happen only if a transaction commits (a task-version bump) goes through `db.AfterCommit`, never inside the transaction: a row it locks stays locked until the whole transaction ends.
+- A tasks version bump follows the commit it announces, once per scope, and a failure is logged and never returned. The `wake_runners` cron (every minute) repairs it: it bumps the repo, owner and global versions of every job that has waited over a minute unclaimed.
 
 ## Native machine credential cutover
 

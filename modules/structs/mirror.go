@@ -38,4 +38,10 @@ type PushMirror struct {
 	Interval string `json:"interval"`
 	// Whether to sync on every commit
 	SyncOnCommit bool `json:"sync_on_commit"`
+	// swagger:strfmt date-time
+	LastInboundUnix *time.Time `json:"last_inbound_unix,omitempty"`
+	// The status of the last inbound sync ("ok", "diverged", "refused", "error", "skipped")
+	InboundStatus string `json:"inbound_status,omitempty"`
+	// The last error, divergence, or refusal message encountered during inbound sync
+	LastInboundError string `json:"last_inbound_error,omitempty"`
 }

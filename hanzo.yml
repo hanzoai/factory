@@ -1,5 +1,5 @@
 # One image path, built natively for each architecture by the platform door.
-version: 1.26.62
+version: 1.28.0
 images:
   - name: git
     context: .
@@ -15,6 +15,10 @@ test:
   - name: identity
     run: GOWORK=off go test ./modules/setting/... ./services/auth ./routers/web/auth -run 'TestIAM|TestSignIn|TestSignOut|TestLoad|TestAttempt|TestCallback' -count=1
   - name: sync
-    run: GOWORK=off go test ./routers/web/misc -run 'TestSync|TestValidSignature|TestRepoFromPayload' -count=1
+    run: GOWORK=off go test ./routers/web/misc -run 'TestSync|TestValidSignature|TestReadVerified|TestRepoFromPayload' -count=1
+  - name: mirror
+    run: GOWORK=off GIT_TEST_DATABASE=sqlite go test ./services/mirror ./models/migrations/v1_27 -run 'TestInbound|TestSweep|TestIsGitHubRepo|TestFetchRefspecs|TestPushedOut|TestPushOut|TestEventQueue|Test_AddInboundSyncToPushMirror|Test_DropLoginSources' -count=1
+  - name: actions-aftercommit
+    run: GOWORK=off go test ./models/db ./models/actions ./services/actions -run 'TestAfterCommit|TestIncreaseTaskVersion|TestUpdateTaskByState|TestWakeRunners' -count=1
   - name: cron
     run: GOWORK=off go test ./services/cron -count=1

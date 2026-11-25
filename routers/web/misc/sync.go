@@ -4,10 +4,12 @@
 package misc
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	stdjson "encoding/json" //nolint:depguard // modules/json has no token stream, which is how the repository is found without reading the whole payload
 	"errors"
 	"io"
 	"net/http"
@@ -27,9 +29,14 @@ import (
 	repo_service "github.com/hanzoai/git/services/repository"
 )
 
-// maxSyncBody bounds the read: a push payload is a few KiB, and an unbounded
-// read ahead of authentication is a memory DoS.
-const maxSyncBody = 1 << 20
+const (
+	// maxSyncBody bounds the read: GitHub caps a webhook payload at 25 MiB, and an
+	// unbounded read ahead of authentication is a memory DoS.
+	maxSyncBody = 25 << 20
+	// keepSyncBody is how much of the payload is held to read the repository from.
+	// The rest is only hashed, so the memory a delivery takes does not grow with it.
+	keepSyncBody = 1 << 20
+)
 
 // Sync is the one entry point for "this repo changed upstream, take it now".
 // It exists because an org-level webhook is a single static URL that cannot
@@ -38,19 +45,22 @@ const maxSyncBody = 1 << 20
 //
 // Direction is a property of the repo, not of this route — a pull mirror
 // fetches, and that fetch propagates to its push mirrors (services/mirror), so
-// one upstream push reaches every platform we mirror to in one hop.
+// one upstream push reaches every platform we mirror to in one hop. A regular
+// repo pushes to its platform through a push mirror; when that platform is the
+// one speaking, the event brings what it gained in from the push mirror's remote
+// as pushes by the sync user, so a push to either side reaches the other.
 //
 // Mounted ahead of the session middleware because the credential is the payload
 // itself: HMAC-SHA256 over the exact bytes in X-Hub-Signature-256, keyed by
 // [mirror] SYNC_SECRET. Fail-closed — an unset secret refuses everything.
 //
+// Only push, create, and delete change refs, so only those fetch; a repository
+// event follows the repository's life (syncRepository); every other verified
+// event is answered and ignored.
+//
 // A verified event naming a repo we do not mirror is 200, not 404: a delivery
 // log is not a repository-existence oracle, and red deliveries for repos we
 // deliberately skip would train the reader to ignore red.
-//
-// GitHub names the event in X-GitHub-Event. A push (or a sender that names no
-// event) queues the pull; a repository event follows the repository's life
-// (syncRepository); every other event is answered and ignored.
 func Sync(w http.ResponseWriter, req *http.Request) {
 	secret := setting.Mirror.SyncSecret
 	if secret == "" {
@@ -58,62 +68,107 @@ func Sync(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	body, err := io.ReadAll(io.LimitReader(req.Body, maxSyncBody))
+	head, valid, err := readVerified(secret, req.Header.Get("X-Hub-Signature-256"), http.MaxBytesReader(w, req.Body, maxSyncBody), keepSyncBody)
 	if err != nil {
+		if _, tooBig := errors.AsType[*http.MaxBytesError](err); tooBig {
+			http.Error(w, "payload too large", http.StatusRequestEntityTooLarge)
+			return
+		}
 		http.Error(w, "unreadable body", http.StatusBadRequest)
 		return
 	}
-
-	if !validSignature(secret, req.Header.Get("X-Hub-Signature-256"), body) {
+	if !valid {
 		http.Error(w, "invalid signature", http.StatusUnauthorized)
 		return
 	}
 
 	switch req.Header.Get("X-GitHub-Event") {
-	case "", "push":
-		syncPush(req.Context(), w, body)
+	case "push", "create", "delete":
+		syncRefs(req.Context(), w, head)
 	case "repository":
-		syncRepository(req.Context(), w, body)
+		syncRepository(req.Context(), w, head)
 	default:
 		_, _ = w.Write([]byte("ok"))
 	}
 }
 
-// syncPush queues a pull of every mirror of the repository a push names.
-func syncPush(ctx context.Context, w http.ResponseWriter, body []byte) {
-	ownerName, repoName, urls, ok := repoFromPayload(body)
+// The queue entry points, held in variables so a test can see what was queued
+// without running a sync.
+var (
+	queuePull    = mirror_service.AddPullMirrorToEventQueue
+	queueInbound = mirror_service.AddInboundMirrorToEventQueue
+)
+
+// syncRefs queues a pull of every pull mirror of the repository named in head,
+// and for a regular repository with a matching GitHub push mirror queues an
+// inbound sync on the event queue.
+func syncRefs(ctx context.Context, w http.ResponseWriter, head []byte) {
+	ownerName, repoName, urls, ok := repoFromPayload(head)
 	if !ok {
+		// An event naming no repository: a ping, or one we do not act on.
 		_, _ = w.Write([]byte("ok"))
 		return
 	}
 
-	// The mirror of this upstream: by the name the event gives it, and by its
+	// Pull mirrors of this upstream: by the name the event gives it, and by its
 	// remote, since a mirror may be kept under another owner or name than its
 	// upstream's. Every match is queued once.
-	queued := map[int64]string{}
-	if repo, err := repo_model.GetRepositoryByOwnerAndName(ctx, ownerName, repoName); err == nil {
-		if _, err := repo_model.GetMirrorByRepoID(ctx, repo.ID); err == nil {
-			queued[repo.ID] = repo.FullName()
+	queuedPulls := map[int64]string{}
+	var inboundMirror *repo_model.PushMirror
+	var inboundRepoName string
+
+	repo, err := repo_model.GetRepositoryByOwnerAndName(ctx, ownerName, repoName)
+	switch {
+	case err == nil:
+		_, mErr := repo_model.GetMirrorByRepoID(ctx, repo.ID)
+		switch {
+		case mErr == nil:
+			queuedPulls[repo.ID] = repo.FullName()
+		case errors.Is(mErr, repo_model.ErrMirrorNotExist):
+			// Regular repository: check for a push mirror to the same GitHub repository.
+			if m := mirror_service.GitHubPushMirror(ctx, repo); m != nil {
+				inboundMirror = m
+				inboundRepoName = repo.FullName()
+			}
+		default:
+			// Not "no mirror": say so, so GitHub shows the delivery red and can redeliver it.
+			log.Error("sync: unable to read the mirror of %s: %v", repo.FullName(), mErr)
+			http.Error(w, "try again", http.StatusInternalServerError)
+			return
 		}
-	}
-	repos, err := repo_model.GetMirrorReposByOriginalURL(ctx, urls...)
-	if err != nil {
-		// A lookup that failed is not "no such mirror": the sender is told to try
-		// again rather than that nothing needed pulling.
-		log.Error("sync: mirrors of %s: %v", strings.Join(urls, " "), err)
-		http.Error(w, "mirror lookup failed", http.StatusServiceUnavailable)
+	case repo_model.IsErrRepoNotExist(err):
+		// Not found by owner/name; still check mirrors mapped by original_url below.
+	default:
+		log.Error("sync: lookup %s/%s: %v", ownerName, repoName, err)
+		http.Error(w, "try again", http.StatusInternalServerError)
 		return
 	}
-	for _, repo := range repos {
-		queued[repo.ID] = repo.FullName()
+
+	if len(urls) > 0 {
+		repos, err := repo_model.GetMirrorReposByOriginalURL(ctx, urls...)
+		if err != nil {
+			// A lookup that failed is not "no such mirror": the sender is told to try
+			// again rather than that nothing needed pulling.
+			log.Error("sync: mirrors of %s: %v", strings.Join(urls, " "), err)
+			http.Error(w, "mirror lookup failed", http.StatusServiceUnavailable)
+			return
+		}
+		for _, r := range repos {
+			queuedPulls[r.ID] = r.FullName()
+		}
 	}
-	if len(queued) == 0 {
+
+	if len(queuedPulls) == 0 && inboundMirror == nil {
 		_, _ = w.Write([]byte("ok"))
 		return
 	}
-	for id, name := range queued {
-		mirror_service.AddPullMirrorToQueue(id)
+	for id, name := range queuedPulls {
+		queuePull(id)
 		log.Trace("sync: queued pull for %s", name)
+	}
+	if inboundMirror != nil {
+		queueInbound(inboundMirror.ID)
+		log.Trace("sync: queued inbound for %s", inboundRepoName)
 	}
 	_, _ = w.Write([]byte("queued"))
 }
@@ -358,41 +413,94 @@ func isGitHubRemote(remote, ownerName, repoName string) bool {
 
 // repoFromPayload reads the repository an event names: its owner and name, and
 // the remotes a mirror of it may have been made from (clone_url and html_url).
-func repoFromPayload(body []byte) (ownerName, repoName string, urls []string, ok bool) {
-	var payload struct {
-		Repository struct {
+// It reads from the start of the payload and stops at the repository, so a
+// payload cut short after it is still read: GitHub puts the repository ahead of
+// the commits.
+func repoFromPayload(head []byte) (ownerName, repoName string, urls []string, ok bool) {
+	dec := stdjson.NewDecoder(bytes.NewReader(head))
+	if tok, err := dec.Token(); err != nil || tok != stdjson.Delim('{') {
+		return "", "", nil, false
+	}
+	for dec.More() {
+		key, err := dec.Token()
+		if err != nil {
+			return "", "", nil, false
+		}
+		if key != "repository" {
+			var skip stdjson.RawMessage
+			if err := dec.Decode(&skip); err != nil {
+				return "", "", nil, false
+			}
+			continue
+		}
+		var repository struct {
 			FullName string `json:"full_name"`
 			CloneURL string `json:"clone_url"`
 			HTMLURL  string `json:"html_url"`
-		} `json:"repository"`
-	}
-	if err := json.Unmarshal(body, &payload); err != nil {
-		return "", "", nil, false
-	}
-	ownerName, repoName, ok = strings.Cut(payload.Repository.FullName, "/")
-	if !ok || ownerName == "" || repoName == "" {
-		return "", "", nil, false
-	}
-	for _, u := range []string{payload.Repository.CloneURL, payload.Repository.HTMLURL} {
-		if strings.HasPrefix(u, "https://") {
-			urls = append(urls, u, strings.TrimSuffix(u, ".git"), strings.TrimSuffix(u, ".git")+".git")
 		}
+		if err := dec.Decode(&repository); err != nil {
+			return "", "", nil, false
+		}
+		ownerName, repoName, ok = strings.Cut(repository.FullName, "/")
+		if !ok || ownerName == "" || repoName == "" {
+			return "", "", nil, false
+		}
+		for _, u := range []string{repository.CloneURL, repository.HTMLURL} {
+			if strings.HasPrefix(u, "https://") {
+				urls = append(urls, u, strings.TrimSuffix(u, ".git"), strings.TrimSuffix(u, ".git")+".git")
+			}
+		}
+		return ownerName, repoName, urls, true
 	}
-	return ownerName, repoName, urls, true
+	return "", "", nil, false
 }
 
 // validSignature reports whether sigHeader is the "sha256=<hex>" HMAC of body
 // under secret. Constant-time; a malformed header is simply invalid.
 func validSignature(secret, sigHeader string, body []byte) bool {
+	if secret == "" {
+		return false
+	}
+	_, valid, err := readVerified(secret, sigHeader, bytes.NewReader(body), 0)
+	return err == nil && valid
+}
+
+// readVerified reads all of body through the HMAC under secret, and reports
+// whether sigHeader, "sha256=<hex>", is the signature of every byte of it. It
+// returns the first keep bytes of the body, no more, whatever its size. A
+// malformed header is invalid without reading anything.
+func readVerified(secret, sigHeader string, body io.Reader, keep int) (head []byte, valid bool, err error) {
+	if secret == "" {
+		return nil, false, nil
+	}
 	hexDigest, ok := strings.CutPrefix(sigHeader, "sha256=")
 	if !ok {
-		return false
+		return nil, false, nil
 	}
 	sent, err := hex.DecodeString(hexDigest)
 	if err != nil {
-		return false
+		return nil, false, nil
 	}
+
 	mac := hmac.New(sha256.New, []byte(secret))
-	mac.Write(body)
-	return hmac.Equal(sent, mac.Sum(nil))
+	var kept bytes.Buffer
+	if _, err := io.Copy(io.MultiWriter(mac, &limitedWriter{buf: &kept, left: keep}), body); err != nil {
+		return nil, false, err
+	}
+	return kept.Bytes(), hmac.Equal(sent, mac.Sum(nil)), nil
+}
+
+// limitedWriter keeps the first left bytes written to it and drops the rest, without failing.
+type limitedWriter struct {
+	buf  *bytes.Buffer
+	left int
+}
+
+func (w *limitedWriter) Write(p []byte) (int, error) {
+	if w.left > 0 {
+		n := min(len(p), w.left)
+		w.buf.Write(p[:n])
+		w.left -= n
+	}
+	return len(p), nil
 }

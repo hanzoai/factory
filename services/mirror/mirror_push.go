@@ -9,10 +9,12 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/hanzoai/git/models/db"
 	repo_model "github.com/hanzoai/git/models/repo"
+	user_model "github.com/hanzoai/git/models/user"
 	"github.com/hanzoai/git/modules/git"
 	"github.com/hanzoai/git/modules/gitrepo"
 	"github.com/hanzoai/git/modules/lfs"
@@ -149,12 +151,24 @@ func runPushSync(ctx context.Context, m *repo_model.PushMirror) error {
 			if err != nil {
 				return err
 			}
-			if err := pushAllLFSObjects(ctx, gitRepo, lfsClient); err != nil {
+			lfsCtx, cancel := context.WithTimeout(ctx, timeout)
+			defer cancel()
+			if err := pushAllLFSObjects(lfsCtx, gitRepo, lfsClient); err != nil {
 				return util.SanitizeErrorCredentialURLs(err)
 			}
 		}
 
 		log.Trace("Pushing %s mirror[%d] remote %s", storageRepo.RelativePath(), m.ID, m.RemoteName)
+
+		// Where this repository is mirrored to GitHub and the inbound sync is on,
+		// take the tips as they stand before the push, to record once it is done.
+		var pushed map[string]string
+		if !isWiki && setting.Mirror.SyncUser != "" && isRegular(ctx, repo) && IsGitHubRepo(m.RemoteAddress, repo.OwnerName, repo.Name) {
+			var err error
+			if pushed, err = forgeTips(ctx, repo); err != nil {
+				log.Error("SyncPushMirror [mirror: %d]: %v", m.ID, err)
+			}
+		}
 
 		envs := proxy.EnvWithProxy(remoteURL.URL)
 		// Carry branches and tags outward, additively. This deliberately does NOT
@@ -185,6 +199,10 @@ func runPushSync(ctx context.Context, m *repo_model.PushMirror) error {
 			return util.SanitizeErrorCredentialURLs(err)
 		}
 
+		if pushed != nil {
+			// Even if the request ends now, GitHub has these.
+			recordPushed(context.WithoutCancel(ctx), repo, pushed)
+		}
 		return nil
 	}
 
@@ -272,6 +290,34 @@ func pushAllLFSObjects(ctx context.Context, gitRepo *git.Repository, lfsClient l
 	return err
 }
 
+// syncPushMirrorOnPush queues outbound push mirrors after a push. When the push
+// came from the inbound GitHub sync user on a regular repo, the originating
+// GitHub push mirror is skipped so inbound sync does not echo back to GitHub in
+// a webhook loop, while any other push mirrors (e.g. secondary remotes) still
+// receive the update.
+func syncPushMirrorOnPush(ctx context.Context, pusher *user_model.User, repo *repo_model.Repository) {
+	pushMirrors, err := repo_model.GetPushMirrorsSyncedOnCommit(ctx, repo.ID)
+	if err != nil {
+		log.Error("repo_model.GetPushMirrorsSyncedOnCommit failed: %v", err)
+		return
+	}
+
+	skipOriginGitHub := pusher != nil &&
+		setting.Mirror.SyncUser != "" &&
+		strings.EqualFold(pusher.Name, setting.Mirror.SyncUser) &&
+		isRegular(ctx, repo)
+
+	for _, mirror := range pushMirrors {
+		if skipOriginGitHub && IsGitHubRepo(mirror.RemoteAddress, repo.OwnerName, repo.Name) {
+			log.Trace("SyncPushMirror [mirror: %d][repo: %-v]: skipped echo back to GitHub origin for inbound sync push", mirror.ID, repo)
+			continue
+		}
+		AddPushMirrorToEventQueue(mirror.ID)
+	}
+}
+
+// syncPushMirrorWithSyncOnCommit queues the push out of new commits, on the
+// event queue so it does not wait behind the scheduled sweep.
 func syncPushMirrorWithSyncOnCommit(ctx context.Context, repoID int64) {
 	pushMirrors, err := repo_model.GetPushMirrorsSyncedOnCommit(ctx, repoID)
 	if err != nil {
@@ -280,6 +326,6 @@ func syncPushMirrorWithSyncOnCommit(ctx context.Context, repoID int64) {
 	}
 
 	for _, mirror := range pushMirrors {
-		AddPushMirrorToQueue(mirror.ID)
+		AddPushMirrorToEventQueue(mirror.ID)
 	}
 }

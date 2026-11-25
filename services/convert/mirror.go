@@ -14,13 +14,16 @@ import (
 func ToPushMirror(ctx context.Context, pm *repo_model.PushMirror) (*api.PushMirror, error) {
 	repo := pm.GetRepository(ctx)
 	return &api.PushMirror{
-		RepoName:       repo.Name,
-		RemoteName:     pm.RemoteName,
-		RemoteAddress:  pm.RemoteAddress,
-		CreatedUnix:    pm.CreatedUnix.AsTime(),
-		LastUpdateUnix: pm.LastUpdateUnix.AsTimePtr(),
-		LastError:      pm.LastError,
-		Interval:       pm.Interval.String(),
-		SyncOnCommit:   pm.SyncOnCommit,
+		RepoName:         repo.Name,
+		RemoteName:       pm.RemoteName,
+		RemoteAddress:    pm.RemoteAddress,
+		CreatedUnix:      pm.CreatedUnix.AsTime(),
+		LastUpdateUnix:   pm.LastUpdateUnix.AsTimePtr(),
+		LastError:        pm.LastError,
+		Interval:         pm.Interval.String(),
+		SyncOnCommit:     pm.SyncOnCommit,
+		LastInboundUnix:  pm.LastInboundUnix.AsTimePtr(),
+		InboundStatus:    pm.InboundStatus,
+		LastInboundError: pm.LastInboundError,
 	}, nil
 }

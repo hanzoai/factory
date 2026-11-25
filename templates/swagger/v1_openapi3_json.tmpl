@@ -8896,6 +8896,11 @@
             "type": "string",
             "x-go-name": "CreatedUnix"
           },
+          "inbound_status": {
+            "description": "The status of the last inbound sync (\"ok\", \"diverged\", \"refused\", \"error\", \"skipped\")",
+            "type": "string",
+            "x-go-name": "InboundStatus"
+          },
           "interval": {
             "description": "The sync interval for automatic updates",
             "type": "string",
@@ -8905,6 +8910,16 @@
             "description": "The last error message encountered during sync",
             "type": "string",
             "x-go-name": "LastError"
+          },
+          "last_inbound_error": {
+            "description": "The last error, divergence, or refusal message encountered during inbound sync",
+            "type": "string",
+            "x-go-name": "LastInboundError"
+          },
+          "last_inbound_unix": {
+            "format": "date-time",
+            "type": "string",
+            "x-go-name": "LastInboundUnix"
           },
           "last_update": {
             "format": "date-time",
@@ -25943,7 +25958,7 @@
             "$ref": "#/components/responses/notFound"
           }
         },
-        "summary": "Sync a mirrored repository",
+        "summary": "Sync a mirrored repository, or a repository that mirrors to GitHub",
         "tags": [
           "repository"
         ]
