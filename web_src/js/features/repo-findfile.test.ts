@@ -1,4 +1,4 @@
-import {strSubMatch, calcMatchedWeight, filterRepoFilesWeighted} from './repo-findfile.ts';
+import {strSubMatch, calcMatchedWeight, filterRepoFilesWeighted, loadRepoFileSearchModule} from './repo-findfile.ts';
 
 describe('Repo Find Files', () => {
   test('strSubMatch', () => {
@@ -30,5 +30,24 @@ describe('Repo Find Files', () => {
     res = filterRepoFilesWeighted(['we-got-result.dat', 'word.txt'], 'word');
     expect(res).toHaveLength(2);
     expect(res[0].matchResult).toEqual(['', 'word', '.txt']);
+  });
+
+  test('loadRepoFileSearchModule retries transient CSS preload failure and never rejects unhandled', async () => {
+    let calls = 0;
+    const recovered = await loadRepoFileSearchModule(async () => {
+      calls++;
+      if (calls === 1) throw new Error('Unable to preload CSS for https://forge.hanzo.ai/assets/css/RepoFileSearch.BEBU4yjV.css');
+      return {default: 'ok'};
+    }, 0);
+    expect(calls).toBe(2);
+    expect(recovered).toEqual({default: 'ok'});
+
+    let failCalls = 0;
+    const failed = await loadRepoFileSearchModule(async () => {
+      failCalls++;
+      throw new Error('Unable to preload CSS for https://forge.hanzo.ai/assets/css/RepoFileSearch.BEBU4yjV.css');
+    }, 0);
+    expect(failCalls).toBe(2);
+    expect(failed).toBeNull();
   });
 });

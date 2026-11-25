@@ -69,6 +69,13 @@ import {initHanzoLanding} from './features/hanzo-landing.ts';
 import {initDevtest} from './modules/devtest.ts';
 
 const initStartTime = performance.now();
+
+// Prevent transient CSS/chunk preload failures (e.g. slow networks or deploy
+// rollouts on RepoFileSearch.*.css) from surfacing as unhandled rejections.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+});
+
 const initPerformanceTracer = callInitFunctions([
   initFomantic,
 

@@ -67,9 +67,32 @@ export function filterRepoFilesWeighted(files: Array<string>, filter: string) {
   return filterResult;
 }
 
+export async function loadRepoFileSearchModule<T = typeof import('../components/RepoFileSearch.vue')>(
+  importer: () => Promise<T> = () => import('../components/RepoFileSearch.vue') as Promise<T>,
+  retryDelayMs = 300,
+): Promise<T | null> {
+  try {
+    return await importer();
+  } catch {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      return null;
+    }
+    if (retryDelayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    }
+    try {
+      return await importer();
+    } catch {
+      return null;
+    }
+  }
+}
+
 export function initRepoFileSearch() {
   registerGlobalInitFunc('initRepoFileSearch', async (el) => {
-    const {default: RepoFileSearch} = await import('../components/RepoFileSearch.vue');
+    const mod = await loadRepoFileSearchModule();
+    if (!mod || !el.isConnected) return;
+    const {default: RepoFileSearch} = mod;
     createApp(RepoFileSearch, {
       repoLink: el.getAttribute('data-repo-link'),
       currentRefNameSubURL: el.getAttribute('data-current-ref-name-sub-url'),
