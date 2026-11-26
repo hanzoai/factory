@@ -278,6 +278,8 @@ func Routes() *web.Router {
 	}
 
 	routes.Methods("GET,HEAD", "/robots.txt", append(mid, misc.RobotsTxt)...)
+	routes.Methods("GET,HEAD", "/CLAUDE.md", append(mid, misc.ClaudeMD)...)
+	routes.Methods("GET,HEAD", "/AGENTS.md", append(mid, misc.ClaudeMD)...)
 	routes.Get("/ssh_info", misc.SSHInfo)
 	// /v1/healthz and /v1/sync are registered in routers.NormalRoutes: the "/v1"
 	// mount there is more specific than this router's "/" mount and would shadow
@@ -1625,6 +1627,8 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 		m.Get("/blob/*", repo.RedirectRepoBlobToCommit) // redirect "/owner/repo/blob/*" requests to "/owner/repo/src/commit/*"
 
 		m.Get("/forks", repo.Forks)
+		m.Methods("GET,HEAD", "/CLAUDE.md", repo.RepoAgentInstructions)
+		m.Methods("GET,HEAD", "/AGENTS.md", repo.RepoAgentInstructions)
 		m.Get("/commit/{sha:([a-f0-9]{7,64})}.{ext:patch|diff}", repo.MustBeNotEmpty, repo.RawDiff)
 		m.Get("/lastcommit/*", context.RepoRefByType(git.RefTypeCommit), repo.LastCommit)
 	}, optSignIn, context.RepoAssignment, reqUnitCodeReader)

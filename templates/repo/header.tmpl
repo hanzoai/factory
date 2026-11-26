@@ -49,6 +49,11 @@
 							<button class="ui compact small basic red button" disabled>{{ctx.Locale.Tr "repo.transfer.is_transferring"}}</button>
 						</div>
 					{{end}}
+					{{if and (not .IsPrivate) ($.Permission.CanRead ctx.Consts.RepoUnitTypeCode)}}
+					<a class="ui compact small basic button" href="{{$.RepoLink}}/CLAUDE.md" data-tooltip-content="Progressive agent instructions (hanzoskills.com/CLAUDE.md)">
+						{{svg "octicon-sparkle-fill" 16}} CLAUDE.md
+					</a>
+					{{end}}
 					{{if $.EnableFeed}}
 					{{/* An extra div-element is not necessary here, as this button does not secretly contain two buttons. */}}
 					<a class="ui compact small basic button" href="{{$.RepoLink}}.rss" data-tooltip-content="{{ctx.Locale.Tr "rss_feed"}}">

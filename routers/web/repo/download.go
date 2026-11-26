@@ -69,6 +69,9 @@ func getBlobForEntry(ctx *context.Context) (*git.Blob, *time.Time) {
 	entry, err := ctx.Repo.Commit.GetTreeEntryByPath(ctx, ctx.Repo.GitRepo, ctx.Repo.TreePath)
 	if err != nil {
 		if git.IsErrNotExist(err) {
+			if TryServeVirtualClaudeMD(ctx) {
+				return nil, nil
+			}
 			ctx.NotFound(err)
 		} else {
 			ctx.ServerError("GetTreeEntryByPath", err)
