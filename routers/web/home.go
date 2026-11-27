@@ -4,9 +4,13 @@
 package web
 
 import (
+	stdctx "context"
+	"encoding/json"
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/hanzoai/builder"
 	"github.com/hanzoai/git/models/db"
@@ -29,7 +33,108 @@ const (
 
 	// liveRepoCount is how many recently updated repositories the landing lists.
 	liveRepoCount = 6
+
+	iamStatsCacheTTL     = 5 * time.Minute
+	iamStatsErrorBackoff = 30 * time.Second
 )
+
+var (
+	iamStatsHTTPClient = &http.Client{Timeout: 2 * time.Second}
+
+	iamStatsMu        sync.Mutex
+	iamStatsIssuer    string
+	iamStatsUsers     int64
+	iamStatsFetchedAt time.Time
+	iamStatsRetryAt   time.Time
+)
+
+func resetIAMStatsCache() {
+	iamStatsMu.Lock()
+	iamStatsIssuer = ""
+	iamStatsUsers = 0
+	iamStatsFetchedAt = time.Time{}
+	iamStatsRetryAt = time.Time{}
+	iamStatsMu.Unlock()
+}
+
+// fetchIAMUserCount reads the live account total from the configured Hanzo IAM
+// issuer's public /v1/iam/stats endpoint. Local forge user rows are created
+// lazily on first OIDC sign-in, so they reflect only active forge seats rather
+// than total Hanzo accounts. Results are cached for 5 minutes; on error the
+// last known count is kept, or 0 is returned so the landing omits the counter
+// rather than showing a misleading local seat count.
+func fetchIAMUserCount(ctx stdctx.Context) int64 {
+	issuer := strings.TrimRight(strings.TrimSpace(setting.IAM.Issuer), "/")
+	if issuer == "" {
+		return 0
+	}
+
+	now := time.Now()
+	iamStatsMu.Lock()
+	if iamStatsIssuer == issuer {
+		if iamStatsUsers > 0 && now.Sub(iamStatsFetchedAt) < iamStatsCacheTTL {
+			u := iamStatsUsers
+			iamStatsMu.Unlock()
+			return u
+		}
+		if now.Before(iamStatsRetryAt) {
+			u := iamStatsUsers
+			iamStatsMu.Unlock()
+			return u
+		}
+	}
+	iamStatsMu.Unlock()
+
+	reqCtx, cancel := stdctx.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, issuer+"/v1/iam/stats", nil)
+	if err != nil {
+		log.Warn("fetchIAMUserCount: build request for %s: %v", issuer, err)
+		return cachedIAMUsers(issuer, now)
+	}
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := iamStatsHTTPClient.Do(req)
+	if err != nil {
+		log.Warn("fetchIAMUserCount: GET %s/v1/iam/stats failed: %v", issuer, err)
+		return cachedIAMUsers(issuer, now)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		log.Warn("fetchIAMUserCount: GET %s/v1/iam/stats returned %d", issuer, resp.StatusCode)
+		return cachedIAMUsers(issuer, now)
+	}
+
+	var payload struct {
+		Users int64 `json:"users"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil || payload.Users <= 0 {
+		log.Warn("fetchIAMUserCount: decode %s/v1/iam/stats: users=%d err=%v", issuer, payload.Users, err)
+		return cachedIAMUsers(issuer, now)
+	}
+
+	iamStatsMu.Lock()
+	iamStatsIssuer = issuer
+	iamStatsUsers = payload.Users
+	iamStatsFetchedAt = time.Now()
+	iamStatsRetryAt = time.Time{}
+	iamStatsMu.Unlock()
+	return payload.Users
+}
+
+func cachedIAMUsers(issuer string, now time.Time) int64 {
+	iamStatsMu.Lock()
+	defer iamStatsMu.Unlock()
+	if iamStatsIssuer != issuer {
+		iamStatsIssuer = issuer
+		iamStatsUsers = 0
+		iamStatsFetchedAt = time.Time{}
+	}
+	iamStatsRetryAt = now.Add(iamStatsErrorBackoff)
+	return iamStatsUsers
+}
 
 // featuredRepoNames are the repositories the landing's Featured Projects cards link to.
 // home.tmpl looks each up by this lower-case name in .FeaturedRepos; a test keeps the two in step.
@@ -84,16 +189,22 @@ func loadLandingData(ctx *context.Context) {
 		}
 	}
 	if !setting.Service.Explore.DisableUsersPage {
-		_, ctx.Data["LiveUserCount"], err = user_model.SearchUsers(ctx, user_model.SearchUserOptions{
-			Actor:       ctx.Doer,
-			Types:       []user_model.UserType{user_model.UserTypeIndividual},
-			ListOptions: db.ListOptions{PageSize: 1},
-			IsActive:    optional.Some(true),
-			Visible:     []structs.VisibleType{structs.VisibleTypePublic, structs.VisibleTypeLimited, structs.VisibleTypePrivate},
-		})
-		if err != nil {
-			ctx.ServerError("SearchUsers", err)
-			return
+		if setting.IAM.Issuer != "" {
+			if iamUsers := fetchIAMUserCount(ctx); iamUsers > 0 {
+				ctx.Data["LiveUserCount"] = iamUsers
+			}
+		} else {
+			_, ctx.Data["LiveUserCount"], err = user_model.SearchUsers(ctx, user_model.SearchUserOptions{
+				Actor:       ctx.Doer,
+				Types:       []user_model.UserType{user_model.UserTypeIndividual},
+				ListOptions: db.ListOptions{PageSize: 1},
+				IsActive:    optional.Some(true),
+				Visible:     []structs.VisibleType{structs.VisibleTypePublic, structs.VisibleTypeLimited, structs.VisibleTypePrivate},
+			})
+			if err != nil {
+				ctx.ServerError("SearchUsers", err)
+				return
+			}
 		}
 	}
 

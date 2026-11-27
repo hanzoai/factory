@@ -4,6 +4,8 @@
 package web
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"testing"
 
@@ -106,4 +108,54 @@ func TestLandingTotalsMatchExplore(t *testing.T) {
 	})
 	require.NoError(t, err)
 	assert.Equal(t, exploreTotal, ctx.Data["LiveRepoCount"], "the landing says what /explore/repos says")
+}
+
+func TestLoadLandingDataUsesIAMUserCount(t *testing.T) {
+	unittest.PrepareTestEnv(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "/v1/iam/stats", r.URL.Path)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"users":4217,"organizations":138}`))
+	}))
+	defer srv.Close()
+
+	prevIssuer := setting.IAM.Issuer
+	prevClient := iamStatsHTTPClient
+	setting.IAM.Issuer = srv.URL
+	iamStatsHTTPClient = srv.Client()
+	resetIAMStatsCache()
+	defer func() {
+		setting.IAM.Issuer = prevIssuer
+		iamStatsHTTPClient = prevClient
+		resetIAMStatsCache()
+	}()
+
+	ctx, _ := contexttest.MockContext(t, "/")
+	loadLandingData(ctx)
+	require.False(t, ctx.Written())
+	assert.Equal(t, int64(4217), ctx.Data["LiveUserCount"])
+}
+
+func TestLoadLandingDataHidesLocalUsersWhenIAMStatsUnavailable(t *testing.T) {
+	unittest.PrepareTestEnv(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "unavailable", http.StatusServiceUnavailable)
+	}))
+	defer srv.Close()
+
+	prevIssuer := setting.IAM.Issuer
+	prevClient := iamStatsHTTPClient
+	setting.IAM.Issuer = srv.URL
+	iamStatsHTTPClient = srv.Client()
+	resetIAMStatsCache()
+	defer func() {
+		setting.IAM.Issuer = prevIssuer
+		iamStatsHTTPClient = prevClient
+		resetIAMStatsCache()
+	}()
+
+	ctx, _ := contexttest.MockContext(t, "/")
+	loadLandingData(ctx)
+	require.False(t, ctx.Written())
+	assert.NotContains(t, ctx.Data, "LiveUserCount")
 }
