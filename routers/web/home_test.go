@@ -46,11 +46,12 @@ func TestLoadLandingDataReadsRealRecords(t *testing.T) {
 		}
 	}
 
-	// the totals are the live counts of the same records, not typed-in numbers
-	wantRepos, err := repo_model.CountRepository(ctx, repo_model.SearchRepoOptions{AllPublic: true, AllLimited: true})
+	// the totals reflect all hosted forge repos (public + private) and all orgs,
+	// while the visible repo list above remains strictly public for anonymous visitors
+	wantRepos, err := countAllForgeRepos(ctx)
 	require.NoError(t, err)
 	assert.Equal(t, wantRepos, ctx.Data["LiveRepoCount"])
-	assert.Equal(t, unittest.GetCount(t, new(user_model.User), builder.Eq{"type": user_model.UserTypeOrganization, "visibility": structs.VisibleTypePublic}), int(ctx.Data["LiveOrgCount"].(int64)))
+	assert.Equal(t, unittest.GetCount(t, new(user_model.User), builder.Eq{"type": user_model.UserTypeOrganization}), int(ctx.Data["LiveOrgCount"].(int64)))
 	assert.Equal(t, unittest.GetCount(t, new(user_model.User), builder.Eq{"type": user_model.UserTypeIndividual, "visibility": structs.VisibleTypePublic, "is_active": true}), int(ctx.Data["LiveUserCount"].(int64)))
 }
 
@@ -96,18 +97,37 @@ func TestFeaturedRepoNamesAreOnTheLanding(t *testing.T) {
 	}
 }
 
-func TestLandingTotalsMatchExplore(t *testing.T) {
+func TestLandingTotalsIncludePrivateAndExcludeFlatCacheCopies(t *testing.T) {
 	unittest.PrepareTestEnv(t)
 	ctx, _ := contexttest.MockContext(t, "/")
-	loadLandingData(ctx)
-	_, exploreTotal, err := repo_model.SearchRepository(ctx, repo_model.SearchRepoOptions{
+
+	// Total repositories in fixtures include private repos, exceeding public explore count.
+	_, publicExploreTotal, err := repo_model.SearchRepository(ctx, repo_model.SearchRepoOptions{
 		ListOptions: db.ListOptions{PageSize: setting.UI.ExplorePagingNum},
 		OrderBy:     db.SearchOrderByRecentUpdated,
 		AllPublic:   true,
 		AllLimited:  true,
 	})
 	require.NoError(t, err)
-	assert.Equal(t, exploreTotal, ctx.Data["LiveRepoCount"], "the landing says what /explore/repos says")
+
+	loadLandingData(ctx)
+	totalBefore := ctx.Data["LiveRepoCount"].(int64)
+	assert.Greater(t, totalBefore, publicExploreTotal, "landing total should include private repos")
+
+	// Inserting an internal flat-prefixed build cache copy under hanzoai must NOT inflate LiveRepoCount.
+	_, err = db.GetEngine(ctx).Insert(&repo_model.Repository{
+		OwnerID:   1,
+		OwnerName: "hanzoai",
+		LowerName: "hanzo-inc_cache-dup",
+		Name:      "hanzo-inc_cache-dup",
+		IsPrivate: true,
+		IsMirror:  false,
+	})
+	require.NoError(t, err)
+
+	totalAfter, err := countAllForgeRepos(ctx)
+	require.NoError(t, err)
+	assert.Equal(t, totalBefore, totalAfter, "flat-prefixed hanzoai/<org>_<repo> cache copy must not be double-counted")
 }
 
 func TestLoadLandingDataUsesIAMUserCount(t *testing.T) {

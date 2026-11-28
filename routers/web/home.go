@@ -147,11 +147,23 @@ var featuredRepoNames = []string{
 	"hanzoai/iam",
 }
 
-// loadLandingData puts the landing's real figures in ctx.Data, read the way the explore pages read them
-// (same visibility, same relevance setting), so the landing and explore always agree:
-//   - LiveRepos: the most recently updated repositories; LiveRepoCount: how many there are in all;
-//   - LiveOrgCount, LiveUserCount: set unless the matching explore page is disabled;
-//   - FeaturedRepos: the featured cards' repositories that exist here, by lower-case "owner/name".
+// countAllForgeRepos returns the total number of distinct repositories hosted
+// on the forge (public + private), excluding internal flat-prefixed
+// (`hanzoai/<org>_<repo>`) private non-mirror CI cache copies so landing totals
+// never double-count mirrored repositories.
+func countAllForgeRepos(ctx stdctx.Context) (int64, error) {
+	return db.GetEngine(ctx).
+		Where("NOT (owner_name = ? AND is_private = ? AND is_mirror = ? AND lower_name LIKE ? ESCAPE '\\')",
+			"hanzoai", true, false, `%\_%`).
+		Count(new(repo_model.Repository))
+}
+
+// loadLandingData puts the landing's real figures in ctx.Data:
+//   - LiveRepos: the most recently updated repositories visible to the visitor;
+//   - LiveRepoCount: total distinct repositories hosted on the forge (public + private);
+//   - LiveOrgCount: total organizations hosted on the forge (public + limited + private);
+//   - LiveUserCount: live Hanzo IAM account total (or local active users when IAM is unset);
+//   - FeaturedRepos: the featured cards' repositories visible to the visitor, by lower-case "owner/name".
 func loadLandingData(ctx *context.Context) {
 	repoOpts := repo_model.SearchRepoOptions{
 		Actor:            ctx.Doer,
@@ -164,29 +176,29 @@ func loadLandingData(ctx *context.Context) {
 	listOpts := repoOpts
 	listOpts.ListOptions = db.ListOptions{PageSize: liveRepoCount}
 	listOpts.OrderBy = db.SearchOrderByRecentUpdated
-	repos, total, err := repo_model.SearchRepository(ctx, listOpts)
+	repos, _, err := repo_model.SearchRepository(ctx, listOpts)
 	if err != nil {
 		ctx.ServerError("SearchRepository", err)
 		return
 	}
 	ctx.Data["LiveRepos"] = repos
-	ctx.Data["LiveRepoCount"] = total
+
+	totalRepos, err := countAllForgeRepos(ctx)
+	if err != nil {
+		ctx.ServerError("countAllForgeRepos", err)
+		return
+	}
+	ctx.Data["LiveRepoCount"] = totalRepos
 
 	if !setting.Service.Explore.DisableOrganizationsPage {
-		visible := []structs.VisibleType{structs.VisibleTypePublic}
-		if ctx.Doer != nil {
-			visible = append(visible, structs.VisibleTypeLimited, structs.VisibleTypePrivate)
-		}
-		_, ctx.Data["LiveOrgCount"], err = user_model.SearchUsers(ctx, user_model.SearchUserOptions{
-			Actor:       ctx.Doer,
-			Types:       []user_model.UserType{user_model.UserTypeOrganization},
-			ListOptions: db.ListOptions{PageSize: 1},
-			Visible:     visible,
-		})
+		orgCount, err := db.GetEngine(ctx).
+			Where(builder.Eq{"type": user_model.UserTypeOrganization}).
+			Count(new(user_model.User))
 		if err != nil {
-			ctx.ServerError("SearchUsers", err)
+			ctx.ServerError("CountOrganizations", err)
 			return
 		}
+		ctx.Data["LiveOrgCount"] = orgCount
 	}
 	if !setting.Service.Explore.DisableUsersPage {
 		if setting.IAM.Issuer != "" {
