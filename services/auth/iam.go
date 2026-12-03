@@ -30,7 +30,7 @@ package auth
 // identity land on somebody else's account. A subject that names no account here,
 // or more than one, resolves to nobody.
 //
-// WHAT IT MAY DO is decided in iamscope.go (token scope ∩ role). With no scope claim it is write:repository — clone, fetch, push. It is deliberately not
+// WHAT IT MAY DO is decided in iamscope.go (token scope ∩ role). With no scope claim it is write:repository,write:package — clone, fetch, push, and package/OCI access. It is deliberately not
 // the whole API: a credential that exists so a checkout works has no business
 // minting tokens, adding keys, or administering anything, and the sandbox that
 // carries one runs code its owner submitted.
@@ -319,7 +319,7 @@ func discoverAt(ctx context.Context, url string) (doc discovery, ok bool) {
 // as Basic answered 200. Nothing in the refusal named the scheme, so the shape of
 // the credential looked like the problem when only its envelope was.
 //
-// Scope is unchanged: write:repository, decided in one place below. This method
+// Scope is decided in one place below (iamScope). This method
 // widens HOW the token may be presented, never WHAT it may do.
 type IAM struct{}
 

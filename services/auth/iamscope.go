@@ -29,8 +29,8 @@ package auth
 //
 // MISSING OR MALFORMED. A claim naming no forge scope (empty, or OIDC scopes only,
 // or garbage that is none of ours) is NO CLAIM, and a token with no claim keeps
-// the role's compatibility default (iamDefault): write:repository for a
-// user, all for the machine, read:repository+read:package for the reader. That is
+// the role's compatibility default (iamDefault): write:repository+write:package
+// for a user, all for the machine, read:repository+read:package for the reader. That is
 // the safer of the two readings: every token IAM issued before it carried forge
 // scopes has exactly this shape, so reading "no forge scope" as "deny" would
 // break every caller that has not migrated, while "no claim" can never exceed
@@ -127,7 +127,7 @@ func iamDefault(role string) auth_model.AccessTokenScope {
 	case "reader":
 		return auth_model.AccessTokenScopeReadRepository + "," + auth_model.AccessTokenScopeReadPackage
 	default:
-		return auth_model.AccessTokenScopeWriteRepository
+		return auth_model.AccessTokenScopeWriteRepository + "," + auth_model.AccessTokenScopeWritePackage
 	}
 }
 

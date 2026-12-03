@@ -249,10 +249,10 @@ func TestIAMMachineAuthorityIsExplicitAndBoundToTheVerifiedSubject(t *testing.T)
 		user                *user_model.User
 		want                auth_model.AccessTokenScope
 	}{
-		{"", "machine", admin, auth_model.AccessTokenScopeWriteRepository},
-		{"machine", "human", admin, auth_model.AccessTokenScopeWriteRepository},
-		{"machine", "Machine", admin, auth_model.AccessTokenScopeWriteRepository},
-		{"machine", "machine", ordinary, auth_model.AccessTokenScopeWriteRepository},
+		{"", "machine", admin, auth_model.AccessTokenScopeWriteRepository + "," + auth_model.AccessTokenScopeWritePackage},
+		{"machine", "human", admin, auth_model.AccessTokenScopeWriteRepository + "," + auth_model.AccessTokenScopeWritePackage},
+		{"machine", "Machine", admin, auth_model.AccessTokenScopeWriteRepository + "," + auth_model.AccessTokenScopeWritePackage},
+		{"machine", "machine", ordinary, auth_model.AccessTokenScopeWriteRepository + "," + auth_model.AccessTokenScopeWritePackage},
 		{"machine", "machine", admin, auth_model.AccessTokenScopeAll},
 	} {
 		setting.IAM.MachineSubject = tc.configured

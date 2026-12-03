@@ -73,10 +73,10 @@ func TestIAMScopeOrdinaryUser(t *testing.T) {
 		claim jwt.MapClaims
 		want  auth_model.AccessTokenScope
 	}{
-		{"no claim keeps today's default", nil, "write:repository"},
-		{"empty scope is no claim", scoped(""), "write:repository"},
-		{"OIDC scopes only are no claim", scoped("openid profile email"), "write:repository"},
-		{"garbage is no claim", scoped("%%% ;; \x00 not-a-scope"), "write:repository"},
+		{"no claim keeps today's default", nil, "write:repository,write:package"},
+		{"empty scope is no claim", scoped(""), "write:repository,write:package"},
+		{"OIDC scopes only are no claim", scoped("openid profile email"), "write:repository,write:package"},
+		{"garbage is no claim", scoped("%%% ;; \x00 not-a-scope"), "write:repository,write:package"},
 		{"read only", scoped("read:repository"), "read:repository"},
 		{"write implies read of the area", scoped("write:issue"), "write:issue"},
 		{"more than one area, OIDC beside", scoped("openid write:issue read:package"), "write:issue,read:package"},
@@ -118,7 +118,7 @@ func TestIAMScopeSiteAdministratorIsNotMachine(t *testing.T) {
 	require.True(t, ok)
 	assert.Equal(t, auth_model.AccessTokenScope("write:activitypub,write:admin,write:issue,write:misc,write:notification,write:organization,write:package,write:repository,write:user"), got)
 	got, _ = scopeOf(t, p, "siteadmin", nil)
-	assert.Equal(t, auth_model.AccessTokenScopeWriteRepository, got, "no claim: an administrator is still repository-scoped")
+	assert.Equal(t, auth_model.AccessTokenScopeWriteRepository+","+auth_model.AccessTokenScopeWritePackage, got, "no claim: an administrator is still repository+package-scoped")
 }
 
 func TestIAMScopeMachine(t *testing.T) {
