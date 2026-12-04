@@ -8,13 +8,13 @@ import (
 	"fmt"
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/auth/webauthn"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/session"
-	"github.com/hanzoai/git/modules/web/middleware"
-	user_service "github.com/hanzoai/git/services/user"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/auth/webauthn"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/session"
+	"hanzo.ai/git/modules/web/middleware"
+	user_service "hanzo.ai/git/services/user"
 )
 
 type ErrUserAuthMessage string

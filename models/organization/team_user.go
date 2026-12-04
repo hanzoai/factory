@@ -6,8 +6,8 @@ package organization
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/hanzoai/builder"
 )

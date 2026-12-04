@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 )
 
 // CountBadSequences looks for broken sequences from recreate-table mistakes

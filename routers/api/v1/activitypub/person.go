@@ -6,7 +6,7 @@ package activitypub
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/services/context"
 )
 
 func NotImplemented(ctx *context.APIContext) {

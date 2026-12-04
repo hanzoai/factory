@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
 
 	"golang.org/x/net/html"
 )

@@ -12,17 +12,17 @@ import (
 	"path"
 	"strconv"
 
-	"github.com/hanzoai/git/models/gituser"
-	"github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/languagestats"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/highlight"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/gituser"
+	"hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/languagestats"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/highlight"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 type blameRow struct {

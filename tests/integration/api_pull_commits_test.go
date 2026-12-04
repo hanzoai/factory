@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/tests"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

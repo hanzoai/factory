@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 func RefixMergeBase(ctx context.Context, x db.EngineMigration) error {

@@ -10,9 +10,9 @@ import (
 	"os"
 	"text/tabwriter"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	auth_service "github.com/hanzoai/git/services/auth"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	auth_service "hanzo.ai/git/services/auth"
 
 	"github.com/urfave/cli/v3"
 )

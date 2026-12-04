@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/hanzoai/tasks/pkg/sdk/client"
 	"github.com/stretchr/testify/assert"

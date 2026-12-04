@@ -6,9 +6,9 @@ package validation
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/glob"
+	"hanzo.ai/git/modules/glob"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 func getGlobPatternErrorString(pattern string) string {

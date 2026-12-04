@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/modules/templates"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/modules/templates"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	"hanzo.ai/git/services/context"
 )
 
 const tplByRepos templates.TplName = "org/worktime"

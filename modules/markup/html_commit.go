@@ -8,9 +8,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/references"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/references"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"

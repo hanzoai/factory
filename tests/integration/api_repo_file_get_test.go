@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

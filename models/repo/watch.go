@@ -6,10 +6,10 @@ package repo
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/hanzoai/builder"
 )

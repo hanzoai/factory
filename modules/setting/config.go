@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting/config"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting/config"
 )
 
 type PictureStruct struct {

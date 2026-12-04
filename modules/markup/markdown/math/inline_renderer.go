@@ -6,7 +6,7 @@ package math
 import (
 	"bytes"
 
-	"github.com/hanzoai/git/modules/markup/internal"
+	"hanzo.ai/git/modules/markup/internal"
 
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/renderer"

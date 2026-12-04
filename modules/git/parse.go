@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/optional"
 )
 
 var sepSpace = []byte{' '}

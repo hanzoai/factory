@@ -20,7 +20,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hanzoai/git/modules/cache/chi"
+	"hanzo.ai/git/modules/cache/chi"
 	. "github.com/smartystreets/goconvey/convey"
 )
 

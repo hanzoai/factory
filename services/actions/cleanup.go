@@ -9,14 +9,14 @@ import (
 	"fmt"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	actions_module "github.com/hanzoai/git/modules/actions"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/timeutil"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	actions_module "hanzo.ai/git/modules/actions"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/hanzoai/builder"
 )

@@ -11,11 +11,11 @@ import (
 	"net/http"
 	"strings"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/42wim/httpsig"
 	"golang.org/x/crypto/ssh"

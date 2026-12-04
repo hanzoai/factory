@@ -9,14 +9,14 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/models/renderhelper"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/markdown"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/renderhelper"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/markdown"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 // RenderMarkup renders markup text for the /markup and /markdown endpoints

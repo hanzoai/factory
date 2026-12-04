@@ -6,10 +6,10 @@ package setting
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	"hanzo.ai/git/services/context"
 )
 
 const (

@@ -6,8 +6,8 @@ package actions
 import (
 	"context"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
 )
 
 // ComputeTaskTokenPermissions computes the effective permissions for a job token against the target repository.

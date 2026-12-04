@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/translation"
 
 	"github.com/stretchr/testify/assert"
 )

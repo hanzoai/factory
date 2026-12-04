@@ -6,13 +6,13 @@ package pull
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

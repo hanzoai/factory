@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/gtprof"
+	"hanzo.ai/git/modules/gtprof"
 )
 
 // FIXME: it seems that there is a bug when using systemd Type=notify: the "Install Page" (INSTALL_LOCK=false) doesn't notify properly.

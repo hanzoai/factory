@@ -8,10 +8,10 @@ import (
 	"errors"
 	"fmt"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/urfave/cli/v3"
 )

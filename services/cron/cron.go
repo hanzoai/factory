@@ -8,9 +8,9 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/translation"
 
 	"github.com/robfig/cron/v3"
 )

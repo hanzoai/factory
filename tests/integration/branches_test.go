@@ -8,11 +8,11 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

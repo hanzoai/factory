@@ -15,15 +15,15 @@ import (
 	"strings"
 	"time"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/references"
-	"github.com/hanzoai/git/modules/repository"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/references"
+	"hanzo.ai/git/modules/repository"
 )
 
 const (

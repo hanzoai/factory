@@ -6,13 +6,13 @@ package setting
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/user"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/user"
 )
 
 const tplSettingsNotifications templates.TplName = "user/settings/notifications"

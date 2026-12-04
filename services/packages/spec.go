@@ -7,8 +7,8 @@ import (
 	"context"
 	"sync"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	user_model "github.com/hanzoai/git/models/user"
+	packages_model "hanzo.ai/git/models/packages"
+	user_model "hanzo.ai/git/models/user"
 )
 
 type nop struct{}

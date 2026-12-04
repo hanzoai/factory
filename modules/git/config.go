@@ -11,8 +11,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/setting"
 )
 
 // syncGitConfig only modifies gitconfig, won't change global variables (otherwise there will be data-race problem)

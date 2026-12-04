@@ -4,8 +4,8 @@
 package v1_20
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/hanzoai/xorm/schemas"
 )

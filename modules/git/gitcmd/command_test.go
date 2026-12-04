@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/tempdir"
-	"github.com/hanzoai/git/modules/testlogger"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/tempdir"
+	"hanzo.ai/git/modules/testlogger"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

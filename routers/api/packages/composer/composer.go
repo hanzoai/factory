@@ -10,17 +10,17 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/optional"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	composer_module "github.com/hanzoai/git/modules/packages/composer"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/packages/helper"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	packages_service "github.com/hanzoai/git/services/packages"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/optional"
+	packages_module "hanzo.ai/git/modules/packages"
+	composer_module "hanzo.ai/git/modules/packages/composer"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/packages/helper"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 func apiError(ctx *context.Context, status int, obj any) {

@@ -7,11 +7,11 @@ import (
 	"context"
 	"testing"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/stretchr/testify/assert"
 )

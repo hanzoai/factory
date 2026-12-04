@@ -11,10 +11,10 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/private"
-	process_module "github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/private"
+	process_module "hanzo.ai/git/modules/process"
+	"hanzo.ai/git/services/context"
 )
 
 // Processes prints out the processes

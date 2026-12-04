@@ -4,7 +4,7 @@
 package v1_27
 
 import (
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 // RenameBuiltinThemes maps stored user theme selections onto the renamed

@@ -6,8 +6,8 @@ package v1_13
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
 )
 
 func IncreaseLanguageField(x db.EngineMigration) error {

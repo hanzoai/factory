@@ -8,7 +8,7 @@ package git
 import (
 	"io"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/go-git/go-git/v5/plumbing"
 )

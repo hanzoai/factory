@@ -6,9 +6,9 @@ package repo
 import (
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/gitrepo"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/gitrepo"
 
 	"github.com/stretchr/testify/assert"
 )

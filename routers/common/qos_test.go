@@ -4,12 +4,12 @@
 package common
 
 import (
-	"github.com/hanzoai/git/modules/web"
+	"hanzo.ai/git/modules/web"
 	"testing"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/contexttest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

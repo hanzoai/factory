@@ -8,8 +8,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/json"
 )
 
 // ResponseText is used to get the response as text, instead of parsing it as JSON.

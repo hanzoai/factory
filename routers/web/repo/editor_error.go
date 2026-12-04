@@ -6,14 +6,14 @@ package repo
 import (
 	"errors"
 
-	git_model "github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/utils"
-	context_service "github.com/hanzoai/git/services/context"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	git_model "hanzo.ai/git/models/git"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/utils"
+	context_service "hanzo.ai/git/services/context"
+	files_service "hanzo.ai/git/services/repository/files"
 )
 
 func errorAs[T error](v error) (e T, ok bool) {

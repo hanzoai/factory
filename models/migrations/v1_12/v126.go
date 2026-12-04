@@ -4,7 +4,7 @@
 package v1_12
 
 import (
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"github.com/hanzoai/builder"
 )

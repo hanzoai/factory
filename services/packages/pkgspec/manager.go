@@ -4,9 +4,9 @@
 package pkgspec
 
 import (
-	packages_model "github.com/hanzoai/git/models/packages"
-	packages_service "github.com/hanzoai/git/services/packages"
-	"github.com/hanzoai/git/services/packages/terraform"
+	packages_model "hanzo.ai/git/models/packages"
+	packages_service "hanzo.ai/git/services/packages"
+	"hanzo.ai/git/services/packages/terraform"
 )
 
 func InitManager() error {

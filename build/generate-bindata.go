@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hanzoai/git/modules/assetfs"
+	"hanzo.ai/git/modules/assetfs"
 )
 
 func main() {

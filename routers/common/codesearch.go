@@ -4,10 +4,10 @@
 package common
 
 import (
-	"github.com/hanzoai/git/modules/indexer"
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/indexer"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 func PrepareCodeSearch(ctx *context.Context) (ret struct {

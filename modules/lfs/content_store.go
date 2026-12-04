@@ -11,8 +11,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/storage"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/storage"
 )
 
 var (

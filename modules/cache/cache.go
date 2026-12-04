@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
-	_ "github.com/hanzoai/git/modules/cache/chi/memcache" //nolint:depguard // memcache plugin for cache, it is required for config "ADAPTER=memcache"
+	_ "hanzo.ai/git/modules/cache/chi/memcache" //nolint:depguard // memcache plugin for cache, it is required for config "ADAPTER=memcache"
 )
 
 var defaultCache StringCache

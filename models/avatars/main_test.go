@@ -6,11 +6,11 @@ package avatars_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 
-	_ "github.com/hanzoai/git/models"
-	_ "github.com/hanzoai/git/models/activities"
-	_ "github.com/hanzoai/git/models/perm/access"
+	_ "hanzo.ai/git/models"
+	_ "hanzo.ai/git/models/activities"
+	_ "hanzo.ai/git/models/perm/access"
 )
 
 func TestMain(m *testing.M) {

@@ -6,13 +6,13 @@ package explore
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/sitemap"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/sitemap"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 )
 
 const (

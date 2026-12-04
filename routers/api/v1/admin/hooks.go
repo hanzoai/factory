@@ -7,15 +7,15 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	webhook_service "github.com/hanzoai/git/services/webhook"
+	"hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	webhook_service "hanzo.ai/git/services/webhook"
 )
 
 // ListHooks list system's webhooks

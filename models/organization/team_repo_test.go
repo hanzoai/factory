@@ -6,11 +6,11 @@ package organization_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/models/unittest"
 
 	"github.com/stretchr/testify/assert"
 )

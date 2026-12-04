@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
-	mc "github.com/hanzoai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
+	mc "hanzo.ai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
 	lru "github.com/hashicorp/golang-lru/v2"
 )
 

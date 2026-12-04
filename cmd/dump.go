@@ -10,15 +10,15 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/dump"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/dump"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/util"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 	"github.com/urfave/cli/v3"
 )
 

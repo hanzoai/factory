@@ -7,10 +7,10 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/gtprof"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/web/types"
+	"hanzo.ai/git/modules/gtprof"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/web/types"
 )
 
 type contextKeyType struct{}

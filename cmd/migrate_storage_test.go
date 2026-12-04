@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	packages_service "github.com/hanzoai/git/services/packages"
+	"hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	packages_module "hanzo.ai/git/modules/packages"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	packages_service "hanzo.ai/git/services/packages"
 
 	"github.com/stretchr/testify/assert"
 )

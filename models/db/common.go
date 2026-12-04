@@ -6,8 +6,8 @@ package db
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

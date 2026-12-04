@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/repository"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/repository"
 )
 
 // Git environment variables

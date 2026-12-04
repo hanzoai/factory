@@ -8,13 +8,13 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/models/db"
-	issue_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/indexer"
-	indexer_internal "github.com/hanzoai/git/modules/indexer/internal"
-	inner_db "github.com/hanzoai/git/modules/indexer/internal/db"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	issue_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/indexer"
+	indexer_internal "hanzo.ai/git/modules/indexer/internal"
+	inner_db "hanzo.ai/git/modules/indexer/internal/db"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

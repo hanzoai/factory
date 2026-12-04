@@ -8,9 +8,9 @@ package private
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/services/context"
 )
 
 // Restart is not implemented for Windows based servers as they can't fork

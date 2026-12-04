@@ -6,7 +6,7 @@ package setting
 import (
 	"strconv"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 var Camo = struct {

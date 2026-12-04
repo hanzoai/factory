@@ -4,8 +4,8 @@
 package swagger
 
 import (
-	activities_model "github.com/hanzoai/git/models/activities"
-	api "github.com/hanzoai/git/modules/structs"
+	activities_model "hanzo.ai/git/models/activities"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // User

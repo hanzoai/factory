@@ -4,8 +4,8 @@
 package v1_16
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
 )
 
 func RecreateIssueResourceIndexTable(x db.EngineMigration) error {

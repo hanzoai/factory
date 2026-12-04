@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/structs"
 )
 
 // enumerates all the types of captchas

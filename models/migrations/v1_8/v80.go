@@ -3,7 +3,7 @@
 
 package v1_8
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddIsLockedToIssues(x db.EngineMigration) error {
 	// Issue see models/issue.go

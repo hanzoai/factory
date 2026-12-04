@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -4,8 +4,8 @@
 package setting
 
 import (
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/nosql"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/nosql"
 )
 
 // GlobalLock represents configuration of global lock

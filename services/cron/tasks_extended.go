@@ -7,17 +7,17 @@ import (
 	"context"
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/system"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	issue_indexer "github.com/hanzoai/git/modules/indexer/issues"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/updatechecker"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
-	repo_service "github.com/hanzoai/git/services/repository"
-	archiver_service "github.com/hanzoai/git/services/repository/archiver"
-	user_service "github.com/hanzoai/git/services/user"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/system"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git/gitcmd"
+	issue_indexer "hanzo.ai/git/modules/indexer/issues"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/updatechecker"
+	asymkey_service "hanzo.ai/git/services/asymkey"
+	repo_service "hanzo.ai/git/services/repository"
+	archiver_service "hanzo.ai/git/services/repository/archiver"
+	user_service "hanzo.ai/git/services/user"
 )
 
 func registerDeleteInactiveUsers() {

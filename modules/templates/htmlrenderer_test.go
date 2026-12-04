@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/assetfs"
+	"hanzo.ai/git/modules/assetfs"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/mailer"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/mailer"
 
 	"go.yaml.in/yaml/v4"
 )

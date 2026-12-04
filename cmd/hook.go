@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/private"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/private"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/urfave/cli/v3"
 )

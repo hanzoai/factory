@@ -7,12 +7,12 @@ import (
 	"errors"
 	"net/http"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/auth/httpauth"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	auth_model "hanzo.ai/git/models/auth"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/auth/httpauth"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 // GetCurrentToken returns metadata about the currently authenticated token.

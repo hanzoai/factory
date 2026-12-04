@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // ErrNameReserved represents a "reserved name" error.

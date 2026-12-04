@@ -9,13 +9,13 @@ import (
 	"fmt"
 	"html/template"
 
-	"github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/util"
-	git_context "github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/util"
+	git_context "hanzo.ai/git/services/context"
 )
 
 func renderRepoIssueIconTitle(ctx context.Context, opts markup.RenderIssueIconTitleOptions) (_ template.HTML, err error) {

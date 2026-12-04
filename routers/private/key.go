@@ -6,10 +6,10 @@ package private
 import (
 	"net/http"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/services/context"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/services/context"
 )
 
 // UpdatePublicKeyInRepo update public key and deploy key updates

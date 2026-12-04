@@ -6,8 +6,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/translation/i18n"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/translation/i18n"
 
 	"golang.org/x/text/language"
 )

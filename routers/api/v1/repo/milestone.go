@@ -7,15 +7,15 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // ListMilestones list milestones for a repository

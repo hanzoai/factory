@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	project_model "github.com/hanzoai/git/models/project"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
+	"hanzo.ai/git/models/db"
+	project_model "hanzo.ai/git/models/project"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
 
 	"github.com/hanzoai/builder"
 )

@@ -6,16 +6,16 @@ package uinotification
 import (
 	"context"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
-	notify_service "github.com/hanzoai/git/services/notify"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 type (

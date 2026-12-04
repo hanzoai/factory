@@ -6,11 +6,11 @@ package files
 import (
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/services/contexttest"
-	"github.com/hanzoai/git/services/gitdiff"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/services/contexttest"
+	"hanzo.ai/git/services/gitdiff"
 
 	"github.com/stretchr/testify/assert"
 )

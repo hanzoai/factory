@@ -8,15 +8,15 @@ import (
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/context"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/context"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // InstallForm form for installation page

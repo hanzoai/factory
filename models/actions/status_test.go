@@ -6,7 +6,7 @@ package actions
 import (
 	"testing"
 
-	runner_module "github.com/hanzoai/git/modules/actions/runner"
+	runner_module "hanzo.ai/git/modules/actions/runner"
 
 	"github.com/stretchr/testify/assert"
 )

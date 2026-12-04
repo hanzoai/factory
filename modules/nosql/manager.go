@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/process"
+	"hanzo.ai/git/modules/process"
 
 	"github.com/hanzokv/go/v9"
 )

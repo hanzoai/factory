@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/tempdir"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/tempdir"
 )
 
 var (

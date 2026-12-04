@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	nuget_module "github.com/hanzoai/git/modules/packages/nuget"
+	packages_model "hanzo.ai/git/models/packages"
+	nuget_module "hanzo.ai/git/modules/packages/nuget"
 )
 
 type AtomTitle struct {

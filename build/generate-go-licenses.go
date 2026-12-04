@@ -29,8 +29,8 @@ var primaryLicenseRe = regexp.MustCompile(`^(?i)(LICEN[SC]E|COPYING)$`)
 
 // ignoredNames are LicenseEntry.Name values to exclude from the output.
 var ignoredNames = map[string]bool{
-	"github.com/hanzoai/git":                 true,
-	"github.com/hanzoai/git/options/license": true,
+	"hanzo.ai/git":                 true,
+	"hanzo.ai/git/options/license": true,
 }
 
 var excludedExt = map[string]bool{

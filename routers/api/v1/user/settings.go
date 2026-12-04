@@ -6,12 +6,12 @@ package user
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/optional"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	user_service "github.com/hanzoai/git/services/user"
+	"hanzo.ai/git/modules/optional"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	user_service "hanzo.ai/git/services/user"
 )
 
 // GetUserSettings returns user settings

@@ -7,8 +7,8 @@ import (
 	"encoding/xml"
 	"io"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
 
 	"golang.org/x/net/html/charset"
 )

@@ -6,11 +6,11 @@ package user
 import (
 	"net/http"
 
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	webhook_service "github.com/hanzoai/git/services/webhook"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	webhook_service "hanzo.ai/git/services/webhook"
 )
 
 // ListHooks list the authenticated user's webhooks

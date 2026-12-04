@@ -6,8 +6,8 @@ package nuget
 import (
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/services/auth"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/services/auth"
 )
 
 var _ auth.Method = &Auth{}

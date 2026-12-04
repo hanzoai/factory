@@ -7,8 +7,8 @@ import (
 	std_json "encoding/json" //nolint:depguard // for testing purpose
 	"testing"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/stretchr/testify/assert"
 	"go.yaml.in/yaml/v4"

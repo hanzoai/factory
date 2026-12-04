@@ -6,15 +6,15 @@ package issue
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/models/perm"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	notify_service "github.com/hanzoai/git/services/notify"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/models/perm"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 // ReviewRequest add or remove a review request from a user for this PR, and make comment for it.

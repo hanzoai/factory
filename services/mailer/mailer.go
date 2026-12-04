@@ -6,13 +6,13 @@ package mailer
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	sender_service "github.com/hanzoai/git/services/mailer/sender"
-	notify_service "github.com/hanzoai/git/services/notify"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	sender_service "hanzo.ai/git/services/mailer/sender"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 var mailQueue *queue.WorkerPoolQueue[*sender_service.Message]

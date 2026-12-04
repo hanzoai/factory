@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/git/foreachref"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/git/foreachref"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/stretchr/testify/require"
 )

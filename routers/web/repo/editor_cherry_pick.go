@@ -7,12 +7,12 @@ import (
 	"bytes"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	"github.com/hanzoai/git/services/repository/files"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	"hanzo.ai/git/services/repository/files"
 )
 
 func CherryPick(ctx *context.Context) {

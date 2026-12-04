@@ -6,9 +6,9 @@ package repo
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/setting"
-	webhook_service "github.com/hanzoai/git/services/webhook"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/setting"
+	webhook_service "hanzo.ai/git/services/webhook"
 )
 
 func TestMain(m *testing.M) {

@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"path"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/util"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/util"
 )
 
 type RepoFile struct {

@@ -3,7 +3,7 @@
 
 package swagger
 
-import api "github.com/hanzoai/git/modules/structs"
+import api "hanzo.ai/git/modules/structs"
 
 // SecretList
 // swagger:response SecretList

@@ -6,7 +6,7 @@ package pipeline
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 // LFSResult represents commits found using a provided pointer file hash

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 
 	"gopkg.in/ini.v1" //nolint:depguard // wrapper for this package
 )

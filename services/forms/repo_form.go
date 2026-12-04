@@ -7,16 +7,16 @@ import (
 	"net/http"
 	"strings"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	project_model "github.com/hanzoai/git/models/project"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/webhook"
+	issues_model "hanzo.ai/git/models/issues"
+	project_model "hanzo.ai/git/models/project"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/webhook"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // CreateRepoForm form for creating repository

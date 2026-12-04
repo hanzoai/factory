@@ -6,10 +6,10 @@ package packages
 import (
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/services/auth"
-	"github.com/hanzoai/git/services/packages"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/services/auth"
+	"hanzo.ai/git/services/packages"
 )
 
 var _ auth.Method = &Auth{}

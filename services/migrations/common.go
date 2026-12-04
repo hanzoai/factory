@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"strings"
 
-	system_model "github.com/hanzoai/git/models/system"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
+	system_model "hanzo.ai/git/models/system"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
 )
 
 // WarnAndNotice will log the provided message and send a repository notice

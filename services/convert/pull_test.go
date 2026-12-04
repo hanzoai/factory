@@ -6,12 +6,12 @@ package convert
 import (
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/perm"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/structs"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/perm"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

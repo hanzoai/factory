@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/markup/internal"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/typesniffer"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/markup/internal"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/sync/errgroup"
 )

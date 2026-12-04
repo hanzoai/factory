@@ -6,8 +6,8 @@ package user
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 	"github.com/hanzoai/xorm/schemas"

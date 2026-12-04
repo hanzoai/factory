@@ -11,16 +11,16 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	debian_module "github.com/hanzoai/git/modules/packages/debian"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/packages/helper"
-	"github.com/hanzoai/git/services/context"
-	notify_service "github.com/hanzoai/git/services/notify"
-	packages_service "github.com/hanzoai/git/services/packages"
-	debian_service "github.com/hanzoai/git/services/packages/debian"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
+	packages_module "hanzo.ai/git/modules/packages"
+	debian_module "hanzo.ai/git/modules/packages/debian"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/packages/helper"
+	"hanzo.ai/git/services/context"
+	notify_service "hanzo.ai/git/services/notify"
+	packages_service "hanzo.ai/git/services/packages"
+	debian_service "hanzo.ai/git/services/packages/debian"
 )
 
 func apiError(ctx *context.Context, status int, obj any) {

@@ -6,10 +6,10 @@ package auth_test
 import (
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/util"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/stretchr/testify/assert"
 )

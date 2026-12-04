@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // Label represents label information loaded from template

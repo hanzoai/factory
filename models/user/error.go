@@ -6,7 +6,7 @@ package user
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // ErrUserAlreadyExist represents a "user already exists" error.

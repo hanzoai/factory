@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

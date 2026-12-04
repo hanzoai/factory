@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	org_model "github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/db"
+	org_model "hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/hanzoai/builder"
 )

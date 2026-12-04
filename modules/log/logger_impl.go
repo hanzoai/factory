@@ -13,8 +13,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 )
 
 type LoggerImpl struct {

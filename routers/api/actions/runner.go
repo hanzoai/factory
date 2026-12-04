@@ -13,19 +13,19 @@ import (
 	"slices"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	auth_model "github.com/hanzoai/git/models/auth"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/actions"
-	runner_module "github.com/hanzoai/git/modules/actions/runner"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
-	actions_service "github.com/hanzoai/git/services/actions"
+	actions_model "hanzo.ai/git/models/actions"
+	auth_model "hanzo.ai/git/models/auth"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/actions"
+	runner_module "hanzo.ai/git/modules/actions/runner"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
+	actions_service "hanzo.ai/git/services/actions"
 
 	gouuid "github.com/google/uuid"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // The runner protocol: five typed operations under /v1/runner, declared with
@@ -54,11 +54,11 @@ func RunnerOps() *zip.App {
 		BodyLimit:             runnerBodyLimit,
 		DisableStartupMessage: true,
 	})
-	zip.Post(a, RunnerRouteBase+"/register", register)
-	zip.Post(a, RunnerRouteBase+"/declare", declare)
-	zip.Post(a, RunnerRouteBase+"/task", task)
-	zip.Post(a, RunnerRouteBase+"/state", state)
-	zip.Post(a, RunnerRouteBase+"/log", appendLog)
+	a.Post(RunnerRouteBase+"/register", register)
+	a.Post(RunnerRouteBase+"/declare", declare)
+	a.Post(RunnerRouteBase+"/task", task)
+	a.Post(RunnerRouteBase+"/state", state)
+	a.Post(RunnerRouteBase+"/log", appendLog)
 	if err := a.Build(); err != nil {
 		// Only a program that does not compose reaches here — two operations
 		// claiming one address — which is a mistake in the five lines above and

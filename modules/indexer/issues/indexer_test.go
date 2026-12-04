@@ -6,16 +6,16 @@ package issues
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
 
-	_ "github.com/hanzoai/git/models"
-	_ "github.com/hanzoai/git/models/actions"
-	_ "github.com/hanzoai/git/models/activities"
+	_ "hanzo.ai/git/models"
+	_ "hanzo.ai/git/models/actions"
+	_ "hanzo.ai/git/models/activities"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

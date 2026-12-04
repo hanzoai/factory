@@ -7,12 +7,12 @@ import (
 	"fmt"
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/actions/jobparser"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/actions/jobparser"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

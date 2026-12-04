@@ -6,8 +6,8 @@ package payload
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/util"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/util"
 )
 
 const replyPayloadVersion1 byte = 1

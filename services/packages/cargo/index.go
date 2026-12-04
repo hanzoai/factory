@@ -12,17 +12,17 @@ import (
 	"path"
 	"strconv"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/json"
-	cargo_module "github.com/hanzoai/git/modules/packages/cargo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	repo_service "github.com/hanzoai/git/services/repository"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	packages_model "hanzo.ai/git/models/packages"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/json"
+	cargo_module "hanzo.ai/git/modules/packages/cargo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	repo_service "hanzo.ai/git/services/repository"
+	files_service "hanzo.ai/git/services/repository/files"
 )
 
 const (

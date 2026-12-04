@@ -6,12 +6,12 @@ package utils
 import (
 	"errors"
 
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/services/context"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/services/context"
 )
 
 type RefCommit struct {

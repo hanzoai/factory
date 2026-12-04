@@ -7,14 +7,14 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 // SyncResult describes a reference update detected during sync.

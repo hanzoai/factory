@@ -8,9 +8,9 @@ import (
 	"path"
 	"testing"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

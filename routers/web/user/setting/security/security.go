@@ -6,12 +6,12 @@ package security
 import (
 	"net/http"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 )
 
 const (

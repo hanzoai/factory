@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/setting"
 )
 
 func MaintenanceModeHandler() func(h http.Handler) http.Handler {

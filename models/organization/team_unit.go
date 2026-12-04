@@ -6,9 +6,9 @@ package organization
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/unit"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/unit"
 )
 
 // TeamUnit describes all units of a repository

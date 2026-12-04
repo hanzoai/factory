@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -8,12 +8,12 @@ import (
 	"net/http"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

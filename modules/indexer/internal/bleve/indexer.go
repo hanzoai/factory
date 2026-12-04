@@ -7,8 +7,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hanzoai/git/modules/indexer/internal"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/indexer/internal"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/blevesearch/bleve/v2"
 	"github.com/blevesearch/bleve/v2/mapping"

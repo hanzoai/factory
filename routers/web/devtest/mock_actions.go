@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/web/repo/actions"
-	"github.com/hanzoai/git/services/context"
+	actions_model "hanzo.ai/git/models/actions"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/web/repo/actions"
+	"hanzo.ai/git/services/context"
 )
 
 type generateMockStepsLogOptions struct {

@@ -13,11 +13,11 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/secret"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/secret"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/pquerna/otp/totp"
 	"golang.org/x/crypto/pbkdf2"

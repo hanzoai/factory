@@ -6,12 +6,12 @@ package repo
 import (
 	"net/http"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/context/upload"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/context/upload"
+	files_service "hanzo.ai/git/services/repository/files"
 )
 
 // UploadFileToServer upload file to server file dir not git

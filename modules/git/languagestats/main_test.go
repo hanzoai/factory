@@ -6,7 +6,7 @@ package languagestats
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 func TestMain(m *testing.M) {

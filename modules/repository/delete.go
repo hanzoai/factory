@@ -6,9 +6,9 @@ package repository
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/organization"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/organization"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // CanUserDelete returns true if user could delete the repository

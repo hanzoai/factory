@@ -6,10 +6,10 @@ package issues
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	project_model "github.com/hanzoai/git/models/project"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	project_model "hanzo.ai/git/models/project"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/util"
 )
 
 // LoadProjects loads all projects the issue is assigned to

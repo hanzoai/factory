@@ -6,8 +6,8 @@ package convert
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/git"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/git"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToWikiCommit convert a git commit into a WikiCommit

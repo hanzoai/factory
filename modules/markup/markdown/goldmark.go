@@ -6,9 +6,9 @@ package markdown
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/internal"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/internal"
 
 	"github.com/yuin/goldmark/ast"
 	east "github.com/yuin/goldmark/extension/ast"

@@ -11,8 +11,8 @@ import (
 	"io"
 	"sort"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // FindLFSFile finds commits that contain a provided pointer file hash

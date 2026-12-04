@@ -8,8 +8,8 @@ package private
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/services/context"
 )
 
 // Restart causes the server to perform a graceful restart

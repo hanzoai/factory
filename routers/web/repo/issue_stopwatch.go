@@ -4,10 +4,10 @@
 package repo
 
 import (
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/eventsource"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/eventsource"
+	"hanzo.ai/git/services/context"
 )
 
 // IssueStartStopwatch creates a stopwatch for the given issue.

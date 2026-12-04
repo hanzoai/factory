@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/tests"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/tests"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"

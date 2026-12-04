@@ -11,12 +11,12 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	cran_module "github.com/hanzoai/git/modules/packages/cran"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	cran_module "hanzo.ai/git/modules/packages/cran"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

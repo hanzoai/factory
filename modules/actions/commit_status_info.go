@@ -8,11 +8,11 @@ import (
 	"maps"
 	"slices"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
 )
 
 // CommitActionsStatusMap maps CommitStatus.ID to the live ActionRunJob status

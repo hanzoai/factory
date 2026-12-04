@@ -3,7 +3,7 @@
 
 package v1_21
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func DropDeletedBranchTable(x db.EngineMigration) error {
 	return x.DropTables("deleted_branch")

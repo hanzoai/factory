@@ -6,7 +6,7 @@ package structs
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/commitstatus"
+	"hanzo.ai/git/modules/commitstatus"
 )
 
 // CommitStatus holds a single status of a single Commit

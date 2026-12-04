@@ -6,14 +6,14 @@ package admin
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // CreateOrg api for create organization

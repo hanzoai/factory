@@ -54,8 +54,8 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/log"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/log"
 )
 
 var iamTokens = prometheus.NewCounterVec(prometheus.CounterOpts{

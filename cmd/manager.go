@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/hanzoai/git/modules/private"
+	"hanzo.ai/git/modules/private"
 
 	"github.com/urfave/cli/v3"
 )

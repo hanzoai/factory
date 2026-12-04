@@ -9,11 +9,11 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/hanzoai/git/modules/csv"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/csv"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
 )
 
 func init() {

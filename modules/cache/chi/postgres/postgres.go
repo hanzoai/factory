@@ -24,7 +24,7 @@ import (
 	_ "github.com/lib/pq"
 	"golang.org/x/crypto/blake2b"
 
-	"github.com/hanzoai/git/modules/cache/chi"
+	"hanzo.ai/git/modules/cache/chi"
 )
 
 // PostgresCacher represents a postgres cache adapter implementation.

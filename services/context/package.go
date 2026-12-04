@@ -8,14 +8,14 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/organization"
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/templates"
+	"hanzo.ai/git/models/organization"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/templates"
 )
 
 // Package contains owner, access mode and optional the package descriptor

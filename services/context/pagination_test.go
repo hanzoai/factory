@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/hanzoai/git/modules/container"
+	"hanzo.ai/git/modules/container"
 
 	"github.com/stretchr/testify/assert"
 )

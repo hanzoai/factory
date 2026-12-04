@@ -12,9 +12,9 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/lfs"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/lfs"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/charmbracelet/git-lfs-transfer/transfer"
 )

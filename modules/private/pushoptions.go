@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/optional"
 )
 
 // GitPushOptions is a wrapper around a map[string]string

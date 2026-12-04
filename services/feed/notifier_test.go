@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	activities_model "hanzo.ai/git/models/activities"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
-	_ "github.com/hanzoai/git/models"
-	_ "github.com/hanzoai/git/models/actions"
+	_ "hanzo.ai/git/models"
+	_ "hanzo.ai/git/models/actions"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -43,7 +43,7 @@ linters:
               desc: use os or io instead
             - pkg: golang.org/x/exp
               desc: it's experimental and unreliable
-            - pkg: github.com/hanzoai/git/modules/git/internal
+            - pkg: hanzo.ai/git/modules/git/internal
               desc: do not use the internal package, use AddXxx function instead
             - pkg: gopkg.in/ini.v1
               desc: do not use the ini package, use our config system instead
@@ -53,9 +53,9 @@ linters:
           files:
             - '**/models/migrations/**/*.go'
           deny:
-            - pkg: github.com/hanzoai/git/models$
+            - pkg: hanzo.ai/git/models$
               desc: migrations must not depend on the models package
-            - pkg: github.com/hanzoai/git/modules/structs
+            - pkg: hanzo.ai/git/modules/structs
               desc: migrations must not depend on modules/structs (API structures change over time)
     nolintlint:
       allow-unused: false

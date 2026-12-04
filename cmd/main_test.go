@@ -7,7 +7,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/urfave/cli/v3"

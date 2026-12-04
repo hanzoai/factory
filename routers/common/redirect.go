@@ -6,7 +6,7 @@ package common
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/httplib"
+	"hanzo.ai/git/modules/httplib"
 )
 
 // FetchRedirectDelegate helps the "fetch" requests to redirect to the correct location

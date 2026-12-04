@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // WriteCommitGraph write commit graph to speed up repo access

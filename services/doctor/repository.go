@@ -6,10 +6,10 @@ package doctor
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/storage"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/storage"
+	repo_service "hanzo.ai/git/services/repository"
 
 	"github.com/hanzoai/builder"
 )

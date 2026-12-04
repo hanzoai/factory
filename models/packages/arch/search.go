@@ -6,8 +6,8 @@ package arch
 import (
 	"context"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	arch_module "github.com/hanzoai/git/modules/packages/arch"
+	packages_model "hanzo.ai/git/models/packages"
+	arch_module "hanzo.ai/git/modules/packages/arch"
 )
 
 // GetRepositories gets all available repositories

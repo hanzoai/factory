@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/webtheme"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/webtheme"
 )
 
 type TemplateContext map[string]any

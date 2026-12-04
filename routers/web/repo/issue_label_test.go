@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/contexttest"
-	"github.com/hanzoai/git/services/forms"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/contexttest"
+	"hanzo.ai/git/services/forms"
 
 	"github.com/stretchr/testify/assert"
 )

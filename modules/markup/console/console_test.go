@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/typesniffer"
 
 	"github.com/stretchr/testify/assert"
 )

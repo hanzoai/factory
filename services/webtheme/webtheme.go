@@ -14,11 +14,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 type themeCollectionStruct struct {

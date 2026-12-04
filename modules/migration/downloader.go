@@ -7,7 +7,7 @@ package migration
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/structs"
 )
 
 // Downloader downloads the site repo information

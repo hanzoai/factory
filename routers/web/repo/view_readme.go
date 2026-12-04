@@ -13,14 +13,14 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/models/renderhelper"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/renderhelper"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 // locate a README for a tree in one of the supported paths.

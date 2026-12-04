@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/util"
 )
 
 type RouterPathGroup struct {

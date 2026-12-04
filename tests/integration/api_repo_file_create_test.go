@@ -12,14 +12,14 @@ import (
 	"testing"
 	"time"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
+	auth_model "hanzo.ai/git/models/auth"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
 
 	"github.com/stretchr/testify/assert"
 )

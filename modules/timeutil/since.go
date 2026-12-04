@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/translation"
 )
 
 // Seconds-based time units

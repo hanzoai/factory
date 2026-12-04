@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/indexer/issues/internal/tests"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/indexer/issues/internal/tests"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/require"
 )

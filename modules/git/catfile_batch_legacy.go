@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 // catFileBatchLegacy implements the CatFileBatch interface using the "cat-file --batch" command and "cat-file --batch-check" command

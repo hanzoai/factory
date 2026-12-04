@@ -6,10 +6,10 @@ package repo
 import (
 	"net/http"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	issues_model "hanzo.ai/git/models/issues"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // PinIssue pins a issue

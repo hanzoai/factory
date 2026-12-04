@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/microcosm-cc/bluemonday"
 )

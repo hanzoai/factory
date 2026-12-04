@@ -6,7 +6,7 @@ package setting
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // IAM is the identity provider this instance signs people in with and verifies

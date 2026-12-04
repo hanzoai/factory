@@ -6,10 +6,10 @@ package forms
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/context"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // SignInOpenIDForm form for signing in with OpenID

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/user"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/user"
+	"hanzo.ai/git/modules/util"
 )
 
 // settings

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 type CacheControlOptions struct {

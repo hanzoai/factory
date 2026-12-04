@@ -6,8 +6,8 @@ package v1_14
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/stretchr/testify/assert"
 )

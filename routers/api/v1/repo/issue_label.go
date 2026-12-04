@@ -8,12 +8,12 @@ import (
 	"net/http"
 	"reflect"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	issue_service "github.com/hanzoai/git/services/issue"
+	issues_model "hanzo.ai/git/models/issues"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	issue_service "hanzo.ai/git/services/issue"
 )
 
 // ListIssueLabels list all the labels of an issue

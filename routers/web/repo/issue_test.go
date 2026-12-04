@@ -6,7 +6,7 @@ package repo
 import (
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
+	issues_model "hanzo.ai/git/models/issues"
 
 	"github.com/stretchr/testify/assert"
 )

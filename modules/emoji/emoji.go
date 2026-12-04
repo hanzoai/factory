@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 )
 
 // Gemoji is a set of emoji data.

@@ -6,12 +6,12 @@ package admin
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/cron"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/cron"
 )
 
 // ListCronTasks api for getting cron tasks

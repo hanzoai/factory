@@ -7,12 +7,12 @@ import (
 	"os"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/util"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/stretchr/testify/assert"
 )

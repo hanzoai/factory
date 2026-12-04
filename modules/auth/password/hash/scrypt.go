@@ -7,7 +7,7 @@ import (
 	"encoding/hex"
 	"strings"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 
 	"golang.org/x/crypto/scrypt"
 )

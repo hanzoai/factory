@@ -13,14 +13,14 @@ import (
 	"strings"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
+	packages_model "hanzo.ai/git/models/packages"
 
-	packages_module "github.com/hanzoai/git/modules/packages"
-	goproxy_module "github.com/hanzoai/git/modules/packages/goproxy"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_module "hanzo.ai/git/modules/packages"
+	goproxy_module "hanzo.ai/git/modules/packages/goproxy"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 // Read-through caching for the public Go module ecosystem.

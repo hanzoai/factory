@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	helm_module "github.com/hanzoai/git/modules/packages/helm"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	helm_module "hanzo.ai/git/modules/packages/helm"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -7,10 +7,10 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/private"
-	myCtx "github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/migrations"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/private"
+	myCtx "hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/migrations"
 )
 
 // RestoreRepo restore a repository from data

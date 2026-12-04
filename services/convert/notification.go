@@ -7,10 +7,10 @@ import (
 	"context"
 	"net/url"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
+	activities_model "hanzo.ai/git/models/activities"
+	access_model "hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToNotificationThread convert a Notification to api.NotificationThread

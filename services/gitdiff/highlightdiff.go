@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/sergi/go-diff/diffmatchpatch"
 )

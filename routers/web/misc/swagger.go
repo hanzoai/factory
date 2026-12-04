@@ -6,7 +6,7 @@ package misc
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/services/context"
 )
 
 func Swagger(ctx *context.Context) {

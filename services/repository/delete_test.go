@@ -6,11 +6,11 @@ package repository_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/organization"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/organization"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	repo_service "hanzo.ai/git/services/repository"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -6,7 +6,7 @@ package migrations
 import (
 	"context"
 
-	base "github.com/hanzoai/git/modules/migration"
+	base "hanzo.ai/git/modules/migration"
 )
 
 var _ base.Downloader = &PlainGitDownloader{}

@@ -6,10 +6,10 @@ package admin
 import (
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
 )
 
 // ListUserBadges lists all badges belonging to a user

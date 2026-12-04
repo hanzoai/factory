@@ -7,9 +7,9 @@ import (
 	"context"
 	"strings"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
+	issues_model "hanzo.ai/git/models/issues"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToPullReview convert a review to api format

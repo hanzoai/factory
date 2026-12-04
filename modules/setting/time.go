@@ -6,7 +6,7 @@ package setting
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // DefaultUILocation is the location on the UI, so that we can display the time on UI.

@@ -6,10 +6,10 @@ package mirror
 import (
 	"context"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/repository"
-	notify_service "github.com/hanzoai/git/services/notify"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/repository"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 func init() {

@@ -7,13 +7,13 @@ import (
 	"context"
 	"fmt"
 
-	org_model "github.com/hanzoai/git/models/organization"
-	packages_model "github.com/hanzoai/git/models/packages"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/util"
+	org_model "hanzo.ai/git/models/organization"
+	packages_model "hanzo.ai/git/models/packages"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/util"
 )
 
 func LinkToRepository(ctx context.Context, pkg *packages_model.Package, repo *repo_model.Repository, doer *user_model.User) error {

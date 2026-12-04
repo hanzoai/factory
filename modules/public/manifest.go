@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // https://vite.dev/guide/backend-integration

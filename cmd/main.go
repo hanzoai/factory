@@ -10,8 +10,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/urfave/cli/v3"
 )

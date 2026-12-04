@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 )
 
 // EphemeralCache is a cache that can be used to store data in a request level context

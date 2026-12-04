@@ -13,10 +13,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/setting"
 
 	"golang.org/x/sync/errgroup"
 )

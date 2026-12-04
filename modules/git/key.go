@@ -7,8 +7,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/setting"
 )
 
 // Based on https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgformat

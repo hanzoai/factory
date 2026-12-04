@@ -9,7 +9,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 
 	"golang.org/x/sync/errgroup"
 )

@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/git"
-	api "github.com/hanzoai/git/modules/structs"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/git"
+	api "hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 type OAuth2CommonHandlers struct {

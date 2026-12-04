@@ -8,14 +8,14 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/organization"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/translation"
-	sender_service "github.com/hanzoai/git/services/mailer/sender"
+	"hanzo.ai/git/models/organization"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/translation"
+	sender_service "hanzo.ai/git/services/mailer/sender"
 )
 
 const (

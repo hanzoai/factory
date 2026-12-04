@@ -9,16 +9,16 @@ import (
 	"path"
 	"strings"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/util"
-	notify_service "github.com/hanzoai/git/services/notify"
+	activities_model "hanzo.ai/git/models/activities"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/util"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 type actionNotifier struct {

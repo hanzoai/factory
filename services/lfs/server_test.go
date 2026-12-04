@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	perm_model "github.com/hanzoai/git/models/perm"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/models/db"
+	perm_model "hanzo.ai/git/models/perm"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

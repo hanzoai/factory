@@ -35,9 +35,8 @@ WORKDIR ${GOPATH}/src/hanzo-git
 # luxfi and zap-proto are flagged on GitHub: their repositories are hidden from
 # anonymous readers and proxy.golang.org lacks their newer tags, so their modules
 # come from the forge's public mirrors (the same rewrite hanzoai/ci's runner uses).
-ENV GOPRIVATE=github.com/hanzoai/*,github.com/hanzo-inc/*,github.com/luxfi/*,github.com/zap-proto/*
-RUN git config --global url."https://git.hanzo.ai/luxfi/".insteadOf "https://github.com/luxfi/" \
- && git config --global url."https://git.hanzo.ai/zap-proto/".insteadOf "https://github.com/zap-proto/"
+ENV GOPRIVATE=hanzo.ai/*,zap-proto.io/*,github.com/hanzoai/*,github.com/hanzo-inc/*,github.com/luxfi/*
+RUN git config --global url."https://git.hanzo.ai/luxfi/".insteadOf "https://github.com/luxfi/"
 COPY go.mod go.sum ./
 # The root module replaces the runner with this local nested module. Its
 # manifest must exist before resolving the graph, before the full source COPY.

@@ -6,12 +6,12 @@ package user
 import (
 	"net/http"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	feed_service "github.com/hanzoai/git/services/feed"
+	activities_model "hanzo.ai/git/models/activities"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	feed_service "hanzo.ai/git/services/feed"
 )
 
 // Search search users

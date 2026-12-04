@@ -6,9 +6,9 @@ package fileicon_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/fileicon"
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/fileicon"
+	"hanzo.ai/git/modules/git"
 
 	"github.com/stretchr/testify/assert"
 )

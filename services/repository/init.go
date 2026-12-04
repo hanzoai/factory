@@ -9,14 +9,14 @@ import (
 	"os"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	repo_module "hanzo.ai/git/modules/repository"
+	asymkey_service "hanzo.ai/git/services/asymkey"
 )
 
 // initRepoCommit temporarily changes with work directory.

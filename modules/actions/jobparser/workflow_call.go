@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/act/exprparser"
 	"github.com/hanzoai/act/model"

@@ -11,14 +11,14 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/highlight"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/markdown"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/highlight"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/markdown"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 func init() {

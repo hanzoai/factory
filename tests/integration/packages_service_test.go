@@ -7,12 +7,12 @@ import (
 	"bytes"
 	"testing"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	packages_service "github.com/hanzoai/git/services/packages"
-	"github.com/hanzoai/git/tests"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	packages_module "hanzo.ai/git/modules/packages"
+	packages_service "hanzo.ai/git/services/packages"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

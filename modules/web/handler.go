@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/web/routing"
-	"github.com/hanzoai/git/modules/web/types"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/web/routing"
+	"hanzo.ai/git/modules/web/types"
 )
 
 var responseStatusProviders = map[reflect.Type]func(req *http.Request) types.ResponseStatusProvider{}

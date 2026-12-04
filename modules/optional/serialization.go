@@ -4,7 +4,7 @@
 package optional
 
 import (
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
 	"go.yaml.in/yaml/v4"
 )

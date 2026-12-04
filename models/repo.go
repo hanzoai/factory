@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
 
 	_ "image/jpeg" // Needed for jpeg support
 

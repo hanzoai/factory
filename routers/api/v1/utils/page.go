@@ -4,9 +4,9 @@
 package utils
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // GetListOptions returns list options using the page and limit parameters

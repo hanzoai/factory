@@ -7,8 +7,8 @@ import (
 	"encoding/base32"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func StoreWebauthnCredentialIDAsBytes(x db.EngineMigration) error {

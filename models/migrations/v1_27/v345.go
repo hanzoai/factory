@@ -6,9 +6,9 @@ package v1_27
 import (
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 // Databases that gained last_update by ALTER carry it as nullable, and a push

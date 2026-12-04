@@ -6,13 +6,13 @@ package repo
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -25,7 +25,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/cache/chi"
+	"hanzo.ai/git/modules/cache/chi"
 	"github.com/unknwon/com"
 )
 

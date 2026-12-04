@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/mailer/token"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/mailer/token"
 
 	"github.com/emersion/go-imap"
 	"github.com/emersion/go-imap/client"

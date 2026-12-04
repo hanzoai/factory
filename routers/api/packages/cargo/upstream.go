@@ -16,16 +16,16 @@ import (
 	"strings"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
+	packages_model "hanzo.ai/git/models/packages"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	cargo_module "github.com/hanzoai/git/modules/packages/cargo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
-	cargo_service "github.com/hanzoai/git/services/packages/cargo"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	packages_module "hanzo.ai/git/modules/packages"
+	cargo_module "hanzo.ai/git/modules/packages/cargo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
+	cargo_service "hanzo.ai/git/services/packages/cargo"
 )
 
 // Read-through caching for the public Rust crate ecosystem.

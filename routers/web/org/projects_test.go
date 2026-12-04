@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/web/org"
-	"github.com/hanzoai/git/services/contexttest"
-	"github.com/hanzoai/git/services/forms"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/web/org"
+	"hanzo.ai/git/services/contexttest"
+	"hanzo.ai/git/services/forms"
 
 	"github.com/stretchr/testify/assert"
 )

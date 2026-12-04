@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -7,10 +7,10 @@ import (
 	"context"
 	"net/url"
 
-	git_model "github.com/hanzoai/git/models/git"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/commitstatus"
-	api "github.com/hanzoai/git/modules/structs"
+	git_model "hanzo.ai/git/models/git"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/commitstatus"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToCommitStatus converts git_model.CommitStatus to api.CommitStatus

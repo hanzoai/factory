@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // TreeEntry the leaf in the git tree

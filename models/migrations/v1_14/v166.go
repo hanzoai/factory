@@ -7,7 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"golang.org/x/crypto/argon2"
 	"golang.org/x/crypto/bcrypt"

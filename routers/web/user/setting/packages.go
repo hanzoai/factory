@@ -7,13 +7,13 @@ import (
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	chef_module "github.com/hanzoai/git/modules/packages/chef"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	shared "github.com/hanzoai/git/routers/web/shared/packages"
-	"github.com/hanzoai/git/services/context"
+	user_model "hanzo.ai/git/models/user"
+	chef_module "hanzo.ai/git/modules/packages/chef"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	shared "hanzo.ai/git/routers/web/shared/packages"
+	"hanzo.ai/git/services/context"
 )
 
 const (

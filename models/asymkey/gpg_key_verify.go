@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/log"
 )
 
 // This file provides functions relating verifying gpg keys

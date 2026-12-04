@@ -6,8 +6,8 @@ package web
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 type nodeInfoLinks struct {

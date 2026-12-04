@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
-	repo_module "github.com/hanzoai/git/modules/repository"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
+	repo_module "hanzo.ai/git/modules/repository"
 
 	"github.com/hanzoai/builder"
 )

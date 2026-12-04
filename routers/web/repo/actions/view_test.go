@@ -6,11 +6,11 @@ package actions
 import (
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	repo_model "github.com/hanzoai/git/models/repo"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/translation"
+	actions_model "hanzo.ai/git/models/actions"
+	repo_model "hanzo.ai/git/models/repo"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/translation"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

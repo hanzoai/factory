@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 func checkAttrCommand(gitRepo *git.Repository, treeish string, filenames, attributes []string) (*gitcmd.Command, []string, func(), error) {

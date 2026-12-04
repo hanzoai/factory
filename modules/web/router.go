@@ -9,13 +9,13 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/modules/web/types"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/modules/web/types"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // Bind binding an obj to a handler's context data

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/analyze"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/analyze"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/alecthomas/chroma/v2"
 	"github.com/alecthomas/chroma/v2/lexers"

@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	user_setting "github.com/hanzoai/git/routers/web/user/setting"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	user_setting "hanzo.ai/git/routers/web/user/setting"
+	"hanzo.ai/git/services/context"
 )
 
 const (

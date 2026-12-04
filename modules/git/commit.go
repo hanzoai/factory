@@ -10,8 +10,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/util"
 )
 
 // Commit represents a git commit.

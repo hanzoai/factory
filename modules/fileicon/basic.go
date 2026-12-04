@@ -6,8 +6,8 @@ package fileicon
 import (
 	"html/template"
 
-	"github.com/hanzoai/git/modules/svg"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/svg"
+	"hanzo.ai/git/modules/util"
 )
 
 func BasicEntryIconName(entry *EntryInfo) string {

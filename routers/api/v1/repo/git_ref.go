@@ -8,10 +8,10 @@ import (
 	"net/http"
 	"net/url"
 
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
 )
 
 // GetGitAllRefs get ref or a list of all the refs of a repository

@@ -9,9 +9,9 @@ import (
 	"image/png"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/avatar"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/avatar"
 
 	"github.com/stretchr/testify/assert"
 )

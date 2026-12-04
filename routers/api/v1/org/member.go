@@ -7,15 +7,15 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/routers/api/v1/user"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	org_service "github.com/hanzoai/git/services/org"
+	"hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/routers/api/v1/user"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	org_service "hanzo.ai/git/services/org"
 )
 
 // listMembers list an organization's members

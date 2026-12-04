@@ -9,11 +9,11 @@ import (
 	"path"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
 )
 
 // IsProgressiveAgentDocPath reports whether treePath is a root-level CLAUDE.md

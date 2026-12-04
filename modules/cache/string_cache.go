@@ -7,11 +7,11 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 
-	chi_cache "github.com/hanzoai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
+	chi_cache "hanzo.ai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
 )
 
 type GetJSONError struct {

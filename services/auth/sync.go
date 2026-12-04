@@ -6,9 +6,9 @@ package auth
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
 )
 
 // SyncExternalUsers is used to synchronize users with external authorization source

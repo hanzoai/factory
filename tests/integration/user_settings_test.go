@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

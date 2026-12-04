@@ -4,10 +4,10 @@
 package admin
 
 import (
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/repo"
-	"github.com/hanzoai/git/services/context"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/repo"
+	"hanzo.ai/git/services/context"
 )
 
 // CreateRepo api for creating a repository

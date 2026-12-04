@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

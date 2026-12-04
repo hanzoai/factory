@@ -6,14 +6,14 @@ package models
 import (
 	"testing"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/organization"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/organization"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
-	_ "github.com/hanzoai/git/models/actions"
-	_ "github.com/hanzoai/git/models/system"
+	_ "hanzo.ai/git/models/actions"
+	_ "hanzo.ai/git/models/system"
 
 	"github.com/stretchr/testify/assert"
 )

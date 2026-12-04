@@ -6,8 +6,8 @@ package packages
 import (
 	"io"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util/filebuffer"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util/filebuffer"
 )
 
 // HashedSizeReader provide methods to read, sum hashes and a Size method

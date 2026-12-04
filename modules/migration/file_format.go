@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"go.yaml.in/yaml/v4"

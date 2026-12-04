@@ -9,13 +9,13 @@ import (
 	"net/url"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	webhook_model "github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	user_model "hanzo.ai/git/models/user"
+	webhook_model "hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 type linkFormatter = func(string, string) string

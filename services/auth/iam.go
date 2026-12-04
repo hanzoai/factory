@@ -50,16 +50,16 @@ import (
 	"sync"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
+	actions_model "hanzo.ai/git/models/actions"
 
 	"github.com/hanzoai/authz/edge"
 	"github.com/hanzoai/builder"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/auth/httpauth"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/auth/httpauth"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // IAMTokenMethodName names this credential in the request's LoginMethod, so an

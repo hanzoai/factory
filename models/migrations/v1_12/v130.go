@@ -4,9 +4,9 @@
 package v1_12
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
 )
 
 func ExpandWebhooks(x db.EngineMigration) error {

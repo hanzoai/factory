@@ -6,10 +6,10 @@ package repo
 import (
 	"net/http"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // StartIssueStopwatch creates a stopwatch for the given issue.

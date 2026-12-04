@@ -6,12 +6,12 @@ package admin
 import (
 	"net/http"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // ListUnadoptedRepositories lists the unadopted repositories that match the provided names

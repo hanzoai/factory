@@ -10,10 +10,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 
 	lru "github.com/hashicorp/golang-lru/v2"
 	"github.com/hanzoai/builder"

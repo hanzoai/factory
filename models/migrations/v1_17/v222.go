@@ -8,9 +8,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func DropOldCredentialIDColumn(x db.EngineMigration) error {

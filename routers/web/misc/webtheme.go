@@ -6,13 +6,13 @@ package misc
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/context"
-	user_service "github.com/hanzoai/git/services/user"
-	"github.com/hanzoai/git/services/webtheme"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/context"
+	user_service "hanzo.ai/git/services/user"
+	"hanzo.ai/git/services/webtheme"
 )
 
 func WebThemeList(ctx *context.Context) {

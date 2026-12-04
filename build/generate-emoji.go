@@ -20,7 +20,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 )
 
 const (

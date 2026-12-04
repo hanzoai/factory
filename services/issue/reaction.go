@@ -6,8 +6,8 @@ package issue
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	user_model "github.com/hanzoai/git/models/user"
+	issues_model "hanzo.ai/git/models/issues"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // CreateIssueReaction creates a reaction on an issue.

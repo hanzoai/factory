@@ -7,8 +7,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/services/doctor"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/services/doctor"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/urfave/cli/v3"

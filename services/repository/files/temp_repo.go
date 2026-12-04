@@ -14,17 +14,17 @@ import (
 	"strings"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
-	"github.com/hanzoai/git/services/gitdiff"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	asymkey_service "hanzo.ai/git/services/asymkey"
+	"hanzo.ai/git/services/gitdiff"
 )
 
 // TemporaryUploadRepository is a type to wrap our upload repositories as a shallow clone

@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/tests"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"

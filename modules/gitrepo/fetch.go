@@ -6,8 +6,8 @@ package gitrepo
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/globallock"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/globallock"
 )
 
 // FetchRemoteCommit fetches a specific commit and its related objects from a remote

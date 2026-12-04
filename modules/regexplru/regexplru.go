@@ -6,7 +6,7 @@ package regexplru
 import (
 	"regexp"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 
 	lru "github.com/hashicorp/golang-lru/v2"
 )

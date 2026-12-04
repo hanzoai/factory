@@ -6,9 +6,9 @@ package org
 import (
 	"context"
 
-	org_model "github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/services/mailer"
+	org_model "hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/services/mailer"
 )
 
 // CreateTeamInvite make a persistent invite in db and mail it

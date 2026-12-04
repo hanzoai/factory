@@ -6,12 +6,12 @@ package convert
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
 )
 
 // ToAPIComment converts a issues_model.Comment to the api.Comment format for API usage

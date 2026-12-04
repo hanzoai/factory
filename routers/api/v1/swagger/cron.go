@@ -4,7 +4,7 @@
 package swagger
 
 import (
-	api "github.com/hanzoai/git/modules/structs"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // CronList

@@ -6,9 +6,9 @@ package repo
 import (
 	"net/http"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 )
 
 const tplWatchUnwatch templates.TplName = "repo/header/watch"

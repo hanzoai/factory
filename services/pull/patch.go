@@ -12,15 +12,15 @@ import (
 	"path/filepath"
 	"strings"
 
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/util"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/util"
 )
 
 // DownloadDiffOrPatch will write the patch for the pr to the writer

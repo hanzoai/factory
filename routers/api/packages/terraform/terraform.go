@@ -13,15 +13,15 @@ import (
 	"strings"
 	"unicode"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/globallock"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/optional"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	terraform_module "github.com/hanzoai/git/modules/packages/terraform"
-	"github.com/hanzoai/git/routers/api/packages/helper"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/globallock"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/optional"
+	packages_module "hanzo.ai/git/modules/packages"
+	terraform_module "hanzo.ai/git/modules/packages/terraform"
+	"hanzo.ai/git/routers/api/packages/helper"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 var packageNameRegex = regexp.MustCompile(`\A[-_+.\w]+\z`)

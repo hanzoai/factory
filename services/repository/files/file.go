@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/v1/utils"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/v1/utils"
 )
 
 func GetContentsListFromTreePaths(ctx context.Context, repo *repo_model.Repository, gitRepo *git.Repository, refCommit *utils.RefCommit, treePaths []string) (files []*api.ContentsResponse) {

@@ -9,12 +9,12 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/auth"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/auth"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/json"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 const (

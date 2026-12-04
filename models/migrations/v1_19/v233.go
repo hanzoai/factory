@@ -6,10 +6,10 @@ package v1_19
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/secret"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/secret"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/hanzoai/builder"
 	"github.com/hanzoai/xorm"

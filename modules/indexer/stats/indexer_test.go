@@ -7,14 +7,14 @@ import (
 	"testing"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/queue"
-	"github.com/hanzoai/git/modules/setting"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/queue"
+	"hanzo.ai/git/modules/setting"
 
-	_ "github.com/hanzoai/git/models"
-	_ "github.com/hanzoai/git/models/actions"
-	_ "github.com/hanzoai/git/models/activities"
+	_ "hanzo.ai/git/models"
+	_ "hanzo.ai/git/models/actions"
+	_ "hanzo.ai/git/models/activities"
 
 	"github.com/stretchr/testify/assert"
 )

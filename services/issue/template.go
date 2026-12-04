@@ -10,12 +10,12 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/issue/template"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/issue/template"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
 
 	"go.yaml.in/yaml/v4"
 )

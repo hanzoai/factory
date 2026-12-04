@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
-	actions_module "github.com/hanzoai/git/modules/actions"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
+	actions_module "hanzo.ai/git/modules/actions"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
 
 	lru "github.com/hashicorp/golang-lru/v2"
 )

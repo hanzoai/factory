@@ -6,7 +6,7 @@ package user
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 func GetUsersMapByIDs(ctx context.Context, userIDs []int64) (map[int64]*User, error) {

@@ -9,14 +9,14 @@ import (
 	"html/template"
 	"strconv"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/avatars"
-	"github.com/hanzoai/git/models/organization"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	git_html "github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/avatars"
+	"hanzo.ai/git/models/organization"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	git_html "hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 type AvatarUtils struct {

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/json"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

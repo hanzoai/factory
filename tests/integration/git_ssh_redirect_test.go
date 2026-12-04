@@ -9,8 +9,8 @@ import (
 	"os"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/structs"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

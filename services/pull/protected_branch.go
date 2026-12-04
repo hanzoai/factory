@@ -6,8 +6,8 @@ package pull
 import (
 	"context"
 
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
 )
 
 func CreateOrUpdateProtectedBranch(ctx context.Context, repo *repo_model.Repository,

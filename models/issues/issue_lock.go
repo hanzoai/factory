@@ -6,8 +6,8 @@ package issues
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // IssueLockOptions defines options for locking and/or unlocking an issue/PR

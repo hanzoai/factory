@@ -8,9 +8,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 func testRun(m *testing.M) error {

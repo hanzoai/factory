@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/modules/references"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/references"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/net/html"
 )

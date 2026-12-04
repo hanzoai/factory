@@ -9,11 +9,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 )
 
 // ActionRunAttempt represents a single execution attempt of an ActionRun.

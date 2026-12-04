@@ -3,7 +3,7 @@
 
 package v1_10
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddOriginalMigrationInfo(x db.EngineMigration) error {
 	// Issue see models/issue.go

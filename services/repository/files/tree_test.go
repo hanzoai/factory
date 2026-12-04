@@ -7,11 +7,11 @@ import (
 	"html/template"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/fileicon"
-	"github.com/hanzoai/git/modules/git"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/fileicon"
+	"hanzo.ai/git/modules/git"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

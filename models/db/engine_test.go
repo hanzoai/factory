@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/setting"
 
-	_ "github.com/hanzoai/git/cmd" // for TestPrimaryKeys
+	_ "hanzo.ai/git/cmd" // for TestPrimaryKeys
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -59,7 +59,7 @@ func TestPrimaryKeys(t *testing.T) {
 	// Some databases require every table to have a primary key; tables added without
 	// one have broken migrations more than once.
 	// To avoid creating tables without primary key again, this test will check them.
-	// Import "github.com/hanzoai/git/cmd" to make sure each db.RegisterModel in init functions has been called.
+	// Import "hanzo.ai/git/cmd" to make sure each db.RegisterModel in init functions has been called.
 
 	beans, err := db.NamesToBean()
 	require.NoError(t, err)

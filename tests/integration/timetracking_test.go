@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

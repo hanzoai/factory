@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
 )
 
 func AddIssueDependencies(x db.EngineMigration) (err error) {

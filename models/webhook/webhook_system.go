@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/hanzoai/builder"
 )

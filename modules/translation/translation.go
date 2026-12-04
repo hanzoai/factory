@@ -10,11 +10,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/options"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation/i18n"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/options"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation/i18n"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"

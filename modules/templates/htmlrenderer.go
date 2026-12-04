@@ -17,11 +17,11 @@ import (
 	"sync/atomic"
 	texttemplate "text/template"
 
-	"github.com/hanzoai/git/modules/assetfs"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates/scopedtmpl"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/assetfs"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates/scopedtmpl"
+	"hanzo.ai/git/modules/util"
 )
 
 type TemplateExecutor scopedtmpl.TemplateExecutor

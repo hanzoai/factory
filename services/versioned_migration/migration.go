@@ -6,9 +6,9 @@ package versioned_migration
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations"
-	"github.com/hanzoai/git/modules/globallock"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations"
+	"hanzo.ai/git/modules/globallock"
 )
 
 func Migrate(ctx context.Context, x db.EngineMigration) error {

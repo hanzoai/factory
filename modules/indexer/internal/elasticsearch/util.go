@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // VersionedIndexName returns the full index name with version suffix.

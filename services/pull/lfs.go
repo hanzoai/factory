@@ -11,13 +11,13 @@ import (
 	"io"
 	"strconv"
 
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/git/pipeline"
-	"github.com/hanzoai/git/modules/lfs"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/pipeline"
+	"hanzo.ai/git/modules/lfs"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/sync/errgroup"
 )

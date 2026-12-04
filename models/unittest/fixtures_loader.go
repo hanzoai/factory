@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"go.yaml.in/yaml/v4"
 	"github.com/hanzoai/xorm"

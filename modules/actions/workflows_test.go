@@ -6,11 +6,11 @@ package actions
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/test"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/test"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/stretchr/testify/assert"
 )

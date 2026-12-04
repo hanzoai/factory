@@ -6,12 +6,12 @@ package terraform
 import (
 	"context"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/optional"
-	terraform_module "github.com/hanzoai/git/modules/packages/terraform"
-	"github.com/hanzoai/git/modules/util"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/optional"
+	terraform_module "hanzo.ai/git/modules/packages/terraform"
+	"hanzo.ai/git/modules/util"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 type Specialization struct{}

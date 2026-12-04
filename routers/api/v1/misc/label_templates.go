@@ -6,10 +6,10 @@ package misc
 import (
 	"net/http"
 
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // Shows a list of all Label templates

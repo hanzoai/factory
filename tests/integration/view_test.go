@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

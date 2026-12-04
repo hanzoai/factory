@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
 )
 
 // DeleteRepoDeployKeys deletes all deploy keys of a repository. permissions check should be done outside

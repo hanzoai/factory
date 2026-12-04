@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/unit"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/unit"
 
 	"github.com/stretchr/testify/assert"
 )

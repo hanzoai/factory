@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/orgmode"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/orgmode"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 )

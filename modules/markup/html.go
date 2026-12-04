@@ -13,11 +13,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup/common"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup/common"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"

@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/tailmsg"
+	"hanzo.ai/git/modules/tailmsg"
 )
 
 type traceBuiltinStarter struct{}

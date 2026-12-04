@@ -7,13 +7,13 @@ import (
 	"net/http"
 	"strconv"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/label"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/label"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // ListLabels list all the labels of a repository

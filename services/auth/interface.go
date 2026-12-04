@@ -7,9 +7,9 @@ import (
 	"context"
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/session"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/session"
 )
 
 type DataStore = reqctx.ContextDataProvider

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/process"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/process"
 )
 
 // GPGSettings represents the default GPG settings for this repository

@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // Ensure the struct implements the interface.

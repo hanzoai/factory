@@ -10,13 +10,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/util"
 )
 
 // GenerateReleaseNotesOptions describes how to build release notes content.

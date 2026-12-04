@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"golang.org/x/crypto/ssh"
 	"github.com/hanzoai/builder"

@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	user_service "github.com/hanzoai/git/services/user"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	user_service "hanzo.ai/git/services/user"
 )
 
 // ListEmails list all of the authenticated user's email addresses

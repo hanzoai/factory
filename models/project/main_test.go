@@ -6,9 +6,9 @@ package project
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 
-	_ "github.com/hanzoai/git/models/repo"
+	_ "hanzo.ai/git/models/repo"
 )
 
 func TestMain(m *testing.M) {

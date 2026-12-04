@@ -7,16 +7,16 @@ import (
 	"errors"
 	"net/http"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/shared"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	actions_service "github.com/hanzoai/git/services/actions"
-	"github.com/hanzoai/git/services/context"
-	secret_service "github.com/hanzoai/git/services/secrets"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/shared"
+	"hanzo.ai/git/routers/api/v1/utils"
+	actions_service "hanzo.ai/git/services/actions"
+	"hanzo.ai/git/services/context"
+	secret_service "hanzo.ai/git/services/secrets"
 )
 
 // create or update one secret of the user scope

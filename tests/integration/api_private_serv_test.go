@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"testing"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/modules/private"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/modules/private"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

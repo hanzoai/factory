@@ -7,14 +7,14 @@ import (
 	"context"
 	"fmt"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	activities_model "github.com/hanzoai/git/models/activities"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	issue_service "github.com/hanzoai/git/services/issue"
-	notify_service "github.com/hanzoai/git/services/notify"
+	actions_model "hanzo.ai/git/models/actions"
+	activities_model "hanzo.ai/git/models/activities"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	issue_service "hanzo.ai/git/services/issue"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 type mailNotifier struct {

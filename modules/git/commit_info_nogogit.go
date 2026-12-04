@@ -11,7 +11,7 @@ import (
 	"path"
 	"sort"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // GetCommitsInfo gets information of all commits that are corresponding to these entries

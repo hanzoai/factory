@@ -25,7 +25,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hanzoai/git/build/openapi3gen"
+	"hanzo.ai/git/build/openapi3gen"
 
 	"github.com/getkin/kin-openapi/openapi3"
 )

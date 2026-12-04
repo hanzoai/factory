@@ -8,12 +8,12 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/hanzoai/git/modules/options"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/options"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 // Returns a list of all License templates

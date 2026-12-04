@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/user"
 )
 
 type SearchUserInfo struct {

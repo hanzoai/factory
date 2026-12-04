@@ -6,8 +6,8 @@ package actions
 import (
 	"slices"
 
-	"github.com/hanzoai/git/modules/actions/runner"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/actions/runner"
+	"hanzo.ai/git/modules/translation"
 )
 
 // Status represents the status of ActionRun, ActionRunJob, ActionTask, or ActionTaskStep

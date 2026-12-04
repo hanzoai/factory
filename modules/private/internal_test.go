@@ -6,7 +6,7 @@ package private
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 )

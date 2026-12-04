@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	git_model "github.com/hanzoai/git/models/git"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	commitstatus_service "github.com/hanzoai/git/services/repository/commitstatus"
+	"hanzo.ai/git/models/db"
+	git_model "hanzo.ai/git/models/git"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	commitstatus_service "hanzo.ai/git/services/repository/commitstatus"
 )
 
 // NewCommitStatus creates a new CommitStatus

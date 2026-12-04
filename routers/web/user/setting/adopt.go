@@ -4,11 +4,11 @@
 package setting
 
 import (
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // AdoptOrDeleteRepository adopts or deletes a repository

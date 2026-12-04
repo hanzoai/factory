@@ -6,7 +6,7 @@ package setting
 import (
 	"net/url"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // Proxy settings

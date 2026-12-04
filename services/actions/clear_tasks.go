@@ -8,15 +8,15 @@ import (
 	"fmt"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/actions"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/actions"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 // The two sweeps below select on different evidence and must not reach the same

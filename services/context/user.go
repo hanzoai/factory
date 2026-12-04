@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // UserAssignmentWeb returns a middleware to handle context-user assignment for web routes

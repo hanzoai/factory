@@ -6,7 +6,7 @@ package graceful
 import (
 	"os"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // awaitShutdown waits for the shutdown signal from the Manager

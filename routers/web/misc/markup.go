@@ -4,11 +4,11 @@
 package misc
 
 import (
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
 )
 
 // Markup render markup document to HTML

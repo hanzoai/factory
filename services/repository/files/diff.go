@@ -7,8 +7,8 @@ import (
 	"context"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/services/gitdiff"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/services/gitdiff"
 )
 
 // GetDiffPreview produces and returns diff result of a file which is not yet committed.

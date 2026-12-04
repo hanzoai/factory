@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful/releasereopen"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/graceful/releasereopen"
+	"hanzo.ai/git/modules/util"
 )
 
 type Options struct {

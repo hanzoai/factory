@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"strings"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	pwd "github.com/hanzoai/git/modules/auth/password"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	pwd "hanzo.ai/git/modules/auth/password"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/urfave/cli/v3"
 )

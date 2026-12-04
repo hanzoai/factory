@@ -4,7 +4,7 @@
 package bleve
 
 import (
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/blevesearch/bleve/v2"
 	"github.com/blevesearch/bleve/v2/search/query"

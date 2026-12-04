@@ -6,10 +6,10 @@ package repo
 import (
 	"net/http"
 
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/repository/files"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/repository/files"
 )
 
 // ApplyDiffPatch handles API call for applying a patch

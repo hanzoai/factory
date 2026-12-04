@@ -6,10 +6,10 @@ package db_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 
-	_ "github.com/hanzoai/git/models"
-	_ "github.com/hanzoai/git/models/repo"
+	_ "hanzo.ai/git/models"
+	_ "hanzo.ai/git/models/repo"
 )
 
 func TestMain(m *testing.M) {

@@ -4,8 +4,8 @@
 package v1_11
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
 )
 
 func DropColumnHeadUserNameOnPullRequest(x db.EngineMigration) error {

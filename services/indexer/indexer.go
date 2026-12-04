@@ -4,10 +4,10 @@
 package indexer
 
 import (
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	issue_indexer "github.com/hanzoai/git/modules/indexer/issues"
-	stats_indexer "github.com/hanzoai/git/modules/indexer/stats"
-	notify_service "github.com/hanzoai/git/services/notify"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	issue_indexer "hanzo.ai/git/modules/indexer/issues"
+	stats_indexer "hanzo.ai/git/modules/indexer/stats"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 // Init initialize the repo indexer

@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/web"
-	web_types "github.com/hanzoai/git/modules/web/types"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/web"
+	web_types "hanzo.ai/git/modules/web/types"
 )
 
 // PrivateContext represents a context for private routes

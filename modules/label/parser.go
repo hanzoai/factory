@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/modules/options"
+	"hanzo.ai/git/modules/options"
 
 	"go.yaml.in/yaml/v4"
 )

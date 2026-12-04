@@ -8,12 +8,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	issue_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	issue_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/util"
 )
 
 func ToDBOptions(ctx context.Context, options *internal.SearchOptions) (*issue_model.IssuesOptions, error) {

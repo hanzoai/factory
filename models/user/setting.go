@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/json"
-	setting_module "github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/json"
+	setting_module "hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 	"github.com/hanzoai/xorm/convert"

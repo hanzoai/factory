@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/indexer/internal"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/indexer/internal"
+	"hanzo.ai/git/modules/json"
 )
 
 var _ internal.Indexer = &Indexer{}

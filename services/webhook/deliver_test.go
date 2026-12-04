@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/unittest"
-	webhook_model "github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/hostmatcher"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/models/unittest"
+	webhook_model "hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/hostmatcher"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

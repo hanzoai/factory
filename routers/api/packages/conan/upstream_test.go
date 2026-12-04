@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	conan_module "github.com/hanzoai/git/modules/packages/conan"
-	"github.com/hanzoai/git/modules/setting"
+	conan_module "hanzo.ai/git/modules/packages/conan"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

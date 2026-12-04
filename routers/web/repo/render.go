@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"path"
 
-	"github.com/hanzoai/git/models/renderhelper"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/renderhelper"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/services/context"
 )
 
 // RenderFile renders a file by repos path

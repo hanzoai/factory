@@ -6,7 +6,7 @@ package v1_26
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/models/migrations/migrationtest"
 )
 
 func TestMain(m *testing.M) {

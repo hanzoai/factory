@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // ListTeams list a repository's teams

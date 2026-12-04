@@ -4,8 +4,8 @@
 package math
 
 import (
-	"github.com/hanzoai/git/modules/markup/internal"
-	gitutil "github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/markup/internal"
+	gitutil "hanzo.ai/git/modules/util"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/parser"

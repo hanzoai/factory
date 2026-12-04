@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	auth_model "hanzo.ai/git/models/auth"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/golang-jwt/jwt/v5"
 )

@@ -6,13 +6,13 @@ package repo
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/xorm"
 	"github.com/hanzoai/xorm/convert"

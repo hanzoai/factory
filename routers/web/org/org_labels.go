@@ -6,15 +6,15 @@ package org
 import (
 	"errors"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/label"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	shared_label "github.com/hanzoai/git/routers/web/shared/label"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/label"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	shared_label "hanzo.ai/git/routers/web/shared/label"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 // RetrieveLabels find all the labels of an organization

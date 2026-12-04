@@ -7,11 +7,11 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	giturl "github.com/hanzoai/git/modules/git/url"
-	"github.com/hanzoai/git/modules/globallock"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	giturl "hanzo.ai/git/modules/git/url"
+	"hanzo.ai/git/modules/globallock"
+	"hanzo.ai/git/modules/util"
 )
 
 type RemoteOption string

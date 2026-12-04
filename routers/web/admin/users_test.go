@@ -6,13 +6,13 @@ package admin
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/contexttest"
-	"github.com/hanzoai/git/services/forms"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/contexttest"
+	"hanzo.ai/git/services/forms"
 
 	"github.com/stretchr/testify/assert"
 )

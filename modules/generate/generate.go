@@ -16,8 +16,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/hanzoai/git/modules/consts"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/consts"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/ssh"

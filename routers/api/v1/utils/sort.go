@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/services/context"
 )
 
 // ResolveSortOrder reads "sort" and "order" query params and returns the matching

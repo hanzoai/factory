@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/urfave/cli/v3"
 )

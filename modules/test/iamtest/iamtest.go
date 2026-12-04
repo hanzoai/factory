@@ -25,7 +25,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/stretchr/testify/require"
 
-	user_model "github.com/hanzoai/git/models/user"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // ClientID and ClientSecret are what a test configures the server as at the

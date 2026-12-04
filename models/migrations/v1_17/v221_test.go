@@ -7,7 +7,7 @@ import (
 	"encoding/base32"
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/models/migrations/migrationtest"
 
 	"github.com/stretchr/testify/assert"
 )

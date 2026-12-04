@@ -9,12 +9,12 @@ import (
 	"net/url"
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	api "github.com/hanzoai/git/modules/structs"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
-	"github.com/hanzoai/git/tests"
+	actions_model "hanzo.ai/git/models/actions"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	api "hanzo.ai/git/modules/structs"
+	webhook_module "hanzo.ai/git/modules/webhook"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

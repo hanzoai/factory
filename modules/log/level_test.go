@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/stretchr/testify/assert"
 )

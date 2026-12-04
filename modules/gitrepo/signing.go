@@ -6,7 +6,7 @@ package gitrepo
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 func GetSigningKey(ctx context.Context) (*git.SigningKey, *git.Signature) {

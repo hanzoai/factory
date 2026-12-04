@@ -6,7 +6,7 @@ package log
 import (
 	"os"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 type WriterConsoleOption struct {

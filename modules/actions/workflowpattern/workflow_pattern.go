@@ -6,7 +6,7 @@ package workflowpattern
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/glob"
+	"hanzo.ai/git/modules/glob"
 )
 
 type WorkflowPattern struct {

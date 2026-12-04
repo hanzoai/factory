@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
 )
 
 var (

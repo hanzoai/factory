@@ -9,15 +9,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/services/context"
 )
 
 func SiteManifest(w http.ResponseWriter, req *http.Request) {

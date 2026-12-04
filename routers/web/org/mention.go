@@ -6,10 +6,10 @@ package org
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/modules/util"
-	shared_mention "github.com/hanzoai/git/routers/web/shared/mention"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/modules/util"
+	shared_mention "hanzo.ai/git/routers/web/shared/mention"
+	"hanzo.ai/git/services/context"
 )
 
 // GetMentionsInOwner returns JSON data for mention autocomplete on owner-level pages.

@@ -6,8 +6,8 @@ package admin
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/tailmsg"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/tailmsg"
+	"hanzo.ai/git/services/context"
 )
 
 func PerfTrace(ctx *context.Context) {

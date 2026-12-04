@@ -7,9 +7,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/packages"
-	conda_module "github.com/hanzoai/git/modules/packages/conda"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/packages"
+	conda_module "hanzo.ai/git/modules/packages/conda"
 
 	"github.com/hanzoai/builder"
 )

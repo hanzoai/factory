@@ -13,17 +13,17 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/gituser"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/badge"
-	"github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/gituser"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/badge"
+	"hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 // List all devtest templates, they will be used for e2e tests for the UI components

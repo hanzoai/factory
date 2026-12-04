@@ -6,7 +6,7 @@ package math
 import (
 	"bytes"
 
-	gitutil "github.com/hanzoai/git/modules/util"
+	gitutil "hanzo.ai/git/modules/util"
 
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"

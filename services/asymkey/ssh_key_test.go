@@ -6,11 +6,11 @@ package asymkey
 import (
 	"testing"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/stretchr/testify/assert"
 )

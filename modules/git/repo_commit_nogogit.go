@@ -10,8 +10,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
 )
 
 // ResolveReference resolves a name to a reference

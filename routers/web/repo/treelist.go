@@ -9,13 +9,13 @@ import (
 	"path"
 	"strings"
 
-	pull_model "github.com/hanzoai/git/models/pull"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/fileicon"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/gitdiff"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	pull_model "hanzo.ai/git/models/pull"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/fileicon"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/gitdiff"
+	files_service "hanzo.ai/git/services/repository/files"
 
 	"github.com/go-enry/go-enry/v2"
 )

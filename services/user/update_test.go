@@ -6,11 +6,11 @@ package user
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	password_module "github.com/hanzoai/git/modules/auth/password"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	password_module "hanzo.ai/git/modules/auth/password"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

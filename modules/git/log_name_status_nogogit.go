@@ -15,9 +15,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
 )
 
 // logNameStatusRepo opens git log --raw in the provided repo and returns a parser

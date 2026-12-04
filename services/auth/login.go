@@ -32,9 +32,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // Callback is where IAM returns a browser with its code. The path is registered

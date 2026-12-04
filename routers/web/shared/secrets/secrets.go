@@ -4,14 +4,14 @@
 package secrets
 
 import (
-	"github.com/hanzoai/git/models/db"
-	secret_model "github.com/hanzoai/git/models/secret"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	secret_service "github.com/hanzoai/git/services/secrets"
+	"hanzo.ai/git/models/db"
+	secret_model "hanzo.ai/git/models/secret"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	secret_service "hanzo.ai/git/services/secrets"
 )
 
 func SetSecretsContext(ctx *context.Context, ownerID, repoID int64) {

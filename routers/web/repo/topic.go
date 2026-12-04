@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/services/context"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/services/context"
 )
 
 // TopicsPost response for creating repository

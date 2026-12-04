@@ -10,10 +10,10 @@ import (
 	"context"
 	"io"
 
-	"github.com/hanzoai/git/modules/analyze"
-	git_module "github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/attribute"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/analyze"
+	git_module "hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/attribute"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/go-enry/go-enry/v2"
 	"github.com/go-git/go-git/v5"

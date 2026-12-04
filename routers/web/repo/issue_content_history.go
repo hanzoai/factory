@@ -10,12 +10,12 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/models/avatars"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/avatars"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 
 	"github.com/sergi/go-diff/diffmatchpatch"
 )

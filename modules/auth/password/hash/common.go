@@ -6,8 +6,8 @@ package hash
 import (
 	"strconv"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 )
 
 func parseIntParam(value, param, algorithmName, config string, previousErr error) (int, error) {

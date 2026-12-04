@@ -6,10 +6,10 @@ package repo
 import (
 	"slices"
 
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 )
 
 // ActionsTokenPermissionMode defines the default permission mode for Actions tokens

@@ -7,9 +7,9 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/packages"
-	debian_module "github.com/hanzoai/git/modules/packages/debian"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/packages"
+	debian_module "hanzo.ai/git/modules/packages/debian"
 
 	"github.com/hanzoai/builder"
 )

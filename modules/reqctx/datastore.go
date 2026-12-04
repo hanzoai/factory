@@ -9,7 +9,7 @@ import (
 	"maps"
 	"sync"
 
-	"github.com/hanzoai/git/modules/process"
+	"hanzo.ai/git/modules/process"
 )
 
 type ContextDataProvider interface {

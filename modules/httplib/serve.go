@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	charsetModule "github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/typesniffer"
-	"github.com/hanzoai/git/modules/util"
+	charsetModule "hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/klauspost/compress/gzhttp"
 )

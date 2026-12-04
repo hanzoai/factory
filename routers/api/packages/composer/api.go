@@ -8,11 +8,11 @@ import (
 	"net/url"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/modules/log"
-	composer_module "github.com/hanzoai/git/modules/packages/composer"
-	"github.com/hanzoai/git/services/context"
+	packages_model "hanzo.ai/git/models/packages"
+	access_model "hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/modules/log"
+	composer_module "hanzo.ai/git/modules/packages/composer"
+	"hanzo.ai/git/services/context"
 )
 
 // ServiceIndexResponse contains registry endpoints

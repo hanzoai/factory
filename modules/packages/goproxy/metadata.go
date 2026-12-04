@@ -9,7 +9,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/mod/semver"
 )

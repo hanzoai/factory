@@ -6,8 +6,8 @@ package v1_22
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/migrationtest"
 
 	"github.com/stretchr/testify/assert"
 )

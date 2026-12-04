@@ -6,7 +6,7 @@ package paginator
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 )
 
 func TestMain(m *testing.M) {

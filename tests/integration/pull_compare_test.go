@@ -9,12 +9,12 @@ import (
 	"net/url"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/test"
-	repo_service "github.com/hanzoai/git/services/repository"
-	"github.com/hanzoai/git/tests"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/test"
+	repo_service "hanzo.ai/git/services/repository"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

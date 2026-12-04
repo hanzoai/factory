@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/util"
-	git_ctx "github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/util"
+	git_ctx "hanzo.ai/git/services/context"
 )
 
 type ContainedLinks struct { // TODO: better name?

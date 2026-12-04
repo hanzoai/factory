@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	container_model "github.com/hanzoai/git/models/packages/container"
-	"github.com/hanzoai/git/modules/optional"
-	container_module "github.com/hanzoai/git/modules/packages/container"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	container_model "hanzo.ai/git/models/packages/container"
+	"hanzo.ai/git/modules/optional"
+	container_module "hanzo.ai/git/modules/packages/container"
+	packages_service "hanzo.ai/git/services/packages"
 
 	"github.com/opencontainers/go-digest"
 )

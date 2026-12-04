@@ -7,9 +7,9 @@ import (
 	"context"
 	"net/url"
 
-	"github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git"
 )
 
 // CommitParticipant is one participant of a commit (its author or a co-author):

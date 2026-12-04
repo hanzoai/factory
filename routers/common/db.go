@@ -8,13 +8,13 @@ import (
 	"errors"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations"
-	system_model "github.com/hanzoai/git/models/system"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/setting/config"
-	"github.com/hanzoai/git/services/versioned_migration"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations"
+	system_model "hanzo.ai/git/models/system"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/setting/config"
+	"hanzo.ai/git/services/versioned_migration"
 )
 
 // InitDBEngine In case of problems connecting to DB, retry connection. Eg, PGSQL in Docker Container on Synology

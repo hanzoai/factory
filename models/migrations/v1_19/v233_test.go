@@ -6,11 +6,11 @@ package v1_19
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/secret"
-	"github.com/hanzoai/git/modules/setting"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/secret"
+	"hanzo.ai/git/modules/setting"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/stretchr/testify/assert"
 )

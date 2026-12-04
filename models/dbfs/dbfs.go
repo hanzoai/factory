@@ -10,7 +10,7 @@ import (
 	"path"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 /*

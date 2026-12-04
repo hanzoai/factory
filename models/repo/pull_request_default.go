@@ -6,8 +6,8 @@ package repo
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/util"
 )
 
 func (repo *Repository) GetPullRequestTargetBranch(ctx context.Context) string {

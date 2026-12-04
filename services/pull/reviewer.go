@@ -6,13 +6,13 @@ package pull
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/models/perm"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/models/perm"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
 
 	"github.com/hanzoai/builder"
 )

@@ -6,11 +6,11 @@ package explore
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // TopicSearch search for creating topic

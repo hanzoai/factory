@@ -11,10 +11,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 // httpClient returns an HTTP client that honors our proxy configuration.

@@ -6,8 +6,8 @@ package webhook
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -7,14 +7,14 @@ import (
 	"net/http"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/organization"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/tests"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/organization"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

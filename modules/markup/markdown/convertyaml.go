@@ -6,8 +6,8 @@ package markdown
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/svg"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/svg"
 
 	"github.com/yuin/goldmark/ast"
 	east "github.com/yuin/goldmark/extension/ast"

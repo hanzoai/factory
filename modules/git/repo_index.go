@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/setting"
 )
 
 // ReadTreeToIndex reads a treeish to the index

@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"net/http"
 
-	webhook_model "github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	webhook_model "hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 type (

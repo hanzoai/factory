@@ -7,7 +7,7 @@ import (
 	"bytes"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 )
 
 // Level is the level of the logger

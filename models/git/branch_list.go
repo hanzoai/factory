@@ -6,10 +6,10 @@ package git
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/hanzoai/builder"
 )

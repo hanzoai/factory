@@ -7,10 +7,10 @@ import (
 	"encoding/base64"
 	"net/http"
 
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // UpdateAvatar updates the Avatar of a Repo

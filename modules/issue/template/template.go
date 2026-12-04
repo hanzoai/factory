@@ -12,10 +12,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/container"
+	api "hanzo.ai/git/modules/structs"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // Validate checks whether an IssueTemplate is considered valid, and returns the first error

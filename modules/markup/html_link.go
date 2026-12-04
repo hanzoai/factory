@@ -8,8 +8,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/markup/common"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/markup/common"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"

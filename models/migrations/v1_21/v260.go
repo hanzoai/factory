@@ -4,8 +4,8 @@
 package v1_21
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
 )
 
 func DropCustomLabelsColumnOfActionRunner(x db.EngineMigration) error {

@@ -9,7 +9,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 
 	"github.com/go-git/go-git/v5/plumbing/object"
 )

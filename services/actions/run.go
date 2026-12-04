@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/actions/jobparser"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/actions/jobparser"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 
 	act_model "github.com/hanzoai/act/model"
 	"go.yaml.in/yaml/v4"

@@ -6,7 +6,7 @@ package v1_26
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"github.com/hanzoai/xorm/schemas"
 )

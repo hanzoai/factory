@@ -9,15 +9,15 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/mailer"
-	sender_service "github.com/hanzoai/git/services/mailer/sender"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/mailer"
+	sender_service "hanzo.ai/git/services/mailer/sender"
 )
 
 // SendEmail pushes messages to mail queue

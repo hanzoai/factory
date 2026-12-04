@@ -8,12 +8,12 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 )
 
 const tplRepoSettingsPublicAccess templates.TplName = "repo/settings/public_access"

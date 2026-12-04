@@ -6,7 +6,7 @@ package validation
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 func Test_GitRefNameValidation(t *testing.T) {

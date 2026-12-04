@@ -11,14 +11,14 @@ import (
 	"net/http"
 	"strings"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	cran_model "github.com/hanzoai/git/models/packages/cran"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	cran_module "github.com/hanzoai/git/modules/packages/cran"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/packages/helper"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	cran_model "hanzo.ai/git/models/packages/cran"
+	packages_module "hanzo.ai/git/modules/packages"
+	cran_module "hanzo.ai/git/modules/packages/cran"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/packages/helper"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 func apiError(ctx *context.Context, status int, obj any) {

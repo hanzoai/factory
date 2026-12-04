@@ -9,9 +9,9 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/util"
 )
 
 // BlobHash256Key is the key to address a blob content

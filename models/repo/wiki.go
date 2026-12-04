@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/util"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/util"
 )
 
 // ErrWikiAlreadyExist represents a "WikiAlreadyExist" kind of error.

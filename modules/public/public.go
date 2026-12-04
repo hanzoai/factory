@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/assetfs"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/assetfs"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/go-chi/cors"
 )

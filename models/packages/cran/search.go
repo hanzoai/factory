@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/packages"
-	cran_module "github.com/hanzoai/git/modules/packages/cran"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/packages"
+	cran_module "hanzo.ai/git/modules/packages/cran"
 
 	"github.com/hanzoai/builder"
 )

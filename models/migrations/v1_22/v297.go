@@ -4,8 +4,8 @@
 package v1_22
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/perm"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/perm"
 )
 
 func AddRepoUnitEveryoneAccessMode(x db.EngineMigration) error {

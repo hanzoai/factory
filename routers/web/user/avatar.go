@@ -6,10 +6,10 @@ package user
 import (
 	"time"
 
-	"github.com/hanzoai/git/models/avatars"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/avatars"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/services/context"
 )
 
 func cacheableRedirect(ctx *context.Context, location string) {

@@ -7,12 +7,12 @@ import (
 	"net/http"
 	"strings"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/services/context"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/services/context"
 )
 
 // IsArtifactV4 detects whether the artifact is likely from v4.

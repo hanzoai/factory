@@ -6,7 +6,7 @@ package v1_16
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 func AddTableAppState(x db.EngineMigration) error {

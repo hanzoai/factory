@@ -8,8 +8,8 @@ import (
 	"slices"
 	"testing"
 
-	unit_model "github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/tests"
+	unit_model "hanzo.ai/git/models/unit"
+	"hanzo.ai/git/tests"
 )
 
 func TestOrgProjectAccess(t *testing.T) {

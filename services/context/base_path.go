@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
-	"github.com/hanzoai/git/modules/web"
+	"hanzo.ai/git/modules/web"
 )
 
 // PathParam returns the param in request path, eg: "/{var}" => "/a%2fb", then `var == "a/b"`

@@ -6,14 +6,14 @@ package notify
 import (
 	"context"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	packages_model "github.com/hanzoai/git/models/packages"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/repository"
+	actions_model "hanzo.ai/git/models/actions"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	packages_model "hanzo.ai/git/models/packages"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/repository"
 )
 
 // Notifier defines an interface to notify receiver

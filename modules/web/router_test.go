@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/types"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/types"
 
 	"github.com/stretchr/testify/assert"
 )

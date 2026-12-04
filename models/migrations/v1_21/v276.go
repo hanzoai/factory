@@ -6,10 +6,10 @@ package v1_21
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/setting"
 )
 
 func AddRemoteAddressToMirrors(x db.EngineMigration) error {

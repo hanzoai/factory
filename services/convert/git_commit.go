@@ -8,14 +8,14 @@ import (
 	"net/url"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
-	ctx "github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/gitdiff"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
+	ctx "hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/gitdiff"
 )
 
 // ToCommitUser convert a git.Signature to an api.CommitUser

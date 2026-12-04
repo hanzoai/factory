@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"strings"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
 )
 
 // NewAvailable check if unread notifications exist

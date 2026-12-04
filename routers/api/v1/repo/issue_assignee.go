@@ -6,15 +6,15 @@ package repo
 import (
 	"net/http"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	issue_service "github.com/hanzoai/git/services/issue"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	issue_service "hanzo.ai/git/services/issue"
 )
 
 // AddIssueAssignees add assignees to an issue

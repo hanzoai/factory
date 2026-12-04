@@ -6,10 +6,10 @@ package repository
 import (
 	"context"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
 )
 
 // CacheRef cachhe last commit information of the branch or the tag

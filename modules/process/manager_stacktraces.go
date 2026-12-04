@@ -10,7 +10,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/hanzoai/git/modules/gtprof"
+	"hanzo.ai/git/modules/gtprof"
 
 	"github.com/google/pprof/profile"
 )

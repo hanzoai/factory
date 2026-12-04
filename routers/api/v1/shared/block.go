@@ -7,13 +7,13 @@ import (
 	"errors"
 	"net/http"
 
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	user_service "github.com/hanzoai/git/services/user"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	user_service "hanzo.ai/git/services/user"
 )
 
 func ListBlocks(ctx *context.APIContext, blocker *user_model.User) {

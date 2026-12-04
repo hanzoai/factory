@@ -7,11 +7,11 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/hanzoai/git/modules/indexer"
-	indexer_internal "github.com/hanzoai/git/modules/indexer/internal"
-	inner_bleve "github.com/hanzoai/git/modules/indexer/internal/bleve"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/indexer"
+	indexer_internal "hanzo.ai/git/modules/indexer/internal"
+	inner_bleve "hanzo.ai/git/modules/indexer/internal/bleve"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/blevesearch/bleve/v2"
 	"github.com/blevesearch/bleve/v2/analysis/analyzer/custom"

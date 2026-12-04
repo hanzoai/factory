@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

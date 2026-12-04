@@ -9,11 +9,11 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/avatar"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/storage"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/avatar"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/storage"
 )
 
 // UploadAvatar saves custom avatar for repository.

@@ -13,13 +13,13 @@ import (
 	"strings"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	conan_module "github.com/hanzoai/git/modules/packages/conan"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	packages_module "hanzo.ai/git/modules/packages"
+	conan_module "hanzo.ai/git/modules/packages/conan"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 // Read-through caching for the public Conan (C++) ecosystem.

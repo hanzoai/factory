@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
-	org_service "github.com/hanzoai/git/services/org"
+	"hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
+	org_service "hanzo.ai/git/services/org"
 )
 
 type syncType int

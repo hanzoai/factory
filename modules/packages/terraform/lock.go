@@ -9,10 +9,10 @@ import (
 	"io"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

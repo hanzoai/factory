@@ -7,10 +7,10 @@ import (
 	"context"
 	"strconv"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/structs"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/structs"
 )
 
 func GetSuggestion(ctx context.Context, repo *repo_model.Repository, isPull optional.Option[bool], keyword string) ([]*structs.Issue, error) {

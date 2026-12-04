@@ -10,9 +10,9 @@ import (
 	"strings"
 	"sync"
 
-	git_html "github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/public"
+	git_html "hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/public"
 )
 
 type svgIconItem struct {

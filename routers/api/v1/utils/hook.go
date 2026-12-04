@@ -8,17 +8,17 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
-	"github.com/hanzoai/git/services/context"
-	webhook_service "github.com/hanzoai/git/services/webhook"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
+	webhook_module "hanzo.ai/git/modules/webhook"
+	"hanzo.ai/git/services/context"
+	webhook_service "hanzo.ai/git/services/webhook"
 )
 
 // ListOwnerHooks lists the webhooks of the provided owner

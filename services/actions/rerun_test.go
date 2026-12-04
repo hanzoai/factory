@@ -6,10 +6,10 @@ package actions
 import (
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/util"
+	actions_model "hanzo.ai/git/models/actions"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

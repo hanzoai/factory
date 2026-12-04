@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/indexer/issues/internal/tests"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/indexer/issues/internal/tests"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/meilisearch/meilisearch-go"
 	"github.com/stretchr/testify/assert"

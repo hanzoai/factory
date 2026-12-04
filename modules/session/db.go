@@ -9,10 +9,10 @@ import (
 	"log"
 	"sync"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/timeutil"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 )
 
 // DBStore represents a session store implementation based on the DB.

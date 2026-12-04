@@ -11,15 +11,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/svg"
-	"github.com/hanzoai/git/modules/templates/eval"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/gitdiff"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/svg"
+	"hanzo.ai/git/modules/templates/eval"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/gitdiff"
 )
 
 func newFuncMapWebPage() template.FuncMap {

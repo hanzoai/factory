@@ -11,11 +11,11 @@ import (
 	"net/url"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
-	git_model "github.com/hanzoai/git/models/git"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
+	git_model "hanzo.ai/git/models/git"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/proxy"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/proxy"
 )
 
 const prettyLogFormat = `--pretty=format:%H`

@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	git_model "github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
+	activities_model "hanzo.ai/git/models/activities"
+	git_model "hanzo.ai/git/models/git"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
 )
 
 const (

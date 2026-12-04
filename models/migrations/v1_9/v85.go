@@ -6,11 +6,11 @@ package v1_9
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 )
 
 func HashAppToken(x db.EngineMigration) error {

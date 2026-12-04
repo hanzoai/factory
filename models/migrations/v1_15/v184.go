@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/setting"
 )
 
 func RenameTaskErrorsToMessage(x db.EngineMigration) error {

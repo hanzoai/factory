@@ -6,14 +6,14 @@ package repo
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/git"
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/indexer/code/gitgrep"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/git"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/indexer/code/gitgrep"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
 )
 
 const tplSearch templates.TplName = "repo/search"

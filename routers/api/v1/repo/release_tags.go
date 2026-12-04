@@ -6,11 +6,11 @@ package repo
 import (
 	"net/http"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	unit_model "github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	release_service "github.com/hanzoai/git/services/release"
+	repo_model "hanzo.ai/git/models/repo"
+	unit_model "hanzo.ai/git/models/unit"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	release_service "hanzo.ai/git/services/release"
 )
 
 // GetReleaseByTag get a single release of a repository by tag name

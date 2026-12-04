@@ -6,13 +6,13 @@ package integration
 import (
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/util"
-	repo_service "github.com/hanzoai/git/services/repository"
-	user_service "github.com/hanzoai/git/services/user"
-	"github.com/hanzoai/git/tests"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/util"
+	repo_service "hanzo.ai/git/services/repository"
+	user_service "hanzo.ai/git/services/user"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

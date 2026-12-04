@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/htmlutil"
 
 	"golang.org/x/net/html"
 )

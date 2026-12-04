@@ -11,9 +11,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hanzoai/git/modules/auth/password/hash"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/auth/password/hash"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/kballard/go-shellquote"
 )

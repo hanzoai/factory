@@ -21,16 +21,16 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/session"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/test"
-	auth_service "github.com/hanzoai/git/services/auth"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/contexttest"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/session"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/test"
+	auth_service "hanzo.ai/git/services/auth"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/contexttest"
 )
 
 // The sign-in is IAM's: these tests stand IAM up (discovery, keys, methods, the

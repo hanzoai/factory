@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/tests"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

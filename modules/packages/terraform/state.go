@@ -6,8 +6,8 @@ package terraform
 import (
 	"io"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 )
 
 // Note: this is a subset of the Terraform state file format as the full one has two forms.

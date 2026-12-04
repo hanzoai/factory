@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web/middleware"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web/middleware"
 )
 
 const CookieNameFlash = "hanzo_git_flash"

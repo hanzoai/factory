@@ -6,11 +6,11 @@ package issue
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	user_model "github.com/hanzoai/git/models/user"
-	notify_service "github.com/hanzoai/git/services/notify"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	user_model "hanzo.ai/git/models/user"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 // ClearLabels clears all of an issue's labels

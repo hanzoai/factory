@@ -6,10 +6,10 @@ package repo
 import (
 	"html/template"
 
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/svg"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/svg"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 type pullMergeBoxInfoItem struct {

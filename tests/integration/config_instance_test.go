@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	system_model "github.com/hanzoai/git/models/system"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/setting/config"
-	"github.com/hanzoai/git/tests"
+	system_model "hanzo.ai/git/models/system"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/setting/config"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

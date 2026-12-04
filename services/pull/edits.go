@@ -8,10 +8,10 @@ import (
 	"context"
 	"errors"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	unit_model "github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	unit_model "hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
 )
 
 var ErrUserHasNoPermissionForAction = errors.New("user not allowed to do this action")

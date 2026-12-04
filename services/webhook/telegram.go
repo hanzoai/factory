@@ -11,14 +11,14 @@ import (
 	"net/url"
 	"strings"
 
-	webhook_model "github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	webhook_model "hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 type (

@@ -3,7 +3,7 @@
 
 package v1_14
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 // RemoveInvalidLabels looks through the database to look for comments and issue_labels
 // that refer to labels do not belong to the repository or organization that repository

@@ -4,9 +4,9 @@
 package v1_22
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 // CheckProjectColumnsConsistency ensures there is exactly one default board per project present

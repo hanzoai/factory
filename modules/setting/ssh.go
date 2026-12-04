@@ -9,9 +9,9 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/hanzoai/git/modules/consts"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/consts"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 
 	gossh "golang.org/x/crypto/ssh"
 )

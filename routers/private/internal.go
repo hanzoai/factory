@@ -10,15 +10,15 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/routers/web/misc"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/routers/web/misc"
+	"hanzo.ai/git/services/context"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 func authInternal(next http.Handler) http.Handler {

@@ -15,7 +15,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/container"
+	"hanzo.ai/git/modules/container"
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"

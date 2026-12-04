@@ -6,7 +6,7 @@ package v1_15
 import (
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 func AddPrimaryEmail2EmailAddress(x db.EngineMigration) error {

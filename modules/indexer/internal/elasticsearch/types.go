@@ -3,7 +3,7 @@
 
 package elasticsearch
 
-import "github.com/hanzoai/git/modules/json"
+import "hanzo.ai/git/modules/json"
 
 const (
 	bulkActionIndex  = "index"

@@ -8,16 +8,16 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/routers/web/explore"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/routers/web/explore"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 const (

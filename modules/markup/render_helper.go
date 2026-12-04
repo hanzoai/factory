@@ -7,7 +7,7 @@ import (
 	"context"
 	"html/template"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 )
 
 const (

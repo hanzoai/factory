@@ -3,7 +3,7 @@
 
 package v1_16
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func UseBase32HexForCredIDInWebAuthnCredential(x db.EngineMigration) error {
 	// noop

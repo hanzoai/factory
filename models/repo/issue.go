@@ -6,9 +6,9 @@ package repo
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // ___________.__             ___________                     __

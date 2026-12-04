@@ -6,7 +6,7 @@ package db
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/indexer/internal"
+	"hanzo.ai/git/modules/indexer/internal"
 )
 
 var _ internal.Indexer = &Indexer{}

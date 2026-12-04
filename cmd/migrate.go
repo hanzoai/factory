@@ -6,10 +6,10 @@ package cmd
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/versioned_migration"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/versioned_migration"
 
 	"github.com/urfave/cli/v3"
 )

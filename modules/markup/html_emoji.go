@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hanzoai/git/modules/emoji"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/emoji"
+	"hanzo.ai/git/modules/setting"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"

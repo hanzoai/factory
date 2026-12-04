@@ -6,7 +6,7 @@ package actions
 import (
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
+	actions_model "hanzo.ai/git/models/actions"
 
 	"github.com/stretchr/testify/assert"
 )

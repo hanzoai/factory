@@ -6,13 +6,13 @@ package actions
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/translation"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/translation"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/hanzoai/builder"
 )

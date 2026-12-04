@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hanzoai/git/modules/auth/password/hash"
-	"github.com/hanzoai/git/modules/generate"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/auth/password/hash"
+	"hanzo.ai/git/modules/generate"
+	"hanzo.ai/git/modules/log"
 )
 
 // Security settings

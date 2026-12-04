@@ -8,16 +8,16 @@ import (
 	"fmt"
 	"strings"
 
-	git_model "github.com/hanzoai/git/models/git"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
+	git_model "hanzo.ai/git/models/git"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	asymkey_service "hanzo.ai/git/services/asymkey"
 )
 
 // ErrUserCannotCommit represents "UserCannotCommit" kind of error.

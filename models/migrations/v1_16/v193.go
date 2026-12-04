@@ -3,7 +3,7 @@
 
 package v1_16
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddRepoIDForAttachment(x db.EngineMigration) error {
 	type Attachment struct {

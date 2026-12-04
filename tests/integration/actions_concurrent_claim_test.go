@@ -7,10 +7,10 @@ import (
 	"sync"
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/tests"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

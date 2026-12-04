@@ -7,10 +7,10 @@ import (
 	"slices"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/setting"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 )

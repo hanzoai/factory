@@ -4,13 +4,13 @@
 package admin
 
 import (
-	"github.com/hanzoai/git/models/db"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/routers/web/explore"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/routers/web/explore"
+	"hanzo.ai/git/services/context"
 )
 
 const (

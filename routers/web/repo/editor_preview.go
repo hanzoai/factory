@@ -6,9 +6,9 @@ package repo
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
+	files_service "hanzo.ai/git/services/repository/files"
 )
 
 func DiffPreviewPost(ctx *context.Context) {

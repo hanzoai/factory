@@ -9,13 +9,13 @@ import (
 	"image/png"
 	"io"
 
-	"github.com/hanzoai/git/models/avatars"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/avatar"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
+	"hanzo.ai/git/models/avatars"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/avatar"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
 )
 
 // CustomAvatarRelativePath returns user custom avatar relative path.

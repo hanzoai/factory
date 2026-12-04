@@ -6,9 +6,9 @@ package pull_test
 import (
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	pull_service "github.com/hanzoai/git/services/pull"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	pull_service "hanzo.ai/git/services/pull"
 
 	"github.com/stretchr/testify/assert"
 )

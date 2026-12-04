@@ -11,12 +11,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/label"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/label"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

@@ -8,10 +8,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/models/user"
-	git_context "github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/models/user"
+	git_context "hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

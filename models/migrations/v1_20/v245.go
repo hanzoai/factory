@@ -6,9 +6,9 @@ package v1_20
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/setting"
 )
 
 func RenameWebhookOrgToOwner(x db.EngineMigration) error {

@@ -7,10 +7,10 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/git"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	"hanzo.ai/git/modules/git"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 // GetNote Get a note corresponding to a single commit from a repository

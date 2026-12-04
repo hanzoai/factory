@@ -7,11 +7,11 @@ import (
 	"context"
 	"errors"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 // doMirrorSync causes this request to mirror itself

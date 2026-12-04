@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/markup"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/markup"
 )
 
 func testRenderString(ctx *markup.RenderContext, content string) (string, error) {

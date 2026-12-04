@@ -7,7 +7,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"codeberg.org/gusted/mcaptcha"
 )

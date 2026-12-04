@@ -12,14 +12,14 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/assetfs"
-	"github.com/hanzoai/git/modules/avatar"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/routing"
+	"hanzo.ai/git/modules/assetfs"
+	"hanzo.ai/git/modules/avatar"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/routing"
 )
 
 func avatarStorageHandler(storageSetting *setting.Storage, prefix string, objStore storage.ObjectStorage) http.HandlerFunc {

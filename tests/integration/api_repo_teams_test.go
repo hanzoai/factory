@@ -8,14 +8,14 @@ import (
 	"net/http"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

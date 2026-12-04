@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
 )
 
 // Based on https://paragonie.com/blog/2015/04/secure-authentication-php-with-long-term-persistence#secure-remember-me-cookies

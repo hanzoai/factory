@@ -28,8 +28,8 @@ import (
 	"sync"
 	"time"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/hanzoai/tasks/pkg/sdk/client"
 	"github.com/hanzoai/tasks/pkg/sdk/worker"

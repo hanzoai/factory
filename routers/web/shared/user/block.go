@@ -6,13 +6,13 @@ package user
 import (
 	"errors"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	user_service "github.com/hanzoai/git/services/user"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	user_service "hanzo.ai/git/services/user"
 )
 
 func BlockedUsers(ctx *context.Context, blocker *user_model.User) {

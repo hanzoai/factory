@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hanzoai/git/modules/generate"
+	"hanzo.ai/git/modules/generate"
 )
 
 // LFS represents the server-side configuration for Git LFS.

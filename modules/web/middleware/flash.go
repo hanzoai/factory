@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/hanzoai/git/modules/reqctx"
+	"hanzo.ai/git/modules/reqctx"
 )
 
 // Flash represents a one time data transfer between two requests.

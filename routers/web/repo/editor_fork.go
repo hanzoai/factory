@@ -6,9 +6,9 @@ package repo
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 const tplEditorFork templates.TplName = "repo/editor/fork"

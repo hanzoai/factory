@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // Fsck verifies the connectivity and validity of the objects in the database

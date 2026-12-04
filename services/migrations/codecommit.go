@@ -10,10 +10,10 @@ import (
 	"strconv"
 	"strings"
 
-	git_module "github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/structs"
+	git_module "hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/codecommit"

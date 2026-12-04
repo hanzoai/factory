@@ -11,11 +11,11 @@ import (
 	"regexp"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 // ErrFileTypeForbidden not allowed file type error

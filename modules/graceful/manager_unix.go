@@ -15,10 +15,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful/releasereopen"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/graceful/releasereopen"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
 )
 
 func pidMsg() systemdNotifyMsg {

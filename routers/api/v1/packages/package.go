@@ -7,15 +7,15 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hanzoai/git/models/packages"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/optional"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	packages_service "github.com/hanzoai/git/services/packages"
+	"hanzo.ai/git/models/packages"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/optional"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 // ListPackages gets all packages of an owner

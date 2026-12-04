@@ -6,11 +6,11 @@ package stats
 import (
 	"errors"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
-	"github.com/hanzoai/git/modules/setting"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
+	"hanzo.ai/git/modules/setting"
 )
 
 // statsQueue represents a queue to handle repository stats updates

@@ -12,13 +12,13 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations"
-	migrate_base "github.com/hanzoai/git/models/migrations/base"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/doctor"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations"
+	migrate_base "hanzo.ai/git/models/migrations/base"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/doctor"
 
 	"github.com/urfave/cli/v3"
 )

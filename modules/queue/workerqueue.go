@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
 )
 
 // WorkerPoolQueue is a queue that uses a pool of workers to process items

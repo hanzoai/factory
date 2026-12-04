@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	runner_module "github.com/hanzoai/git/modules/actions/runner"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	runner_module "hanzo.ai/git/modules/actions/runner"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

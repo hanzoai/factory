@@ -15,9 +15,9 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 )
 
 type catFileBatchCommunicator struct {

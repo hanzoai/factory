@@ -6,14 +6,14 @@ package v1_26
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/migrationtest"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
 
-	_ "github.com/hanzoai/git/models/actions"
-	_ "github.com/hanzoai/git/models/git"
-	_ "github.com/hanzoai/git/models/repo"
+	_ "hanzo.ai/git/models/actions"
+	_ "hanzo.ai/git/models/git"
+	_ "hanzo.ai/git/models/repo"
 
 	"github.com/stretchr/testify/require"
 )

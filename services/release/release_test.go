@@ -8,17 +8,17 @@ import (
 	"testing"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/services/attachment"
-	"github.com/hanzoai/git/services/context/upload"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/services/attachment"
+	"hanzo.ai/git/services/context/upload"
 
-	_ "github.com/hanzoai/git/models/actions"
+	_ "hanzo.ai/git/models/actions"
 
 	"github.com/stretchr/testify/assert"
 )

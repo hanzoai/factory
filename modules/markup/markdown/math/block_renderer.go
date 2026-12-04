@@ -6,8 +6,8 @@ package math
 import (
 	"html/template"
 
-	"github.com/hanzoai/git/modules/markup/internal"
-	gitutil "github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/markup/internal"
+	gitutil "hanzo.ai/git/modules/util"
 
 	gast "github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/renderer"

@@ -6,8 +6,8 @@ package internal
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/indexer/internal"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/indexer/internal"
+	"hanzo.ai/git/modules/log"
 )
 
 const filenameMatchNumberOfLines = 7 // Copied from GitHub search

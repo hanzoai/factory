@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/timeutil"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/stretchr/testify/assert"
 )

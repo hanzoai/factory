@@ -6,7 +6,7 @@ package cron
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/translation"
 )
 
 // Config represents a basic configuration interface that cron task

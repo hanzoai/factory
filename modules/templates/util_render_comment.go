@@ -7,12 +7,12 @@ import (
 	"html/template"
 	"strings"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/svg"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/svg"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
 )
 
 func commentTimelineEventIsWipToggle(c *issues_model.Comment) (isToggle, isWip bool) {

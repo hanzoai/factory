@@ -7,15 +7,15 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hanzoai/git/models/organization"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	"github.com/hanzoai/git/services/context"
-	org_service "github.com/hanzoai/git/services/org"
+	"hanzo.ai/git/models/organization"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	"hanzo.ai/git/services/context"
+	org_service "hanzo.ai/git/services/org"
 )
 
 const (

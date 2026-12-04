@@ -13,7 +13,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 const (

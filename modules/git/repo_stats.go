@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // CodeActivityStats represents git statistics data

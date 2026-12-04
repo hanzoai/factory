@@ -6,9 +6,9 @@ package convert
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

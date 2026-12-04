@@ -8,7 +8,7 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 type StringUtils struct{}

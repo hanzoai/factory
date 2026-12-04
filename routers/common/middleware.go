@@ -5,22 +5,22 @@ package common
 
 import (
 	"fmt"
-	"github.com/hanzoai/git/modules/web"
+	"hanzo.ai/git/modules/web"
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/gtprof"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web/routing"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/gtprof"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web/routing"
+	"hanzo.ai/git/services/context"
 
 	"github.com/chi-middleware/proxy"
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 )
 
 // ProtocolMiddlewares returns HTTP protocol related middlewares, and it provides a global panic recovery

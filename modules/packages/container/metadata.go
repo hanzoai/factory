@@ -8,9 +8,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/packages/container/helm"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/packages/container/helm"
+	"hanzo.ai/git/modules/validation"
 
 	oci "github.com/opencontainers/image-spec/specs-go/v1"
 )

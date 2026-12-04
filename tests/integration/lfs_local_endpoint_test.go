@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hanzoai/git/modules/lfs"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/modules/lfs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -3,7 +3,7 @@
 
 package v1_27
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 // A login source was how a deployment named an external identity provider: a
 // row of type, name and a type-specific config. Identity is Hanzo IAM's and is

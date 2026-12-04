@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 var defaultFileBlockSize int64 = 32 * 1024

@@ -6,9 +6,9 @@ package v1_10
 import (
 	"path/filepath"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 func DeleteOrphanedAttachments(x db.EngineMigration) error {

@@ -6,11 +6,11 @@ package actions
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/perm"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/perm"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/xorm/convert"
 )

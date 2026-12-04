@@ -10,7 +10,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/lib/pq"
 	"github.com/hanzoai/xorm/dialects"

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/modules/timeutil"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/stretchr/testify/assert"
 )

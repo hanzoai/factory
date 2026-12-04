@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/hostmatcher"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/hostmatcher"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/yohcop/openid-go"
 )

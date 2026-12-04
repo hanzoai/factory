@@ -6,8 +6,8 @@ package templates
 import (
 	"context"
 
-	git_model "github.com/hanzoai/git/models/git"
-	actions_module "github.com/hanzoai/git/modules/actions"
+	git_model "hanzo.ai/git/models/git"
+	actions_module "hanzo.ai/git/modules/actions"
 )
 
 type ActionsUtils struct {

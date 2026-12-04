@@ -3,7 +3,7 @@
 
 package packages
 
-import "github.com/hanzoai/git/modules/util"
+import "hanzo.ai/git/modules/util"
 
 // BoundedFileList accumulates file names from a package archive while enforcing caps on the number of
 // entries and their total name length, returning an error once either cap would be exceeded.

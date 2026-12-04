@@ -6,7 +6,7 @@ package actions
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 // ActionTaskOutput represents an output of ActionTask.

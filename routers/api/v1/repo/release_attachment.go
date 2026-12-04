@@ -8,16 +8,16 @@ import (
 	"net/http"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	attachment_service "github.com/hanzoai/git/services/attachment"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/context/upload"
-	"github.com/hanzoai/git/services/convert"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	attachment_service "hanzo.ai/git/services/attachment"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/context/upload"
+	"hanzo.ai/git/services/convert"
 )
 
 func checkReleaseMatchRepo(ctx *context.APIContext, releaseID int64) bool {

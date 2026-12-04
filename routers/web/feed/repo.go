@@ -6,10 +6,10 @@ package feed
 import (
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/services/context"
-	feed_service "github.com/hanzoai/git/services/feed"
+	activities_model "hanzo.ai/git/models/activities"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/services/context"
+	feed_service "hanzo.ai/git/services/feed"
 
 	"github.com/gorilla/feeds"
 )

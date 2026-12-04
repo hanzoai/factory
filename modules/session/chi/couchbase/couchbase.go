@@ -21,7 +21,7 @@ import (
 	"sync"
 
 	"github.com/couchbase/go-couchbase"
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 )
 
 // CouchbaseSessionStore represents a couchbase session store implementation.

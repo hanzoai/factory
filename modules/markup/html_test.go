@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/emoji"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/markdown"
-	"github.com/hanzoai/git/modules/setting"
-	testModule "github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/emoji"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/markdown"
+	"hanzo.ai/git/modules/setting"
+	testModule "hanzo.ai/git/modules/test"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/stretchr/testify/assert"
 )

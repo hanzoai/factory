@@ -6,14 +6,14 @@ package stats
 import (
 	"fmt"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/languagestats"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/languagestats"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
 )
 
 // DBIndexer implements Indexer interface to use database's like search

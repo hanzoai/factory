@@ -7,12 +7,12 @@ import (
 	"context"
 	"fmt"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	user_model "github.com/hanzoai/git/models/user"
-	password_module "github.com/hanzoai/git/modules/auth/password"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
+	auth_model "hanzo.ai/git/models/auth"
+	user_model "hanzo.ai/git/models/user"
+	password_module "hanzo.ai/git/modules/auth/password"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
 )
 
 type UpdateOptionField[T any] struct {

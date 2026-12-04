@@ -6,7 +6,7 @@ package setting
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/setting/config"
+	"hanzo.ai/git/modules/setting/config"
 )
 
 // WebBannerType fields are directly used in templates,

@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/options"
+	"hanzo.ai/git/modules/options"
 )
 
 type LicenseValues struct {

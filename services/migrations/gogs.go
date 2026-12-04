@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/gogs/go-gogs-client"
 )

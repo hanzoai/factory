@@ -9,10 +9,10 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/tailmsg"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/tailmsg"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 func MonitorDiagnosis(ctx *context.Context) {

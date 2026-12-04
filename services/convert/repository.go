@@ -7,15 +7,15 @@ import (
 	"context"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	git_model "github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/models/perm"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	unit_model "github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/log"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	git_model "hanzo.ai/git/models/git"
+	"hanzo.ai/git/models/perm"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	unit_model "hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/log"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
 )
 
 // ToRepo converts a Repository to api.Repository

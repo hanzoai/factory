@@ -20,15 +20,15 @@ import (
 	"io"
 	"strings"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	alpine_model "github.com/hanzoai/git/models/packages/alpine"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/json"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	alpine_module "github.com/hanzoai/git/modules/packages/alpine"
-	"github.com/hanzoai/git/modules/util"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	alpine_model "hanzo.ai/git/models/packages/alpine"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/json"
+	packages_module "hanzo.ai/git/modules/packages"
+	alpine_module "hanzo.ai/git/modules/packages/alpine"
+	"hanzo.ai/git/modules/util"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 const (

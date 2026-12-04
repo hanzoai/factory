@@ -11,8 +11,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
 )
 
 // IsObjectExist returns true if the given object exists in the repository.

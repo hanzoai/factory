@@ -4,8 +4,8 @@
 package v1_18
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
 )
 
 func AlterPublicGPGKeyContentFieldsToMediumText(x db.EngineMigration) error {

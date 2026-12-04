@@ -7,9 +7,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
-	contributors_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
+	contributors_service "hanzo.ai/git/services/repository"
 )
 
 const (

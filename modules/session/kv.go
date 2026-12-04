@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/nosql"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/nosql"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 	"github.com/hanzokv/go/v9"
 )
 

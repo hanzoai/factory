@@ -7,7 +7,7 @@ import (
 	"bytes"
 	"strings"
 
-	"github.com/hanzoai/git/modules/markup"
+	"hanzo.ai/git/modules/markup"
 
 	"github.com/microcosm-cc/bluemonday/css"
 	"github.com/yuin/goldmark/ast"

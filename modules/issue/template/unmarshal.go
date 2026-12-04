@@ -9,11 +9,11 @@ import (
 	"path"
 	"strconv"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/markup/markdown"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/markup/markdown"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
 
 	"go.yaml.in/yaml/v4"
 )

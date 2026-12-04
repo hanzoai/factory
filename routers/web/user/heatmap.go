@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"net/url"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 func prepareHeatmapURL(ctx *context.Context) {

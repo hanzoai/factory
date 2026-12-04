@@ -6,9 +6,9 @@ package setting
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 )

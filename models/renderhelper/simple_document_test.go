@@ -6,8 +6,8 @@ package renderhelper
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/markup/markdown"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/markup/markdown"
 
 	"github.com/stretchr/testify/assert"
 )

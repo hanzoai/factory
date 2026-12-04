@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hanzoai/git/modules/generate"
-	"github.com/hanzoai/git/modules/ssh"
+	"hanzo.ai/git/modules/generate"
+	"hanzo.ai/git/modules/ssh"
 
 	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v3"

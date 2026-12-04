@@ -11,7 +11,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/kballard/go-shellquote"
 )

@@ -6,9 +6,9 @@ package asymkey
 import (
 	"os"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 func GetDisplaySigningKey(key *git.SigningKey) string {

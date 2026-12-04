@@ -6,10 +6,10 @@ package stats
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
 )
 
 // Indexer defines an interface to index repository stats

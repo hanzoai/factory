@@ -9,7 +9,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // IsTagExist returns true if given tag exists in the repository.

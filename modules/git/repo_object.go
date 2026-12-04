@@ -6,7 +6,7 @@ package git
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // ObjectType git object type

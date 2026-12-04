@@ -8,13 +8,13 @@ import (
 	"html"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/routers/web/healthcheck"
-	"github.com/hanzoai/git/routers/web/misc"
-	"github.com/hanzoai/git/services/forms"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/routers/web/healthcheck"
+	"hanzo.ai/git/routers/web/misc"
+	"hanzo.ai/git/services/forms"
 )
 
 // Routes registers the installation routes

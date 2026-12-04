@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/git"
-	api "github.com/hanzoai/git/modules/structs"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/git"
+	api "hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

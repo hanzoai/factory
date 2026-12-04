@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/unittest"
-	base "github.com/hanzoai/git/modules/migration"
+	"hanzo.ai/git/models/unittest"
+	base "hanzo.ai/git/modules/migration"
 
 	"github.com/stretchr/testify/assert"
 )

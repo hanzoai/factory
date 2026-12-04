@@ -6,8 +6,8 @@ package auth_test
 import (
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/unittest"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/unittest"
 
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/stretchr/testify/assert"

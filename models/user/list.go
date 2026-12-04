@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/db"
 )
 
 // UserList is a list of user.

@@ -9,10 +9,10 @@ import (
 	"io"
 	"os"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/tempdir"
+	packages_model "hanzo.ai/git/models/packages"
+	packages_module "hanzo.ai/git/modules/packages"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/tempdir"
 )
 
 var (

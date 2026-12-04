@@ -9,8 +9,8 @@ import (
 	"io"
 	"regexp"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/validation"
 
 	"github.com/hashicorp/go-version"
 )

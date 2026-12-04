@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	csv_module "github.com/hanzoai/git/modules/csv"
-	"github.com/hanzoai/git/modules/setting"
+	csv_module "hanzo.ai/git/modules/csv"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 )

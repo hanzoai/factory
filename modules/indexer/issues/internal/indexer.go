@@ -7,8 +7,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hanzoai/git/modules/indexer"
-	"github.com/hanzoai/git/modules/indexer/internal"
+	"hanzo.ai/git/modules/indexer"
+	"hanzo.ai/git/modules/indexer/internal"
 )
 
 // Indexer defines an interface to indexer issues contents

@@ -8,10 +8,10 @@ import (
 	"errors"
 	"io"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
+	asymkey_service "hanzo.ai/git/services/asymkey"
 )
 
 // This file contains commit verification functions for refs passed across in hooks

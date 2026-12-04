@@ -8,10 +8,10 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/system"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/system"
 
 	"github.com/hashicorp/go-version"
 )

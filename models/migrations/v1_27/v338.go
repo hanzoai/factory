@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/migrations/base"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/migrations/base"
 
 	"github.com/hanzoai/xorm/schemas"
 )

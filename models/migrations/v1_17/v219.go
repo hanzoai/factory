@@ -6,9 +6,9 @@ package v1_17
 import (
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func AddSyncOnCommitColForPushMirror(x db.EngineMigration) error {

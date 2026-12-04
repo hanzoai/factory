@@ -11,14 +11,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/modules/assetfs"
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/options"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/assetfs"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/options"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/urfave/cli/v3"
 )

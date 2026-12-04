@@ -12,9 +12,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/kballard/go-shellquote"
 )

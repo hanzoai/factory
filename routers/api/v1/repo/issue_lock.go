@@ -6,10 +6,10 @@ package repo
 import (
 	"net/http"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
+	issues_model "hanzo.ai/git/models/issues"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
 )
 
 // LockIssue lock an issue

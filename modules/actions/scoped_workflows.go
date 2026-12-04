@@ -6,12 +6,12 @@ package actions
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/actions/jobparser"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/modules/actions/jobparser"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 // ListScopedWorkflows lists scoped workflow files (under SCOPED_WORKFLOW_DIRS) at the given commit.

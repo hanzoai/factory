@@ -11,8 +11,8 @@ import (
 	"image/color"
 	"image/png"
 
-	"github.com/hanzoai/git/modules/avatar/identicon"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/avatar/identicon"
+	"hanzo.ai/git/modules/setting"
 
 	_ "golang.org/x/image/webp" // for processing webp images
 	_ "image/gif"               // for processing gif images

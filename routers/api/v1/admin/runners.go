@@ -4,8 +4,8 @@
 package admin
 
 import (
-	"github.com/hanzoai/git/routers/api/v1/shared"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/routers/api/v1/shared"
+	"hanzo.ai/git/services/context"
 )
 
 // https://docs.github.com/en/rest/actions/self-hosted-runners?apiVersion=2022-11-28#create-a-registration-token-for-an-organization

@@ -8,7 +8,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // NotesRef is the git ref where we will look for git-notes data.

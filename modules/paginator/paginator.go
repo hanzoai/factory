@@ -4,7 +4,7 @@
 
 package paginator
 
-import "github.com/hanzoai/git/modules/util"
+import "hanzo.ai/git/modules/util"
 
 /*
 In template:

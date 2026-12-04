@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/indexer"
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/indexer"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/setting"
 )
 
 func indexSettingToGitGrepPathspecList() (list []string) {

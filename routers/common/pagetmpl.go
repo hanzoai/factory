@@ -8,11 +8,11 @@ import (
 	"errors"
 	"sync"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/services/context"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/services/context"
 )
 
 // StopwatchTmplInfo is a view on a stopwatch specifically for template rendering

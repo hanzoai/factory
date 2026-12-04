@@ -6,13 +6,13 @@ package project
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	org_model "github.com/hanzoai/git/models/organization"
-	project_model "github.com/hanzoai/git/models/project"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	org_model "hanzo.ai/git/models/organization"
+	project_model "hanzo.ai/git/models/project"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/stretchr/testify/assert"
 )

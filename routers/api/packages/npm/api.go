@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"sort"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	npm_module "github.com/hanzoai/git/modules/packages/npm"
-	"github.com/hanzoai/git/modules/setting"
+	packages_model "hanzo.ai/git/models/packages"
+	npm_module "hanzo.ai/git/modules/packages/npm"
+	"hanzo.ai/git/modules/setting"
 )
 
 func createPackageMetadataResponse(registryURL string, pds []*packages_model.PackageDescriptor) *npm_module.PackageMetadata {

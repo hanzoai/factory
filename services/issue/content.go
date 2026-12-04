@@ -6,10 +6,10 @@ package issue
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	user_model "github.com/hanzoai/git/models/user"
-	notify_service "github.com/hanzoai/git/services/notify"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	user_model "hanzo.ai/git/models/user"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 // ChangeContent changes issue content, as the given user.

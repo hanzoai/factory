@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
-	lfslock "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/json"
+	lfslock "hanzo.ai/git/modules/structs"
 
 	"github.com/charmbracelet/git-lfs-transfer/transfer"
 )

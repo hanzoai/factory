@@ -6,8 +6,8 @@ package cmd
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/perm"
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/models/perm"
+	"hanzo.ai/git/modules/git"
 
 	"github.com/stretchr/testify/assert"
 )

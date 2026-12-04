@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	giturl "github.com/hanzoai/git/modules/git/url"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/util"
+	giturl "hanzo.ai/git/modules/git/url"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/util"
 )
 
 // DetermineEndpoint determines an endpoint from the clone url or uses the specified LFS url.

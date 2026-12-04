@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

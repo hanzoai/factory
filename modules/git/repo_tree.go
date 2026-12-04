@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // CommitTreeOpts represents the possible options to CommitTree

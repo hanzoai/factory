@@ -10,16 +10,16 @@ import (
 	"net/http"
 	"net/url"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web"
-	shared_user "github.com/hanzoai/git/routers/web/shared/user"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web"
+	shared_user "hanzo.ai/git/routers/web/shared/user"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 const (

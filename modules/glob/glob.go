@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // Reference: https://github.com/gobwas/glob/blob/master/glob.go

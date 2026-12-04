@@ -6,9 +6,9 @@ package convert
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/perm"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/models/perm"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToUser convert user_model.User to api.User

@@ -3,7 +3,7 @@
 
 package v1_8
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddUserDefaultTheme(x db.EngineMigration) error {
 	type User struct {

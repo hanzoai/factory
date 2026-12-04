@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation"
 
 	"github.com/stretchr/testify/assert"
 )

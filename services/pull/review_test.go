@@ -6,10 +6,10 @@ package pull_test
 import (
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	pull_service "github.com/hanzoai/git/services/pull"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	pull_service "hanzo.ai/git/services/pull"
 
 	"github.com/stretchr/testify/assert"
 )

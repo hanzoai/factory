@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/unittest"
-	issues_service "github.com/hanzoai/git/services/issue"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/unittest"
+	issues_service "hanzo.ai/git/services/issue"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

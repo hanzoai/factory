@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/json"
-	base "github.com/hanzoai/git/modules/migration"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/json"
+	base "hanzo.ai/git/modules/migration"
 
 	"github.com/stretchr/testify/assert"
 	gitlab "gitlab.com/gitlab-org/api/client-go/v2"

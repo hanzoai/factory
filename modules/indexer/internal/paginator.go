@@ -6,7 +6,7 @@ package internal
 import (
 	"math"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 // ParsePaginator parses a db.Paginator into a skip and limit

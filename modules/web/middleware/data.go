@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
 )
 
 const ContextDataKeySignedUser = "SignedUser"

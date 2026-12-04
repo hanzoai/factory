@@ -3,7 +3,7 @@
 
 package v1_18
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 // AddConfidentialColumnToOAuth2ApplicationTable: add ConfidentialClient column, setting existing rows to true
 func AddConfidentialClientColumnToOAuth2ApplicationTable(x db.EngineMigration) error {

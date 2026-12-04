@@ -9,11 +9,11 @@ import (
 	"net/url"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	api "github.com/hanzoai/git/modules/structs"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // PushCommit represents a commit in a push operation.

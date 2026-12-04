@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/util"
 )
 
 // CoAuthoredByTrailer is the canonical token for the `Co-authored-by:` git trailer.

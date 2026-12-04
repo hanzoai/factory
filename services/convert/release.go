@@ -6,8 +6,8 @@ package convert
 import (
 	"context"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	api "github.com/hanzoai/git/modules/structs"
+	repo_model "hanzo.ai/git/models/repo"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToAPIRelease convert a repo_model.Release to api.Release

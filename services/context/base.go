@@ -12,14 +12,14 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/web/middleware"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/web/middleware"
 )
 
 type BaseContextKeyType struct{}

@@ -7,10 +7,10 @@ import (
 	"errors"
 	"net/http"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	archiver_service "github.com/hanzoai/git/services/repository/archiver"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	archiver_service "hanzo.ai/git/services/repository/archiver"
 )
 
 func serveRepoArchive(ctx *context.APIContext, reqFileName string, paths []string) {

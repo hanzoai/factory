@@ -7,10 +7,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/indexer"
-	"github.com/hanzoai/git/modules/indexer/internal"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/indexer"
+	"hanzo.ai/git/modules/indexer/internal"
 )
 
 // Indexer defines an interface to index and search code contents

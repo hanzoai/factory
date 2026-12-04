@@ -6,12 +6,12 @@ package mailer
 import (
 	"context"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	issues_model "github.com/hanzoai/git/models/issues"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	activities_model "hanzo.ai/git/models/activities"
+	issues_model "hanzo.ai/git/models/issues"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // MailParticipantsComment sends new comment emails to repository watchers and mentioned people.

@@ -11,12 +11,12 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context/upload"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context/upload"
 
 	"github.com/google/uuid"
 )

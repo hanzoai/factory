@@ -8,13 +8,13 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/typesniffer"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // UpdateAvatarSetting update repo's avatar

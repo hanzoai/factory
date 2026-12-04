@@ -6,7 +6,7 @@ package actions
 import (
 	"testing"
 
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/stretchr/testify/assert"
 )

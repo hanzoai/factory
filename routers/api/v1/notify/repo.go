@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
 )
 
 func statusStringToNotificationStatus(status string) activities_model.NotificationStatus {

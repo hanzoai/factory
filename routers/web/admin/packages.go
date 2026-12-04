@@ -8,14 +8,14 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
-	packages_cleanup_service "github.com/hanzoai/git/services/packages/cleanup"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
+	packages_cleanup_service "hanzo.ai/git/services/packages/cleanup"
 )
 
 const (

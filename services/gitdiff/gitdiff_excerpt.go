@@ -10,7 +10,7 @@ import (
 	"html/template"
 	"io"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/alecthomas/chroma/v2"
 )

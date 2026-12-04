@@ -7,9 +7,9 @@ import (
 	"bufio"
 	"bytes"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/setting"
 )
 
 // GetCommitGraph return a list of commit (GraphItems) from all branches

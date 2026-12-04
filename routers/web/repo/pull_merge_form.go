@@ -7,14 +7,14 @@ import (
 	"errors"
 	"html/template"
 
-	pull_model "github.com/hanzoai/git/models/pull"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/svg"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	pull_service "github.com/hanzoai/git/services/pull"
+	pull_model "hanzo.ai/git/models/pull"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/svg"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	pull_service "hanzo.ai/git/services/pull"
 )
 
 func (prInfo *pullRequestViewInfo) prepareMergeBoxFormProps(ctx *context.Context) {

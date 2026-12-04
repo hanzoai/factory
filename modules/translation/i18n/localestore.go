@@ -10,8 +10,8 @@ import (
 	"html/template"
 	"slices"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
 )
 
 // This file implements the static LocaleStore that will not watch for changes

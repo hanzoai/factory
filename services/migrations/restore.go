@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strconv"
 
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/util"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/util"
 
 	"go.yaml.in/yaml/v4"
 )

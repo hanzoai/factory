@@ -8,7 +8,7 @@ import (
 	"sync"
 	"unicode"
 
-	actions_model "github.com/hanzoai/git/models/actions"
+	actions_model "hanzo.ai/git/models/actions"
 )
 
 // The Badge layout: |offset|label|message|

@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/getkin/kin-openapi/openapi2"
 	"github.com/getkin/kin-openapi/openapi2conv"

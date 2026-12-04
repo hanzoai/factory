@@ -4,8 +4,8 @@
 package v1_17
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
 )
 
 func AlterHookTaskTextFieldsToLongText(x db.EngineMigration) error {

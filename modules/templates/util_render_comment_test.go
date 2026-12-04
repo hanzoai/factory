@@ -7,9 +7,9 @@ import (
 	"html/template"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/translation"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/translation"
 
 	"github.com/stretchr/testify/assert"
 )

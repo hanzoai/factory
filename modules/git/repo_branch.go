@@ -4,7 +4,7 @@
 package git
 
 import (
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // BranchPrefix base dir of the branch information file store on git

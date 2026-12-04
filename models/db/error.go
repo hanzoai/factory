@@ -6,7 +6,7 @@ package db
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // ErrCancelled represents an error due to context cancellation

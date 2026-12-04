@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/setting"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/setting"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 func TestMain(m *testing.M) {

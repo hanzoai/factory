@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	system_model "github.com/hanzoai/git/models/system"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	repo_module "github.com/hanzoai/git/modules/repository"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	system_model "hanzo.ai/git/models/system"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	repo_module "hanzo.ai/git/modules/repository"
 
 	"github.com/hanzoai/builder"
 )

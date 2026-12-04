@@ -6,16 +6,16 @@ package doctor
 import (
 	"context"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/models/migrations"
-	repo_model "github.com/hanzoai/git/models/repo"
-	secret_model "github.com/hanzoai/git/models/secret"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	issue_service "github.com/hanzoai/git/services/issue"
+	actions_model "hanzo.ai/git/models/actions"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/models/migrations"
+	repo_model "hanzo.ai/git/models/repo"
+	secret_model "hanzo.ai/git/models/secret"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	issue_service "hanzo.ai/git/services/issue"
 )
 
 type consistencyCheck struct {

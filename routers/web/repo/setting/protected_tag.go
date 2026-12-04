@@ -8,17 +8,17 @@ import (
 	"net/http"
 	"strings"
 
-	git_model "github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/models/perm"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	git_model "hanzo.ai/git/models/git"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/models/perm"
+	access_model "hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 const (

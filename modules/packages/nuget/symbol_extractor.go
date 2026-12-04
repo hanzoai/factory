@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hanzoai/git/modules/packages"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/packages"
+	"hanzo.ai/git/modules/util"
 )
 
 var (

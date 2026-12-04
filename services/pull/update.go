@@ -8,16 +8,16 @@ import (
 	"errors"
 	"fmt"
 
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/globallock"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/repository"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/globallock"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/repository"
 )
 
 // Update updates pull request with base branch.

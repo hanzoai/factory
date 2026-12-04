@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/structs"
 
 	"github.com/google/go-github/v89/github"
 	"golang.org/x/oauth2"

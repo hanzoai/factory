@@ -3,7 +3,7 @@
 
 package v1_20
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddIsInternalColumnToPackage(x db.EngineMigration) error {
 	type Package struct {

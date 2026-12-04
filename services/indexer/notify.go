@@ -6,16 +6,16 @@ package indexer
 import (
 	"context"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	issue_indexer "github.com/hanzoai/git/modules/indexer/issues"
-	stats_indexer "github.com/hanzoai/git/modules/indexer/stats"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/setting"
-	notify_service "github.com/hanzoai/git/services/notify"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	issue_indexer "hanzo.ai/git/modules/indexer/issues"
+	stats_indexer "hanzo.ai/git/modules/indexer/stats"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/setting"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 type indexerNotifier struct {

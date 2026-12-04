@@ -6,7 +6,7 @@ package webhook
 import (
 	"testing"
 
-	api "github.com/hanzoai/git/modules/structs"
+	api "hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

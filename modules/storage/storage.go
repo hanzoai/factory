@@ -12,10 +12,10 @@ import (
 	"os"
 	"path"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/public"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/public"
+	"hanzo.ai/git/modules/setting"
 )
 
 // ErrURLNotSupported represents url is not supported

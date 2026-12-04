@@ -7,13 +7,13 @@ import (
 	"path"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
 )
 
 // ServeBlob download a git.Blob

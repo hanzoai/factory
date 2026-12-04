@@ -6,8 +6,8 @@ package common
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func ParseDeadlineDateToEndOfDay(date string) (timeutil.TimeStamp, error) {

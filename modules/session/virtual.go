@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
-	"github.com/hanzoai/git/modules/session/chi"
-	couchbase "github.com/hanzoai/git/modules/session/chi/couchbase"
-	memcache "github.com/hanzoai/git/modules/session/chi/memcache"
-	mysql "github.com/hanzoai/git/modules/session/chi/mysql"
-	postgres "github.com/hanzoai/git/modules/session/chi/postgres"
+	"hanzo.ai/git/modules/session/chi"
+	couchbase "hanzo.ai/git/modules/session/chi/couchbase"
+	memcache "hanzo.ai/git/modules/session/chi/memcache"
+	mysql "hanzo.ai/git/modules/session/chi/mysql"
+	postgres "hanzo.ai/git/modules/session/chi/postgres"
 )
 
 // VirtualSessionProvider represents a shadowed session provider implementation.

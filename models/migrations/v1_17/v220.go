@@ -4,9 +4,9 @@
 package v1_17
 
 import (
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
-	container_module "github.com/hanzoai/git/modules/packages/container"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
+	container_module "hanzo.ai/git/modules/packages/container"
 
 	"github.com/hanzoai/xorm/schemas"
 )

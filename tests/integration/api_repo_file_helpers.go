@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	files_service "github.com/hanzoai/git/services/repository/files"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	files_service "hanzo.ai/git/services/repository/files"
 
 	"github.com/stretchr/testify/require"
 )

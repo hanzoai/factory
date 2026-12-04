@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/container"
-	conan_module "github.com/hanzoai/git/modules/packages/conan"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/container"
+	conan_module "hanzo.ai/git/modules/packages/conan"
 
 	"github.com/hanzoai/builder"
 )

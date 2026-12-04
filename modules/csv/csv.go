@@ -11,9 +11,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
 )
 
 const (

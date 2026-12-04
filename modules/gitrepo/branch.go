@@ -8,8 +8,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
 )
 
 // GetBranchesByPath returns a branch by its path

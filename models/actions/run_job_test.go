@@ -6,8 +6,8 @@ package actions
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

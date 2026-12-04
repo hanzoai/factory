@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"testing"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	code_indexer "github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/test"
-	"github.com/hanzoai/git/tests"
+	repo_model "hanzo.ai/git/models/repo"
+	code_indexer "hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/test"
+	"hanzo.ai/git/tests"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"

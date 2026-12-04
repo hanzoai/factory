@@ -6,9 +6,9 @@ package misc
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/context"
 )
 
 // Version shows the version of the Forge server

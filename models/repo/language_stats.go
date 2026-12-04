@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/go-enry/go-enry/v2"
 )

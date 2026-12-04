@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/indexer"
-	indexer_internal "github.com/hanzoai/git/modules/indexer/internal"
-	es "github.com/hanzoai/git/modules/indexer/internal/elasticsearch"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/indexer"
+	indexer_internal "hanzo.ai/git/modules/indexer/internal"
+	es "hanzo.ai/git/modules/indexer/internal/elasticsearch"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/util"
 )
 
 const issueIndexerLatestVersion = 4

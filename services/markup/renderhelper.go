@@ -6,9 +6,9 @@ package markup
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/markup"
-	git_context "github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/markup"
+	git_context "hanzo.ai/git/services/context"
 )
 
 func FormalRenderHelperFuncs() *markup.RenderHelperFuncs {

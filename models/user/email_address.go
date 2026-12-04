@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
 
 	"github.com/hanzoai/builder"
 )

@@ -4,8 +4,8 @@
 package v1_13
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/hanzoai/builder"
 )

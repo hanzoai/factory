@@ -13,15 +13,15 @@ import (
 	"net/http"
 	"strings"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/optional"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	rubygems_module "github.com/hanzoai/git/modules/packages/rubygems"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/routers/api/packages/helper"
-	"github.com/hanzoai/git/services/context"
-	packages_service "github.com/hanzoai/git/services/packages"
+	packages_model "hanzo.ai/git/models/packages"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/optional"
+	packages_module "hanzo.ai/git/modules/packages"
+	rubygems_module "hanzo.ai/git/modules/packages/rubygems"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/routers/api/packages/helper"
+	"hanzo.ai/git/services/context"
+	packages_service "hanzo.ai/git/services/packages"
 )
 
 func apiError(ctx *context.Context, status int, obj any) {

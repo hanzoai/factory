@@ -6,8 +6,8 @@
 package options
 
 import (
-	"github.com/hanzoai/git/modules/assetfs"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/assetfs"
+	"hanzo.ai/git/modules/setting"
 )
 
 func BuiltinAssets() *assetfs.Layer {

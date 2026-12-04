@@ -13,9 +13,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
-	"github.com/hanzoai/git/modules/zstd"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
+	"hanzo.ai/git/modules/zstd"
 
 	"github.com/blakesmith/ar"
 	"github.com/ulikunitz/xz"

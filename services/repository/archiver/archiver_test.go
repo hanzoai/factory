@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/contexttest"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/contexttest"
 
-	_ "github.com/hanzoai/git/models/actions"
+	_ "hanzo.ai/git/models/actions"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

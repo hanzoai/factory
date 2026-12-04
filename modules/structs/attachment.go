@@ -1,7 +1,7 @@
 // Copyright 2026 Hanzo AI, Inc. All rights reserved.
 // SPDX-License-Identifier: MIT
 
-package structs // import "github.com/hanzoai/git/modules/structs"
+package structs // import "hanzo.ai/git/modules/structs"
 
 import (
 	"time"

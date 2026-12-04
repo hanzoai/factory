@@ -9,10 +9,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/auth/password/hash"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/auth/password/hash"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/xorm"
 	"github.com/hanzoai/xorm/contexts"

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/models/migrations/migrationtest"
 
 	"github.com/stretchr/testify/assert"
 )

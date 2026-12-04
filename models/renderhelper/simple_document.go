@@ -6,7 +6,7 @@ package renderhelper
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/markup"
+	"hanzo.ai/git/modules/markup"
 )
 
 type SimpleDocument struct {

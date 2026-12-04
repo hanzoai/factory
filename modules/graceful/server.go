@@ -14,9 +14,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/proxyprotocol"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/proxyprotocol"
+	"hanzo.ai/git/modules/setting"
 )
 
 // GetListener returns a net listener

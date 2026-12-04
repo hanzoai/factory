@@ -7,10 +7,10 @@ import (
 	"context"
 	"html/template"
 
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/log"
 )
 
 type SubmoduleDiffInfo struct {

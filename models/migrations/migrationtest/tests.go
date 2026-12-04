@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/testlogger"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/testlogger"
 
 	"github.com/hanzoai/xorm/schemas"
 	"github.com/stretchr/testify/assert"

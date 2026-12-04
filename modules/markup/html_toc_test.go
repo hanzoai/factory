@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/markup/markdown"
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/markup/markdown"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/stretchr/testify/assert"
 )

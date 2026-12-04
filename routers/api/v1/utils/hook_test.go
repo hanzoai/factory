@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/services/contexttest"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

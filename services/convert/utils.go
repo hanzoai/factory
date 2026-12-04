@@ -6,8 +6,8 @@ package convert
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
 )
 
 // ToCorrectPageSize makes sure page size is in allowed range.

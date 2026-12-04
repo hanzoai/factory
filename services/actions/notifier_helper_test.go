@@ -8,10 +8,10 @@ import (
 	"errors"
 	"testing"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	actions_module "github.com/hanzoai/git/modules/actions"
+	actions_model "hanzo.ai/git/models/actions"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	actions_module "hanzo.ai/git/modules/actions"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 type DateUtils struct{}

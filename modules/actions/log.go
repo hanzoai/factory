@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/dbfs"
-	"github.com/hanzoai/git/modules/actions/runner"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/zstd"
+	"hanzo.ai/git/models/dbfs"
+	"hanzo.ai/git/modules/actions/runner"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/zstd"
 )
 
 const (

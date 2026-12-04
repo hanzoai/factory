@@ -24,7 +24,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"golang.org/x/crypto/blake2b"
 
-	"github.com/hanzoai/git/modules/cache/chi"
+	"hanzo.ai/git/modules/cache/chi"
 )
 
 // MysqlCacher represents a mysql cache adapter implementation.

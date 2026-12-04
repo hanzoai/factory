@@ -6,8 +6,8 @@ package rpm
 import (
 	"context"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	rpm_module "github.com/hanzoai/git/modules/packages/rpm"
+	packages_model "hanzo.ai/git/models/packages"
+	rpm_module "hanzo.ai/git/modules/packages/rpm"
 )
 
 // GetGroups gets all available groups

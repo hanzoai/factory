@@ -4,9 +4,9 @@
 package repo
 
 import (
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
 )
 
 func DownloadActionsRunJobLogs(ctx *context.APIContext) {

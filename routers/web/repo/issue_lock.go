@@ -4,10 +4,10 @@
 package repo
 
 import (
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 // LockIssue locks an issue. This would limit commenting abilities to

@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 	_ "github.com/lib/pq"
 )
 

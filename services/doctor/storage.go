@@ -9,16 +9,16 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/models/packages"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/log"
-	packages_module "github.com/hanzoai/git/modules/packages"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/git"
+	"hanzo.ai/git/models/packages"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/log"
+	packages_module "hanzo.ai/git/modules/packages"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/modules/util"
 )
 
 type commonStorageCheckOptions struct {

@@ -10,14 +10,14 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/convert"
-	"github.com/hanzoai/git/services/migrations"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/convert"
+	"hanzo.ai/git/services/migrations"
 
 	"github.com/urfave/cli/v3"
 )

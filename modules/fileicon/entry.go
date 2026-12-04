@@ -6,7 +6,7 @@ package fileicon
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 type EntryInfo struct {

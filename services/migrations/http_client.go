@@ -7,10 +7,10 @@ import (
 	"crypto/tls"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/hostmatcher"
-	"github.com/hanzoai/git/modules/proxy"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/hostmatcher"
+	"hanzo.ai/git/modules/proxy"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 // migrationHTTPClient is the shared migration client. Callers that would otherwise build a client per

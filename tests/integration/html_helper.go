@@ -7,7 +7,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/hanzoai/git/modules/test"
+	"hanzo.ai/git/modules/test"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"

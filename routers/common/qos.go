@@ -6,16 +6,16 @@ package common
 import (
 	"context"
 	"fmt"
-	"github.com/hanzoai/git/modules/web"
+	"hanzo.ai/git/modules/web"
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/modules/web/routing"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/modules/web/routing"
 
 	"github.com/bohde/codel"
 )

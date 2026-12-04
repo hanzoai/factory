@@ -3,7 +3,7 @@
 
 package setting
 
-import "github.com/hanzoai/git/modules/glob"
+import "hanzo.ai/git/modules/glob"
 
 type GlobMatcher struct {
 	compiledGlob  glob.Glob

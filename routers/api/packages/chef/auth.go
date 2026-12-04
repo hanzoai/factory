@@ -24,10 +24,10 @@ import (
 	"strings"
 	"time"
 
-	user_model "github.com/hanzoai/git/models/user"
-	chef_module "github.com/hanzoai/git/modules/packages/chef"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/auth"
+	user_model "hanzo.ai/git/models/user"
+	chef_module "hanzo.ai/git/modules/packages/chef"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/auth"
 )
 
 const (

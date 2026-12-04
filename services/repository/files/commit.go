@@ -6,9 +6,9 @@ package files
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/structs"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/structs"
+	asymkey_service "hanzo.ai/git/services/asymkey"
 )
 
 // GetPayloadCommitVerification returns the verification information of a commit

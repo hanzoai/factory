@@ -7,8 +7,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	packages_model "github.com/hanzoai/git/models/packages"
+	"hanzo.ai/git/models/db"
+	packages_model "hanzo.ai/git/models/packages"
 
 	"github.com/hanzoai/builder"
 )

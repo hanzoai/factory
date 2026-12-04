@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/git/modules/highlight"
+	"hanzo.ai/git/modules/highlight"
 
 	"github.com/stretchr/testify/assert"
 )

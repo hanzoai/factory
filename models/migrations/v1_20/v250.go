@@ -6,8 +6,8 @@ package v1_20
 import (
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/json"
 )
 
 func ChangeContainerMetadataMultiArch(x db.EngineMigration) error {

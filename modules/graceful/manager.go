@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/gtprof"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/gtprof"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
 )
 
 type state uint8

@@ -6,11 +6,11 @@ package issue
 import (
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/services/context"
 )
 
 // PrepareFilterIssueLabels reads the "labels" query parameter, sets `ctx.Data["Labels"]` and `ctx.Data["SelectLabels"]`

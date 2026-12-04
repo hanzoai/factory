@@ -4,7 +4,7 @@
 package v1_27
 
 import (
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 
 	"github.com/hanzoai/xorm"
 )

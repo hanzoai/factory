@@ -11,8 +11,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation"
 )
 
 type htmlChunkReader struct {

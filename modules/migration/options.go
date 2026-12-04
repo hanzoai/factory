@@ -4,7 +4,7 @@
 
 package migration
 
-import "github.com/hanzoai/git/modules/structs"
+import "hanzo.ai/git/modules/structs"
 
 // MigrateOptions defines the way a repository gets migrated
 // this is for internal usage by migrations module and func who interact with it

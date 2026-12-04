@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/modules/badge"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/modules/badge"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 func GetWorkflowBadge(ctx *context.Context) {

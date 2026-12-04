@@ -4,8 +4,8 @@
 package v1_24
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/hanzoai/xorm"
 )

@@ -8,8 +8,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/typesniffer"
 )
 
 // Renderer defines an interface for rendering markup file to HTML

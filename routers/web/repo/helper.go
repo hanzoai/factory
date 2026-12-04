@@ -4,8 +4,8 @@
 package repo
 
 import (
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/services/context"
 )
 
 func HandleGitError(ctx *context.Context, msg string, err error) {

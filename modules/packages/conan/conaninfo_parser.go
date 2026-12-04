@@ -8,7 +8,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // Conaninfo represents infos of a Conan package

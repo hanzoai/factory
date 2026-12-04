@@ -13,11 +13,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	packages_model "github.com/hanzoai/git/models/packages"
+	packages_model "hanzo.ai/git/models/packages"
 
-	"github.com/hanzoai/git/modules/json"
-	cargo_module "github.com/hanzoai/git/modules/packages/cargo"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	cargo_module "hanzo.ai/git/modules/packages/cargo"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

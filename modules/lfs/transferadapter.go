@@ -9,8 +9,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
 )
 
 // TransferAdapter represents an adapter for downloading/uploading LFS objects.

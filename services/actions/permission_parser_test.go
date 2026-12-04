@@ -6,10 +6,10 @@ package actions
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/perm"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/actions/jobparser"
+	"hanzo.ai/git/models/perm"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/actions/jobparser"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

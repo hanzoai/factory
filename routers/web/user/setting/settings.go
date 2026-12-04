@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strconv"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
 )
 
 func SettingsCtxData(ctx *context.Context) {

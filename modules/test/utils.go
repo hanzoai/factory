@@ -18,8 +18,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 
 	"golang.org/x/net/html"
 )

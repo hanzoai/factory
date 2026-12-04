@@ -6,14 +6,14 @@ package private
 import (
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	pull_model "github.com/hanzoai/git/models/pull"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/private"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/services/contexttest"
+	issues_model "hanzo.ai/git/models/issues"
+	pull_model "hanzo.ai/git/models/pull"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/private"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/services/contexttest"
 
 	"github.com/stretchr/testify/assert"
 )

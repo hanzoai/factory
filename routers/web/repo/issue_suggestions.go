@@ -6,10 +6,10 @@ package repo
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/services/context"
-	issue_service "github.com/hanzoai/git/services/issue"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/services/context"
+	issue_service "hanzo.ai/git/services/issue"
 )
 
 // IssueSuggestions returns a list of issue suggestions

@@ -9,11 +9,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	issues_model "github.com/hanzoai/git/models/issues"
-	project_model "github.com/hanzoai/git/models/project"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/models/db"
+	issues_model "hanzo.ai/git/models/issues"
+	project_model "hanzo.ai/git/models/project"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/optional"
 
 	"github.com/hanzoai/builder"
 )

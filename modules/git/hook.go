@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // hookNames is a list of Git server hooks' name that are supported.

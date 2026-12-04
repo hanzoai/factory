@@ -3,7 +3,7 @@
 
 package setting
 
-import "github.com/hanzoai/git/modules/log"
+import "hanzo.ai/git/modules/log"
 
 type OtherConfig struct {
 	ShowFooterVersion          bool

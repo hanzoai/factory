@@ -4,9 +4,9 @@
 package v1_17
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/pull"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/pull"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func AddReviewViewedFiles(x db.EngineMigration) error {

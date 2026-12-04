@@ -4,7 +4,7 @@
 package common
 
 import (
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/optional"
 )
 
 func ParseIssueFilterStateIsClosed(state string) optional.Option[bool] {

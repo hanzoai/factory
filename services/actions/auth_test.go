@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/stretchr/testify/assert"

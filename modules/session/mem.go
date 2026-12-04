@@ -8,7 +8,7 @@ import (
 	"encoding/gob"
 	"net/http"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 )
 
 type mockMemRawStore struct {

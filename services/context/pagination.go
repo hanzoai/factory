@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/paginator"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/paginator"
 )
 
 // Pagination provides a pagination via paginator.Paginator and additional configurations for the link params used in rendering

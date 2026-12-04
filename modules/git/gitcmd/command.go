@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/modules/git/internal" //nolint:depguard // only this file can use the internal type CmdArg, other files and packages should use AddXxx functions
-	"github.com/hanzoai/git/modules/gtprof"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/internal" //nolint:depguard // only this file can use the internal type CmdArg, other files and packages should use AddXxx functions
+	"hanzo.ai/git/modules/gtprof"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/util"
 )
 
 // TrustedCmdArgs returns the trusted arguments for git command.

@@ -8,10 +8,10 @@ import (
 	"errors"
 	"fmt"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
 )
 
 var AutoMergeQueue *queue.WorkerPoolQueue[string]

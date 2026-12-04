@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 // PullRequest defines a standard pull request information

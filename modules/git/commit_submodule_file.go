@@ -8,8 +8,8 @@ import (
 	"path"
 	"strings"
 
-	giturl "github.com/hanzoai/git/modules/git/url"
-	"github.com/hanzoai/git/modules/util"
+	giturl "hanzo.ai/git/modules/git/url"
+	"hanzo.ai/git/modules/util"
 )
 
 // CommitSubmoduleFile represents a file with submodule type.

@@ -6,19 +6,19 @@ package repo
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/perm"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/models/webhook"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/setting"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/modules/web"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
-	"github.com/hanzoai/git/routers/api/v1/utils"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/convert"
-	webhook_service "github.com/hanzoai/git/services/webhook"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/perm"
+	access_model "hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/models/webhook"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/setting"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/modules/web"
+	webhook_module "hanzo.ai/git/modules/webhook"
+	"hanzo.ai/git/routers/api/v1/utils"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/convert"
+	webhook_service "hanzo.ai/git/services/webhook"
 )
 
 // ListHooks list all hooks of a repository

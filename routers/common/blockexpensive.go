@@ -4,15 +4,15 @@
 package common
 
 import (
-	"github.com/hanzoai/git/modules/web"
+	"hanzo.ai/git/modules/web"
 	"net/http"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web/middleware"
-	"github.com/hanzoai/git/modules/web/routing"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web/middleware"
+	"hanzo.ai/git/modules/web/routing"
 )
 
 func BlockExpensive() func(next http.Handler) http.Handler {

@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/timeutil"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/timeutil"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"

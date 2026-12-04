@@ -7,11 +7,11 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/hanzoai/git/modules/translation"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/translation"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
 
-	"github.com/hanzoai/git/modules/binding"
+	"hanzo.ai/git/modules/binding"
 )
 
 // Form form binding interface

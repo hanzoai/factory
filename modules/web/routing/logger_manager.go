@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
 )
 
 // Event indicates when the printer is triggered

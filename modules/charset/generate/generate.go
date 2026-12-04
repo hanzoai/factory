@@ -13,7 +13,7 @@ import (
 	"text/template"
 	"unicode"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 
 	"golang.org/x/text/unicode/rangetable"
 )

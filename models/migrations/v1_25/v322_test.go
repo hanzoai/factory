@@ -6,8 +6,8 @@ package v1_25
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/migrations/migrationtest"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/migrations/migrationtest"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

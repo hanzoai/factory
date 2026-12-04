@@ -6,16 +6,16 @@ package repo
 import (
 	"time"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	git_model "github.com/hanzoai/git/models/git"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/httpcache"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/lfs"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	"github.com/hanzoai/git/routers/common"
-	"github.com/hanzoai/git/services/context"
+	auth_model "hanzo.ai/git/models/auth"
+	git_model "hanzo.ai/git/models/git"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/httpcache"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/lfs"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	"hanzo.ai/git/routers/common"
+	"hanzo.ai/git/services/context"
 )
 
 func checkDownloadTokenScope(ctx *context.Context) bool {

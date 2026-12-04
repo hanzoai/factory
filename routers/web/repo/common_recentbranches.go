@@ -4,12 +4,12 @@
 package repo
 
 import (
-	git_model "github.com/hanzoai/git/models/git"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	unit_model "github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/services/context"
-	repo_service "github.com/hanzoai/git/services/repository"
+	git_model "hanzo.ai/git/models/git"
+	access_model "hanzo.ai/git/models/perm/access"
+	unit_model "hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/services/context"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 type RecentBranchesPromptDataStruct struct {

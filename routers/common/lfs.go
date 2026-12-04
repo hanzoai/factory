@@ -6,8 +6,8 @@ package common
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/lfs"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/lfs"
 )
 
 const RouterMockPointCommonLFS = "common-lfs"

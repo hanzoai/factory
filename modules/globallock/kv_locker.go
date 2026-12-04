@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/nosql"
+	"hanzo.ai/git/modules/nosql"
 
 	"github.com/hanzokv/go/v9"
 	"github.com/hanzokv/lock/v4"

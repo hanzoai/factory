@@ -7,19 +7,19 @@ import (
 	"errors"
 	"net/http"
 
-	system_model "github.com/hanzoai/git/models/system"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/setting/config"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/mailer"
+	system_model "hanzo.ai/git/models/system"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/setting/config"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/mailer"
 
-	"github.com/hanzoai/git/modules/session/chi"
+	"hanzo.ai/git/modules/session/chi"
 )
 
 const (

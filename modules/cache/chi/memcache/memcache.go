@@ -22,7 +22,7 @@ import (
 	"github.com/bradfitz/gomemcache/memcache"
 	"github.com/unknwon/com"
 
-	"github.com/hanzoai/git/modules/cache/chi"
+	"hanzo.ai/git/modules/cache/chi"
 )
 
 // MemcacheCacher represents a memcache cache adapter implementation.

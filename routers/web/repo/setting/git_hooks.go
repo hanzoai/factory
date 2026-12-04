@@ -6,9 +6,9 @@ package setting
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/routers/web/repo"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/routers/web/repo"
+	"hanzo.ai/git/services/context"
 )
 
 // GitHooks hooks of a repository

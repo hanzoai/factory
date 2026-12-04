@@ -7,10 +7,10 @@ import (
 	"html/template"
 	"testing"
 
-	pull_model "github.com/hanzoai/git/models/pull"
-	"github.com/hanzoai/git/modules/fileicon"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/services/gitdiff"
+	pull_model "hanzo.ai/git/models/pull"
+	"hanzo.ai/git/modules/fileicon"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/services/gitdiff"
 
 	"github.com/stretchr/testify/assert"
 )

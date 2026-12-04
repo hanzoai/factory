@@ -8,7 +8,7 @@ import (
 	"io"
 	"strings"
 
-	packages_module "github.com/hanzoai/git/modules/packages"
+	packages_module "hanzo.ai/git/modules/packages"
 
 	"github.com/ProtonMail/go-crypto/openpgp"
 	"github.com/sassoftware/go-rpmutils"

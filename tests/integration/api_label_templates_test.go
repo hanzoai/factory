@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	repo_module "github.com/hanzoai/git/modules/repository"
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/tests"
+	repo_module "hanzo.ai/git/modules/repository"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

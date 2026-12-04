@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/models/perm"
+	"hanzo.ai/git/models/perm"
 )
 
 // AccessTokenScopeCategory represents the scope category for an access token

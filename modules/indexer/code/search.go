@@ -9,9 +9,9 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/hanzoai/git/modules/highlight"
-	"github.com/hanzoai/git/modules/indexer/code/internal"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/modules/highlight"
+	"hanzo.ai/git/modules/indexer/code/internal"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 // Result a search result to display

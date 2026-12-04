@@ -4,7 +4,7 @@
 package actions
 
 import (
-	actions_model "github.com/hanzoai/git/models/actions"
+	actions_model "hanzo.ai/git/models/actions"
 )
 
 const (

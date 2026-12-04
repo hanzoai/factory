@@ -6,8 +6,8 @@ package alpine
 import (
 	"context"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	alpine_module "github.com/hanzoai/git/modules/packages/alpine"
+	packages_model "hanzo.ai/git/models/packages"
+	alpine_module "hanzo.ai/git/modules/packages/alpine"
 )
 
 // GetBranches gets all available branches

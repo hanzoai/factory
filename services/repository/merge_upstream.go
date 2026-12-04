@@ -7,17 +7,17 @@ import (
 	"errors"
 	"fmt"
 
-	issue_model "github.com/hanzoai/git/models/issues"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/gitrepo"
-	repo_module "github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/modules/reqctx"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/pull"
+	issue_model "hanzo.ai/git/models/issues"
+	access_model "hanzo.ai/git/models/perm/access"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/gitrepo"
+	repo_module "hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/modules/reqctx"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/pull"
 )
 
 // MergeUpstream merges the base repository's default branch into the fork repository's current branch.

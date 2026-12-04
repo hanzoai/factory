@@ -10,7 +10,7 @@ import (
 	"path"
 	"testing"
 
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/require"
 )

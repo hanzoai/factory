@@ -10,17 +10,17 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/hanzoai/git/models/perm/access"
-	"github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/charset"
-	"github.com/hanzoai/git/modules/git/languagestats"
-	"github.com/hanzoai/git/modules/gitrepo"
-	"github.com/hanzoai/git/modules/indexer/code"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
-	git_context "github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/perm/access"
+	"hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/charset"
+	"hanzo.ai/git/modules/git/languagestats"
+	"hanzo.ai/git/modules/gitrepo"
+	"hanzo.ai/git/modules/indexer/code"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
+	git_context "hanzo.ai/git/services/context"
 )
 
 func renderRepoFileCodePreview(ctx context.Context, opts markup.RenderCodePreviewOptions) (template.HTML, error) {

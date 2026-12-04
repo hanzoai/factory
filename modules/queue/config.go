@@ -4,7 +4,7 @@
 package queue
 
 import (
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 )
 
 type BaseConfig struct {

@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"net/url"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/perm"
-	user_model "github.com/hanzoai/git/models/user"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/perm"
+	user_model "hanzo.ai/git/models/user"
 )
 
 // KeyAndOwner is the response from ServNoCommand

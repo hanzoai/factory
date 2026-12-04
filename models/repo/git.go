@@ -6,7 +6,7 @@ package repo
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 // MergeStyle represents the approach to merge commits into base branch.

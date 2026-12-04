@@ -10,8 +10,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/typesniffer"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/util"
 )
 
 // This file contains common functions between the gogit and !gogit variants for git Blobs

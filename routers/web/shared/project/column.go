@@ -4,9 +4,9 @@
 package project
 
 import (
-	project_model "github.com/hanzoai/git/models/project"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/services/context"
+	project_model "hanzo.ai/git/models/project"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/services/context"
 )
 
 // MoveColumns moves or keeps columns in a project and sorts them inside that project

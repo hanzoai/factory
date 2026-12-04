@@ -6,7 +6,7 @@ package markup
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/markup/common"
+	"hanzo.ai/git/modules/markup/common"
 
 	"golang.org/x/net/html"
 )

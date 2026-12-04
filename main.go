@@ -9,16 +9,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/cmd"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/cmd"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 
 	// register supported doc types
-	_ "github.com/hanzoai/git/modules/markup/console"
-	_ "github.com/hanzoai/git/modules/markup/csv"
-	_ "github.com/hanzoai/git/modules/markup/jupyter"
-	_ "github.com/hanzoai/git/modules/markup/markdown"
-	_ "github.com/hanzoai/git/modules/markup/orgmode"
+	_ "hanzo.ai/git/modules/markup/console"
+	_ "hanzo.ai/git/modules/markup/csv"
+	_ "hanzo.ai/git/modules/markup/jupyter"
+	_ "hanzo.ai/git/modules/markup/markdown"
+	_ "hanzo.ai/git/modules/markup/orgmode"
 
 	"github.com/urfave/cli/v3"
 )

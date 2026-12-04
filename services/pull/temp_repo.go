@@ -11,13 +11,13 @@ import (
 	"os"
 	"path/filepath"
 
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/log"
-	repo_module "github.com/hanzoai/git/modules/repository"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/log"
+	repo_module "hanzo.ai/git/modules/repository"
 )
 
 // Temporary repos created here use standard branch names to help simplify

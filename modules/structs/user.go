@@ -6,7 +6,7 @@ package structs
 import (
 	"time"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 )
 
 // User represents a user

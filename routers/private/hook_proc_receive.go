@@ -7,14 +7,14 @@ import (
 	"errors"
 	"net/http"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/private"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/agit"
-	git_context "github.com/hanzoai/git/services/context"
+	issues_model "hanzo.ai/git/models/issues"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/private"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/agit"
+	git_context "hanzo.ai/git/services/context"
 )
 
 // HookProcReceive proc-receive hook - only handles agit Proc-Receive requests at present

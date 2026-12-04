@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	"github.com/hanzoai/git/services/repository/files"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	"hanzo.ai/git/services/repository/files"
 )
 
 func NewDiffPatch(ctx *context.Context) {

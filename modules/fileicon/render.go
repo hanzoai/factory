@@ -7,7 +7,7 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 )
 
 type RenderedIconPool struct {

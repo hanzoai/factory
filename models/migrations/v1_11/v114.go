@@ -6,7 +6,7 @@ package v1_11
 import (
 	"net/url"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 func SanitizeOriginalURL(x db.EngineMigration) error {

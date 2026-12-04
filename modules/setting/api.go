@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"path"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // API settings

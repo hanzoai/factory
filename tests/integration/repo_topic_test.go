@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"testing"
 
-	api "github.com/hanzoai/git/modules/structs"
-	"github.com/hanzoai/git/tests"
+	api "hanzo.ai/git/modules/structs"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

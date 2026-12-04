@@ -6,14 +6,14 @@ package repo_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/unittest"
+	"hanzo.ai/git/models/unittest"
 
-	_ "github.com/hanzoai/git/models" // register table model
-	_ "github.com/hanzoai/git/models/actions"
-	_ "github.com/hanzoai/git/models/activities"
-	_ "github.com/hanzoai/git/models/perm/access" // register table model
-	_ "github.com/hanzoai/git/models/repo"        // register table model
-	_ "github.com/hanzoai/git/models/user"        // register table model
+	_ "hanzo.ai/git/models" // register table model
+	_ "hanzo.ai/git/models/actions"
+	_ "hanzo.ai/git/models/activities"
+	_ "hanzo.ai/git/models/perm/access" // register table model
+	_ "hanzo.ai/git/models/repo"        // register table model
+	_ "hanzo.ai/git/models/user"        // register table model
 )
 
 func TestMain(m *testing.M) {

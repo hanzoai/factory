@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/git/modules/globallock"
+	"hanzo.ai/git/modules/globallock"
 
 	"github.com/stretchr/testify/assert"
 )

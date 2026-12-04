@@ -8,8 +8,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hanzoai/git/modules/auth/password/pwn"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/auth/password/pwn"
+	"hanzo.ai/git/modules/setting"
 )
 
 var ErrIsPwned = errors.New("password has been pwned")

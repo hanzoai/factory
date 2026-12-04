@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/indexer"
-	indexer_internal "github.com/hanzoai/git/modules/indexer/internal"
-	inner_meilisearch "github.com/hanzoai/git/modules/indexer/internal/meilisearch"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/indexer"
+	indexer_internal "hanzo.ai/git/modules/indexer/internal"
+	inner_meilisearch "hanzo.ai/git/modules/indexer/internal/meilisearch"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/json"
 
 	"github.com/meilisearch/meilisearch-go"
 )

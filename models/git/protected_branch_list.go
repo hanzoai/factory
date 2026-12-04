@@ -7,9 +7,9 @@ import (
 	"context"
 	"sort"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/optional"
 )
 
 type ProtectedBranchRules []*ProtectedBranch

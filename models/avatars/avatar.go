@@ -14,10 +14,10 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 
 	"strk.kbt.io/projects/go/libravatar"
 	"github.com/hanzoai/builder"

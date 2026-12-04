@@ -6,7 +6,7 @@ package gitrepo
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 // IsTagExist returns true if given tag exists in the repository.

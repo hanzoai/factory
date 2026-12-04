@@ -6,9 +6,9 @@ package cmd
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/graceful"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/modules/graceful"
+	asymkey_service "hanzo.ai/git/services/asymkey"
+	repo_service "hanzo.ai/git/services/repository"
 
 	"github.com/urfave/cli/v3"
 )

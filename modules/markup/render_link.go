@@ -9,8 +9,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/setting"
 )
 
 // resolveLinkRelative tries to resolve the link relative to the "{base}/{cur}", and returns the final link.

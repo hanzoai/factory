@@ -8,10 +8,10 @@ import (
 	"io"
 	"unicode/utf8"
 
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/typesniffer"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/typesniffer"
+	"hanzo.ai/git/modules/util"
 
 	trend "github.com/buildkite/terminal-to-html/v3"
 )

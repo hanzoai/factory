@@ -6,8 +6,8 @@ package secrets
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
-	secret_model "github.com/hanzoai/git/models/secret"
+	"hanzo.ai/git/models/db"
+	secret_model "hanzo.ai/git/models/secret"
 )
 
 func CreateOrUpdateSecret(ctx context.Context, ownerID, repoID int64, name, data, description string) (*secret_model.Secret, bool, error) {

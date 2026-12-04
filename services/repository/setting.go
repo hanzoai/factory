@@ -7,11 +7,11 @@ import (
 	"context"
 	"slices"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/models/unit"
-	"github.com/hanzoai/git/modules/log"
-	actions_service "github.com/hanzoai/git/services/actions"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/models/unit"
+	"hanzo.ai/git/modules/log"
+	actions_service "hanzo.ai/git/services/actions"
 )
 
 // UpdateRepositoryUnits updates a repository's units

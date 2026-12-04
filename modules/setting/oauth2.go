@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"sync/atomic"
 
-	"github.com/hanzoai/git/modules/generate"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/generate"
+	"hanzo.ai/git/modules/log"
 )
 
 // OAuth2UsernameType is enum describing the way forge generates its 'username' from oauth2 data

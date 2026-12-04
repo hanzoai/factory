@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/util"
 )
 
 // Signature represents the Author, Committer or Tagger information.

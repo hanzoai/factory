@@ -13,9 +13,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/packages"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/packages"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/validation"
 
 	"github.com/klauspost/compress/zstd"
 	"github.com/ulikunitz/xz"

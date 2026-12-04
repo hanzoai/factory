@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/log"
 )
 
 // QueueSettings represent the settings for a queue from the ini

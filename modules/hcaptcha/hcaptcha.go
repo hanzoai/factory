@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
 )
 
 const verifyURL = "https://hcaptcha.com/siteverify"

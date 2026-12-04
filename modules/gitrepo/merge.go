@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/util"
 )
 
 // MergeBase checks and returns merge base of two commits.

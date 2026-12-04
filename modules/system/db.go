@@ -6,9 +6,9 @@ package system
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/system"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/system"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 )
 
 // DBStore can be used to store app state items in local filesystem

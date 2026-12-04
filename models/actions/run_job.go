@@ -10,13 +10,13 @@ import (
 	"slices"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/actions/jobparser"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/util"
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/actions/jobparser"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/util"
+	webhook_module "hanzo.ai/git/modules/webhook"
 
 	"github.com/hanzoai/builder"
 )

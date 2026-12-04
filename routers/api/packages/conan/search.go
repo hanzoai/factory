@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"strings"
 
-	conan_model "github.com/hanzoai/git/models/packages/conan"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	conan_module "github.com/hanzoai/git/modules/packages/conan"
-	"github.com/hanzoai/git/services/context"
+	conan_model "hanzo.ai/git/models/packages/conan"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	conan_module "hanzo.ai/git/modules/packages/conan"
+	"hanzo.ai/git/services/context"
 )
 
 // SearchResult contains the found recipe names

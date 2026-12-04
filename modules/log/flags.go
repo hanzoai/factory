@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/hanzoai/git/modules/json"
+	"hanzo.ai/git/modules/json"
 )
 
 // These flags define which text to prefix to each log entry generated

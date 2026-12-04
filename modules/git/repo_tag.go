@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/hanzoai/git/modules/git/foreachref"
-	"github.com/hanzoai/git/modules/git/gitcmd"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/git/foreachref"
+	"hanzo.ai/git/modules/git/gitcmd"
+	"hanzo.ai/git/modules/util"
 )
 
 // TagPrefix tags prefix path on the repository

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/tests"
+	activities_model "hanzo.ai/git/models/activities"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 )

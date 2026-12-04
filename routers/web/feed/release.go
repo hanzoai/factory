@@ -6,9 +6,9 @@ package feed
 import (
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/services/context"
 
 	"github.com/gorilla/feeds"
 )

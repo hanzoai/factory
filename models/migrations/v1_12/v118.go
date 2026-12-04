@@ -3,7 +3,7 @@
 
 package v1_12
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddReviewCommitAndStale(x db.EngineMigration) error {
 	type Review struct {

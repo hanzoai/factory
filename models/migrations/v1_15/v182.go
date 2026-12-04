@@ -3,7 +3,7 @@
 
 package v1_15
 
-import "github.com/hanzoai/git/models/db"
+import "hanzo.ai/git/models/db"
 
 func AddIssueResourceIndexTable(x db.EngineMigration) error {
 	type ResourceIndex struct {

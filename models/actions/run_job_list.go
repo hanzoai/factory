@@ -7,12 +7,12 @@ import (
 	"context"
 	"slices"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/hanzoai/builder"
 )

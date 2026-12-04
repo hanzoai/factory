@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"testing"
 
-	auth_model "github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/tests"
+	auth_model "hanzo.ai/git/models/auth"
+	"hanzo.ai/git/tests"
 )
 
 // TestRepoHomeContentTokenScopes ensures the web repository home page enforces the

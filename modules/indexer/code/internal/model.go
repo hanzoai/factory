@@ -3,7 +3,7 @@
 
 package internal
 
-import "github.com/hanzoai/git/modules/timeutil"
+import "hanzo.ai/git/modules/timeutil"
 
 type FileUpdate struct {
 	Filename string

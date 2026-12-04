@@ -3,7 +3,7 @@
 
 package context
 
-import "github.com/hanzoai/git/models/organization"
+import "hanzo.ai/git/models/organization"
 
 // APIOrganization contains organization and team
 type APIOrganization struct {

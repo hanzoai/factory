@@ -4,9 +4,9 @@
 package v1_15
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

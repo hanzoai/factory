@@ -12,7 +12,7 @@ import (
 
 	_ "embed"
 
-	"github.com/hanzoai/git/modules/assetfs"
+	"hanzo.ai/git/modules/assetfs"
 )
 
 //go:embed bindata.dat

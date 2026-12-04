@@ -4,10 +4,10 @@
 package common
 
 import (
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/web/middleware"
-	auth_service "github.com/hanzoai/git/services/auth"
-	"github.com/hanzoai/git/services/context"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/web/middleware"
+	auth_service "hanzo.ai/git/services/auth"
+	"hanzo.ai/git/services/context"
 )
 
 type AuthResult struct {

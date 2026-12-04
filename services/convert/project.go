@@ -4,8 +4,8 @@
 package convert
 
 import (
-	project_model "github.com/hanzoai/git/models/project"
-	api "github.com/hanzoai/git/modules/structs"
+	project_model "hanzo.ai/git/models/project"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToAPIProject converts a Project to API format

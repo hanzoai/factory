@@ -6,7 +6,7 @@ package db
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/hanzoai/builder"
 )

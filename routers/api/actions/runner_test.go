@@ -14,14 +14,14 @@ import (
 	"testing"
 	"time"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	runner_module "github.com/hanzoai/git/modules/actions/runner"
-	"github.com/hanzoai/git/modules/web"
+	actions_model "hanzo.ai/git/models/actions"
+	runner_module "hanzo.ai/git/modules/actions/runner"
+	"hanzo.ai/git/modules/web"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/zap-proto/fiber/v3/middleware/adaptor"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/fiber/v3/middleware/adaptor"
+	"zap-proto.io/zip"
 )
 
 func TestDeclaredAdvertisedCapabilityEnablesCancelling(t *testing.T) {

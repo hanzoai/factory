@@ -9,11 +9,11 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/highlight"
-	"github.com/hanzoai/git/modules/htmlutil"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/markup"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/highlight"
+	"hanzo.ai/git/modules/htmlutil"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/markup"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/alecthomas/chroma/v2"
 	"github.com/niklasfasching/go-org/org"

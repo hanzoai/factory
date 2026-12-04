@@ -6,10 +6,10 @@ package convert
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/packages"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	user_model "github.com/hanzoai/git/models/user"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/models/packages"
+	access_model "hanzo.ai/git/models/perm/access"
+	user_model "hanzo.ai/git/models/user"
+	api "hanzo.ai/git/modules/structs"
 )
 
 // ToPackage convert a packages.PackageDescriptor to api.Package

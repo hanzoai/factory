@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -18,7 +18,7 @@ func TestEscapeModule(t *testing.T) {
 	// The GOPROXY case-encoding. Getting this wrong is the classic bug where a
 	// module resolves for one client and 404s for another, so it is pinned.
 	cases := []struct{ in, want string }{
-		{"github.com/hanzoai/git", "github.com/hanzoai/git"},
+		{"hanzo.ai/git", "hanzo.ai/git"},
 		{"github.com/BurntSushi/toml", "github.com/!burnt!sushi/toml"},
 		{"github.com/Masterminds/semver", "github.com/!masterminds/semver"},
 		{"ALLCAPS", "!a!l!l!c!a!p!s"},
@@ -49,7 +49,7 @@ func TestIsPrivateModule(t *testing.T) {
 
 	// Private paths must never reach a public proxy -- the path alone leaks a
 	// repo name that may not be public yet.
-	assert.True(t, isPrivateModule("github.com/hanzoai/git"))
+	assert.True(t, isPrivateModule("hanzo.ai/git"))
 	assert.True(t, isPrivateModule("github.com/luxfi/node"))
 	assert.True(t, isPrivateModule("git.hanzo.ai/hanzoai/cloud"))
 
@@ -61,7 +61,7 @@ func TestIsPrivateModule(t *testing.T) {
 
 	// Empty config blocks nothing.
 	setting.Packages.GoProxyPrivate = ""
-	assert.False(t, isPrivateModule("github.com/hanzoai/git"))
+	assert.False(t, isPrivateModule("hanzo.ai/git"))
 }
 
 func TestUpstreamListVersions(t *testing.T) {

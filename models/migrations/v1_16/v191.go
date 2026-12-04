@@ -4,8 +4,8 @@
 package v1_16
 
 import (
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/setting"
 )
 
 func AlterIssueAndCommentTextFieldsToLongText(x db.EngineMigration) error {

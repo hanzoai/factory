@@ -6,12 +6,12 @@ package auth
 import (
 	"net/http"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	auth_model "github.com/hanzoai/git/models/auth"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/auth/httpauth"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
+	actions_model "hanzo.ai/git/models/actions"
+	auth_model "hanzo.ai/git/models/auth"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/auth/httpauth"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
 )
 
 // Ensure the struct implements the interface.

@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hanzoai/git/modules/gtprof"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/gtprof"
+	"hanzo.ai/git/modules/util"
 )
 
 // TODO: This packages still uses a singleton for the Manager.

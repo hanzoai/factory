@@ -6,8 +6,8 @@ package v1_8
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/timeutil"
 )
 
 func AddPullRequestRebaseWithMerge(x db.EngineMigration) error {

@@ -6,10 +6,10 @@ package cron
 import (
 	"context"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	actions_service "github.com/hanzoai/git/services/actions"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	actions_service "hanzo.ai/git/services/actions"
 )
 
 func initActionsTasks() {

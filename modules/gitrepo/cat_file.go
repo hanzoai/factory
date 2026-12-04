@@ -6,7 +6,7 @@ package gitrepo
 import (
 	"context"
 
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 func NewBatch(ctx context.Context, repo Repository) (git.CatFileBatchCloser, error) {

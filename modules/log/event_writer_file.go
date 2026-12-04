@@ -6,8 +6,8 @@ package log
 import (
 	"io"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/util/rotatingfilewriter"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/util/rotatingfilewriter"
 )
 
 type WriterFileOption struct {

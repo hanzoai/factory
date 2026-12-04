@@ -8,8 +8,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/util/rotatingfilewriter"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/util/rotatingfilewriter"
 )
 
 var projectPackagePrefix string

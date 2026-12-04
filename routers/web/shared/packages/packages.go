@@ -8,16 +8,16 @@ import (
 	"net/http"
 	"time"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/web"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
-	cargo_service "github.com/hanzoai/git/services/packages/cargo"
-	container_service "github.com/hanzoai/git/services/packages/container"
+	packages_model "hanzo.ai/git/models/packages"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/web"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
+	cargo_service "hanzo.ai/git/services/packages/cargo"
+	container_service "hanzo.ai/git/services/packages/container"
 )
 
 func SetPackagesContext(ctx *context.Context, owner *user_model.User) {

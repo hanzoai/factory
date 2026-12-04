@@ -6,9 +6,9 @@ package integration
 import (
 	"testing"
 
-	"github.com/hanzoai/git/models/auth"
-	"github.com/hanzoai/git/models/unittest"
-	"github.com/hanzoai/git/tests"
+	"hanzo.ai/git/models/auth"
+	"hanzo.ai/git/models/unittest"
+	"hanzo.ai/git/tests"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

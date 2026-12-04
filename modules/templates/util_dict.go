@@ -10,9 +10,9 @@ import (
 	"html/template"
 	"reflect"
 
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/setting"
 )
 
 func dictMerge(base map[string]any, arg any) bool {

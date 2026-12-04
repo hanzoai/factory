@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	issue_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/indexer/issues/internal"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/queue"
+	"hanzo.ai/git/models/db"
+	issue_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/indexer/issues/internal"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/queue"
 )
 
 // getIssueIndexerData returns the indexer data of an issue and a bool value indicating whether the issue exists.

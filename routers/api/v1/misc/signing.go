@@ -4,9 +4,9 @@
 package misc
 
 import (
-	"github.com/hanzoai/git/modules/git"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/git"
+	asymkey_service "hanzo.ai/git/services/asymkey"
+	"hanzo.ai/git/services/context"
 )
 
 func getSigningKey(ctx *context.APIContext, expectedFormat string) {

@@ -9,12 +9,12 @@ import (
 	"io/fs"
 	"strings"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	repo_model "github.com/hanzoai/git/models/repo"
-	"github.com/hanzoai/git/modules/actions"
-	"github.com/hanzoai/git/modules/httplib"
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/services/context"
+	actions_model "hanzo.ai/git/models/actions"
+	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/actions"
+	"hanzo.ai/git/modules/httplib"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/services/context"
 )
 
 func DownloadActionsRunJobLogsWithID(ctx *context.Base, ctxRepo *repo_model.Repository, runID, jobID int64) error {

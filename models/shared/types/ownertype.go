@@ -3,7 +3,7 @@
 
 package types
 
-import "github.com/hanzoai/git/modules/translation"
+import "hanzo.ai/git/modules/translation"
 
 type OwnerType string
 

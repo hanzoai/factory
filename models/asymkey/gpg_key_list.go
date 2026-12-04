@@ -6,7 +6,7 @@ package asymkey
 import (
 	"context"
 
-	"github.com/hanzoai/git/models/db"
+	"hanzo.ai/git/models/db"
 )
 
 type GPGKeyList []*GPGKey

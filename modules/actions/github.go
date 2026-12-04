@@ -4,7 +4,7 @@
 package actions
 
 import (
-	webhook_module "github.com/hanzoai/git/modules/webhook"
+	webhook_module "hanzo.ai/git/modules/webhook"
 )
 
 const (

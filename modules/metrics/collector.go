@@ -6,9 +6,9 @@ package metrics
 import (
 	"runtime"
 
-	activities_model "github.com/hanzoai/git/models/activities"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/setting"
+	activities_model "hanzo.ai/git/models/activities"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/prometheus/client_golang/prometheus"
 )

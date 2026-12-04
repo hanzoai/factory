@@ -7,10 +7,10 @@ import (
 	"context"
 	"fmt"
 
-	actions_model "github.com/hanzoai/git/models/actions"
-	"github.com/hanzoai/git/modules/actions/jobparser"
-	"github.com/hanzoai/git/modules/json"
-	api "github.com/hanzoai/git/modules/structs"
+	actions_model "hanzo.ai/git/models/actions"
+	"hanzo.ai/git/modules/actions/jobparser"
+	"hanzo.ai/git/modules/json"
+	api "hanzo.ai/git/modules/structs"
 )
 
 func getWorkflowDispatchInputsFromRun(run *actions_model.ActionRun) (map[string]any, error) {

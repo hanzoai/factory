@@ -8,8 +8,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/hanzoai/git/modules/timeutil"
-	"github.com/hanzoai/git/modules/validation"
+	"hanzo.ai/git/modules/timeutil"
+	"hanzo.ai/git/modules/validation"
 
 	"github.com/sassoftware/go-rpmutils"
 )

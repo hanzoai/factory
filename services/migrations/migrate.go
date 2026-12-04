@@ -13,16 +13,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	repo_model "github.com/hanzoai/git/models/repo"
-	system_model "github.com/hanzoai/git/models/system"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/hostmatcher"
-	"github.com/hanzoai/git/modules/log"
-	base "github.com/hanzoai/git/modules/migration"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	repo_model "hanzo.ai/git/models/repo"
+	system_model "hanzo.ai/git/models/system"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/hostmatcher"
+	"hanzo.ai/git/modules/log"
+	base "hanzo.ai/git/modules/migration"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 // MigrateOptions is equal to base.MigrateOptions

@@ -4,7 +4,7 @@
 package repository
 
 import (
-	"github.com/hanzoai/git/modules/git"
+	"hanzo.ai/git/modules/git"
 )
 
 // PushUpdateOptions defines the push update options

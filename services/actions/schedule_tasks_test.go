@@ -6,8 +6,8 @@ package actions
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/json"
-	api "github.com/hanzoai/git/modules/structs"
+	"hanzo.ai/git/modules/json"
+	api "hanzo.ai/git/modules/structs"
 
 	"github.com/stretchr/testify/assert"
 )

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/hanzoai/git/modules/git"
-	"github.com/hanzoai/git/modules/git/attribute"
+	"hanzo.ai/git/modules/git"
+	"hanzo.ai/git/modules/git/attribute"
 )
 
 const (

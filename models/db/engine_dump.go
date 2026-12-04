@@ -4,7 +4,7 @@
 package db
 
 import (
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/hanzoai/xorm/schemas"
 )

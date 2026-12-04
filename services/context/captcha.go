@@ -8,16 +8,16 @@ import (
 	"image/color"
 	"sync"
 
-	"github.com/hanzoai/git/modules/cache"
-	"github.com/hanzoai/git/modules/hcaptcha"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/mcaptcha"
-	"github.com/hanzoai/git/modules/recaptcha"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/templates"
-	"github.com/hanzoai/git/modules/turnstile"
+	"hanzo.ai/git/modules/cache"
+	"hanzo.ai/git/modules/hcaptcha"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/mcaptcha"
+	"hanzo.ai/git/modules/recaptcha"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/templates"
+	"hanzo.ai/git/modules/turnstile"
 
-	"github.com/hanzoai/git/modules/captcha"
+	"hanzo.ai/git/modules/captcha"
 )
 
 var (

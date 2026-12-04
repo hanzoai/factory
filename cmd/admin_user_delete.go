@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"strings"
 
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/storage"
-	user_service "github.com/hanzoai/git/services/user"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/storage"
+	user_service "hanzo.ai/git/services/user"
 
 	"github.com/urfave/cli/v3"
 )

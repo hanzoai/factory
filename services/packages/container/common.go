@@ -8,12 +8,12 @@ import (
 	"io"
 	"strings"
 
-	packages_model "github.com/hanzoai/git/models/packages"
-	container_service "github.com/hanzoai/git/models/packages/container"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/json"
-	"github.com/hanzoai/git/modules/packages"
-	container_module "github.com/hanzoai/git/modules/packages/container"
+	packages_model "hanzo.ai/git/models/packages"
+	container_service "hanzo.ai/git/models/packages/container"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/json"
+	"hanzo.ai/git/modules/packages"
+	container_module "hanzo.ai/git/modules/packages/container"
 
 	v1 "github.com/opencontainers/image-spec/specs-go/v1"
 )

@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"testing"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	project_model "github.com/hanzoai/git/models/project"
-	"github.com/hanzoai/git/models/unittest"
-	user_model "github.com/hanzoai/git/models/user"
+	issues_model "hanzo.ai/git/models/issues"
+	project_model "hanzo.ai/git/models/project"
+	"hanzo.ai/git/models/unittest"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

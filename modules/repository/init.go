@@ -10,11 +10,11 @@ import (
 	"sort"
 	"strings"
 
-	issues_model "github.com/hanzoai/git/models/issues"
-	"github.com/hanzoai/git/modules/label"
-	"github.com/hanzoai/git/modules/options"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/util"
+	issues_model "hanzo.ai/git/models/issues"
+	"hanzo.ai/git/modules/label"
+	"hanzo.ai/git/modules/options"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/util"
 )
 
 type OptionFile struct {

@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"hash"
 
-	"github.com/hanzoai/git/models/gituser"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/models/gituser"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
 
 	"github.com/ProtonMail/go-crypto/openpgp/packet"
 )

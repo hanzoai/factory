@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/hanzoai/git/modules/base"
-	"github.com/hanzoai/git/modules/optional"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/modules/base"
+	"hanzo.ai/git/modules/optional"
+	"hanzo.ai/git/modules/util"
 )
 
 // FormString returns the first value matching the provided key in the form as a string

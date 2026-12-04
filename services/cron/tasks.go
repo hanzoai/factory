@@ -10,15 +10,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	system_model "github.com/hanzoai/git/models/system"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/globallock"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/process"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/translation"
+	"hanzo.ai/git/models/db"
+	system_model "hanzo.ai/git/models/system"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/globallock"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/process"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/translation"
 )
 
 var (

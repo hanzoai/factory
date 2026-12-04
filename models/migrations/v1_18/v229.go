@@ -6,8 +6,8 @@ package v1_18
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/issues"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/issues"
 
 	"github.com/hanzoai/builder"
 )

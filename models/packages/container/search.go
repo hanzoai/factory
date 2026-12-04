@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/packages"
-	user_model "github.com/hanzoai/git/models/user"
-	container_module "github.com/hanzoai/git/modules/packages/container"
-	"github.com/hanzoai/git/modules/util"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/packages"
+	user_model "hanzo.ai/git/models/user"
+	container_module "hanzo.ai/git/modules/packages/container"
+	"hanzo.ai/git/modules/util"
 
 	"github.com/hanzoai/builder"
 )

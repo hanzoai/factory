@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/nosql"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/nosql"
 
-	"github.com/hanzoai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
+	"hanzo.ai/git/modules/cache/chi" //nolint:depguard // we wrap this package here
 	"github.com/hanzokv/go/v9"
 )
 

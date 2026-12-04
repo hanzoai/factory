@@ -6,14 +6,14 @@ package automerge
 import (
 	"context"
 
-	git_model "github.com/hanzoai/git/models/git"
-	issues_model "github.com/hanzoai/git/models/issues"
-	repo_model "github.com/hanzoai/git/models/repo"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/repository"
-	"github.com/hanzoai/git/services/automergequeue"
-	notify_service "github.com/hanzoai/git/services/notify"
+	git_model "hanzo.ai/git/models/git"
+	issues_model "hanzo.ai/git/models/issues"
+	repo_model "hanzo.ai/git/models/repo"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/repository"
+	"hanzo.ai/git/services/automergequeue"
+	notify_service "hanzo.ai/git/services/notify"
 )
 
 type automergeNotifier struct {

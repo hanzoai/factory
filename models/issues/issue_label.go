@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/hanzoai/git/models/db"
-	access_model "github.com/hanzoai/git/models/perm/access"
-	user_model "github.com/hanzoai/git/models/user"
+	"hanzo.ai/git/models/db"
+	access_model "hanzo.ai/git/models/perm/access"
+	user_model "hanzo.ai/git/models/user"
 
 	"github.com/hanzoai/builder"
 )

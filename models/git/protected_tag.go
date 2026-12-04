@@ -9,10 +9,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/modules/glob"
-	"github.com/hanzoai/git/modules/timeutil"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/modules/glob"
+	"hanzo.ai/git/modules/timeutil"
 
 	"github.com/hanzoai/builder"
 )

@@ -6,7 +6,7 @@ package avatar_test
 import (
 	"testing"
 
-	"github.com/hanzoai/git/modules/avatar"
+	"hanzo.ai/git/modules/avatar"
 
 	"github.com/stretchr/testify/assert"
 )

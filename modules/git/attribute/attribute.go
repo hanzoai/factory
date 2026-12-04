@@ -6,7 +6,7 @@ package attribute
 import (
 	"strings"
 
-	"github.com/hanzoai/git/modules/optional"
+	"hanzo.ai/git/modules/optional"
 )
 
 type Attribute string

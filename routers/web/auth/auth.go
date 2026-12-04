@@ -23,9 +23,9 @@ package auth
 import (
 	"net/http"
 
-	"github.com/hanzoai/git/modules/setting"
-	auth_service "github.com/hanzoai/git/services/auth"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/setting"
+	auth_service "hanzo.ai/git/services/auth"
+	"hanzo.ai/git/services/context"
 )
 
 // SignOut ends the session this instance is holding, and then the person's Hanzo

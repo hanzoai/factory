@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hanzoai/git/models/db"
-	repo_model "github.com/hanzoai/git/models/repo"
+	"hanzo.ai/git/models/db"
+	repo_model "hanzo.ai/git/models/repo"
 )
 
 // IssueUser represents an issue-user relation.

@@ -6,7 +6,7 @@ package db
 import (
 	"fmt"
 
-	"github.com/hanzoai/git/modules/setting"
+	"hanzo.ai/git/modules/setting"
 
 	"github.com/hanzoai/orm/relational"
 	"github.com/hanzoai/xorm/convert"

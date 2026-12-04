@@ -4,8 +4,8 @@
 package user
 
 import (
-	"github.com/hanzoai/git/routers/api/v1/shared"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/routers/api/v1/shared"
+	"hanzo.ai/git/services/context"
 )
 
 func ListBlocks(ctx *context.APIContext) {

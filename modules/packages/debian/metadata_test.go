@@ -10,8 +10,8 @@ import (
 	"io"
 	"testing"
 
-	"github.com/hanzoai/git/modules/util"
-	"github.com/hanzoai/git/modules/zstd"
+	"hanzo.ai/git/modules/util"
+	"hanzo.ai/git/modules/zstd"
 
 	"github.com/blakesmith/ar"
 	"github.com/stretchr/testify/assert"

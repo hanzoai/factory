@@ -7,7 +7,7 @@ import (
 	"bytes"
 	"io"
 
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/log"
 )
 
 // DummySender Sender sendmail mail sender

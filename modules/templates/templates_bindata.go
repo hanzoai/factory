@@ -10,7 +10,7 @@ package templates
 import (
 	"sync"
 
-	"github.com/hanzoai/git/modules/assetfs"
+	"hanzo.ai/git/modules/assetfs"
 
 	_ "embed"
 )

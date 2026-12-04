@@ -7,10 +7,10 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/models/renderhelper"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/markup/markdown"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/models/renderhelper"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/markup/markdown"
 
 	"github.com/hanzoai/builder"
 )

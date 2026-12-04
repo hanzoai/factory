@@ -6,14 +6,14 @@ package setting
 import (
 	"net/http"
 
-	asymkey_model "github.com/hanzoai/git/models/asymkey"
-	"github.com/hanzoai/git/models/db"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/modules/web"
-	asymkey_service "github.com/hanzoai/git/services/asymkey"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/forms"
+	asymkey_model "hanzo.ai/git/models/asymkey"
+	"hanzo.ai/git/models/db"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/modules/web"
+	asymkey_service "hanzo.ai/git/services/asymkey"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/forms"
 )
 
 // DeployKeys render the deploy keys list of a repository page

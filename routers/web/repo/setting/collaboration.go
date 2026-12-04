@@ -8,16 +8,16 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hanzoai/git/models/organization"
-	"github.com/hanzoai/git/models/perm"
-	repo_model "github.com/hanzoai/git/models/repo"
-	unit_model "github.com/hanzoai/git/models/unit"
-	user_model "github.com/hanzoai/git/models/user"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/modules/setting"
-	"github.com/hanzoai/git/services/context"
-	"github.com/hanzoai/git/services/mailer"
-	repo_service "github.com/hanzoai/git/services/repository"
+	"hanzo.ai/git/models/organization"
+	"hanzo.ai/git/models/perm"
+	repo_model "hanzo.ai/git/models/repo"
+	unit_model "hanzo.ai/git/models/unit"
+	user_model "hanzo.ai/git/models/user"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/modules/setting"
+	"hanzo.ai/git/services/context"
+	"hanzo.ai/git/services/mailer"
+	repo_service "hanzo.ai/git/services/repository"
 )
 
 // Collaboration render a repository's collaboration page

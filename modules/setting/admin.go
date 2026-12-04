@@ -4,8 +4,8 @@
 package setting
 
 import (
-	"github.com/hanzoai/git/modules/container"
-	"github.com/hanzoai/git/modules/log"
+	"hanzo.ai/git/modules/container"
+	"hanzo.ai/git/modules/log"
 )
 
 // Admin settings

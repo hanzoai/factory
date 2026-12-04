@@ -7,11 +7,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hanzoai/git/modules/eventsource"
-	"github.com/hanzoai/git/modules/graceful"
-	"github.com/hanzoai/git/modules/log"
-	"github.com/hanzoai/git/routers/web/auth"
-	"github.com/hanzoai/git/services/context"
+	"hanzo.ai/git/modules/eventsource"
+	"hanzo.ai/git/modules/graceful"
+	"hanzo.ai/git/modules/log"
+	"hanzo.ai/git/routers/web/auth"
+	"hanzo.ai/git/services/context"
 )
 
 // Events listens for events
