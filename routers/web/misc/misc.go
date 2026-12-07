@@ -66,7 +66,7 @@ func ClaudeMD(w http.ResponseWriter, req *http.Request) {
 	}
 	baseURL := strings.TrimRight(setting.AppURL, "/")
 	if baseURL == "" {
-		baseURL = "https://factory.hanzo.ai"
+		baseURL = "https://git.hanzo.ai"
 	}
 	body := "# Hanzo Factory — Progressive Agent Instructions (`" + filename + "`)\n\n" +
 		"> Factory: " + baseURL + " · Canonical `CLAUDE.md`: https://hanzoskills.com/CLAUDE.md · Docs: https://docs.hanzo.ai/docs/skills\n\n" +

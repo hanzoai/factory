@@ -46,6 +46,6 @@ func TestRenderProgressiveClaudeMD(t *testing.T) {
 
 	rootOut := RenderProgressiveClaudeMD(nil, "CLAUDE.md")
 	assert.Contains(t, rootOut, "# Hanzo Factory")
-	assert.Contains(t, rootOut, "> Factory: https://factory.hanzo.ai")
+	assert.Contains(t, rootOut, "> Factory: https://git.hanzo.ai")
 	assert.NotContains(t, rootOut, "forge.hanzo.ai")
 }

@@ -32,7 +32,7 @@ func RenderProgressiveClaudeMD(repo *repo_model.Repository, filename string) str
 	}
 	baseURL := strings.TrimRight(setting.AppURL, "/")
 	if baseURL == "" {
-		baseURL = "https://factory.hanzo.ai"
+		baseURL = "https://git.hanzo.ai"
 	}
 	fullName := ""
 	owner := ""
