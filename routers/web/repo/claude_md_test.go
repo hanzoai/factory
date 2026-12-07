@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	repo_model "hanzo.ai/git/models/repo"
+	"hanzo.ai/git/modules/setting"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -38,4 +39,13 @@ func TestRenderProgressiveClaudeMD(t *testing.T) {
 	agentsOut := RenderProgressiveClaudeMD(r, "AGENTS.md")
 	assert.Contains(t, agentsOut, "`AGENTS.md`")
 	assert.Contains(t, agentsOut, "curl -fsSL https://hanzoskills.com/AGENTS.md >> AGENTS.md")
+
+	origAppURL := setting.AppURL
+	setting.AppURL = ""
+	t.Cleanup(func() { setting.AppURL = origAppURL })
+
+	rootOut := RenderProgressiveClaudeMD(nil, "CLAUDE.md")
+	assert.Contains(t, rootOut, "# Hanzo Factory")
+	assert.Contains(t, rootOut, "> Factory: https://factory.hanzo.ai")
+	assert.NotContains(t, rootOut, "forge.hanzo.ai")
 }

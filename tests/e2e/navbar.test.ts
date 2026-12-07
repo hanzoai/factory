@@ -5,8 +5,8 @@ const widths = [320, 390, 488, 768, 1024, 1440];
 
 test('the landing wears the mark alone, and no pricing', async ({page}) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Hanzo Forge');
-  const logo = page.getByRole('link', {name: 'Hanzo Forge', exact: true});
+  await expect(page).toHaveTitle('Hanzo Factory');
+  const logo = page.getByRole('link', {name: 'Hanzo Factory', exact: true});
   await expect(logo.locator('img[src$="/img/logo.svg"]')).toBeVisible();
   await expect(logo.locator('svg.wordmark')).toHaveCount(0);
   await expect(page.locator('#pricing')).toHaveCount(0);
@@ -16,8 +16,8 @@ test('the landing wears the mark alone, and no pricing', async ({page}) => {
 
 test('inside the app, the mark alone, and a followed link closes the menu', async ({page}) => {
   await page.goto('/explore/organizations');
-  await expect(page).toHaveTitle(/ - Hanzo Forge$/);
-  const logo = page.getByRole('link', {name: 'Hanzo Forge', exact: true});
+  await expect(page).toHaveTitle(/ - Hanzo Factory$/);
+  const logo = page.getByRole('link', {name: 'Hanzo Factory', exact: true});
   await expect(logo.locator('img[src$="/img/logo.svg"]')).toBeVisible();
   await expect(logo.locator('svg.wordmark')).toHaveCount(0);
   for (const width of widths) await assertNavbarAt(page, width);

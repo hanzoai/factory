@@ -100,7 +100,7 @@ test('signed in, the bar wears the mark alone and its menu covers nothing', asyn
   await page.goto('/user/login?redirect_to=%2Fexplore%2Frepos');
   await page.waitForURL('**/explore/repos');
 
-  const logo = page.getByRole('link', {name: 'Hanzo Forge', exact: true});
+  const logo = page.getByRole('link', {name: 'Hanzo Factory', exact: true});
   await expect(logo.locator('img[src$="/img/logo.svg"]')).toBeVisible();
   await expect(page.locator('#navbar a[href*="pricing"]')).toHaveCount(0);
   for (const width of [320, 390, 488, 768, 1024, 1440]) await assertNavbarAt(page, width);

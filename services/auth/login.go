@@ -58,7 +58,7 @@ func Configured() bool {
 
 // RedirectURI is the callback on the name this request came in on.
 //
-// This instance answers on more than one name (git.hanzo.ai and forge.hanzo.ai),
+// This instance answers on more than one name (factory.hanzo.ai, git.hanzo.ai, and forge.hanzo.ai),
 // and an attempt lives in the session of the name that opened it: the session
 // cookie is host-only. So IAM must send the browser back to that same name. Built
 // from ROOT_URL alone, a sign-in begun on any other name came back to ROOT_URL's,

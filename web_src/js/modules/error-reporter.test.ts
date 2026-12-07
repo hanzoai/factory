@@ -6,7 +6,7 @@ afterEach(() => {
   resetErrorReporterForTest();
 });
 
-test('reportForgeError sends scrubbed error events on forge.hanzo.ai and deduplicates', () => {
+test('reportForgeError sends scrubbed error events on factory.hanzo.ai and deduplicates', () => {
   const calls: Array<{url: string; body: string}> = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     calls.push({url, body: String(init?.body ?? '')});
@@ -15,7 +15,7 @@ test('reportForgeError sends scrubbed error events on forge.hanzo.ai and dedupli
   const origLocation = window.location;
   Object.defineProperty(window, 'location', {
     configurable: true,
-    value: {hostname: 'forge.hanzo.ai', origin: 'https://forge.hanzo.ai', pathname: '/hanzoai/git/pulls'},
+    value: {hostname: 'factory.hanzo.ai', origin: 'https://factory.hanzo.ai', pathname: '/hanzoai/factory/pulls'},
   });
 
   try {
@@ -23,7 +23,7 @@ test('reportForgeError sends scrubbed error events on forge.hanzo.ai and dedupli
       eventType: 'error',
       name: 'TypeError',
       message: 'Failed for alice@example.com with Bearer secret_token_123456',
-      stack: 'TypeError: boom\n    at fn (https://forge.hanzo.ai/assets/js/index.js:1:1)',
+      stack: 'TypeError: boom\n    at fn (https://factory.hanzo.ai/assets/js/index.js:1:1)',
     });
     // Repeat within dedup window should not send a second POST
     reportForgeError({
@@ -37,9 +37,9 @@ test('reportForgeError sends scrubbed error events on forge.hanzo.ai and dedupli
     const payload = JSON.parse(calls[0]!.body);
     const ev = payload.batch[0];
     expect(ev.type).toBe('error');
-    expect(ev.product).toBe('forge');
-    expect(ev.site).toBe('forge.hanzo.ai');
-    expect(ev.path).toBe('/hanzoai/git/pulls');
+    expect(ev.product).toBe('factory');
+    expect(ev.site).toBe('factory.hanzo.ai');
+    expect(ev.path).toBe('/hanzoai/factory/pulls');
     expect(ev.error.type).toBe('TypeError');
     expect(ev.error.message).not.toContain('alice@example.com');
     expect(ev.error.message).not.toContain('secret_token_123456');

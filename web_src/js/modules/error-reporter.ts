@@ -1,4 +1,4 @@
-// Lightweight, fail-soft error reporter for Hanzo Forge (forge.hanzo.ai / git.hanzo.ai).
+// Lightweight, fail-soft error reporter for Hanzo Factory (factory.hanzo.ai / git.hanzo.ai).
 // Sends scrubbed uncaught errors and unhandled promise rejections to Hanzo's central
 // /v1/event collector without adding bundle bloat to the bootstrap IIFE chunk.
 
@@ -65,23 +65,23 @@ export function reportForgeError(input: {
 
     const path = scrub(window.location?.pathname || '/');
     const origin = window.location?.origin && window.location.origin !== 'null' ? window.location.origin : `https://${hostname}`;
-    const release = (window.config as {appVer?: string} | undefined)?.appVer || 'forge';
+    const release = (window.config as {appVer?: string} | undefined)?.appVer || 'factory';
 
     const body = JSON.stringify({
       batch: [
         {
-          messageId: `forge-${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+          messageId: `factory-${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
           type: 'error',
           timestamp: new Date(now).toISOString(),
           distinctId: getAnonId(),
-          product: 'forge',
+          product: 'factory',
           release,
           environment: 'production',
           site: hostname,
           url: `${origin}${path}`,
           path,
           level: 'error',
-          library: '@hanzo/forge',
+          library: '@hanzo/factory',
           libraryVersion: release,
           error: {
             type: errType,
@@ -90,7 +90,7 @@ export function reportForgeError(input: {
             handled: false,
           },
           properties: {
-            source: 'forge',
+            source: 'factory',
             event_type: input.eventType,
           },
         },

@@ -66,15 +66,15 @@ func ClaudeMD(w http.ResponseWriter, req *http.Request) {
 	}
 	baseURL := strings.TrimRight(setting.AppURL, "/")
 	if baseURL == "" {
-		baseURL = "https://forge.hanzo.ai"
+		baseURL = "https://factory.hanzo.ai"
 	}
-	body := "# Hanzo Forge — Progressive Agent Instructions (`" + filename + "`)\n\n" +
-		"> Forge: " + baseURL + " · Canonical `CLAUDE.md`: https://hanzoskills.com/CLAUDE.md · Docs: https://docs.hanzo.ai/docs/skills\n\n" +
+	body := "# Hanzo Factory — Progressive Agent Instructions (`" + filename + "`)\n\n" +
+		"> Factory: " + baseURL + " · Canonical `CLAUDE.md`: https://hanzoskills.com/CLAUDE.md · Docs: https://docs.hanzo.ai/docs/skills\n\n" +
 		"## Progressive Skill Loading (3 Tiers)\n\n" +
 		"1. **Tier 0**: `curl -fsSL https://hanzoskills.com/llms.txt` (~4 KB category tree)\n" +
 		"2. **Tier 1**: `curl -fsSL https://hanzoskills.com/categories/<slug>.md` (single category)\n" +
 		"3. **Tier 2**: `curl -fsSL https://hanzoskills.com/skills/<id>/SKILL.md` (single skill on demand)\n\n" +
-		"## Forge Open Source Discovery\n\n" +
+		"## Factory Open Source Discovery\n\n" +
 		"- **Tier 0 Org Directory**: https://hanzoskills.com/oss/index.md\n" +
 		"- **Tier 1 Single Org**: `https://hanzoskills.com/oss/<org>.md`\n" +
 		"- **Per-Repo Progressive `CLAUDE.md`**: `" + baseURL + "/<owner>/<repo>/CLAUDE.md`\n\n" +

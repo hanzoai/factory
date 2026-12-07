@@ -32,7 +32,7 @@ func RenderProgressiveClaudeMD(repo *repo_model.Repository, filename string) str
 	}
 	baseURL := strings.TrimRight(setting.AppURL, "/")
 	if baseURL == "" {
-		baseURL = "https://forge.hanzo.ai"
+		baseURL = "https://factory.hanzo.ai"
 	}
 	fullName := ""
 	owner := ""
@@ -51,8 +51,8 @@ func RenderProgressiveClaudeMD(repo *repo_model.Repository, filename string) str
 		}
 		fmt.Fprintf(&b, "> Repository: %s/%s · Clone: `git clone %s/%s.git`\n", baseURL, fullName, baseURL, fullName)
 	} else {
-		fmt.Fprintf(&b, "# Hanzo Forge — Progressive Agent Instructions (`%s`)\n\n", filename)
-		fmt.Fprintf(&b, "> Forge: %s\n", baseURL)
+		fmt.Fprintf(&b, "# Hanzo Factory — Progressive Agent Instructions (`%s`)\n\n", filename)
+		fmt.Fprintf(&b, "> Factory: %s\n", baseURL)
 	}
 	b.WriteString("> Canonical `CLAUDE.md`: https://hanzoskills.com/CLAUDE.md · Docs: https://docs.hanzo.ai/docs/skills\n\n")
 	b.WriteString("## Progressive Skill Loading (3 Tiers — Never Load Everything Up Front)\n\n")
@@ -66,11 +66,11 @@ func RenderProgressiveClaudeMD(repo *repo_model.Repository, filename string) str
 	b.WriteString("```bash\n")
 	fmt.Fprintf(&b, "curl -fsSL https://hanzoskills.com/%s >> %s\n", filename, filename)
 	b.WriteString("```\n\n")
-	b.WriteString("## Forge Open Source Discovery\n\n")
+	b.WriteString("## Factory Open Source Discovery\n\n")
 	if owner != "" {
 		fmt.Fprintf(&b, "- **This organization (`%s`)**: https://hanzoskills.com/oss/%s.md\n", owner, owner)
 	}
-	b.WriteString("- **All Forge OSS organizations**: https://hanzoskills.com/oss/index.md\n")
+	b.WriteString("- **All Factory OSS organizations**: https://hanzoskills.com/oss/index.md\n")
 	b.WriteString("- **Hanzo CLI & MCP**: `curl -fsSL https://hanzo.sh | sh` (or `npx -y hanzo mcp`)\n")
 	b.WriteString("- **Platform & Docs**: https://hanzo.ai · https://docs.hanzo.ai/docs/skills · https://hanzoskills.com\n")
 	return b.String()
