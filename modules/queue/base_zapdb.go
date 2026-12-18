@@ -11,8 +11,8 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/zapdb"
+	"lux.network/database"
+	"lux.network/database/zapdb"
 )
 
 // baseZapDB is the durable queue backend: an embedded FIFO on ZapDB.
@@ -23,8 +23,8 @@ import (
 // already runs (kms, cloud, mpc). leveldb was a second embedded engine doing
 // the same job, reached through a third-party FIFO wrapper.
 //
-// It talks to ZapDB through github.com/luxfi/database rather than importing
-// github.com/luxfi/zapdb directly. That is not ceremony: holding a *zapdb.DB
+// It talks to ZapDB through lux.network/database rather than importing
+// lux.network/zapdb directly. That is not ceremony: holding a *zapdb.DB
 // pins this queue to one engine, and two engines able to open one directory is
 // precisely what took git.hanzo.ai down — each engine's recovery deletes the
 // files the other's manifest does not list, so goleveldb ate ZapDB's tables and

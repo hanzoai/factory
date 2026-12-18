@@ -31,9 +31,9 @@ import (
 	user_model "hanzo.ai/git/models/user"
 	"hanzo.ai/git/modules/log"
 
-	"github.com/hanzoai/tasks/pkg/sdk/client"
-	"github.com/hanzoai/tasks/pkg/sdk/worker"
-	"github.com/hanzoai/tasks/pkg/sdk/workflow"
+	"hanzo.ai/tasks/pkg/sdk/client"
+	"hanzo.ai/tasks/pkg/sdk/worker"
+	"hanzo.ai/tasks/pkg/sdk/workflow"
 )
 
 const (
@@ -300,7 +300,7 @@ func startBackend() {
 		b := &backend{
 			addr: addr,
 			dial: func() (client.Client, error) {
-				return client.Dial(client.Options{HostPort: addr, Namespace: ns})
+				return client.Dial(client.Options{Address: addr, Namespace: ns})
 			},
 			probe: 30 * time.Second,
 			retry: time.Second,

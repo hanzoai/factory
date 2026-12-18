@@ -14,7 +14,7 @@ import (
 	"hanzo.ai/git/modules/json"
 	"hanzo.ai/git/modules/test"
 
-	"github.com/hanzoai/tasks/pkg/sdk/client"
+	"hanzo.ai/tasks/pkg/sdk/client"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

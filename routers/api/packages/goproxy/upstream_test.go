@@ -45,12 +45,12 @@ func TestUpstreamEnabled(t *testing.T) {
 
 func TestIsPrivateModule(t *testing.T) {
 	defer func(v string) { setting.Packages.GoProxyPrivate = v }(setting.Packages.GoProxyPrivate)
-	setting.Packages.GoProxyPrivate = "github.com/hanzoai/,github.com/luxfi/,git.hanzo.ai/"
+	setting.Packages.GoProxyPrivate = "github.com/hanzoai/,lux.network/,git.hanzo.ai/"
 
 	// Private paths must never reach a public proxy -- the path alone leaks a
 	// repo name that may not be public yet.
 	assert.True(t, isPrivateModule("hanzo.ai/git"))
-	assert.True(t, isPrivateModule("github.com/luxfi/node"))
+	assert.True(t, isPrivateModule("lux.network/node"))
 	assert.True(t, isPrivateModule("git.hanzo.ai/hanzoai/cloud"))
 
 	// Public modules still cache.

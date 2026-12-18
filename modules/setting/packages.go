@@ -143,7 +143,7 @@ var (
 		Enabled:              true,
 		LimitTotalOwnerCount: -1,
 		GoProxyUpstream:      "https://proxy.golang.org",
-		GoProxyPrivate:       "github.com/hanzoai/,github.com/luxfi/,github.com/zooai/,git.hanzo.ai/",
+		GoProxyPrivate:       "github.com/hanzoai/,lux.network/,github.com/zooai/,git.hanzo.ai/",
 		ConanUpstream:        "https://center.conan.io",
 		ConanPrivate:         "hanzo-,lux-,luxcpp,zoo-",
 		CargoUpstream:        "https://crates.io",

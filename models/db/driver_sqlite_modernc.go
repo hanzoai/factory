@@ -14,7 +14,7 @@ import (
 	"strconv"
 
 	// registers the "sqlite" database/sql driver, and builds its DSN.
-	"github.com/hanzoai/sqlite"
+	"hanzo.ai/sqlite"
 )
 
 func init() {
